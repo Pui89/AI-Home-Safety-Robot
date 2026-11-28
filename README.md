@@ -974,3 +974,19 @@ When inputs are missing, stale, conflicting or unreliable, show the reason and a
 The current proposed complete-robot mass target is **4–6 kg**, with a **10 kg maximum design limit**, including battery and all installed hardware. This is a design target, not measured prototype mass. Payload capacity is a separate requirement and remains TBD; do not confuse payload with complete-system mass. The six-product BOM framework records verified prototype cost as TBD until configuration, exact parts, origin evidence and dated quotations exist.
 
 See the [six-product BOM and cost framework](https://github.com/Pui89/PUI89-Research/blob/main/docs/PROTOTYPE_BOM_AND_COST_FRAMEWORK.md).
+
+## PUI89 Product Excellence Standard
+
+**Easy to Engineer. Easy to Use. Loved by Customers.**
+
+AI HOME should feel calm, intuitive, quiet and premium in a home, while remaining straightforward for engineers and service technicians to build, diagnose and maintain.
+- **Engineerability:** documented modular architecture, standardized interfaces, clear wiring/assembly records, accessible service parts, diagnostics and revision-controlled BOM/drawings.
+- **Ease of use:** simple onboarding, clear physical controls, understandable alerts and essential local operation without requiring an app or internet.
+- **Premium experience:** quiet, unobtrusive operation, refined finish, comfortable interaction and materials suitable for regular household cleaning.
+- **Performance:** validate navigation, obstacle response, stopping distance, noise, runtime, charging, thermal behaviour and recovery in representative homes. Do not present targets as measured results.
+- **Safety and privacy:** human-reviewed assistance, safe-stop, fault recovery, privacy-by-design and transparent data controls. AI HOME is not a certified alarm or medical device and does not replace emergency systems.
+- **Commercial objective:** validate household needs, first-time usability, willingness to pay, support burden, repair cost and positive unit economics. Profitability and best-seller status are goals, not established results.
+
+**Customer experience goal:** a first-time resident can understand essential functions quickly, know what the robot is doing and stop or operate essential functions without depending on a phone.
+
+**Mass-production gate:** require design/prototype verification, representative-home testing, safety/privacy review, manufacturing quality controls, applicable approvals and accepted pilot production before authorization.
