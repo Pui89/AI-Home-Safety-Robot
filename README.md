@@ -974,3 +974,22 @@ When inputs are missing, stale, conflicting or unreliable, show the reason and a
 The current proposed complete-robot mass target is **4–6 kg**, with a **10 kg maximum design limit**, including battery and all installed hardware. This is a design target, not measured prototype mass. Payload capacity is a separate requirement and remains TBD; do not confuse payload with complete-system mass. The six-product BOM framework records verified prototype cost as TBD until configuration, exact parts, origin evidence and dated quotations exist.
 
 See the [six-product BOM and cost framework](https://github.com/Pui89/PUI89-Research/blob/main/docs/PROTOTYPE_BOM_AND_COST_FRAMEWORK.md).
+
+
+## Responsible Product Design
+
+AI HOME is an owner-authorised home-awareness assistant. It provides information and alerts for residents to verify; it is not a replacement for certified household protection systems.
+
+- **Owner control and consent:** monitoring is limited to owner-authorised spaces, sensors and operating periods. Provide understandable status and user control over capture and data handling.
+- **Alert responsibility:** describe observations and uncertainty clearly. Residents verify alerts and decide what action to take.
+- **Critical-system boundary:** AI HOME does not replace certified smoke, fire, carbon-monoxide, gas or electrical protection. It must not autonomously operate door locks, circuit breakers, gas/water valves or emergency systems.
+- **Privacy:** minimise collection, keep data local where specified, and do not capture or transmit unrelated household information without authorisation.
+- **Evidence honesty:** proposed sensing and alert functions are not evidence of an integrated or validated home-safety system.
+
+| Evidence area | Current status | Evidence rule |
+|---|---|---|
+| Responsible requirements | DOCUMENTED | This README and linked home/privacy/safety requirements |
+| Responsible-feature implementation | NOT YET VERIFIED | Requires traceable software, sensor and control-path evidence |
+| Responsible-feature testing | NOT YET VERIFIED | Requires recorded alert, privacy, fault and user-control tests |
+
+Do not infer IMPLEMENTED or TESTED from documented requirements or concept artwork.
