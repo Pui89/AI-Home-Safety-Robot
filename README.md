@@ -1,8 +1,8 @@
-# PUI89 AI HOME — Indoor Home Assistant Robot
+# PUI89 AI HOME — Condo Common-Area Safety Awareness Robot
 
 **ภาษาไทย:** [อ่าน README ภาษาไทย](README.th.md)
 
-**A compact four-wheel indoor assistant for household awareness and human-reviewed alerts.**
+**A privacy-first four-wheel indoor awareness robot for authorised condominium common areas, with human-reviewed local alerts.**
 
 [English project page](https://pui89.github.io/home.html) · [ภาษาไทย](https://pui89.github.io/home-th.html) · [PUI89 portfolio](https://pui89.github.io/)
 
@@ -12,18 +12,25 @@
 
 ## What this product is
 
-PUI89 AI HOME is an **indoor home-assistance robot** intended to help residents notice selected changes in home conditions and receive understandable prompts for human review. Its mission is home awareness and everyday support—not industrial inspection, outdoor mobility or security enforcement.
+PUI89 AI HOME is designed **only for authorised shared condominium spaces**, such as lobbies, corridors, entrances, lift lobbies and other building common areas approved by the property owner or manager. It supports awareness of selected environmental and mobility hazards and presents understandable information for human review. It is not a household-surveillance robot, a security-enforcement system or an emergency-response replacement.
 
-**ผู้ใช้งาน:** ผู้อยู่อาศัย ครอบครัว ผู้ดูแล และผู้จัดการอาคาร  
-**ประโยชน์หลัก:** ช่วยสังเกตสภาพแวดล้อมภายในบ้านและแจ้งเหตุที่กำหนดไว้ เพื่อให้ผู้ใช้งานตรวจสอบและดำเนินการ
+**Intended users:** authorised building operators, property managers, residents and on-site staff using approved common-area services.
 
 ## Product-specific functions
 
-- Four-wheel, compact indoor form for home environments.
-- Observe authorised indoor scenes and selected, appropriately instrumented environmental conditions.
-- Combine supported sensor observations with time and room context to identify events that may need attention.
-- Present understandable status and human-reviewed alerts; preserve event context for later review.
-- Respect resident privacy and the limits of each installed and calibrated sensor.
+- Compact four-wheel indoor form for approved condominium common areas.
+- Observe only approved common-area scenes and selected, appropriately instrumented environmental conditions.
+- Detect and report configured obstacles or environmental events only within the validated sensor scope.
+- Present local status and human-reviewed alerts; preserve minimal event context for authorised review.
+- Respect site permission, privacy notices, retention limits and the limits of each installed and calibrated sensor.
+
+## Privacy and operating boundaries
+
+- **No operation inside private condominium units or private rooms.**
+- **No face recognition, identity matching, resident profiling, emotion inference or behavioural scoring.**
+- **No resident tracking, access-code capture, security enforcement or automated action against people.**
+- No remote camera activation; camera operation must remain locally visible and subject to the approved physical privacy controls.
+- Capture and retention require property-owner approval, appropriate notice and a documented privacy/retention process.
 
 ## Physical design constraints
 
@@ -34,15 +41,15 @@ PUI89 AI HOME is an **indoor home-assistance robot** intended to help residents 
 ## What is not established
 
 - No physical robot or integrated live sensor suite is established.
-- No validated home-hazard detection accuracy, continuous monitoring reliability or emergency-response guarantee is claimed.
+- No validated obstacle/hazard detection accuracy, continuous monitoring reliability or emergency-response guarantee is claimed.
 - AI HOME does **not** replace certified smoke, fire, carbon-monoxide, gas, electrical or water-protection devices. Those remain independent and primary.
 - AI observations are advisory and require human interpretation for consequential decisions.
 
 ## Current development status
 
-**Implemented — early software foundations.** This does not mean a complete robot or validated home-safety system exists.
+**Implemented — early software foundations.** This does not mean a complete robot or validated common-area safety system exists.
 
-**Next evidence gate:** define a narrow household use case, hazard-specific sensor requirements, privacy boundaries and measurable acceptance criteria; then test the software and selected sensors separately under controlled conditions.
+**Next evidence gate:** obtain written permission for a specific condominium common-area pilot; approve the privacy notice, camera placement, retention/deletion rules and safety requirements; then test software and selected sensors separately under controlled conditions.
 
 ## Product documentation
 
@@ -54,6 +61,6 @@ PUI89 AI HOME is an **indoor home-assistance robot** intended to help residents 
 
 ## Shared PUI89 engineering
 
-Cross-product architecture, evidence contracts, safety, privacy, security, recovery, device interaction and localization requirements are maintained in the [PUI89 Shared AI Core](https://github.com/Pui89/PUI89-Shared-AI-Core). This README focuses on HOME's indoor mission and mass constraints rather than repeating shared standards.
+Cross-product architecture, evidence contracts, safety, privacy, security, recovery, device interaction and localization requirements are maintained in the [PUI89 Shared AI Core](https://github.com/Pui89/PUI89-Shared-AI-Core). This README defines AI HOME's specific authorised common-area scope.
 
 Current maturity labels follow the [PUI89 Portfolio Alignment Register](https://github.com/Pui89/Pui89.github.io/blob/main/docs/PUI89_PORTFOLIO_ALIGNMENT_REGISTER_2026-11-18.md) and [Evidence-Based Development Maturity Standard](https://github.com/Pui89/Pui89.github.io/blob/main/docs/PUI89_DEVELOPMENT_STAGE_STANDARD.md).
