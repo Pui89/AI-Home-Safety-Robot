@@ -10,7 +10,7 @@
 
 *Concept illustration only. It is not evidence of a built or validated robot.*
 
-## What this product is
+## Image, data and licensing evidence\n\nReal-world reference images, concept artwork, datasets, models and sensor resources must be distinguished. For every asset, preserve the exact source page, creator, file URL, licence version, commercial-use and ML/derivative permissions, attribution, access date and modification history. Public availability or free download does not establish commercial ML rights. If any right is unclear, do not ingest, train on or publish the asset.\n\n## What this product is
 
 PUI89 AI HOME is designed **only for authorised shared condominium spaces**, such as lobbies, corridors, entrances, lift lobbies and other building common areas approved by the property owner or manager. It supports awareness of selected environmental and mobility hazards and presents understandable information for human review. It is not a household-surveillance robot, a security-enforcement system or an emergency-response replacement.
 
@@ -34,9 +34,8 @@ PUI89 AI HOME is designed **only for authorised shared condominium spaces**, suc
 
 ## Physical design constraints
 
-- Complete robot mass target: **8 kg**.
-- Maximum complete robot mass: **10 kg**, including battery and all installed hardware.
-- These are design limits, not measured prototype results.
+- Complete robot mass target: **TBD pending an approved component-level mass budget**.
+- Do not infer a prototype mass or payload; include battery and all installed hardware when the target is formally approved.
 
 ## What is not established
 
@@ -51,7 +50,7 @@ PUI89 AI HOME is designed **only for authorised shared condominium spaces**, suc
 
 **Next evidence gate:** obtain written permission for a specific condominium common-area pilot; approve the privacy notice, camera placement, retention/deletion rules and safety requirements; then test software and selected sensors separately under controlled conditions.
 
-## Product documentation
+## Product documentation\n\n- [Product-specific requirements](docs/PRODUCT_REQUIREMENTS.md)\n- [MVP specification](docs/MVP_PRODUCT_SPECIFICATION.md)\n- [Internal layout and mass budget](docs/AI_HOME_INTERNAL_LAYOUT_AND_MASS_BUDGET.md)\n- [Sensor integration specification](docs/SENSOR_INTEGRATION_SPECIFICATION.md)\n- [Test and validation plan](docs/TEST_AND_VALIDATION_PLAN.md)
 
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [MVP product specification](docs/MVP_PRODUCT_SPECIFICATION.md)
