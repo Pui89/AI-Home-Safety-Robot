@@ -1001,3 +1001,16 @@ AI HOME should feel calm, intuitive, quiet and premium in a home, while remainin
 - [End-to-end research plans](https://github.com/Pui89/PUI89-Research/tree/main/docs/q1-publication/end-to-end)
 
 **Resource rule:** free access is not commercial permission. Verify exact files, upstream source authority, licence, commercial ML rights, non-China origin/control and dependencies before use. Free local compute only; no paid API, subscription or hosted GPU.
+
+## Canonical Q1 Research Topics & Academic Collaboration
+
+The two candidate studies for AI HOME are maintained in the central PUI89-Research register. Scope is privacy-preserving indoor common-area assistance; no face recognition, resident profiling or enforcement. These are proposed topics, not confirmed novelty or completed experiments.
+
+1. **H01 — Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas**
+2. **H02 — Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions**
+
+- [Canonical 12-topic Q1 portfolio and lecturer collaboration framework](https://github.com/Pui89/PUI89-Research/blob/main/docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md)
+- [AI HOME end-to-end research plan](https://github.com/Pui89/PUI89-Research/blob/main/docs/q1-publication/end-to-end/03-ai-home.md)
+- [Six-project study blueprints](https://github.com/Pui89/PUI89-Research/blob/main/docs/q1-publication/PROJECT_STUDY_BLUEPRINTS.md)
+
+Topic IDs and titles above follow the central register. Lecturer participation and authorship remain unconfirmed until explicitly agreed.
