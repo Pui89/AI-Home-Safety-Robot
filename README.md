@@ -1023,14 +1023,18 @@ Topic IDs and titles above follow the central register. Lecturer participation a
 
 Handbook status is SPECIFIED. It defines labels and review rules; it does not mean data has been acquired, annotated, tested or validated.
 
-## 2027–2028 engineering upgrade direction
+## 2027–2028 Unified System Upgrade
 
-AI HOME is a compact indoor safety and assistance robot for residential environments, with an initial focus on **condominium common areas such as lobbies and corridors**. The product direction combines privacy-preserving RGB/depth/thermal perception, environmental hazard awareness, obstacle-aware indoor navigation, evidence-linked alerts and local notification/display. Face identification, resident scoring, enforcement and intrusive surveillance are not product objectives. No remote camera activation; privacy controls and clear sensor-state indicators are required design considerations.
+### Shared PUI89 engineering systems
+Use the common 12-system architecture: multimodal perception; evidence-grounded world model; calibrated uncertainty and abstention; predictive intelligence; adaptive planning; independent safety and verification; fault detection and recovery; energy intelligence; human–machine interaction; cybersecurity and privacy; diagnostics and maintainability; and evidence-led validation. These are common platform capabilities, not additional products. Integration status remains PROPOSED/SPECIFIED until implementation evidence exists.
 
-Priorities: sensor-fusion evaluation; safe navigation around doors, lifts and corridor obstacles; false-alarm and missed-event analysis; local/offline operation; privacy threat modelling; and controlled indoor trials when hardware exists. Fall-risk or emergency-related outputs must be carefully scoped as decision support, not medical diagnosis or guaranteed emergency detection. No physical robot or integrated sensor performance is claimed.
+### AI HOME-specific engineering priorities
+Focus initially on condominium common areas such as lobbies and corridors. Develop privacy-preserving RGB/depth/thermal fusion, indoor 3D spatial understanding, doorway/lift/corridor navigation, human-safe obstacle handling, smoke/heat/environmental hazard awareness, fall/unusual-event detection as decision support, evidence-linked local alerts, offline operation and privacy threat modelling. No face identification, resident scoring, enforcement, intrusive surveillance or remote camera activation. Do not frame outputs as medical diagnosis or guaranteed emergency detection.
 
-## 2027–2028 engineering upgrade direction
+### Research topics
 
-AI HOME is a compact indoor safety and assistance robot for residential environments, initially focused on **condominium common areas such as lobbies and corridors**. The product direction combines privacy-preserving RGB/depth/thermal perception, environmental hazard awareness, obstacle-aware indoor navigation, evidence-linked alerts and local notification/display. Face identification, resident scoring, enforcement and intrusive surveillance are not objectives. Remote camera activation is not permitted; privacy controls and clear sensor-state indicators are required design considerations.
+- **Paper 1 (recovered title; verify against original sent copy):** Privacy-Aware Multimodal Perception for Intelligent Indoor Assistive Robots.
+- **Paper 2 (recovered title; verify against original sent copy):** Privacy-Preserving Edge Intelligence for Human-Centred Indoor Assistive Robotics.
 
-Priorities: sensor-fusion evaluation; safe navigation around doors, lifts and corridor obstacles; false-alarm and missed-event analysis; local/offline operation; privacy threat modelling; and controlled indoor trials when hardware exists. Fall-risk or emergency-related outputs are decision support, not medical diagnosis or guaranteed emergency detection. No physical robot or integrated sensor performance is claimed.
+### Evaluation gates
+Measure event-level precision/recall, false alarms and missed events, calibration/abstention, navigation clearance and collision rates, localization error, sensor-failure handling, privacy leakage risks and local-operation resilience. Use consented, rights-cleared and privacy-minimized data. Begin with simulation and controlled indoor evaluation only when suitable hardware and safe facilities exist. No integrated robot or sensor performance is claimed as implemented or validated.
