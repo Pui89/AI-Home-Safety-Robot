@@ -1032,8 +1032,9 @@ Use the common 12-system architecture: multimodal perception; evidence-grounded 
 Focus initially on condominium common areas such as lobbies and corridors. Develop privacy-preserving RGB/depth/thermal fusion, indoor 3D spatial understanding, doorway/lift/corridor navigation, human-safe obstacle handling, smoke/heat/environmental hazard awareness, fall/unusual-event detection as decision support, evidence-linked local alerts, offline operation and privacy threat modelling. No face identification, resident scoring, enforcement, intrusive surveillance or remote camera activation. Do not frame outputs as medical diagnosis or guaranteed emergency detection.
 
 ### Research topics
-- **Topic 5:** Privacy-Preserving Multimodal Indoor Safety Perception.
-- **Topic 6:** Uncertainty-Aware Human-Safe Navigation and Event Reasoning.
+
+- **Paper 1 (recovered title; verify against original sent copy):** Privacy-Aware Multimodal Perception for Intelligent Indoor Assistive Robots.
+- **Paper 2 (recovered title; verify against original sent copy):** Privacy-Preserving Edge Intelligence for Human-Centred Indoor Assistive Robotics.
 
 ### Evaluation gates
 Measure event-level precision/recall, false alarms and missed events, calibration/abstention, navigation clearance and collision rates, localization error, sensor-failure handling, privacy leakage risks and local-operation resilience. Use consented, rights-cleared and privacy-minimized data. Begin with simulation and controlled indoor evaluation only when suitable hardware and safe facilities exist. No integrated robot or sensor performance is claimed as implemented or validated.
