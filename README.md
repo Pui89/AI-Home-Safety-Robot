@@ -1022,3 +1022,9 @@ Topic IDs and titles above follow the central register. Lecturer participation a
 - [Thai Annotation Handbook v1.0](docs/evidence/PUI89_ANNOTATION_HANDBOOK_v1.th.md)
 
 Handbook status is SPECIFIED. It defines labels and review rules; it does not mean data has been acquired, annotated, tested or validated.
+
+## 2027–2028 engineering upgrade direction
+
+AI HOME is a compact indoor safety and assistance robot for residential environments, with an initial focus on **condominium common areas such as lobbies and corridors**. The product direction combines privacy-preserving RGB/depth/thermal perception, environmental hazard awareness, obstacle-aware indoor navigation, evidence-linked alerts and local notification/display. Face identification, resident scoring, enforcement and intrusive surveillance are not product objectives. No remote camera activation; privacy controls and clear sensor-state indicators are required design considerations.
+
+Priorities: sensor-fusion evaluation; safe navigation around doors, lifts and corridor obstacles; false-alarm and missed-event analysis; local/offline operation; privacy threat modelling; and controlled indoor trials when hardware exists. Fall-risk or emergency-related outputs must be carefully scoped as decision support, not medical diagnosis or guaranteed emergency detection. No physical robot or integrated sensor performance is claimed.
