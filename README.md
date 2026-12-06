@@ -1041,3 +1041,10 @@ Priorities: sensor-fusion evaluation; safe navigation around doors, lifts and co
 ![PUI89 AI HOME 4D time-sequenced concept visualization](docs/images/pui89-home-4d-concept-sequence.svg)
 
 This 4D visual is a **concept storyboard**: a product/system concept shown across four ordered states (3D concept + time dimension). It is not a literal fourth spatial dimension, animated simulation, measured trajectory, physical prototype or verified performance result. The sequence communicates the intended workflow only; hardware geometry, timing, sensor behaviour and performance remain subject to engineering design and validation. See the labels in the image: **CONCEPT VISUALIZATION — NOT VALIDATED TEST EVIDENCE**.
+
+
+## 4D Product Visualization — Concept Sequence
+
+![PUI89 AI HOME 4D time-sequenced concept visualization](docs/images/pui89-home-4d-concept-sequence.svg)
+
+This 4D visual is a **concept storyboard**: a product/system concept shown across four ordered states (3D concept + time dimension). It is not a literal fourth spatial dimension, animated simulation, measured trajectory, physical prototype or verified performance result. The sequence communicates the intended workflow only; hardware geometry, timing, sensor behaviour and performance remain subject to engineering design and validation. **CONCEPT VISUALIZATION — NOT VALIDATED TEST EVIDENCE.**
