@@ -1034,3 +1034,10 @@ Priorities: sensor-fusion evaluation; safe navigation around doors, lifts and co
 AI HOME is a compact indoor safety and assistance robot for residential environments, initially focused on **condominium common areas such as lobbies and corridors**. The product direction combines privacy-preserving RGB/depth/thermal perception, environmental hazard awareness, obstacle-aware indoor navigation, evidence-linked alerts and local notification/display. Face identification, resident scoring, enforcement and intrusive surveillance are not objectives. Remote camera activation is not permitted; privacy controls and clear sensor-state indicators are required design considerations.
 
 Priorities: sensor-fusion evaluation; safe navigation around doors, lifts and corridor obstacles; false-alarm and missed-event analysis; local/offline operation; privacy threat modelling; and controlled indoor trials when hardware exists. Fall-risk or emergency-related outputs are decision support, not medical diagnosis or guaranteed emergency detection. No physical robot or integrated sensor performance is claimed.
+
+
+## 4D Product Visualization — Concept Sequence
+
+![PUI89 AI HOME 4D time-sequenced concept visualization](docs/images/pui89-home-4d-concept-sequence.svg)
+
+This 4D visual is a **concept storyboard**: a product/system concept shown across four ordered states (3D concept + time dimension). It is not a literal fourth spatial dimension, animated simulation, measured trajectory, physical prototype or verified performance result. The sequence communicates the intended workflow only; hardware geometry, timing, sensor behaviour and performance remain subject to engineering design and validation. See the labels in the image: **CONCEPT VISUALIZATION — NOT VALIDATED TEST EVIDENCE**.
