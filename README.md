@@ -1048,3 +1048,16 @@ This 4D visual is a **concept storyboard**: a product/system concept shown acros
 ![PUI89 AI HOME 4D time-sequenced concept visualization](docs/images/pui89-home-4d-concept-sequence.svg)
 
 This 4D visual is a **concept storyboard**: a product/system concept shown across four ordered states (3D concept + time dimension). It is not a literal fourth spatial dimension, animated simulation, measured trajectory, physical prototype or verified performance result. The sequence communicates the intended workflow only; hardware geometry, timing, sensor behaviour and performance remain subject to engineering design and validation. **CONCEPT VISUALIZATION — NOT VALIDATED TEST EVIDENCE.**
+
+
+## Recommended next milestone — privacy-first indoor awareness
+
+Keep the first AI HOME use case narrow: owner-authorised awareness in a defined indoor area, not a general-purpose emergency or surveillance system.
+
+- Define an explicit event list, user permissions, retention limits, local processing boundary and camera privacy-shutter behaviour.
+- Choose each sensor for a named hazard; distinguish AI-derived cues from certified smoke, fire, carbon-monoxide, gas and water alarms.
+- Specify calibration, coverage, false-alert/ missed-event measures, timestamping, local notification behaviour and human confirmation.
+- Test with consented, privacy-protected data; avoid face identification, public-space monitoring or enforcement.
+- Document safe behaviour when sensors are unavailable, disconnected, stale or uncertain.
+
+**Next deliverable:** privacy and threat model, sensor/event matrix, consented test protocol and alert-verification report. Physical integration and alert reliability remain NOT YET VERIFIED.
