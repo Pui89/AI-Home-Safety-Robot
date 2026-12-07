@@ -11,7 +11,7 @@
 
 **Evidence caption:** distinguish real reference hardware, PUI89 concept artwork, software/simulation screenshots and verified physical test evidence. Do not imply that a concept image demonstrates home monitoring, emergency response or sensor performance.
 
-**Image source & licence:** prefer [Wikimedia Commons](https://commons.wikimedia.org/) and [Pexels](https://www.pexels.com/). Record source page, creator, asset URL, exact licence, required attribution, access date and modifications. Verify the individual asset's reuse, commercial-use, privacy and derivative-work conditions before publication.
+**Image source & licence:** Image platforms are discovery sources only; neither is blanket-approved. Use an asset only after verifying its exact commercial-use, derivative-work and redistribution rights. Record source page, creator, asset URL, exact licence, required attribution, access date and modifications. Verify the individual asset's reuse, commercial-use, privacy and derivative-work conditions before publication.
 
 ## Product and AI system update — 18 November 2026
 
