@@ -1061,3 +1061,8 @@ Keep the first AI HOME use case narrow: owner-authorised awareness in a defined 
 - Document safe behaviour when sensors are unavailable, disconnected, stale or uncertain.
 
 **Next deliverable:** privacy and threat model, sensor/event matrix, consented test protocol and alert-verification report. Physical integration and alert reliability remain NOT YET VERIFIED.
+
+
+## Wave 35 — Multi-model perception & real-media integration
+
+- [AI HOME model/perception and real-media plan](docs/PUI89_MODEL_PERCEPTION_AND_REAL_MEDIA_WAVE35.md) — task-mapped candidate stack, real still/video capture requirements, evidence splits and rights/safety gates. Candidate models remain HOLD/DISCOVERY_ONLY; no media or training is claimed.
