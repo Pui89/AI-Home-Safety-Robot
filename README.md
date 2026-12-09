@@ -1072,3 +1072,12 @@ Keep the first AI HOME use case narrow: owner-authorised awareness in a defined 
 ## Wave 37 — First-party real-media capture
 
 - [P03/P04 first-party capture plan](docs/PUI89_WAVE37_FIRST_PARTY_CAPTURE_P03_04.md)
+
+
+## Preliminary global product dimensions — design targets only
+
+- **External envelope:** 250–280 W × 300–330 D × 300–350 H mm.
+- **Complete mass target:** 4–6 kg; maximum design ceiling 10 kg including battery and installed hardware.
+- **Form factor:** compact, low-profile, four-wheel indoor platform; final wheelbase, turning radius, sensor height and docking clearance require CAD and user-environment checks.
+
+AI HOME is designed for indoor circulation and common-area awareness, not outdoor heavy-duty terrain. Durability should come from a stable chassis, impact protection, replaceable bumpers and serviceable modules. Dimensions remain design targets, not prototype measurements.
