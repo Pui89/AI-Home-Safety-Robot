@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
 """G1 regression checks for invalid and non-authorised AI HOME proposals."""
 import unittest
 
