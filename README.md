@@ -1081,3 +1081,9 @@ Keep the first AI HOME use case narrow: owner-authorised awareness in a defined 
 - **Form factor:** compact, low-profile, four-wheel indoor platform; final wheelbase, turning radius, sensor height and docking clearance require CAD and user-environment checks.
 
 AI HOME is designed for indoor circulation and common-area awareness, not outdoor heavy-duty terrain. Durability should come from a stable chassis, impact protection, replaceable bumpers and serviceable modules. Dimensions remain design targets, not prototype measurements.
+
+## Hardware & Technical Readiness
+
+PUI89's engineering handover baseline for hardware partners, manufacturers and technical reviewers is documented in the [PUI89 AI HOME Hardware & Technical Readiness file](docs/HARDWARE-TECHNICAL-READINESS.md). It covers product scope, Observation / WorldState / ActionProposal / FailureReport interfaces, architecture handover, mass/power/thermal/sensor TBDs, evidence labels, safety boundaries, fault injection, OFF-01–OFF-15, regulatory planning, IP controls and partner checklist.
+
+**Maturity notice:** this is a documentation and test-planning baseline. It does not claim a built or integrated hardware prototype, completed physical tests, validation, certification or production readiness. All untested items remain NOT YET VERIFIED.
