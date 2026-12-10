@@ -55,6 +55,10 @@ def evaluate_proposal(
     The only positive outcome is REVIEW_REQUIRED. This function never
     authorises execution, including when all evidence checks pass.
     """
+    if not isinstance(action, ActionRequest):
+        return Decision.BLOCKED, ("invalid_action_request",)
+    if not isinstance(action.category, str) or not action.category.strip():
+        return Decision.BLOCKED, ("invalid_action_category",)
     category = action.category.strip().lower()
     if category in RESTRICTED_ACTION_CATEGORIES:
         return Decision.BLOCKED, ("restricted_action_category",)
@@ -64,6 +68,9 @@ def evaluate_proposal(
 
     if not action.human_review_required:
         return Decision.HOLD, ("human_review_required",)
+
+    if not isinstance(evidence, EvidenceStatus):
+        return Decision.HOLD, ("invalid_evidence_status",)
 
     checks = (
         ("source_missing", evidence.source_present),
