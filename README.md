@@ -1081,3 +1081,11 @@ Keep the first AI HOME use case narrow: owner-authorised awareness in a defined 
 - **Form factor:** compact, low-profile, four-wheel indoor platform; final wheelbase, turning radius, sensor height and docking clearance require CAD and user-environment checks.
 
 AI HOME is designed for indoor circulation and common-area awareness, not outdoor heavy-duty terrain. Durability should come from a stable chassis, impact protection, replaceable bumpers and serviceable modules. Dimensions remain design targets, not prototype measurements.
+
+## Product Concept Baseline v1.1
+
+See [PUI89 AI HOME — Preliminary Product Concept Baseline v1.1](docs/portfolio/PUI89_PRODUCT_CONCEPT_BASELINE_V1.1.md) for the current preliminary envelope, product direction, AI/control boundary and explicit maturity limitations. This is a concept/software-architecture baseline, not evidence of a built or field-validated physical product.
+
+## Requirements & Verification Matrix v1.0
+
+See [PUI89 AI HOME — Product Requirements & Engineering Verification Matrix](docs/engineering/PUI89_PRODUCT_REQUIREMENTS_AND_VERIFICATION_MATRIX_V1.0.md) for traceable requirements, acceptance criteria, verification methods and required evidence. This is a verification plan, not a report of tests executed.
