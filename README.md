@@ -1095,3 +1095,14 @@ Every image-capturing camera lens must have a physical plastic privacy cover tha
 **Owner privacy principle:** If the owner has not physically opened the lens, AI HOME must not open it or capture images through it.
 
 **Evidence status:** Requirement documented; mechanical design, firmware integration and verification remain NOT YET IMPLEMENTED / NOT YET VERIFIED. See [AI HOME Physical Privacy Shutter Requirement](docs/requirements/AI_HOME_PHYSICAL_PRIVACY_SHUTTER_V1.md).
+
+
+## Founder directive — ZERO HUMAN LABELING (2026-12-13)
+
+This project is governed by the PUI89 portfolio-wide rule covering **all six products × all 12 research topics = 72 workstreams**. No person or contractor may manually label images or video, draw bounding boxes or segmentation masks, classify frames, track objects by hand, or create per-sample annotation records.
+
+All preliminary labels and assessments must be generated automatically using task-appropriate pretrained models (after rights/origin/security screening), self-/weak-supervised learning, programmatic rules, confidence-gated pseudo-labeling, geometry, calibrated sensor measurements, simulation or synthetic data. Machine-generated labels must be traceable and must not be treated as independent ground truth. Use UNKNOWN/abstention when evidence is insufficient.
+
+Zero human labeling does not waive commercial AI-training rights, provenance, privacy, security, PUI89 origin/control, safety or independent-evaluation gates. If no independent reference exists, report NOT_EVALUABLE rather than inventing metrics.
+
+**Status:** Founder-approved requirement. This README update does not claim that all automatic pipelines are implemented, trained, tested or validated.
