@@ -1081,3 +1081,17 @@ Keep the first AI HOME use case narrow: owner-authorised awareness in a defined 
 - **Form factor:** compact, low-profile, four-wheel indoor platform; final wheelbase, turning radius, sensor height and docking clearance require CAD and user-environment checks.
 
 AI HOME is designed for indoor circulation and common-area awareness, not outdoor heavy-duty terrain. Durability should come from a stable chassis, impact protection, replaceable bumpers and serviceable modules. Dimensions remain design targets, not prototype measurements.
+
+## Owner-operated physical camera privacy shutter
+
+Every image-capturing camera lens must have a physical plastic privacy cover that the owner can close directly by hand. This is a hardware privacy boundary, not an app-only setting.
+
+- **CLOSED:** the cover physically blocks the lens. The corresponding camera stream must be unavailable to visual AI/perception, recording, storage, transmission and remote viewing.
+- **OPEN:** only the owner can reopen the cover by direct physical action at the device. AI, automation, voice commands, apps, remote operators and network services must never open it.
+- Every image-capturing lens must be covered; OPEN/CLOSED state must be visually obvious.
+- If shutter state is uncertain or a state sensor fails, visual capture and processing remain disabled until the owner physically confirms OPEN.
+- Non-imaging sensors may continue only when separately permitted by the owner; a camera shutter does not disable or imply control over those sensors.
+
+**Owner privacy principle:** If the owner has not physically opened the lens, AI HOME must not open it or capture images through it.
+
+**Evidence status:** Requirement documented; mechanical design, firmware integration and verification remain NOT YET IMPLEMENTED / NOT YET VERIFIED. See [AI HOME Physical Privacy Shutter Requirement](docs/requirements/AI_HOME_PHYSICAL_PRIVACY_SHUTTER_V1.md).
