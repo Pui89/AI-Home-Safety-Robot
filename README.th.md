@@ -4,7 +4,7 @@
 
 [English](README.md) · [ภาษาไทย](README.th.md) · [เว็บไซต์ภาษาอังกฤษ](https://pui89.github.io/home.html) · [เว็บไซต์ภาษาไทย](https://pui89.github.io/home-th.html) · [PUI89 Portfolio](https://pui89.github.io/)
 
-![แนวคิดหุ่นยนต์ PUI89 AI HOME แบบสี่ล้อ](docs/images/ai-home-compact-four-wheel.svg)
+![แนวคิดหุ่นยนต์ PUI89 AI HOME แบบสี่ล้อ](https://pui89.github.io/images/ai-home-compact-four-wheel.svg)
 
 *ภาพแนวคิดเท่านั้น ยังไม่มีการยืนยันว่ามีหุ่นยนต์จริงหรือระบบเซนเซอร์ที่ทำงานร่วมกันแล้ว*
 

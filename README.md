@@ -29,7 +29,7 @@
 
 ---
 
-![PUI89 AI HOME — compact low-profile indoor four-wheel assistant concept](docs/images/ai-home-compact-four-wheel.svg)
+![PUI89 AI HOME — compact low-profile indoor four-wheel assistant concept](https://pui89.github.io/images/ai-home-compact-four-wheel.svg)
 
 ## Product at a glance
 
@@ -80,7 +80,7 @@ PUI89 prioritises open-source software, transparent licensing, reproducible work
 - **Repository:** [Pui89/AI-Home-Safety-Robot](https://github.com/Pui89/AI-Home-Safety-Robot)
 - **Related product:** [PUI89 AI NOMAD](https://github.com/Pui89/AI-Mobile-Assistant-Robot) is a separate indoor/outdoor and travel platform.
 
-![PUI89 AI HOME — compact low-profile indoor four-wheel assistant concept](docs/images/ai-home-compact-four-wheel.svg)
+![PUI89 AI HOME — compact low-profile indoor four-wheel assistant concept](https://pui89.github.io/images/ai-home-compact-four-wheel.svg)
 
 *Concept illustration built as an embedded SVG. Proposed design only; physical construction and validation remain pending.*
 
@@ -493,7 +493,7 @@ This product follows the proposed [PUI89 World-Class Engineering Standard v1.0](
 
 ## PUI89 Technical Visual — AI workflow
 
-![AI HOME indoor assistant workflow showing room observation, scene understanding, task assessment and resident confirmation.](docs/images/pui89-technical-visual.svg)
+![AI HOME indoor assistant workflow showing room observation, scene understanding, task assessment and resident confirmation.](https://pui89.github.io/assets/images/technical/pui89-home-ai-workflow.svg)
 
 *Proposed indoor-assistant workflow. AI does not replace certified smoke, fire, carbon-monoxide or electrical safety devices.*
 
