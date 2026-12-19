@@ -1,31 +1,29 @@
-# Security Policy
+# AI HOME — Security Policy
 
-## Scope
-This policy covers the PUI89 AI HOME repository, source code, documentation, tests, workflows and proposed indoor robot concept.
+**Status:** DOCUMENTED baseline; implementation and verification must be evidenced separately.
 
-**Project status:** foundation / concept / not validated. AI HOME is not a certified alarm, medical device, building inspector or emergency-response system.
+## Specific security focus
+Local-first privacy; explicit camera/microphone privacy state; household role-based access; secure sensor pairing; minimize/encrypt occupancy data; retention/deletion controls; no AI/cloud-only life-safety dependency.
 
-## Reporting a vulnerability
-Do not publish exploitable vulnerability details in a public issue or pull request.
+## Mandatory controls
+1. Inventory assets, interfaces, data flows and trust boundaries; maintain a threat model.
+2. Require authenticated privileged access, least privilege and unique credentials.
+3. Verify integrity of code, firmware, model weights, configurations, calibration and data manifests.
+4. Use signed updates and secure recovery where supported; prevent unauthorized downgrade/replay.
+5. Segment safety-critical control from user, guest, diagnostic and cloud-facing networks.
+6. Keep secrets out of source, logs and build artifacts; define rotation/revocation.
+7. Maintain an SBOM and review dependency vulnerabilities, provenance and licenses.
+8. Validate and bound untrusted inputs; test malformed, oversized, stale, replayed, spoofed and contradictory data.
+9. Log security events without secrets or unnecessary personal data; define privacy retention/deletion.
+10. Define incident response, patching, recovery and vulnerability disclosure.
+11. AI outputs do not replace independent safety interlocks or authorize unsafe physical actions.
+12. Loss of network, sensor trust, model integrity or authorization must lead to a defined safe/degraded state.
 
-1. Check whether GitHub **Private vulnerability reporting** is enabled. If so, use the repository's **Security → Advisories → Report a vulnerability** flow.
-2. If private reporting is unavailable, contact the repository owner privately through the contact route on the PUI89 GitHub profile. Share only the minimum information needed to reproduce the issue.
-3. Do not include resident data, credentials, access tokens, private camera footage or other personal information.
+## Evidence and release gate
+Record commit/build, versions, test procedure, environment, expected/actual results, logs and limitations. Use DOCUMENTED → IMPLEMENTED → TESTED → VALIDATED. Missing evidence is NOT YET VERIFIED / UNKNOWN, never PASS.
 
-A report should include the affected commit/version, impact, safe reproduction steps and suggested mitigation. Allow time for investigation and coordinated remediation before public disclosure. Do not access, alter, retain or disclose data that is not yours.
+## Zero-cost constraint
+Prefer local/offline checks. Do not introduce paid services, GitHub Actions usage, deployment or external data transfer without explicit approval. Never commit credentials, private media or personal data.
 
-## Supported versions
-Only the current default branch is actively maintained. Older branches and unmerged pull requests are not security-supported releases.
-
-## Security controls and project boundaries
-- Keep GitHub Actions permissions least-privilege; workflows should be read-only unless a separately reviewed task requires more.
-- Never commit secrets, personal data, sensor recordings, model weights or credentials.
-- Do not execute untrusted pull-request code with repository secrets or write tokens.
-- Review dependency, action, model, dataset and licence provenance before adoption.
-- Model outputs are untrusted observations requiring validation and human review; they are not actuator commands.
-- Do not use this concept as a replacement for certified smoke, fire, carbon-monoxide, electrical or other safety devices.
-- No automatic operation of locks, breakers, valves, appliances or emergency systems.
-- Preserve uncertainty, missing evidence and sensor faults; fail safely when evidence is unreliable.
-
-## Response
-The maintainer will assess reported impact, reproduce the issue where safe, prepare a fix and document any user action needed. No response-time guarantee is made for this concept repository.
+## References
+NISTIR 8259A; NIST SP 800-193; NIST SP 800-218; CISA Secure by Design; OWASP ASVS/IoT Security Guidance. This policy is not evidence of implementation, testing, certification or production deployment.
