@@ -1,31 +1,47 @@
-# Security Policy
+# AI HOME — Security Policy
 
-## Scope
-This policy covers the PUI89 AI HOME repository, source code, documentation, tests, workflows and proposed indoor robot concept.
+**Status:** DOCUMENTED baseline; implementation and verification must be evidenced separately.  
+**Applies to:** software, AI models, data, APIs, sensors, firmware, hardware interfaces, development tools and operational processes in this repository.
 
-**Project status:** foundation / concept / not validated. AI HOME is not a certified alarm, medical device, building inspector or emergency-response system.
+## Security objectives
+- Confidentiality, integrity, availability, privacy and physical safety.
+- Least privilege, authenticated identity, minimized attack surface and secure updates.
+- Fail-safe behavior under uncertain, missing, stale, corrupted or unauthenticated inputs.
+- Traceable security decisions and honest evidence status.
 
-## Reporting a vulnerability
-Do not publish exploitable vulnerability details in a public issue or pull request.
+## Product/repository-specific requirements
+Local-first privacy for essential functions; explicit and observable camera/microphone privacy state; household role-based access; secure sensor pairing; encrypt and minimize occupancy/event data; retention/deletion controls; no AI/cloud-only life-safety dependency.
 
-1. Check whether GitHub **Private vulnerability reporting** is enabled. If so, use the repository's **Security → Advisories → Report a vulnerability** flow.
-2. If private reporting is unavailable, contact the repository owner privately through the contact route on the PUI89 GitHub profile. Share only the minimum information needed to reproduce the issue.
-3. Do not include resident data, credentials, access tokens, private camera footage or other personal information.
+## Mandatory controls
+1. Maintain an asset, interface, data-flow and trust-boundary inventory.
+2. Threat-model remote/local access, credential compromise, malicious inputs, supply-chain compromise, denial of service, privacy leakage and physical consequences.
+3. Require authentication for privileged and remote operations; use least privilege and remove default/shared credentials.
+4. Verify integrity of code, firmware, model weights, configurations, calibration files and data manifests.
+5. Use signed updates and secure recovery where supported; prevent unauthorized downgrade/replay.
+6. Segment safety-critical control from user, guest, diagnostic and cloud-facing networks.
+7. Keep secrets out of source, logs, public issues and build artifacts; define key rotation/revocation.
+8. Maintain an SBOM and review dependency vulnerabilities, provenance and licenses.
+9. Validate and bound all external inputs; test malformed, oversized, stale, replayed, spoofed and contradictory data.
+10. Log security-relevant events without secrets or unnecessary personal data.
+11. Define privacy purpose, minimization, retention, access and deletion.
+12. Define incident response, patching, recovery and vulnerability disclosure.
+13. AI outputs must not replace independent safety interlocks or authorize unsafe physical actions.
+14. Loss of network, sensor trust, model integrity or authorization must lead to a defined safe/degraded state.
 
-A report should include the affected commit/version, impact, safe reproduction steps and suggested mitigation. Allow time for investigation and coordinated remediation before public disclosure. Do not access, alter, retain or disclose data that is not yours.
+## Verification and release gate
+Record the exact commit/build, component versions, procedure, environment, expected/actual results, logs and limitations. Use the evidence states DOCUMENTED → IMPLEMENTED → TESTED → VALIDATED. Missing evidence is NOT YET VERIFIED / UNKNOWN, never PASS. A release must not claim security readiness while critical findings remain unresolved.
 
-## Supported versions
-Only the current default branch is actively maintained. Older branches and unmerged pull requests are not security-supported releases.
+## Cost and operational constraints
+Prefer local/offline and zero-cost checks. Do not introduce paid cloud, paid scanners, GitHub Actions usage, deployment or external data transfer without explicit approval. Never commit credentials, private sensor media or personal data.
 
-## Security controls and project boundaries
-- Keep GitHub Actions permissions least-privilege; workflows should be read-only unless a separately reviewed task requires more.
-- Never commit secrets, personal data, sensor recordings, model weights or credentials.
-- Do not execute untrusted pull-request code with repository secrets or write tokens.
-- Review dependency, action, model, dataset and licence provenance before adoption.
-- Model outputs are untrusted observations requiring validation and human review; they are not actuator commands.
-- Do not use this concept as a replacement for certified smoke, fire, carbon-monoxide, electrical or other safety devices.
-- No automatic operation of locks, breakers, valves, appliances or emergency systems.
-- Preserve uncertainty, missing evidence and sensor faults; fail safely when evidence is unreliable.
+## Incident handling
+Check the vendor's official advisory and exact affected-version matrix. Prioritize actively exploited exposed assets; isolate exposure where safe; preserve evidence; patch using supported guidance; rotate secrets if compromise is suspected; verify remediation. A patch does not prove that prior compromise did not occur.
 
-## Response
-The maintainer will assess reported impact, reproduce the issue where safe, prepare a fix and document any user action needed. No response-time guarantee is made for this concept repository.
+## References
+- NISTIR 8259A — IoT Device Cybersecurity Capability Core Baseline.
+- NIST SP 800-193 — Platform Firmware Resiliency Guidelines.
+- NIST SP 800-218 — Secure Software Development Framework.
+- CISA Secure by Design guidance.
+- OWASP ASVS / IoT Security Guidance, as applicable.
+
+This policy is a requirements document, not evidence of implementation, testing, certification or production deployment.
