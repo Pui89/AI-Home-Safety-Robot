@@ -1100,3 +1100,8 @@ Every image-capturing camera lens must have a physical plastic privacy cover tha
 ## Natural Rubber × AI & Robotics Integration
 
 - [Natural Rubber Integration — AI HOME](docs/materials/PUI89_NATURAL_RUBBER_INTEGRATION_HOME_20261219.md) — proposed material applications, existing research-topic mapping, physical/AI interfaces, test metrics, evidence gates and validation boundaries. **DOCUMENTED / PROPOSED; no material tests or product validation are claimed.**
+
+
+## Cybersecurity and Secure-by-Design
+
+- [Repository security policy](SECURITY.md) — product-specific cybersecurity requirements, evidence gates, zero-cost constraints and incident-response baseline.
