@@ -1105,3 +1105,7 @@ Every image-capturing camera lens must have a physical plastic privacy cover tha
 ## Cybersecurity and Secure-by-Design
 
 - [Repository security policy](SECURITY.md) — product-specific cybersecurity requirements, evidence gates, zero-cost constraints and incident-response baseline.
+
+## Post-Patch Compromise Recovery
+
+[Post-Patch Compromise Assessment & Persistence Recovery](POST_PATCH_COMPROMISE_ASSESSMENT.md) — privileged-identity review, persistence hunting, secret rotation, downstream investigation, integrity restoration and evidence-based recovery. Documentation baseline; operational verification is separate.
