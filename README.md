@@ -1095,3 +1095,8 @@ Every image-capturing camera lens must have a physical plastic privacy cover tha
 **Owner privacy principle:** If the owner has not physically opened the lens, AI HOME must not open it or capture images through it.
 
 **Evidence status:** Requirement documented; mechanical design, firmware integration and verification remain NOT YET IMPLEMENTED / NOT YET VERIFIED. See [AI HOME Physical Privacy Shutter Requirement](docs/requirements/AI_HOME_PHYSICAL_PRIVACY_SHUTTER_V1.md).
+
+
+## Natural Rubber × AI & Robotics Integration
+
+- [Natural Rubber Integration — AI HOME](docs/materials/PUI89_NATURAL_RUBBER_INTEGRATION_HOME_20261219.md) — proposed material applications, existing research-topic mapping, physical/AI interfaces, test metrics, evidence gates and validation boundaries. **DOCUMENTED / PROPOSED; no material tests or product validation are claimed.**
