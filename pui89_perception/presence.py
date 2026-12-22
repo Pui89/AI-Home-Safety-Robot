@@ -183,6 +183,7 @@ def evaluate_presence(
                     evidence, reason = "unknown", "Radar presence semantics/capability are not verified."
                     degraded_count += 1
                     uncertainty.append(f"radar_presence_unverified:{item.sensor_id}")
+                    nonquiet_modalities.add(item.modality)
                 elif item.presence_signal is False or item.motion_signal is False:
                     quiet_modalities.add(item.modality)
             elif item.modality == Modality.PIR:
@@ -214,7 +215,7 @@ def evaluate_presence(
         missing = sorted(m.value for m in set(required_modalities) - healthy_modalities)
         uncertainty.extend(f"required_modality_missing:{m}" for m in missing)
         reason = "Required sensor modalities are missing; presence coverage is incomplete."
-    elif not set(required_modalities).issubset(quiet_modalities):
+    elif (not set(required_modalities).issubset(quiet_modalities)\n          or bool(set(required_modalities) & nonquiet_modalities)):
         state = PresenceState.UNCERTAIN
         reason = "No positive evidence was observed, but one or more modalities did not provide an explicit quiet signal."
         uncertainty.append("quiet_evidence_incomplete")
