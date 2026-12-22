@@ -165,7 +165,7 @@ def evaluate_presence(
             status, evidence, reason = "stale", "unknown", "Observation exceeded freshness limit."
             degraded_count += 1
             uncertainty.append(f"stale:{item.sensor_id}")
-        elif item.presence_signal not in (True, False, None) or item.motion_signal not in (True, False, None):
+        elif ((item.presence_signal is not None and type(item.presence_signal) is not bool)\n                or (item.motion_signal is not None and type(item.motion_signal) is not bool)):
             status, evidence, reason = "invalid", "unknown", "Signal must be true, false or null."
             degraded_count += 1
             uncertainty.append(f"invalid_signal:{item.sensor_id}")
