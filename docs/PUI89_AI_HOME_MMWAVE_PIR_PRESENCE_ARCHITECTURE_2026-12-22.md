@@ -181,7 +181,11 @@ Report per-scenario confusion matrices, precision/recall, false alarms per unit 
 
 **SPECIFIED:** vendor-neutral mmWave + PIR architecture, local integration boundary, normalized observation requirements, privacy rules, deterministic fusion logic, hardware admission gate and verification plan.
 
-**NOT IMPLEMENTED:** production adapter, live Zigbee2MQTT/MQTT/Home Assistant integration, physical radar/PIR connection, production fusion service or deployed dashboard changes.
+**IMPLEMENTED IN SOFTWARE REPOSITORY (initial demonstrator):** normalized Python observation dataclasses; timezone-aware timestamp and freshness checks; connection-state handling; deterministic conservative fusion states; explicit stationary-radar capability gate; JSON-friendly result serialization; 16 synthetic unit-test cases. This is a software implementation only, not a live device integration.
+
+**NOT IMPLEMENTED:** production adapter, live Zigbee2MQTT/MQTT/Home Assistant integration, physical radar/PIR connection, deployed dashboard changes or production service.
+
+**NOT YET EXECUTED:** unit tests in a Python runtime/CI environment. No GitHub Actions workflow was triggered.
 
 **NOT TESTED / NOT VALIDATED:** hardware origin, radio compliance, stationary-presence performance, room coverage, false-alarm rate, sensor fusion accuracy, reliability, safety or product performance.
 
