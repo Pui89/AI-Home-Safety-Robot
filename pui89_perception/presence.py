@@ -135,6 +135,7 @@ def evaluate_presence(
     uncertainty: list[str] = []
     healthy_modalities: set[Modality] = set()
     quiet_modalities: set[Modality] = set()
+    nonquiet_modalities: set[Modality] = set()
     offline_count = 0
     degraded_count = 0
 
