@@ -108,6 +108,22 @@ class PresenceFusionTests(unittest.TestCase):
                 observation("radar-1", Modality.MMWAVE, zone_id="kitchen"),
             ], now=NOW)
 
+    def test_ambiguous_quiet_batch_is_uncertain(self):
+        result = evaluate_presence([
+            observation("radar-quiet", Modality.MMWAVE, presence_signal=False),
+            observation("radar-unknown", Modality.MMWAVE),
+            observation("pir-1", Modality.PIR, motion_signal=False),
+        ], now=NOW, coverage_verified=True)
+        self.assertEqual(result.state, PresenceState.UNCERTAIN)
+
+    def test_integer_signal_is_rejected_as_invalid(self):
+        result = evaluate_presence([
+            observation("pir-1", Modality.PIR, motion_signal=1),
+            observation("radar-1", Modality.MMWAVE, presence_signal=False),
+        ], now=NOW)
+        self.assertEqual(result.state, PresenceState.SENSOR_DEGRADED)
+        self.assertIn("invalid_signal:pir-1", result.uncertainty)
+
     def test_no_observations_is_offline(self):
         result = evaluate_presence([], now=NOW)
         self.assertEqual(result.state, PresenceState.SENSOR_OFFLINE)
