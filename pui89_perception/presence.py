@@ -165,7 +165,8 @@ def evaluate_presence(
             status, evidence, reason = "stale", "unknown", "Observation exceeded freshness limit."
             degraded_count += 1
             uncertainty.append(f"stale:{item.sensor_id}")
-        elif ((item.presence_signal is not None and type(item.presence_signal) is not bool)\n                or (item.motion_signal is not None and type(item.motion_signal) is not bool)):
+        elif ((item.presence_signal is not None and type(item.presence_signal) is not bool)
+                or (item.motion_signal is not None and type(item.motion_signal) is not bool)):
             status, evidence, reason = "invalid", "unknown", "Signal must be true, false or null."
             degraded_count += 1
             uncertainty.append(f"invalid_signal:{item.sensor_id}")
@@ -215,7 +216,8 @@ def evaluate_presence(
         missing = sorted(m.value for m in set(required_modalities) - healthy_modalities)
         uncertainty.extend(f"required_modality_missing:{m}" for m in missing)
         reason = "Required sensor modalities are missing; presence coverage is incomplete."
-    elif (not set(required_modalities).issubset(quiet_modalities)\n          or bool(set(required_modalities) & nonquiet_modalities)):
+    elif (not set(required_modalities).issubset(quiet_modalities)
+          or bool(set(required_modalities) & nonquiet_modalities)):
         state = PresenceState.UNCERTAIN
         reason = "No positive evidence was observed, but one or more modalities did not provide an explicit quiet signal."
         uncertainty.append("quiet_evidence_incomplete")
