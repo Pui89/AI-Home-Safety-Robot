@@ -75,3 +75,10 @@ New artifacts:
 - [Power budget tests](../tests/test_power_budget.py)
 
 These tools do not approve a chassis, motor, battery, runtime, payload or physical movement. CAD remains an envelope study. Exact component dimensions and datasheets are still required before dimensioned mechanical CAD can be responsibly frozen.
+
+## BOM evidence gate — implementation update
+
+Added a fail-closed BOM evidence validator. It rejects declared China-origin manufacture, holds incomplete records, and only returns `ELIGIBLE_FOR_HUMAN_REVIEW` when required evidence references are present. It never approves a part or supplier and cannot independently verify the evidence behind a reference. All existing BOM candidates remain HOLD / NOT VERIFIED; approved count remains zero.
+
+- [BOM evidence gate](../src/pui89_home/bom_gate.py)
+- [BOM evidence gate tests](../tests/test_bom_gate.py)
