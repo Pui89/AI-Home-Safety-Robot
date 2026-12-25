@@ -126,7 +126,7 @@ For each prototype, record build ID/serial, released design revision, date, oper
 
 - Parametric external-envelope CAD study: [cad/AI_HOME_REVB_ENVELOPE.scad](../cad/AI_HOME_REVB_ENVELOPE.scad). This is an envelope/packaging reference only, not a manufacturing-ready chassis.
 - Fail-closed motion proposal supervisor: [src/pui89_home/robot.py](../src/pui89_home/robot.py). Simulation/contract layer only; no motor-driver or hardware I/O.
-- Motion safety contract tests: [tests/test_robot_motion_proposal.py](../tests/test_robot_motion_proposal.py). A local isolated assertion run passed five representative checks; full repository CI and GitHub Actions have not been executed in this session.
+- Motion safety contract tests: [tests/test_robot_motion_proposal.py](../tests/test_robot_motion_proposal.py). The isolated motion-proposal test suite passed 7 tests before the latest strict input-type hardening; rerun is required after that change. Full repository CI and GitHub Actions have not been executed in this session.
 - Non-China BOM evidence register: [AI HOME Rev B Non-China BOM Evidence Register](AI_HOME_REVB_NON_CHINA_BOM_EVIDENCE_REGISTER.md). Current verified and approved BOM count: zero.
 - Rev B controlled mass, power, layout and sourcing records have been aligned to 4–6 kg target, 10 kg absolute ceiling and payload TBD.
 
