@@ -115,8 +115,19 @@ For each prototype, record build ID/serial, released design revision, date, oper
 
 ## 10. Current implementation truth
 
-- Repository requirements and architecture documents exist.
-- This Rev B baseline is a proposed controlled implementation plan.
-- CAD changes, robot control source changes, exact hardware selection, procurement, assembly, powered movement and physical validation are NOT YET VERIFIED.
-- No physical prototype is claimed as built.
-- No EU conformity or certification is claimed.
+- Rev B engineering baseline and cross-linked implementation artifacts are documented.
+- Preliminary envelope CAD source and simulation-only motion supervisor now exist; neither is a released manufacturing design or physical control system.
+- A representative local assertion run passed five motion-supervisor checks; full repository CI has not been executed.
+- Exact hardware selection, verified non-China BOM, procurement and assembly remain NOT VERIFIED / NOT BUILT.
+- Physical safety validation and EU conformity remain NOT TESTED / NOT CERTIFIED.
+
+
+## 11. Rev B implementation artifacts
+
+- Parametric external-envelope CAD study: [cad/AI_HOME_REVB_ENVELOPE.scad](../cad/AI_HOME_REVB_ENVELOPE.scad). This is an envelope/packaging reference only, not a manufacturing-ready chassis.
+- Fail-closed motion proposal supervisor: [src/pui89_home/robot.py](../src/pui89_home/robot.py). Simulation/contract layer only; no motor-driver or hardware I/O.
+- Motion safety contract tests: [tests/test_robot_motion_proposal.py](../tests/test_robot_motion_proposal.py). A local isolated assertion run passed five representative checks; full repository CI and GitHub Actions have not been executed in this session.
+- Non-China BOM evidence register: [AI HOME Rev B Non-China BOM Evidence Register](AI_HOME_REVB_NON_CHINA_BOM_EVIDENCE_REGISTER.md). Current verified and approved BOM count: zero.
+- Rev B controlled mass, power, layout and sourcing records have been aligned to 4–6 kg target, 10 kg absolute ceiling and payload TBD.
+
+**Updated implementation truth:** CAD envelope source and simulation-only motion supervisor are IMPLEMENTED as preliminary software artifacts, not validated engineering designs. Physical hardware, manufacturable CAD, verified BOM, physical safety tests and EU conformity remain outstanding.
