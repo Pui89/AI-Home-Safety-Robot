@@ -105,3 +105,8 @@ Each robot is paired operationally with one dedicated dock. Charging permission 
 | Conflicting floor reports | Show both sources and uncertainty; require human review. |
 | Coordinator unavailable | Units continue local operation; coordinator status is reported unavailable. |
 | Dock mismatch or charging fault | Deny charging progression, report fault and require safe recovery. |
+
+
+## 9. Unified engineering and signal integration authority
+
+The product-wide controlled design baseline is [AI HOME Unified Engineering, CAD and Multimodal Signal Integration v1.0](AI_HOME_UNIFIED_ENGINEERING_CAD_SIGNAL_INTEGRATION_V1.0.md). It defines the candidate sensor catalogue, canonical Observation/WorldState contracts, timestamp and quality handling, multimodal fusion and abstention behaviour, FreeCAD/KiCad toolchain, ROS 2 boundaries, safety/privacy/sourcing controls, verification gates and the R05 28-part CAD-to-BOM distinction. This is a documented target architecture only; drivers, fusion, ROS 2 runtime, full BOM and physical validation remain NOT YET VERIFIED.
