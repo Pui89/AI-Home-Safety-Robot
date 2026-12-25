@@ -52,6 +52,15 @@ class MotionProposalTests(unittest.TestCase):
         self.assertEqual(result.status, MotionStatus.PROPOSAL_READY)
         self.assertEqual(result.reasons, ("simulation_proposal_only_no_actuation",))
 
+    def test_boolean_speed_values_are_rejected(self):
+        result = propose_motion(True, 0.0, READY, 0.1)
+        self.assertEqual(result.status, MotionStatus.REJECTED)
+
+    def test_non_boolean_interlock_signal_holds(self):
+        state = READY.__class__(**{**READY.__dict__, "obstacle_clear": "yes"})
+        result = propose_motion(0.05, 0.05, state, 0.1)
+        self.assertEqual(result.status, MotionStatus.HOLD)
+
     def test_nan_and_infinity_are_rejected(self):
         for value in (float("nan"), float("inf"), -float("inf")):
             with self.subTest(value=value):
