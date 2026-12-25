@@ -1122,3 +1122,13 @@ All manufacturing partners, suppliers, components, materials, equipment, and pro
 The controlled Rev B implementation baseline is [AI HOME Rev B Real-Hardware Implementation](docs/AI_HOME_REVB_REAL_HARDWARE_IMPLEMENTATION.md). It defines the 270 × 320 × 304 mm nominal envelope, 4–6 kg complete-robot target, 10 kg maximum design ceiling, design/build gates, electrical and mobility safety constraints, supply-chain evidence and EU conformity workstream.
 
 **Evidence status:** IMPLEMENTATION PLAN DOCUMENTED. CAD/source modifications, selected hardware, procurement, physical assembly, powered tests and EU conformity are NOT YET VERIFIED. This document does not authorise purchasing or claim a built prototype.
+
+
+### Rev B implementation artifacts
+- [Parametric CAD envelope study](cad/AI_HOME_REVB_ENVELOPE.scad) — envelope reference only, not manufacturing CAD.
+- [Fail-closed motion proposal supervisor](src/pui89_home/robot.py) — simulation/contract layer only; no hardware I/O.
+- [Motion proposal safety tests](tests/test_robot_motion_proposal.py) — representative local assertions passed; full CI not yet run.
+- [Non-China BOM evidence register](docs/AI_HOME_REVB_NON_CHINA_BOM_EVIDENCE_REGISTER.md) — zero items approved; unknown origin remains HOLD.
+- Detailed gate plan: [Rev B implementation](docs/AI_HOME_REVB_REAL_HARDWARE_IMPLEMENTATION.md).
+
+Current truth: CAD envelope and software proposal artifacts IMPLEMENTED; manufacturing CAD, verified BOM, physical assembly, physical safety tests and EU conformity remain outstanding.
