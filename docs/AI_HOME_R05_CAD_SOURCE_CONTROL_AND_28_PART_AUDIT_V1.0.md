@@ -104,7 +104,7 @@ The source owner must place the following under a controlled repository path (or
 - Known changes, suppressed/hidden objects and external references.
 - SHA-256 manifest for all source files.
 
-After intake, the audit must open and recompute the native assembly in the pinned FreeCAD release, enumerate bodies/links/instances, compare each STEP solid against its native source, check geometry validity and interferences, calculate mass properties only with evidenced materials, and reconcile all physical/system categories to a controlled BOM.
+After intake, run [the STEP geometry inventory tool](../tools/ai_home_step_geometry_inventory.py) over the STEP export set. The tool records SHA-256, import status, solid count, validity, volume, bounding dimensions and centre coordinates. A synthetic test STEP generated in the ChatGPT execution environment with CadQuery 2.8.0 imported successfully and returned one valid solid, 6,000 mm³ volume and a 10 × 20 × 30 mm bounding box. This validates only the inventory script on a synthetic test object; it does not validate R05. Then open and recompute the native assembly in the pinned FreeCAD release, enumerate bodies/links/instances, compare each STEP solid against its native source, check geometry validity and interferences, calculate mass properties only with evidenced materials, and reconcile all physical/system categories to a controlled BOM.
 
 ## 8. Release gate
 
