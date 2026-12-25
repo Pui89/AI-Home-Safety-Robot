@@ -379,3 +379,6 @@ AI HOME ออกแบบสำหรับพื้นที่ภายใน
 - ยังไม่มีการประกอบฮาร์ดแวร์ การทดสอบความปลอดภัยทางกายภาพ หรือการรับรอง EU
 
 เอกสารหลัก: [Rev B Real-Hardware Implementation](docs/AI_HOME_REVB_REAL_HARDWARE_IMPLEMENTATION.md)
+
+
+**สถานะการดำเนินงาน Rev B:** [AI HOME Rev B Execution Status](docs/AI_HOME_REVB_EXECUTION_STATUS.md) — สรุปความคืบหน้า CAD, ซอฟต์แวร์, BOM, การประกอบ การทดสอบ และ EU conformity พร้อมขอบเขตหลักฐาน
