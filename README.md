@@ -1135,3 +1135,7 @@ Current truth: CAD envelope and software proposal artifacts IMPLEMENTED; manufac
 
 
 **Live engineering status (branch evidence):** [AI HOME Rev B Execution Status](docs/AI_HOME_REVB_EXECUTION_STATUS.md) — implementation, test, BOM, physical build and EU conformity status in one place.
+
+## Rev B engineering verification toolkit
+
+Input-driven mechanical sizing, duty-cycle power budgeting and a fail-closed non-China BOM evidence gate are available in the [engineering verification toolkit](docs/AI_HOME_REVB_ENGINEERING_VERIFICATION_TOOLKIT.md). These are calculation/evidence scaffolds only; tests have been added but are not yet reported as run. They do not validate a chassis, select components, approve suppliers, or establish physical safety.
