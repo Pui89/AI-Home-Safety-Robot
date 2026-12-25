@@ -2,6 +2,8 @@
 
 ## 360° Engineering — Seven Mandatory Gates
 
+**Unified engineering authority:** [CAD, complete signal catalogue, multimodal fusion, ROS 2, safety, verification and manufacturing integration standard](docs/AI_HOME_UNIFIED_ENGINEERING_CAD_SIGNAL_INTEGRATION_V1.0.md). FreeCAD is the primary mechanical CAD authority; KiCad is used for electronics. The document is a controlled design standard, not evidence of implementation.
+
 Product-specific engineering workflow covering component/datasheet verification, origin and usage rights, circuit/PCB, CAD, firmware, simulation/testing and physical validation: [Open implementation record](docs/engineering/PUI89_AI_HOME_360_ENGINEERING_IMPLEMENTATION_20261226.md). **DOCUMENTED; gate evidence and physical implementation remain NOT YET VERIFIED.**
 
 
