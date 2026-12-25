@@ -47,8 +47,10 @@ def propose_motion(
     values = (left_wheel_mps, right_wheel_mps, approved_speed_limit_mps)
     if not isinstance(interlocks, DriveInterlocks):
         return MotionProposal(status=MotionStatus.REJECTED, reasons=("invalid_interlocks",))
-    if any(v is not None and (not isinstance(v, (int, float)) or not math.isfinite(v)) for v in values):
+    if any(v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)) for v in values):
         return MotionProposal(status=MotionStatus.REJECTED, reasons=("non_finite_or_invalid_speed",))
+    if any(type(value) is not bool for value in interlocks.__dict__.values()):
+        return MotionProposal(status=MotionStatus.HOLD, reasons=("invalid_interlock_signal_type",))
     if approved_speed_limit_mps is None or approved_speed_limit_mps <= 0:
         return MotionProposal(status=MotionStatus.HOLD, reasons=("speed_limit_not_approved",))
     if not interlocks.physical_estop_chain_healthy_signal:
