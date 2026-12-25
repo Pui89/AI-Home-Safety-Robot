@@ -106,7 +106,7 @@ The external dimensions include the wheels, fixed sensor housing and all permane
 
 **Mass-reduction strategy:** use a lightweight but adequately stiff frame; consolidate compute/control electronics where technically appropriate; choose motors from calculated wheel torque and duty cycle rather than oversizing; minimise brackets, fasteners and duplicated housings; use appropriately rated lightweight enclosure materials; and maintain a component-level mass ledger. Do not reduce battery protection, electrical protection, wheel guarding or structural safety to meet the target.
 
-**Engineering checks before design freeze:** verify the complete external envelope in CAD; weigh every selected component and the assembled robot; calculate centre of gravity and tip resistance; validate the 1 kg initial payload and separately assess the 2 kg stretch target, wheel loading, floor transitions, stopping distance, battery containment/charging, thermal behaviour, ventilation, acoustic performance and maintenance access.
+**Engineering checks before design freeze:** verify the complete external envelope in CAD; weigh every selected component and the assembled robot; calculate centre of gravity and tip resistance; keep payload TBD until its use case is defined and structural strength, wheel loading, traction, braking, stability and floor-transition limits are calculated and tested, battery containment/charging, thermal behaviour, ventilation, acoustic performance and maintenance access.
 
 **Status: PROPOSED / NOT MEASURED / NOT VALIDATED.** The 4–6 kg target and 10 kg maximum are design targets, not measured results from a physical prototype. Payload capacity remains TBD and must be established through engineering analysis and testing. No stair climbing, outdoor terrain capability, waterproofing, fire resistance, IP rating or certified safety performance is claimed.
 
@@ -727,7 +727,7 @@ AI HOME แต่ละตัวทำหน้าที่รับข้อม
 - Four-wheel, low-profile indoor platform.
 - Width: **25–28 cm target**; depth: **30–33 cm target**; height: **30–35 cm target**.
 - Complete robot mass: **4–6 kg target; 10 kg maximum design ceiling**, including battery and installed hardware.
-- Payload: **TBD**. Existing engineering notes identify a 1 kg initial evaluation and 2 kg stretch target for analysis/testing; neither is a validated payload rating.
+- Payload: **TBD**. No payload value is currently approved; any future evaluation mass must be set only after engineering calculations and test planning.
 - Define centre of gravity, tip resistance, wheel loading, enclosure strength and safe contact limits before design freeze.
 
 ### 2. Mobility capacity
@@ -1115,3 +1115,32 @@ Every image-capturing camera lens must have a physical plastic privacy cover tha
 ## Manufacturing partner and supply-chain eligibility
 
 All manufacturing partners, suppliers, components, materials, equipment, and production inputs for this product must comply with the [PUI89 Non-Chinese Ownership & China-Free Supply Chain Policy](https://github.com/Pui89/PUI89-MOS/blob/main/docs/PUI89_NON_CHINESE_OWNERSHIP_AND_CHINA_FREE_SUPPLY_CHAIN_POLICY_V1_2026-12-25.md). Thai and non-Chinese foreign ownership are permitted subject to due diligence. Chinese direct/indirect ownership or control, Chinese-company joint ventures or strategic/manufacturing partnerships, and China-origin inputs are prohibited. Every supplier and BOM line requires origin and ownership evidence; missing evidence is **HOLD / NOT VERIFIED**, not approval. This policy does not imply that any supplier has already passed screening.
+
+
+## Rev B — Real-Hardware Implementation
+
+The controlled Rev B implementation baseline is [AI HOME Rev B Real-Hardware Implementation](docs/AI_HOME_REVB_REAL_HARDWARE_IMPLEMENTATION.md). It defines the 270 × 320 × 304 mm nominal envelope, 4–6 kg complete-robot target, 10 kg maximum design ceiling, design/build gates, electrical and mobility safety constraints, supply-chain evidence and EU conformity workstream.
+
+**Evidence status:** IMPLEMENTATION PLAN DOCUMENTED. CAD/source modifications, selected hardware, procurement, physical assembly, powered tests and EU conformity are NOT YET VERIFIED. This document does not authorise purchasing or claim a built prototype.
+
+
+### Rev B implementation artifacts
+- [Parametric CAD envelope study](cad/AI_HOME_REVB_ENVELOPE.scad) — envelope reference only, not manufacturing CAD.
+- [Fail-closed motion proposal supervisor](src/pui89_home/robot.py) — simulation/contract layer only; no hardware I/O.
+- [Motion proposal safety tests](tests/test_robot_motion_proposal.py) — representative local assertions passed; full CI not yet run.
+- [Non-China BOM evidence register](docs/AI_HOME_REVB_NON_CHINA_BOM_EVIDENCE_REGISTER.md) — zero items approved; unknown origin remains HOLD.
+- Detailed gate plan: [Rev B implementation](docs/AI_HOME_REVB_REAL_HARDWARE_IMPLEMENTATION.md).
+
+Current truth: CAD envelope and software proposal artifacts IMPLEMENTED; manufacturing CAD, verified BOM, physical assembly, physical safety tests and EU conformity remain outstanding.
+
+
+**Live engineering status (branch evidence):** [AI HOME Rev B Execution Status](docs/AI_HOME_REVB_EXECUTION_STATUS.md) — implementation, test, BOM, physical build and EU conformity status in one place.
+
+## Rev B engineering verification toolkit
+
+Input-driven mechanical sizing, duty-cycle power budgeting and a fail-closed non-China BOM evidence gate are available in the [engineering verification toolkit](docs/AI_HOME_REVB_ENGINEERING_VERIFICATION_TOOLKIT.md). These are calculation/evidence scaffolds only; tests have been added but are not yet reported as run. They do not validate a chassis, select components, approve suppliers, or establish physical safety.
+
+
+## Pre-Manufacturing Readiness
+
+The product's final pre-production engineering and release gates are defined in the [PUI89 Pre-Manufacturing Readiness Standard](docs/PUI89_PRE_MANUFACTURING_READINESS_V1.md). It covers size and packaging, user value, functional performance, stability, tolerance, reliability, durability, safety, fault recovery, serviceability, manufacturability, supply-chain traceability, regulation and lifecycle economics. This is a readiness framework; manufacturing release remains NOT AUTHORISED until objective evidence and accountable sign-offs close all applicable gates.

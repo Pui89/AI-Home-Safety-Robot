@@ -7,8 +7,8 @@
 
 ## 1. Current product design constraints
 
-- Complete robot mass: **8 kg target; 10 kg maximum design ceiling**, including battery, BMS, compute, sensors, wiring, enclosure, wheels and all installed hardware. These are design targets, not measured results.
-- Indoor four-wheel assistant; payload and mobility limits remain subject to mechanical validation.
+- Complete robot mass: **4–6 kg target; 10 kg absolute maximum design ceiling**, including battery, BMS, compute, sensors, wiring, enclosure, wheels and all installed hardware. These are design targets, not measured results.
+- Indoor four-wheel assistant; payload is TBD and mobility limits remain subject to mechanical validation.
 - Software-first, local-first operation. No mandatory cloud, hosted inference, paid API, subscription or metered service.
 - No downloads, installations, supplier contact, purchases or account creation are authorised by this document.
 - Evaluate non-Chinese-origin suppliers, manufacturers, components, technology, software and infrastructure only; verify origin and ownership from traceable evidence. Reject unclear or unsupported provenance.

@@ -1,16 +1,16 @@
 # AI HOME — Preliminary Hardware Sourcing and Thailand Cost Review
 
-**Research snapshot:** 14 November 2026  
+**Research snapshot:** 14 November 2026 (legacy price snapshot; requires revalidation before any future sourcing decision)  
 **Status:** Research only. No supplier has been contacted, no quotation requested, and no purchase authorised. Prices and stock are public listing snapshots and may change.
 
 ## 1. Revised product targets
 
 - External envelope: 250–280 mm W × 300–330 mm D × 300–350 mm H.
-- Preferred complete robot mass: 5 kg; design range 4–6 kg, including battery and all installed parts.
-- Hard complete-robot design ceiling: 6 kg; do not use this as a reason to add unnecessary mass.
-- Initial payload target: 1 kg, additional to robot mass; 2 kg is a stretch target requiring separate validation.
+- Complete robot mass target: 4–6 kg, including battery and all installed parts.
+- Absolute complete-robot design ceiling: 10 kg; this is not the target mass.
+- Payload: TBD; do not treat any payload as approved before structural, traction, braking, wheel-load and stability calculations and tests.
 - First engineering objective: low-speed, human-supervised indoor mobile platform.
-- Candidate drive architecture for evaluation: two powered wheels with encoders plus two passive support wheels. This is a cost/weight-saving concept only; it is not yet selected.
+- Drive architecture remains unselected. Compare two-powered-wheel and four-wheel-drive options using documented torque, traction, stability, braking, mass and failure-mode calculations.
 
 ## 2. Public price snapshots and origin status
 

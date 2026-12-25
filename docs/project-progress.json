@@ -31,5 +31,18 @@
     "Safety & real-world validation",
     "Licensing & regulatory readiness",
     "Release package & support"
-  ]
+  ],
+  "ai_home_rev_b": {
+    "branch": "feat/ai-home-rev-b-real-hardware-implementation",
+    "updated_utc": "2026-12-25",
+    "engineering_baseline": "IMPLEMENTED",
+    "cad_envelope": "IMPLEMENTED_NOT_VALIDATED",
+    "software_drive_supervisor": "IMPLEMENTED_SIMULATION_ONLY",
+    "hardware_bom": "NOT_VERIFIED",
+    "physical_assembly": "NOT_BUILT",
+    "physical_safety_tests": "NOT_TESTED",
+    "eu_conformity": "NOT_CERTIFIED",
+    "motion_supervisor_contract_tests": "9_PASS_LOCAL_ISOLATED",
+    "full_repository_ci": "NOT_RUN"
+  }
 }

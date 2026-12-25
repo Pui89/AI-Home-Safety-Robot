@@ -47,7 +47,7 @@ Only modalities supported by an identified, lawful, tested sensor or dataset may
 - Mobility concept: four wheels, indoor use, supervised movement.
 - Complete robot mass: **4–6 kg target** (5 kg preferred), with a **10 kg maximum design ceiling**, including battery and all installed parts. The 10 kg ceiling is a design limit, not a target operating mass or measured prototype result.
 - External dimensions: **25–28 cm W × 30–33 cm D × 30–35 cm H** as a provisional complete assembled envelope including wheels and fixed sensor housing; not measured.
-- Initial payload target: **1 kg**, separate from robot mass; **2 kg is a stretch target** requiring separate stability, drive and stopping validation.
+- Payload: **TBD / not approved** until structural strength, traction, wheel loading, braking, stability and runtime calculations and physical tests establish a defensible rating.
 - Centre of gravity, turning radius, speed, stopping distance, threshold-crossing ability, floor loading, runtime and charging time: **TBD**. Do not publish invented values.
 - Use the [preliminary internal layout and mass-budget plan](AI_HOME_INTERNAL_LAYOUT_AND_MASS_BUDGET.md) for planning only; allocations are not measured component masses or selected hardware.
 - Protection against water ingress, heat and fire: define from a documented hazard analysis and verified component/material ratings. Do not describe the robot as waterproof or fireproof without applicable test evidence.
