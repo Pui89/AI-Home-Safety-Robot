@@ -12,7 +12,7 @@
 - **Payload:** TBD — not rated
 - **Gross / maximum:** 10 kg maximum complete-mass design ceiling
 
-The 10 kg ceiling is not a payload rating. Payload remains TBD until structural strength, traction, braking, stability, wheel loads and centre of gravity are calculated and tested. Four-wheel indoor mobility; no face identification. These are planning values only, not final CAD, verified BOM mass, certified ratings or test results. See the [controlled six-product baseline](https://github.com/Pui89/Pui89.github.io/blob/main/docs/PUI89_SIX_PRODUCT_PRELIMINARY_DIMENSION_MASS_BASELINE_2026-12-26.md) for shared definitions and verification gates.
+The 10 kg ceiling is not a payload rating. Payload remains TBD until structural strength, traction, braking, stability, wheel loads and centre of gravity are calculated and tested. Four-wheel indoor mobility; no face identification. These are planning values only, not final CAD, verified BOM mass, certified ratings or test results. See the [controlled six-product baseline](https://github.com/Pui89/Pui89.github.io/blob/feat/shared-six-product-dimension-mass-baseline-20261226/docs/PUI89_SIX_PRODUCT_PRELIMINARY_DIMENSION_MASS_BASELINE_2026-12-26.md) for shared definitions and verification gates.
 
 
 
