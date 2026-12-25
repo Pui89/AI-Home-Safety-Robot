@@ -13,7 +13,7 @@ Compact low-profile four-wheel indoor assistant for owner-authorised home-condit
 
 ## 2. Product envelope and dimensions
 
-**Preliminary external envelope:** width 250–280 mm × depth 300–330 mm × height 300–350 mm. **Complete mass target:** 4–6 kg; **maximum design ceiling:** 10 kg including battery and installed hardware. Preserve the compact low-profile four-wheel indoor architecture. Payload, wheel diameter, turning radius, sensor height, tipping margin and docking clearance remain subject to CAD and human-factors verification.
+**Selected nominal external envelope:** width 260 mm × depth 315 mm × height 330 mm (L × W × H: 315 × 260 × 330 mm). **Complete installed-system mass target:** 4–6 kg; **maximum complete-mass design ceiling:** 10 kg including battery and installed hardware. **Payload:** TBD / not rated. Preserve the compact low-profile four-wheel indoor architecture. Payload, wheel diameter, turning radius, sensor height, tipping margin and docking clearance remain subject to CAD, structural, traction, braking, stability and human-factors verification.
 
 **Sizing rationale:** pass through typical interior circulation routes, turn in constrained rooms and remain low enough to reduce collision and tip hazards. The product is for indoor common areas and owner-authorised spaces; it is not an outdoor heavy-duty robot. Ruggedness should come from impact protection, stable wheelbase, replaceable bumpers, sealed connectors and maintainable modules—not excessive size or mass.
 
