@@ -3,16 +3,16 @@
 **Status:** Preliminary design study only. No components are selected, purchased, assembled, weighed or validated.  
 **Revised design envelope:** 25–28 cm wide × 30–33 cm deep × 30–35 cm high, including wheels and fixed external features.  
 **Preferred complete robot mass:** 5 kg, including battery and all installed parts.  
-**Complete-robot design range and ceiling:** 4–6 kg; 6 kg is the hard upper design limit, not a target to exceed.  
-**Initial payload target:** 1 kg, additional to robot mass. A 2 kg payload is a stretch target requiring separate validation.  
+**Complete installed-system mass target and ceiling:** 4–6 kg target; 10 kg maximum complete-mass design ceiling including battery and all installed hardware. The 10 kg ceiling is not a payload rating.
+**Payload:** TBD / not rated. Do not assign an initial or stretch payload until structural strength, traction, braking, stability, wheel loads, centre of gravity and endurance are calculated and validated.
 **Use:** Indoor residential concept; supervised movement only if a mobility prototype is later developed.
 
 ## 1. Design rules
 
-1. Design toward a preferred complete robot mass of 5 kg; remain within the 4–6 kg design range and never exceed the 6 kg complete-robot ceiling.
+1. Design toward a preferred complete installed-system mass within the 4–6 kg target; never exceed the 10 kg complete-mass design ceiling without a formally revised engineering baseline.
 2. The complete robot mass includes chassis, enclosure, wheels, motors, battery/BMS, computer, sensors, wiring, connectors, fasteners, guards and all installed accessories.
 3. Payload is separate from robot mass and must be included in stability, wheel-load, torque, braking and runtime calculations.
-4. The initial loaded-mass engineering case is up to 6 kg (5 kg preferred robot plus 1 kg payload); the 2 kg stretch-payload case is up to 7 kg at the 5 kg preferred robot mass. These are calculation cases, not validated capabilities.
+4. Loaded-mass cases remain TBD until a payload is derived from structural, traction, braking, stability, wheel-load and endurance calculations. Do not assume 1 kg or 2 kg payload capacity.
 5. Do not invent subsystem mass allocations before candidate components and mechanical architecture are selected. Record each candidate's datasheet mass and later measure the physical part.
 6. Keep heavy components low and near the centreline. Avoid top-heavy sensor towers and unnecessary displays, duplicate controllers, oversized motors or decorative structure.
 7. Certified household smoke/fire/CO/electrical protection remains primary. AI HOME must not control locks, breakers, valves, appliances or certified alarms.
@@ -22,7 +22,7 @@
 | Parameter | Proposed range | CAD envelope for initial fit check |
 |---|---:|---:|
 | Width | 250–280 mm | 280 mm maximum |
-| Length / depth | 300–330 mm | 330 mm maximum |
+| Nominal external envelope | 315 × 260 × 330 mm (L × W × H) | 315 × 260 × 330 mm nominal target; detailed clearances and tolerances require CAD verification |
 | Height | 300–350 mm | 350 mm maximum |
 
 The envelope includes wheels, fixed sensor housing, guards and permanent external features. Internal zones are not frozen until a CAD layout and exact component dimensions are available.
@@ -51,7 +51,7 @@ No unsupported per-subsystem allocations are assigned at this stage. Populate th
 | Power conversion, fuses and protection | TBD | TBD | TBD | TBD | TBD | Pending |
 | Wiring, connectors and strain relief | TBD | TBD | TBD | TBD | TBD | Pending |
 | Guards, fasteners and service parts | TBD | TBD | TBD | TBD | TBD | Pending |
-| **Complete robot mass** |  |  | **TBD** | **TBD** | **TBD** | Prefer 5 kg; remain within 4–6 kg and never exceed 6 kg |
+| **Complete installed-system mass** |  |  | **TBD** | **TBD** | **TBD** | Target 4–6 kg; maximum complete-mass design ceiling 10 kg; verify by component BOM and scale |
 
 Do not declare the target achieved from estimates alone. Report the measured assembled mass, scale resolution, configuration, battery state and included accessories.
 
@@ -72,12 +72,12 @@ No purchases, supplier contact, account creation, trials, package installations 
 
 ## 5. Engineering gates before design freeze
 
-- [ ] CAD proves the complete external envelope is within 280 × 330 × 350 mm.
+- [ ] CAD verifies the nominal 315 × 260 × 330 mm external envelope, including wheels, sensor housing, guards and permanent features.
 - [ ] Component-level mass ledger targets 5 kg preferred and proves the complete robot remains at or below 6 kg.
 - [ ] Physical weighing confirms the assembled mass; estimates are not reported as measurements.
 - [ ] Centre-of-gravity and tip-resistance analysis covers turns, slopes and emergency stops.
 - [ ] Drive torque, speed, wheel loading, stopping distance and floor-transition limits are calculated.
-- [ ] The 1 kg initial payload is validated separately; the 2 kg stretch target is treated as a separate test case.
+- [ ] Payload remains TBD until independently calculated and physically validated; no rated payload is currently assigned.
 - [ ] Battery energy, peak/continuous current, BMS, charging and thermal limits are documented.
 - [ ] Electrical protection, fuse sizing, connector ratings and wiring diagram are reviewed.
 - [ ] Sensor placement, coverage, blind spots, calibration and environmental limits are documented.
@@ -87,7 +87,7 @@ No purchases, supplier contact, account creation, trials, package installations 
 
 ## 6. Explicit limitations
 
-This document does not establish that the proposed compact envelope, 5 kg preferred mass target, 6 kg ceiling or 1 kg initial / 2 kg stretch payload is mechanically feasible. It does not establish a prototype, selected components, real sensor integration, runtime, navigation performance, waterproofing, fire resistance, IP rating, certified alarm function or safety certification. Stair climbing and outdoor terrain operation are out of scope. Unknown values remain TBD.
+This document does not establish that the proposed compact envelope, 4–6 kg complete-system target or 10 kg complete-mass ceiling is mechanically feasible. Payload remains TBD and is not rated. It does not establish a prototype, selected components, real sensor integration, runtime, navigation performance, waterproofing, fire resistance, IP rating, certified alarm function or safety certification. Stair climbing and outdoor terrain operation are out of scope. Unknown values remain TBD.
 
 ## 7. Review record
 
