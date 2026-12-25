@@ -56,3 +56,22 @@
 7. Complete product-specific EU legal applicability review, test programme and technical documentation.
 
 **Important:** The current CAD and software artifacts are useful engineering scaffolds, not evidence of a working robot. Do not infer physical safety, performance, manufacturability or EU compliance from them.
+
+## Engineering verification toolkit — implementation update
+
+| Artifact | Status | Boundary |
+|---|---|---|
+| Mechanical sizing functions | IMPLEMENTED — NOT VALIDATED | Input-driven static support-polygon and first-order wheel-torque calculations; no component assumptions |
+| Power budget functions | IMPLEMENTED — NOT VALIDATED | Duty-cycle average load and arithmetic runtime estimate; requires measured loads and battery data |
+| Mechanical sizing unit tests | ADDED — NOT RUN | Test source committed; no test execution claimed |
+| Power budget unit tests | ADDED — NOT RUN | Test source committed; no test execution claimed |
+| Engineering verification toolkit guide | IMPLEMENTED | Documents assumptions, limitations and input-evidence requirements |
+
+New artifacts:
+- [Engineering verification toolkit](AI_HOME_REVB_ENGINEERING_VERIFICATION_TOOLKIT.md)
+- [Mechanical sizing calculations](../src/pui89_home/mechanical_sizing.py)
+- [Power budget calculations](../src/pui89_home/power_budget.py)
+- [Mechanical sizing tests](../tests/test_mechanical_sizing.py)
+- [Power budget tests](../tests/test_power_budget.py)
+
+These tools do not approve a chassis, motor, battery, runtime, payload or physical movement. CAD remains an envelope study. Exact component dimensions and datasheets are still required before dimensioned mechanical CAD can be responsibly frozen.
