@@ -73,7 +73,7 @@ No purchases, supplier contact, account creation, trials, package installations 
 ## 5. Engineering gates before design freeze
 
 - [ ] CAD verifies the nominal 315 × 260 × 330 mm external envelope, including wheels, sensor housing, guards and permanent features.
-- [ ] Component-level mass ledger targets 5 kg preferred and proves the complete robot remains at or below 6 kg.
+- [ ] Component-level mass ledger targets a 4–6 kg complete installed system and verifies that the complete mass remains below the 10 kg design ceiling; this is not a payload rating.
 - [ ] Physical weighing confirms the assembled mass; estimates are not reported as measurements.
 - [ ] Centre-of-gravity and tip-resistance analysis covers turns, slopes and emergency stops.
 - [ ] Drive torque, speed, wheel loading, stopping distance and floor-transition limits are calculated.
