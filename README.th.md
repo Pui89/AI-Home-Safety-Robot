@@ -382,3 +382,7 @@ AI HOME ออกแบบสำหรับพื้นที่ภายใน
 
 
 **สถานะการดำเนินงาน Rev B:** [AI HOME Rev B Execution Status](docs/AI_HOME_REVB_EXECUTION_STATUS.md) — สรุปความคืบหน้า CAD, ซอฟต์แวร์, BOM, การประกอบ การทดสอบ และ EU conformity พร้อมขอบเขตหลักฐาน
+
+## ชุดเครื่องมือ Engineering Verification สำหรับ Rev B
+
+เพิ่มเครื่องมือคำนวณเชิงวิศวกรรมที่รับค่าจากข้อมูลจริง ได้แก่ การประเมินเสถียรภาพเบื้องต้นและแรงบิดล้อ การคำนวณ power budget ตาม duty cycle และตัวตรวจหลักฐาน BOM แบบ fail-closed ดูรายละเอียดที่ [Engineering Verification Toolkit](docs/AI_HOME_REVB_ENGINEERING_VERIFICATION_TOOLKIT.md) เครื่องมือเหล่านี้ยังไม่ใช่การรับรองแบบ ไม่ได้อนุมัติชิ้นส่วนหรือผู้ขาย และยังไม่มีการรายงานผลทดสอบว่า PASS
