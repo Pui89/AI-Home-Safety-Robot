@@ -1115,3 +1115,10 @@ Every image-capturing camera lens must have a physical plastic privacy cover tha
 ## Manufacturing partner and supply-chain eligibility
 
 All manufacturing partners, suppliers, components, materials, equipment, and production inputs for this product must comply with the [PUI89 Non-Chinese Ownership & China-Free Supply Chain Policy](https://github.com/Pui89/PUI89-MOS/blob/main/docs/PUI89_NON_CHINESE_OWNERSHIP_AND_CHINA_FREE_SUPPLY_CHAIN_POLICY_V1_2026-12-25.md). Thai and non-Chinese foreign ownership are permitted subject to due diligence. Chinese direct/indirect ownership or control, Chinese-company joint ventures or strategic/manufacturing partnerships, and China-origin inputs are prohibited. Every supplier and BOM line requires origin and ownership evidence; missing evidence is **HOLD / NOT VERIFIED**, not approval. This policy does not imply that any supplier has already passed screening.
+
+
+## Rev B — Real-Hardware Implementation
+
+The controlled Rev B implementation baseline is [AI HOME Rev B Real-Hardware Implementation](docs/AI_HOME_REVB_REAL_HARDWARE_IMPLEMENTATION.md). It defines the 270 × 320 × 304 mm nominal envelope, 4–6 kg complete-robot target, 10 kg maximum design ceiling, design/build gates, electrical and mobility safety constraints, supply-chain evidence and EU conformity workstream.
+
+**Evidence status:** IMPLEMENTATION PLAN DOCUMENTED. CAD/source modifications, selected hardware, procurement, physical assembly, powered tests and EU conformity are NOT YET VERIFIED. This document does not authorise purchasing or claim a built prototype.
