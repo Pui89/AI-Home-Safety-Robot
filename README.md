@@ -1132,3 +1132,6 @@ The controlled Rev B implementation baseline is [AI HOME Rev B Real-Hardware Imp
 - Detailed gate plan: [Rev B implementation](docs/AI_HOME_REVB_REAL_HARDWARE_IMPLEMENTATION.md).
 
 Current truth: CAD envelope and software proposal artifacts IMPLEMENTED; manufacturing CAD, verified BOM, physical assembly, physical safety tests and EU conformity remain outstanding.
+
+
+**Live engineering status (branch evidence):** [AI HOME Rev B Execution Status](docs/AI_HOME_REVB_EXECUTION_STATUS.md) — implementation, test, BOM, physical build and EU conformity status in one place.
