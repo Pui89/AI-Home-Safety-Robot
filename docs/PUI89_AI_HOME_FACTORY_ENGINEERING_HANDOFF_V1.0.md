@@ -9,7 +9,7 @@ Assess a compact four-wheel indoor home-assistant robot for owner-authorised hom
 - Width 250–280 mm; depth 300–330 mm; height 300–350 mm.
 - Complete mass target 4–6 kg; 10 kg is the maximum design ceiling, not a target.
 - Four wheels; indoor use only.
-- Initial payload target to investigate: 1 kg; 2 kg stretch target only if calculated and tested. Payload is not approved.
+- Payload: TBD until structural, traction, braking and stability calculations and controlled tests establish a defensible limit. Do not assume a 1 kg or 2 kg payload target.
 - No face identification. Owner-authorised sensing and privacy-by-design are mandatory.
 
 ## 3. Subsystems
@@ -50,3 +50,20 @@ Return design options, assumptions/questions, CAD/drawing scope, BOM maturity, N
 **Thai:** AI HOME เป็นหุ่นยนต์ 4 ล้อสำหรับภายในอาคาร ขนาดในเอกสารเป็นเป้าหมายเบื้องต้น ต้องยืนยันด้วย CAD และการเลือกชิ้นส่วน ห้ามใช้ face ID และห้ามอ้างว่าทดแทนอุปกรณ์ตรวจจับควัน ไฟ หรือก๊าซที่ได้รับการรับรอง
 
 **STOP — DO NOT GUESS:** raise a Technical Query for every missing or conflicting value.
+
+## 9. First physical product execution and hands-on team priority — 26 December 2026
+
+AI HOME is the first PUI89 product targeted for a verified physical prototype. The other five active products remain in the portfolio. Prioritise practical Thai technicians and manufacturers with demonstrable experience in CAD interpretation, fabrication, wiring, mechanical/electrical integration, assembly, fault diagnosis and testing. A Ph.D. is not required and does not replace build evidence.
+
+Run CAD/DFMA, fabrication planning, electrical/power design, mobility/stopping calculations, embedded safety, local AI/sensor planning, privacy/cybersecurity, Non-China due diligence, Thai technician/factory screening, verification/quality and cost/serviceability workstreams in parallel. Resolve interfaces through controlled drawings and technical queries; do not allow a stream to assume unverified dimensions or parts.
+
+The current R05 geometry reference records 28 parts and a 260 × 315 × 334 mm envelope, but it is not a manufacturing release. The reference report records zero verified manufacturer parts and zero verified non-China-origin parts. Procurement remains HOLD until each exact BOM line has authoritative manufacturer, model, datasheet, manufacturing site, country-of-origin and supply-chain evidence.
+
+**Payload correction:** payload remains TBD. The former 1 kg investigation / 2 kg stretch wording is withdrawn and must not be used as an approved target.
+
+Use the companion documents:
+- [AI HOME First Physical Product Parallel Execution Plan](AI_HOME_FIRST_PRODUCT_PARALLEL_EXECUTION_PLAN_V1.0.md)
+- [Thai Build-Team & Manufacturer Screening Standard](AI_HOME_BUILD_TEAM_AND_MANUFACTURER_SCREENING_V1.0.md)
+- [Parallel execution tracker](AI_HOME_PARALLEL_EXECUTION_TRACKER_V1.0.csv)
+
+No supplier, workshop or technician is approved by this handoff. No external contact, purchase or production order is authorised.

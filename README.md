@@ -5,6 +5,20 @@
 [English](README.md) · [ภาษาไทย](README.th.md)
 
 
+## First physical product priority — AI HOME (26 December 2026)
+
+**Execution priority:** AI HOME is the first PUI89 product targeted for a verified, working physical prototype. The other five active products remain in the portfolio.
+
+PUI89 prioritises hands-on Thai technicians and manufacturers who can interpret controlled CAD, fabricate parts, wire systems, assemble mechanisms, troubleshoot faults and produce test evidence. A Ph.D. is not required; demonstrated practical capability is the selection basis.
+
+Engineering workstreams are to run in parallel across CAD/DFMA, fabrication, electrical/power, mobility/stopping, embedded safety, sensors/local AI, privacy/cybersecurity, Non-China sourcing, Thai technician/factory screening, verification/quality and cost/serviceability.
+
+**Current evidence boundary:** R05 reference geometry reports 28 parts and a 260 × 315 × 334 mm envelope, but the geometry is not a manufacturing release. The report records no verified manufacturer parts and no verified non-China-origin parts. Procurement remains HOLD; no physical prototype, approved supplier or passed mobility/safety validation is claimed.
+
+- [AI HOME First Physical Product Parallel Execution Plan](docs/AI_HOME_FIRST_PRODUCT_PARALLEL_EXECUTION_PLAN_V1.0.md)
+- [Thai Build-Team & Manufacturer Screening Standard](docs/AI_HOME_BUILD_TEAM_AND_MANUFACTURER_SCREENING_V1.0.md)
+- [Parallel execution tracker](docs/AI_HOME_PARALLEL_EXECUTION_TRACKER_V1.0.csv)
+
 ## Image Evidence & Licensing Standard
 
 **Real-world reference:** cite genuine indoor mobile robots, home-monitoring sensors, RGB/depth cameras and representative home environments. References show available technologies, not an integrated PUI89 home robot.
