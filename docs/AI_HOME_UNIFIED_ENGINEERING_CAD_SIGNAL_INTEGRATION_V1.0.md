@@ -245,7 +245,8 @@ Each item requires a unique BOM line ID, source CAD/drawing reference, quantity,
 - Sensor catalogue and signal contracts: DOCUMENTED.
 - Signal drivers, calibration, synchronization, fusion pipeline and ROS 2 runtime: NOT YET VERIFIED.
 - R05 native CAD / STEP source files in inspected main tree: NOT FOUND; source intake required.
-- Complete CAD/BOM reconciliation of the 28 R05 parts: NOT YET VERIFIED; see [R05 CAD Source Control and 28-Part Audit](AI_HOME_R05_CAD_SOURCE_CONTROL_AND_28_PART_AUDIT_V1.0.md) and [audit template](AI_HOME_R05_CAD_BOM_AUDIT_TEMPLATE.csv).
+- STEP geometry inventory utility: IMPLEMENTED and synthetic-test-checked with CadQuery 2.8.0; R05 source not yet available for execution.
+- Complete CAD/BOM reconciliation of the 28 R05 parts: NOT YET VERIFIED; see [R05 CAD Source Control and 28-Part Audit](AI_HOME_R05_CAD_SOURCE_CONTROL_AND_28_PART_AUDIT_V1.0.md), [audit template](AI_HOME_R05_CAD_BOM_AUDIT_TEMPLATE.csv) and [STEP inventory tool](../tools/ai_home_step_geometry_inventory.py).
 - Exact components, non-China origin, suppliers, prototype, physical tests and product validation: NOT YET VERIFIED.
 
 **No procurement, paid service, cloud/GPU spend, physical build or manufacturing authorization is granted by this document.**
