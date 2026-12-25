@@ -7,7 +7,7 @@
 
 ## 1. Current product design constraints
 
-- Complete robot mass: **8 kg target; 10 kg maximum design ceiling**, including battery, BMS, compute, sensors, wiring, enclosure, wheels and all installed hardware. These are design targets, not measured results.
+- Complete robot mass: **4–6 kg target; 10 kg maximum design ceiling**, including battery, BMS, compute, sensors, wiring, enclosure, wheels and all installed hardware. These are design targets, not measured results.
 - Indoor four-wheel assistant; payload and mobility limits remain subject to mechanical validation.
 - Software-first, local-first operation. No mandatory cloud, hosted inference, paid API, subscription or metered service.
 - No downloads, installations, supplier contact, purchases or account creation are authorised by this document.
@@ -213,6 +213,6 @@ No hazardous gas, open flame, mains wiring, battery abuse or uncontrolled enviro
 
 ## 10. Change control and unresolved conflicts
 
-This document is a new proposed baseline. The repository's existing hardware/product documents contain older **5 kg preferred / 6 kg maximum** mass wording, while the current product direction is **8 kg target / 10 kg maximum**. These records must be reconciled in a separately reviewed documentation change before the mass target is treated as consistent across the repository. Do not silently treat the older values as current.
+This document's original 8 kg target was superseded by the controlled AI HOME product target. The single governing target is **4–6 kg complete robot mass**, including battery and all installed hardware, with a **10 kg maximum design ceiling** (not a target). Payload remains **TBD** until structural, traction, braking and stability calculations and controlled tests establish a defensible limit. Older 5 kg preferred / 6 kg maximum and 8 kg target statements are obsolete and must not be reused. The mass target is a design constraint, not a measured result.
 
 All TBD values remain TBD until backed by official documentation, engineering calculations or measured test evidence. Requirements are not implementation; a document or synthetic test does not prove physical performance.

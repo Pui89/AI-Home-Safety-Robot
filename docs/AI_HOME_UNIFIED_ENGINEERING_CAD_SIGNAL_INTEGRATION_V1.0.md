@@ -229,7 +229,7 @@ Each item requires a unique BOM line ID, source CAD/drawing reference, quantity,
 ## 12. Implementation order
 
 1. Freeze requirements, interface definitions and hazard analysis.
-2. Audit R05 native CAD and STEP; reconcile geometry objects, part numbers and assembly instances.
+2. Intake the controlled R05 native CAD and STEP source package, then audit geometry objects, part numbers and assembly instances using the R05 audit protocol.
 3. Establish FreeCAD master assembly and controlled part/drawing IDs; update geometry only from approved requirements.
 4. Build the sensor/electrical interface matrix and power budget; keep unselected components TBD.
 5. Define canonical Observation/WorldState/FailureReport contracts and sensor-health semantics.
@@ -244,7 +244,8 @@ Each item requires a unique BOM line ID, source CAD/drawing reference, quantity,
 - FreeCAD primary mechanical CAD decision: DOCUMENTED; not yet installed or used to verify/rebuild R05 in this change.
 - Sensor catalogue and signal contracts: DOCUMENTED.
 - Signal drivers, calibration, synchronization, fusion pipeline and ROS 2 runtime: NOT YET VERIFIED.
-- Complete CAD/BOM reconciliation of the 28 R05 parts: NOT YET VERIFIED.
+- R05 native CAD / STEP source files in inspected main tree: NOT FOUND; source intake required.
+- Complete CAD/BOM reconciliation of the 28 R05 parts: NOT YET VERIFIED; see [R05 CAD Source Control and 28-Part Audit](AI_HOME_R05_CAD_SOURCE_CONTROL_AND_28_PART_AUDIT_V1.0.md) and [audit template](AI_HOME_R05_CAD_BOM_AUDIT_TEMPLATE.csv).
 - Exact components, non-China origin, suppliers, prototype, physical tests and product validation: NOT YET VERIFIED.
 
 **No procurement, paid service, cloud/GPU spend, physical build or manufacturing authorization is granted by this document.**
