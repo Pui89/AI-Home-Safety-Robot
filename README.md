@@ -1139,3 +1139,8 @@ Current truth: CAD envelope and software proposal artifacts IMPLEMENTED; manufac
 ## Rev B engineering verification toolkit
 
 Input-driven mechanical sizing, duty-cycle power budgeting and a fail-closed non-China BOM evidence gate are available in the [engineering verification toolkit](docs/AI_HOME_REVB_ENGINEERING_VERIFICATION_TOOLKIT.md). These are calculation/evidence scaffolds only; tests have been added but are not yet reported as run. They do not validate a chassis, select components, approve suppliers, or establish physical safety.
+
+
+## Pre-Manufacturing Readiness
+
+The product's final pre-production engineering and release gates are defined in the [PUI89 Pre-Manufacturing Readiness Standard](docs/PUI89_PRE_MANUFACTURING_READINESS_V1.md). It covers size and packaging, user value, functional performance, stability, tolerance, reliability, durability, safety, fault recovery, serviceability, manufacturability, supply-chain traceability, regulation and lifecycle economics. This is a readiness framework; manufacturing release remains NOT AUTHORISED until objective evidence and accountable sign-offs close all applicable gates.
