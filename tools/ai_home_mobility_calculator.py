@@ -54,7 +54,8 @@ def calculate(config: dict[str, Any]) -> dict[str, Any]:
     ):
         raise ValueError("evidence.source_refs must contain traceable non-empty references")
     evidence_state = evidence.get("inputs_evidence_state")
-    if evidence_state not in {"DATASHEET_VERIFIED", "MEASURED", "MIXED_REVIEWED"}:
+    allowed_evidence_states = {"DATASHEET_VERIFIED", "MEASURED", "MIXED_REVIEWED"}
+    if not isinstance(evidence_state, str) or evidence_state not in allowed_evidence_states:
         raise ValueError("inputs_evidence_state must be DATASHEET_VERIFIED, MEASURED or MIXED_REVIEWED")
 
     robot_mass = _number(config, "robot_mass_kg", minimum=0.01, maximum=10.0)
