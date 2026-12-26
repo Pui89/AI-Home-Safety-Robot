@@ -1,0 +1,11 @@
+instance_id,assembly_id,parent_instance_id,part_id,revision,instance_quantity,installation_location,orientation_or_datum,fastener_group_id,tool_access_check,cable_or_fluid_interface,assembly_step,inspection_checkpoint,service_removal_path,source_cad_ref,status,notes
+TBD-001,TBD,TBD,TBD,A,TBD,Chassis and structural frame,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-002,TBD,TBD,TBD,A,TBD,Four-wheel mobility system (layout TBD),TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-003,TBD,TBD,TBD,A,TBD,Motor / gearbox / brake interfaces (TBD),TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-004,TBD,TBD,TBD,A,TBD,Battery, BMS, charging and power protection,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-005,TBD,TBD,TBD,A,TBD,Compute and control electronics,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-006,TBD,TBD,TBD,A,TBD,Sensors and sensor mounts (selected set TBD),TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-007,TBD,TBD,TBD,A,TBD,Harness, connectors and cable routing,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-008,TBD,TBD,TBD,A,TBD,Enclosure, covers and impact protection,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-009,TBD,TBD,TBD,A,TBD,Thermal management,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
+TBD-010,TBD,TBD,TBD,A,TBD,Emergency stop, service access and test fixtures,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,HOLD,"Subsystem placeholder only; do not treat as an assembly instance or quantity"
