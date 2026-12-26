@@ -1,0 +1,87 @@
+# PUI89 AI HOME — Parametric layout scaffold v0.3
+# FreeCAD macro. Creates an editable reference envelope, datum system and empty
+# subsystem containers. It intentionally creates NO internal component solids.
+# All physical interfaces remain TBD until exact datasheets / controlled CAD exist.
+import FreeCAD as App
+import Part
+import os
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+DOC_NAME = "PUI89_AI_HOME_Parametric_Layout_Scaffold_v0_3"
+try:
+    App.closeDocument(DOC_NAME)
+except Exception:
+    pass
+
+doc = App.newDocument(DOC_NAME)
+# Controlled external envelope reference only (reported R05 bounding box).
+# This is not a validated product envelope or evidence of internal fit.
+W, D, H = 260.0, 315.0, 334.0
+
+root = doc.addObject("App::DocumentObjectGroup", "PUI89_AI_HOME")
+root.Label = "PUI89 AI HOME — layout scaffold / NOT FOR MANUFACTURE"
+ref_group = doc.addObject("App::DocumentObjectGroup", "ReferenceEnvelope")
+ref_group.Label = "01 — External reference envelope only"
+root.addObject(ref_group)
+
+envelope = doc.addObject("Part::Box", "ExternalEnvelopeReference")
+envelope.Label = "260 × 315 × 334 mm — reported R05 reference only"
+envelope.Length, envelope.Width, envelope.Height = W, D, H
+envelope.Placement.Base = App.Vector(-W/2.0, -D/2.0, 0)
+envelope.addProperty("App::PropertyString", "EvidenceStatus", "PUI89").EvidenceStatus = "REPORTED_REFERENCE_NOT_SOURCE_CAD"
+envelope.addProperty("App::PropertyString", "ReleaseStatus", "PUI89").ReleaseStatus = "HOLD_NOT_FOR_MANUFACTURE"
+envelope.addProperty("App::PropertyString", "Source", "PUI89").Source = "Reported R05 bounding box; native R05 source CAD not available"
+envelope.addProperty("App::PropertyString", "Units", "PUI89").Units = "mm"
+ref_group.addObject(envelope)
+
+datum_group = doc.addObject("App::DocumentObjectGroup", "GlobalDatums")
+datum_group.Label = "02 — Global datums (reference)"
+root.addObject(datum_group)
+axes = [
+    Part.makeLine(App.Vector(0,0,0), App.Vector(W/2.0,0,0)),
+    Part.makeLine(App.Vector(0,0,0), App.Vector(0,D/2.0,0)),
+    Part.makeLine(App.Vector(0,0,0), App.Vector(0,0,H/2.0))
+]
+axis_obj = doc.addObject("Part::Feature", "GlobalDatumAxes")
+axis_obj.Label = "X width / Y depth / Z height"
+axis_obj.Shape = Part.makeCompound(axes)
+axis_obj.addProperty("App::PropertyString", "Status", "PUI89").Status = "REFERENCE_DATUM_ONLY"
+datum_group.addObject(axis_obj)
+
+# Empty groups establish the assembly tree without inventing component geometry.
+subsystems = [
+    ("Chassis", "03 — Chassis / structure"),
+    ("DriveSystem", "04 — Wheels / motors / transmissions"),
+    ("BatteryAndPower", "05 — Battery / BMS / power distribution"),
+    ("ComputeAndElectronics", "06 — Compute / PCB / electronics"),
+    ("SensorsAndPrivacy", "07 — Sensors / shutters / privacy hardware"),
+    ("HarnessAndConnectors", "08 — Harness / connectors / protection"),
+    ("EnclosureAndService", "09 — Enclosure / access / serviceability"),
+]
+for name, label in subsystems:
+    group = doc.addObject("App::DocumentObjectGroup", name)
+    group.Label = label + " — EMPTY / awaiting verified interfaces"
+    group.addProperty("App::PropertyString", "EvidenceStatus", "PUI89").EvidenceStatus = "NOT_YET_VERIFIED"
+    group.addProperty("App::PropertyString", "GeometryPolicy", "PUI89").GeometryPolicy = "NO_SOLIDS_UNTIL_CONTROLLED_INPUTS_APPROVED"
+    root.addObject(group)
+
+doc.addProperty("App::PropertyString", "PUI89_DesignStatus", "PUI89").PUI89_DesignStatus = "PARAMETRIC_LAYOUT_SCAFFOLD_ONLY"
+doc.addProperty("App::PropertyString", "PUI89_Units", "PUI89").PUI89_Units = "mm"
+doc.addProperty("App::PropertyString", "PUI89_EnvelopeSource", "PUI89").PUI89_EnvelopeSource = "Reported R05 reference bbox; not validated"
+doc.addProperty("App::PropertyString", "PUI89_ReleaseGate", "PUI89").PUI89_ReleaseGate = "HOLD_FOR_VERIFIED_COMPONENT_CAD_AND_DATASHEETS"
+doc.addProperty("App::PropertyString", "PUI89_ExcludedClaims", "PUI89").PUI89_ExcludedClaims = "No component fit, assembly, mass, CoG, stability, clearance, tolerance, manufacturability or safety validation"
+
+doc.recompute()
+envelope.ViewObject.Transparency = 88
+envelope.ViewObject.ShapeColor = (0.25, 0.55, 0.85)
+axis_obj.ViewObject.LineColor = (0.9, 0.2, 0.15)
+for obj in doc.Objects:
+    if obj.Name not in ("ExternalEnvelopeReference", "GlobalDatumAxes"):
+        obj.ViewObject.Visibility = False
+
+fcstd = os.path.join(OUT, "PUI89_AI_HOME_Parametric_Layout_Scaffold_v0_3.FCStd")
+doc.recompute()
+doc.saveAs(fcstd)
+Part.export([envelope], os.path.join(OUT, "AI_HOME_EXTERNAL_ENVELOPE_REFERENCE_ONLY.step"))
+print("Saved reference-only FreeCAD scaffold: " + fcstd)
+print("HOLD: no internal component geometry or manufacturing release.")
