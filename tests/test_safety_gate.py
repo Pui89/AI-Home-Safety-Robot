@@ -92,6 +92,35 @@ class SafetyGateTests(unittest.TestCase):
         )
         self.assertIn(decision, (Decision.HOLD, Decision.BLOCKED, Decision.REVIEW_REQUIRED))
 
+    def test_non_boolean_action_flags_fail_closed(self):
+        for kwargs in (
+            {"execution_requested": "false"},
+            {"execution_requested": 0},
+            {"human_review_required": "yes"},
+            {"human_review_required": 1},
+        ):
+            with self.subTest(kwargs=kwargs):
+                decision, reasons = evaluate_proposal(
+                    GOOD_EVIDENCE, ActionRequest(category="report", **kwargs)
+                )
+                self.assertIn(decision, (Decision.HOLD, Decision.BLOCKED))
+                self.assertTrue(reasons)
+
+    def test_non_boolean_evidence_flags_fail_closed(self):
+        for field in (
+            "source_present", "timestamp_present", "provenance_present",
+            "sensor_healthy", "evidence_fresh", "evidence_consistent",
+            "uncertainty_resolved",
+        ):
+            values = GOOD_EVIDENCE.__dict__.copy()
+            values[field] = "true"
+            with self.subTest(field=field):
+                decision, reasons = evaluate_proposal(
+                    EvidenceStatus(**values), ActionRequest(category="report")
+                )
+                self.assertEqual(decision, Decision.HOLD)
+                self.assertIn("invalid_evidence_flag_type", reasons)
+
 
 if __name__ == "__main__":
     unittest.main()
