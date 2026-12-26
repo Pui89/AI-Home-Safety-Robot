@@ -1,0 +1,42 @@
+# AI HOME — CAD Implementation Track
+
+**Status:** REFERENCE ENVELOPE GEOMETRY IMPLEMENTED; complete mechanical architecture and manufacturing release NOT YET VERIFIED.
+
+## Controlled envelope
+- Width: 250–280 mm; depth/length: 300–330 mm; height: 300–350 mm.
+- Complete mass target: 4–6 kg including battery and installed hardware.
+- Maximum complete mass design ceiling: 10 kg.
+- Payload: TBD pending structural, traction, braking and stability calculations.
+- Four-wheel indoor mobility. Motor count/layout remain TBD.
+- Existing v0.1 envelope reference: 260 × 315 × 334 mm; one valid solid only. This is not a component assembly.
+
+## CAD toolchain
+- FreeCAD: master parametric mechanical assembly and drawings.
+- KiCad: electrical/PCB design.
+- CadQuery: scripted geometry and STEP exchange validation.
+- ROS 2 + URDF/Xacro + Gazebo: mobility and collision simulation after real mass/inertia and joint data exist.
+- Blender: visualization only.
+
+## Product-specific CAD breakdown
+1. Chassis, structural deck and mounting datum system.
+2. Four-wheel layout, wheel/tyre interfaces, drive and support modules — exact topology TBD.
+3. Motor mounts, geartrain and braking/holding provisions — specifications TBD.
+4. Battery enclosure, BMS, fuse, power distribution and charging interface.
+5. Compute enclosure, thermal path and service access.
+6. Sensor mounts and field of view — no face identification.
+7. Wiring harness, connectors, strain relief and cable routing.
+8. Bumpers, guards, covers, fasteners and service panels.
+
+## Mandatory CAD/BOM linkage
+Every physical instance must map to one unique Part ID, one BOM line and one assembly-register row. Record material/grade, process, tolerances, finish, mass source, exact manufacturer/MPN for bought-out parts, origin, manufacturing site, and evidence. Repeated instances must be counted separately from unique part definitions.
+
+## Release gates
+- Preserve the controlled envelope and mass limits; do not invent payload.
+- Unknown component, quantity, material, tolerance, origin or supplier = HOLD.
+- China-origin hardware, sensors, compute, components and manufacturing inputs are prohibited under PUI89 policy; unknown origin = HOLD.
+- Require center-of-gravity, tipping, braking, traction, pinch/crush, thermal, electrical, cybersecurity and emergency-stop reviews.
+- STEP geometry pass alone is not a fit, safety or manufacturing validation.
+- Export native FreeCAD, STEP AP242 where supported, 2D PDF/DXF, BOM, assembly register, electrical package and SHA-256 manifest from one controlled revision.
+
+## Current implementation boundary
+The v0.1 envelope remains reference-only. No selected/purchased/assembled/weighed/validated hardware is established; no released BOM or manufacturing drawings exist. The next CAD increment must use approved component data, not guessed internal dimensions.
