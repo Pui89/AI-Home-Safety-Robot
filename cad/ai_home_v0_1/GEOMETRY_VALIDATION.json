@@ -1,0 +1,13 @@
+{
+  "document": "PUI89 AI HOME envelope CAD study v0.1",
+  "status": "GEOMETRY_SMOKE_TEST_PASS__REFERENCE_ENVELOPE_ONLY",
+  "units": "mm",
+  "source_dimensions": "reported R05 reference bbox; not source native CAD",
+  "expected_bbox_mm": {"x_mm": 260.0, "y_mm": 315.0, "z_mm": 334.0},
+  "step_roundtrip_bbox_mm": {"x_mm": 260.0, "y_mm": 315.0, "z_mm": 334.0},
+  "solid_count": 1,
+  "geometry_valid": true,
+  "step_sha256": "c4d40dd36d48b8da2be7180e240a0c9162a09b9a8b091ebec444fb04d3d6d1ed",
+  "not_represented": ["chassis", "wheels", "motors", "battery", "BMS", "compute", "sensors", "wiring", "connectors", "fasteners", "guards", "dock"],
+  "not_verified": ["component fit", "interference", "clearance", "tolerance stack", "mass", "centre of gravity", "stability", "manufacturability", "one-person assembly", "physical safety"]
+}

@@ -1,0 +1,67 @@
+# PUI89 AI HOME — FreeCAD native envelope master macro v0.1
+# Creates an editable FCStd containing a reference envelope and datums only.
+# It does NOT model any selected or verified physical component.
+import FreeCAD as App
+import Part
+import os
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+DOC_NAME = "PUI89_AI_HOME_Envelope_Reference_v0_1"
+try:
+    App.closeDocument(DOC_NAME)
+except:
+    pass
+
+doc = App.newDocument(DOC_NAME)
+W, D, H = 260.0, 315.0, 334.0  # mm; reported R05 reference bbox only
+
+group = doc.addObject("App::DocumentObjectGroup", "ReferenceGeometry")
+group.Label = "REFERENCE ONLY — not physical parts"
+box = doc.addObject("Part::Box", "DesignEnvelope")
+box.Label = "AI HOME external design envelope — reference only"
+box.Length = W
+box.Width = D
+box.Height = H
+box.Placement.Base = App.Vector(-W/2.0, -D/2.0, 0)
+box.addProperty("App::PropertyString", "DesignStatus", "PUI89").DesignStatus = "REFERENCE_ONLY_NOT_FOR_MANUFACTURE"
+box.addProperty("App::PropertyString", "DimensionsSource", "PUI89").DimensionsSource = "Reported R05 reference bbox; source CAD unavailable in repository"
+box.addProperty("App::PropertyString", "Units", "PUI89").Units = "mm"
+box.addProperty("App::PropertyString", "Excluded", "PUI89").Excluded = "No chassis, wheels, motors, battery, compute, sensors, harness or fasteners modeled"
+group.addObject(box)
+
+axes = [
+    Part.makeLine(App.Vector(0,0,0), App.Vector(80,0,0)),
+    Part.makeLine(App.Vector(0,0,0), App.Vector(0,80,0)),
+    Part.makeLine(App.Vector(0,0,0), App.Vector(0,0,80))
+]
+datum = doc.addObject("Part::Feature", "GlobalDatumAxes")
+datum.Label = "Datum axes X=width, Y=depth, Z=height"
+datum.Shape = Part.makeCompound(axes)
+datum.addProperty("App::PropertyString", "Status", "PUI89").Status = "REFERENCE_DATUM_NOT_PRODUCT_GEOMETRY"
+group.addObject(datum)
+
+for name, label, base, rot in [
+    ("FloorDatum", "Z=0 floor/contact reference", App.Vector(0,0,0), App.Rotation()),
+    ("CentrelineDatum", "X=0 product centreline", App.Vector(0,0,0), App.Rotation(App.Vector(0,1,0),90)),
+]:
+    obj = doc.addObject("Part::Plane", name)
+    obj.Label = label
+    obj.Length = 100
+    obj.Width = 100
+    obj.Placement = App.Placement(base, rot)
+    obj.addProperty("App::PropertyString", "Status", "PUI89").Status = "REFERENCE_DATUM_NOT_PRODUCT_GEOMETRY"
+    group.addObject(obj)
+
+doc.recompute()
+box.ViewObject.Transparency = 88
+box.ViewObject.ShapeColor = (0.25, 0.55, 0.85)
+datum.ViewObject.LineColor = (0.9, 0.2, 0.15)
+for obj in doc.Objects:
+    if obj.Name in ("FloorDatum", "CentrelineDatum"):
+        obj.ViewObject.Visibility = True
+
+fcstd = os.path.join(OUT, "PUI89_AI_HOME_Envelope_Reference_v0_1.FCStd")
+doc.recompute()
+doc.saveAs(fcstd)
+Part.export([box], os.path.join(OUT, "AI_HOME_DESIGN_ENVELOPE_REFERENCE_ONLY.step"))
+print("Saved reference-only FCStd and STEP: " + fcstd)
