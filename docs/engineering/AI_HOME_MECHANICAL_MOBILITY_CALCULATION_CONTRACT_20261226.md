@@ -166,6 +166,31 @@ Each result must state PASS, FAIL, HOLD or NOT TESTED, plus conditions, sample c
 | Bench or physical mobility tests | NOT YET VERIFIED |
 | Manufacturing release | NOT AUTHORIZED |
 
-## 9. Next engineering gate
+## 9. Executable calculation implementation
+
+The pure-Python standard-library calculator is maintained at `tools/ai_home_mobility_calculator.py`. It validates typed numeric inputs and traceable evidence references before calculating first-order static corner reactions, longitudinal force, wheel/motor torque, angular speed, drive power/current, simplified stopping distance and energy/runtime estimates.
+
+Related controlled inputs:
+- `docs/engineering/AI_HOME_MOBILITY_INPUT_TEMPLATE.json` — blank template; null/TBD values must be populated only from evidence.
+- `docs/engineering/AI_HOME_COMPONENT_DATASHEET_REGISTER.csv` — exact manufacturer/model, datasheet revision, mass, electrical/mechanical ratings, manufacturing site, origin and ownership evidence.
+- `tests/test_ai_home_mobility_calculator.py` — synthetic unit fixtures only; values are explicitly not AI HOME specifications.
+
+Run regression tests from the repository root with:
+
+```bash
+python -m unittest discover -s tests -p "test_ai_home_mobility_calculator.py"
+```
+
+Run a calculation only after all required fields in the input JSON are populated from controlled sources:
+
+```bash
+python tools/ai_home_mobility_calculator.py path/to/reviewed_input.json --output path/to/calculation_report.json
+```
+
+The calculator rejects missing/untraceable evidence and invalid numeric inputs. Its output remains an estimate and always retains a HOLD disposition. It does not calculate dynamic load transfer, traction limits, turning scrub, validated braking, structural strength, thermal derating or safety certification. An independent engineering review and physical tests remain mandatory.
+
+**Execution status:** calculator and synthetic regression tests added to the repository. Test execution has NOT YET BEEN VERIFIED; no Actions workflow was triggered.
+
+## 10. Next engineering gate
 
 Populate the input register only from controlled CAD, exact datasheets and measured evidence. Then perform an independent calculation review before any component selection or fabrication release. If any required input remains unknown, retain HOLD and continue with non-hazardous design analysis; do not substitute guessed values.
