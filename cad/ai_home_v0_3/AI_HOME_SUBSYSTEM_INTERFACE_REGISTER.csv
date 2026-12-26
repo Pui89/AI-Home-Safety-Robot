@@ -1,0 +1,16 @@
+subsystem,interface_item,required_evidence,units,controlled_value,source_reference,sha256,review_status,notes
+Chassis,overall envelope,approved product requirement,mm,TBD,TBD,TBD,HOLD,Reported R05 bbox is reference only
+Chassis,structural material and section,datasheet or engineering calculation,TBD,TBD,TBD,TBD,TBD,HOLD,No material or thickness selected
+DriveSystem,wheel diameter and width,exact manufacturer datasheet,mm,TBD,TBD,TBD,HOLD,No wheel geometry selected
+DriveSystem,motor and gearbox envelope,exact manufacturer datasheet,mm,TBD,TBD,TBD,HOLD,No motor or gearbox selected
+DriveSystem,mounting pattern,manufacturer drawing,mm,TBD,TBD,TBD,HOLD,No mounting holes positioned
+BatteryAndPower,battery pack envelope and mass,manufacturer datasheet,mm and kg,TBD,TBD,TBD,HOLD,No battery selected
+BatteryAndPower,BMS and electrical limits,manufacturer datasheet and safety review,V/A/W,TBD,TBD,TBD,HOLD,No electrical rating selected
+ComputeAndElectronics,compute board envelope and mounting,official mechanical drawing,mm,TBD,TBD,TBD,HOLD,No board footprint selected
+ComputeAndElectronics,PCB and connector clearances,controlled PCB and connector drawings,mm,TBD,TBD,TBD,HOLD,No clearance value invented
+SensorsAndPrivacy,camera/sensor optical and mounting interface,official datasheet and privacy review,mm and degrees,TBD,TBD,TBD,HOLD,No sensor position selected
+SensorsAndPrivacy,physical shutter and capture inhibit,mechanical/electrical safety evidence,TBD,TBD,TBD,TBD,TBD,HOLD,No privacy hardware geometry selected
+HarnessAndConnectors,bend radius and service loop,cable manufacturer datasheet,mm,TBD,TBD,TBD,HOLD,No harness route selected
+EnclosureAndService,service opening and fastener access,approved service task analysis,mm,TBD,TBD,TBD,HOLD,No opening or fastener pattern selected
+WholeAssembly,complete mass and centre of gravity,verified component masses and CAD mass properties,kg and mm,TBD,TBD,TBD,HOLD,No mass or CoG result claimed
+WholeAssembly,fit and interference,component-level CAD and assembly analysis,TBD,TBD,TBD,TBD,TBD,HOLD,No component assembly exists
