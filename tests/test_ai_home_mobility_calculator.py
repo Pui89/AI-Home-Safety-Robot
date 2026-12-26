@@ -86,6 +86,12 @@ class TestAIHomeMobilityCalculator(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source_refs"):
             calculate(config)
 
+    def test_malformed_evidence_state_is_rejected_cleanly(self):
+        config = illustrative_config()
+        config["evidence"]["inputs_evidence_state"] = []
+        with self.assertRaisesRegex(ValueError, "inputs_evidence_state"):
+            calculate(config)
+
 
 if __name__ == "__main__":
     unittest.main()
