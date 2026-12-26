@@ -8,7 +8,13 @@ Product-specific engineering workflow covering component/datasheet verification,
 
 
 
-- [Mechanical & Mobility Engineering Calculation Contract](docs/engineering/AI_HOME_MECHANICAL_MOBILITY_CALCULATION_CONTRACT_20261226.md) — wheel loads, drive torque, power, stopping, stability and verification gates; no component or performance claim is implied.\n\n**Engineering standard:** [PUI89 AI-First Engineering Adoption Profile](docs/PUI89_AI_FIRST_ENGINEERING_ADOPTION_V1_2026-12-20.md)
+- [Mechanical & Mobility Engineering Calculation Contract](docs/engineering/AI_HOME_MECHANICAL_MOBILITY_CALCULATION_CONTRACT_20261226.md) — wheel loads, drive torque, power, stopping, stability and verification gates.
+- [Mobility calculator](tools/ai_home_mobility_calculator.py) — pure-Python first-order calculator; requires traceable CAD/datasheet/measured inputs.
+- [Mobility input template](docs/engineering/AI_HOME_MOBILITY_INPUT_TEMPLATE.json) and [component datasheet/origin register](docs/engineering/AI_HOME_COMPONENT_DATASHEET_REGISTER.csv).
+
+**Calculator status:** Code and regression tests added; tests have not been executed. No hardware values are pre-filled or selected.
+
+**Engineering standard:** [PUI89 AI-First Engineering Adoption Profile](docs/PUI89_AI_FIRST_ENGINEERING_ADOPTION_V1_2026-12-20.md)
 [English](README.md) · [ภาษาไทย](README.th.md)
 
 
