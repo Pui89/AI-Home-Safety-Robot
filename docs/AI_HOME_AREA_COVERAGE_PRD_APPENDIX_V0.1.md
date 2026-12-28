@@ -1,0 +1,14 @@
+# AI HOME PRD Appendix — Area Coverage v0.1
+
+**Status:** Product planning target only; not validated capability.
+
+- Product target: 150 m² per robot on one accessible indoor floor.
+- Primary validation layouts: 50, 100 and 150 m².
+- Stretch tier: 150–200 m² only after separate validation.
+- Above 200 m²: do not promise single-unit coverage; evaluate zones or multiple units.
+- Define mapped, accessible, patrolled, observed and unknown areas separately.
+- Closed doors, inaccessible rooms, obstacles, occlusion, patrol schedule, battery reserve and charging downtime reduce effective observation.
+- Unknown/unvisited/occluded/faulted regions must not be represented as safe or monitored.
+- One floor only; no stairs/lifts. Certified life-safety devices remain independent primary protections.
+
+Customer-facing claim remains unapproved until repeatable prototype trials and acceptance thresholds are complete. See [full requirement](AI_HOME_AREA_COVERAGE_REQUIREMENTS_V0.1.md).
