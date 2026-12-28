@@ -1,7 +1,7 @@
 # PUI89 AI HOME CAD Study v0.1 — Envelope Reference Only
 
 ## Why this first CAD artifact is deliberately limited
-The repository does not contain the reported R05 native assembly or its linked 28-part source files. The controlled product requirements currently provide only the overall envelope range (250–280 W × 300–330 D × 300–350 H mm), complete robot mass target (4–6 kg), maximum complete mass ceiling (10 kg), and payload TBD. The reported R05 reference bounding box is 260 × 315 × 334 mm. This study uses that reported bounding box as a reference envelope only; it is not a reconstruction of R05.
+The repository does not contain the reported R05 native assembly or its linked 28-part source files. The historical R05 reference bounding box is 260 × 315 × 334 mm. The current provisional owner target is W 270 × D 320 × H 304 mm (not validated or frozen); see `../ai_home_rev_x1_reference/`. This v0.1 study remains a historical R05 reference envelope only and is not a reconstruction of R05 or the current target.
 
 ## Files
 - `AI_HOME_DESIGN_ENVELOPE_REFERENCE_ONLY.step`: one valid solid representing the outer design envelope, not a manufactured component.
