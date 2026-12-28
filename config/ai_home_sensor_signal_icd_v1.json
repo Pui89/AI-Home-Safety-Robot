@@ -5,35 +5,6 @@
   "product": "AI HOME",
   "units": "SI",
   "policy": "No device is selected, approved, purchasable or verified by this template. Unknown values are null/TBD. No China-origin or China-controlled component, firmware, model, service or manufacturing input is permitted; unknown origin/control remains HOLD.",
-  "required_fields": [
-    "manufacturer",
-    "model_number",
-    "hardware_revision",
-    "firmware_version",
-    "interface",
-    "connector",
-    "pinout",
-    "supply_voltage_v",
-    "current_continuous_a",
-    "current_peak_a",
-    "data_rate",
-    "sample_rate_hz",
-    "timestamp_domain",
-    "coordinate_frame",
-    "calibration_method",
-    "mounting_transform_mm_deg",
-    "fov_deg",
-    "operating_temperature_c",
-    "ip_rating",
-    "failure_detection",
-    "safe_state",
-    "datasheet_url",
-    "licence_or_firmware_rights",
-    "country_of_origin",
-    "manufacturing_site",
-    "upstream_origin_evidence",
-    "ownership_control_evidence"
-  ],
   "devices": [
     {
       "device_id": "CAM-RGB-FRONT",
@@ -988,5 +959,125 @@
       "approval_status": "HOLD_NOT_SELECTED"
     }
   ],
-  "acceptance_rule": "A device cannot leave HOLD until every required field is evidenced, technical interfaces are reviewed, safety role is validated, and non-China origin/control/rights evidence is approved. Empty/null fields are blockers."
+  "acceptance_rule": "A device cannot leave HOLD until every required field is evidenced, technical interfaces are reviewed, safety role is validated, and non-China origin/control/rights evidence is approved. Empty/null fields are blockers.",
+  "required_fields_common": [
+    "manufacturer",
+    "model_number",
+    "hardware_revision",
+    "firmware_version",
+    "interface",
+    "connector",
+    "pinout",
+    "supply_voltage_v",
+    "current_continuous_a",
+    "current_peak_a",
+    "data_rate",
+    "sample_rate_hz",
+    "timestamp_domain",
+    "failure_detection",
+    "safe_state",
+    "datasheet_url",
+    "licence_or_firmware_rights",
+    "country_of_origin",
+    "manufacturing_site",
+    "upstream_origin_evidence",
+    "ownership_control_evidence"
+  ],
+  "required_fields_by_class": {
+    "camera": [
+      "coordinate_frame",
+      "calibration_method",
+      "mounting_transform_mm_deg",
+      "fov_deg",
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "camera_depth": [
+      "coordinate_frame",
+      "calibration_method",
+      "mounting_transform_mm_deg",
+      "fov_deg",
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "ranging": [
+      "coordinate_frame",
+      "calibration_method",
+      "mounting_transform_mm_deg",
+      "fov_deg",
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "radar": [
+      "coordinate_frame",
+      "calibration_method",
+      "mounting_transform_mm_deg",
+      "fov_deg",
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "motion": [
+      "calibration_method",
+      "mounting_transform_mm_deg",
+      "fov_deg",
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "inertial": [
+      "coordinate_frame",
+      "calibration_method",
+      "mounting_transform_mm_deg",
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "odometry": [
+      "coordinate_frame",
+      "calibration_method",
+      "mounting_transform_mm_deg",
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "safety_sensor": [
+      "coordinate_frame",
+      "calibration_method",
+      "mounting_transform_mm_deg",
+      "fov_deg",
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "contact_sensor": [
+      "mounting_transform_mm_deg",
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "motor_control": [
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "power": [
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "power_safety": [
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "charging": [
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "compute": [
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "connectivity": [
+      "operating_temperature_c",
+      "ip_rating"
+    ],
+    "independent_safety": [
+      "mounting_transform_mm_deg",
+      "operating_temperature_c",
+      "ip_rating"
+    ]
+  }
 }
