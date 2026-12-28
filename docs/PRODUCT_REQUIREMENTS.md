@@ -91,3 +91,9 @@ Requirements:
 - The quantity rule supports package planning only; it is not a final price, installation promise or coverage guarantee.
 
 Acceptance evidence must include repeatable 1-, 2- and 3-unit tests for registration, floor assignment, event delivery, duplicate handling, offline behaviour, network recovery, privacy boundaries, alert history and dock fault handling. All requirements remain PROPOSED / NOT VERIFIED until evidence is reviewed.
+
+## Controlled physical size and area allocation baseline — 2026-12-29
+
+Nominal dimensions: **270 × 320 × 304 mm (W × D × H)**. Complete mass target: 4–6 kg including battery and installed hardware; maximum design ceiling: 10 kg; payload TBD. These are targets, not measured prototype specifications. Rev X2 exported STL measures **270 × 320 × 262 mm**, 42 mm below nominal height; CAD closure remains HOLD.
+
+Area planning target: **150 m² per robot per accessible indoor floor**. Calculate each floor independently using `ceil(floor_area_m2 / 150)`. One robot is assigned to one floor only; a large floor may require multiple robots. This is unvalidated planning arithmetic, not a customer guarantee. Physical 50/100/150 m² trials are NOT RUN. Retain the existing acceptance requirement for repeatable 1-, 2- and 3-unit network tests; all remain PROPOSED / NOT VERIFIED.
