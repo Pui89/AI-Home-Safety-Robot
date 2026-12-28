@@ -1,0 +1,134 @@
+# AI HOME — Capability Implementation Audit & Verification Backlog
+
+**Document ID:** AIH-AUDIT-CAP-001  
+**Revision:** 1.0  
+**Audit date:** 2026-12-28  
+**Audited ref:** `feat/master-completeness-control-20261228`  
+**Scope:** repository source inspection only; no code was executed in this audit.  
+**Status:** STATIC REVIEW COMPLETE FOR THE FILES LISTED; runtime, model, hardware and physical verification NOT PERFORMED.
+
+## 1. Audit method and status definitions
+
+Reviewed source modules, tests, CAD reference generator and engineering documents. Status meanings:
+- **PARTIAL** — some code exists, but end-to-end behaviour, required interfaces or performance evidence is missing.
+- **SPECIFICATION ONLY** — requirements/docs exist; no corresponding product implementation was located in the inspected source.
+- **NOT IMPLEMENTED** — no implementation located in inspected files.
+- **NOT VERIFIED** — code/document exists but has not been executed or independently validated in this audit.
+- **PASS** — reserved for a defined acceptance test executed against the identified product revision with retained evidence. No AI capability is marked PASS here.
+
+This is not an exhaustive audit of every possible external dependency or hidden hardware configuration. It is a reproducible source-level baseline to direct the next implementation phase.
+
+## 2. Source files inspected
+
+- `pui89_models/hf_vision.py`
+- `pui89_models/pui89_shared_core_v01.py`
+- `pui89_perception/indoor.py`
+- `src/pui89_home/safety_gate.py`
+- `tests/test_hf_vision_adapter.py`
+- `tests/test_indoor_perception.py`
+- `tests/test_safety_gate.py`
+- `tests/test_shared_core_v01.py`
+- `tests/test_g1_home_invalid_action_boundary.py`
+- `cad/ai_home_v0_1/build_ai_home_envelope.py`
+- `cad/ai_home_v0_1/GEOMETRY_VALIDATION.json`
+- `docs/SENSOR_INTEGRATION_SPECIFICATION.md`
+- `docs/VERIFICATION_AND_VALIDATION_PLAN.md`
+- `docs/SAFETY_AND_CYBERSECURITY_REQUIREMENTS.md`
+- `docs/AI_HOME_UNIFIED_ENGINEERING_CAD_SIGNAL_INTEGRATION_V1.0.md`
+- `config/pui89_shared_core_adapter_profile.v0.1.json`
+
+## 3. AIH-AI-001…020 implementation audit
+
+| Capability ID | Capability | Static source finding | Audit status | Evidence needed to close |
+|---|---|---|---|---|
+| AIH-AI-001 | Sensor ingestion and health | IndoorFrame accepts camera availability/frame age; no physical sensor drivers or full device-health manager found in inspected modules | PARTIAL | per-device adapters, health state machine, disconnect/stale/stuck/fault tests |
+| AIH-AI-002 | Calibration and synchronization | No camera intrinsic/extrinsic calibration manager or cross-sensor clock synchronizer found | SPECIFICATION ONLY | calibration data model, tooling, sync estimator, measured residual/skew |
+| AIH-AI-003 | 360° environmental representation | No multi-camera stitching/coverage map or physical blind-zone representation found | NOT IMPLEMENTED | selected optical/ranging layout, calibrated transforms, coverage grid and physical sweep |
+| AIH-AI-004 | Person detection | OWLv2 adapter can produce text-conditioned candidate boxes; no verified inference/accuracy result | PARTIAL | approved local model + provenance, representative locked dataset, per-condition P/R and latency |
+| AIH-AI-005 | Anonymous person tracking | Person count can be derived from supplied detections; no temporal tracker/ephemeral track lifecycle found | NOT IMPLEMENTED | multi-frame tracker, expiry policy, privacy tests, occlusion/ID-switch metrics |
+| AIH-AI-006 | Object/obstacle detection | OWLv2 candidate proposals and deterministic label aggregation exist; no product-level obstacle perception | PARTIAL | approved class ontology, metric range, unknown-class behaviour, confusion matrix |
+| AIH-AI-007 | Depth/spatial estimation | DPT-Hybrid relative-depth output exists; code explicitly does not provide metric distance | PARTIAL | calibrated metric depth/ranging sensor, uncertainty, surfaces/range validation |
+| AIH-AI-008 | Localization and mapping | Localization confidence is an input to a decision function; no SLAM, map store or localization engine found | NOT IMPLEMENTED | map/pose engine, drift and relocalization tests, map versioning |
+| AIH-AI-009 | Traversability and path planning | No costmap, planner, trajectory controller or route execution located | NOT IMPLEMENTED | map-based planner, footprint/clearance model, obstacle and blocked-route tests |
+| AIH-AI-010 | Dynamic obstacle prediction | No temporal motion prediction model or trajectory risk estimator located | NOT IMPLEMENTED | tracking-to-prediction pipeline, horizon/error metrics and conservative yield tests |
+| AIH-AI-011 | Audio event detection | No audio acquisition/classification implementation located | NOT IMPLEMENTED / OPTIONAL | if retained: hardware, mute/privacy path, event ontology and acoustic validation |
+| AIH-AI-012 | Environmental anomaly detection | No sensor-specific anomaly implementation located in inspected code; generic sensor specification only | SPECIFICATION ONLY | exact sensors, calibration, drift/cross-sensitivity and per-class tests |
+| AIH-AI-013 | Event fusion and risk assessment | Observation wrapper and single-frame decision logic exist; no time-aligned multimodal fusion/risk engine | PARTIAL | synchronization, association, conflict resolution, uncertainty propagation and fault injection |
+| AIH-AI-014 | Patrol scheduling and zone coverage | No route scheduler, zone database, dwell/revisit or floor-coverage execution located | NOT IMPLEMENTED | mission state machine, floor maps, 100/150 m² repeatable qualification |
+| AIH-AI-015 | Alert prioritisation | Advisory proposal object exists; no notification transport, queue, acknowledgement or escalation policy located | PARTIAL | local alert pipeline, severity policy, deduplication, delivery/latency tests |
+| AIH-AI-016 | Robot self-diagnostics | No unified CPU/GPU/RAM/storage/thermal/motor/battery/radio diagnostic collector located | NOT IMPLEMENTED | health aggregator, thresholds, logs and injected-fault tests |
+| AIH-AI-017 | Degraded-mode management | Indoor perception returns SAFE_HOLD on certain invalid/stale/uncertain inputs; reference safety gate fails closed | PARTIAL | system-wide mode manager, actuator interlock, sensor-specific safe-state tests |
+| AIH-AI-018 | Recovery and docking | No docking controller, dock sensor interface or recovery planner located | NOT IMPLEMENTED | dock hardware/ICD, alignment state machine, retries, no-charge fault tests |
+| AIH-AI-019 | Model lifecycle/provenance | Adapter names OWLv2 and DPT; download is opt-in, but exact weight hashes/licence/origin are not enforced by code | PARTIAL | model registry, pinned revisions/hashes, licence and origin gate, signed update/rollback |
+| AIH-AI-020 | Performance monitoring | No runtime metrics collector or drift/latency/thermal performance monitor located | NOT IMPLEMENTED | telemetry budget, percentile metrics, resource profiling and regression thresholds |
+
+**Conclusion:** none of the 20 capabilities can be marked product-level PASS from this static audit. Some reusable software foundations exist, but navigation, tracking, patrol, 360° perception, diagnostics, docking and hardware control remain absent or unverified in the inspected source.
+
+## 4. Test inventory and execution status
+
+The repository contains five relevant Python test files. Source inspection finds 31 test methods across them:
+- `test_hf_vision_adapter.py`: 8 methods; guardrails/import behaviour only. Explicitly does not load model weights or run inference.
+- `test_indoor_perception.py`: 10 methods; deterministic logic using synthetic candidate detections and frame metadata.
+- `test_safety_gate.py`: 6 methods; software-only fail-closed proposal gate.
+- `test_shared_core_v01.py`: 3 methods; schema/advisory wrapper contract.
+- `test_g1_home_invalid_action_boundary.py`: 4 methods; invalid/non-authorised proposal boundary.
+
+**Execution status for this audit: NOT RUN.** The 31-method count is a static source count, not a passing test result. No CI workflow was triggered. No model was downloaded and no inference was run.
+
+## 5. CAD, camera placement and electrical interface findings
+
+### CAD
+The inspected `build_ai_home_envelope.py` creates a single rectangular outer-envelope reference solid of 260 × 315 × 334 mm. Its own report says chassis, wheels, motors, battery, BMS, compute, sensors, wiring, connectors, fasteners, guards and dock are not represented. Component fit, interference, clearance, tolerance stack, mass, centre of gravity, stability and manufacturability are not verified.
+
+Therefore this CAD file is **not** a camera/sensor placement CAD assembly and cannot establish FOV, occlusion, 360° coverage or production fit.
+
+### Camera/sensor architecture
+Five camera modules remain a candidate architecture only. No exact camera manufacturer/part number, lens, mount transform, optical calibration, FOV dataset or physical coverage evidence was located in the inspected source.
+
+### Signal/electrical ICD
+The inspected engineering documents describe interface fields and required signal families, but the reviewed sensor specification is a generic temperature/humidity channel contract. A complete released ICD with every selected device's voltage, current, pinout, connector, protocol, bandwidth, timing, grounding, shielding, EMC behaviour, watchdog and fault state was not located.
+
+## 6. Immediate implementation sequence
+
+1. **Freeze interfaces before selecting devices:** create a controlled device register and complete ICD templates for every camera, ranging sensor, cliff sensor, bumper, IMU, encoder, motor driver, battery/BMS, charger/dock and radio. Unknown part/origin remains HOLD.
+2. **Build a camera/sensor placement CAD assembly:** import only verified vendor geometry; define optical frames; compute FOV volumes and self-occlusion; produce blind-zone maps at floor and relevant target heights. Keep five-camera option open until measured trade study.
+3. **Implement a deterministic sensor gateway:** typed messages, source/device IDs, monotonic timestamps, calibration ID, health, freshness, quality and provenance; negative tests for malformed/stale/out-of-order/disconnected inputs.
+4. **Implement a time-aligned perception pipeline:** individual modality adapters, calibration, tracking, metric geometry, fusion and explicit unknown/uncertainty outputs. Model inference must remain local and pinned to reviewed model artifacts.
+5. **Implement navigation and mission state machines:** mapping/localization, costmap, path planning, speed limits, safe stop, hybrid watch-zone/patrol scheduler, floor identity, missed-zone reporting and docking only after hardware interface review.
+6. **Integrate independent safety controller/interlocks:** physical E-stop, cliff/drop protection, bumper, watchdog, motor disable and battery protection. Model output must never bypass these controls.
+7. **Add product-level diagnostics and resource budgets:** sensor/motor/battery/radio/compute health; event latency; CPU/GPU/RAM/storage/power/thermal budgets; offline behaviour.
+8. **Run tests in stages:** static/unit → contract/integration → simulation → bench/HIL → supervised physical tests → DVT. Preserve raw logs and failures.
+9. **Complete BOM/provenance and regulatory dossier:** exact part numbers, manufacturer, COO, manufacturing site, ownership/control, upstream critical components, licences, hashes, safety and compliance evidence.
+
+## 7. Proposed minimum product integration test matrix
+
+| Test ID | Scenario | Required result |
+|---|---|---|
+| AIH-INT-001 | Camera/sensor disconnected at runtime | Device fault raised; stale data invalidated; defined safe mode |
+| AIH-INT-002 | Sensor timestamp skew exceeds approved limit | Fusion rejects or degrades affected result; skew logged |
+| AIH-INT-003 | Camera blocked/covered | Obstruction/degraded state visible; coverage not falsely claimed |
+| AIH-INT-004 | Person enters/occludes patrol route | Conservative yield/stop; anonymous ephemeral track only |
+| AIH-INT-005 | Unknown object or low-confidence detection | Remains unknown/uncertain; no unsupported hazard/safe claim |
+| AIH-INT-006 | Metric range sensor conflicts with depth camera | Conflict preserved; conservative action; no silent averaging |
+| AIH-INT-007 | Localization lost during patrol | Stop/hold; no blind route continuation |
+| AIH-INT-008 | Route blocked for full mission segment | Report incomplete zone and request user intervention |
+| AIH-INT-009 | Multi-floor map mismatch | Mission inhibited; correct floor identity required |
+| AIH-INT-010 | Wi-Fi/internet lost | Local safety and supported patrol remain functional; alert buffering disclosed |
+| AIH-INT-011 | Battery low / BMS fault | Safe return if qualified, otherwise controlled stop and alert |
+| AIH-INT-012 | Compute overload / thermal limit | Reduce non-critical workload; safe degraded mode; no watchdog loss |
+| AIH-INT-013 | Dock misalignment / charger fault | Charging inhibited; fault recorded; no repeated unsafe contact |
+| AIH-INT-014 | Emergency stop pressed | Independent hardware path removes drive authority; stopping distance recorded |
+| AIH-INT-015 | Power loss during firmware/model update | Recover to known-good signed image or remain safely disabled |
+| AIH-INT-016 | User privacy mode / physical shutter closed | Capture hardware inhibit verified; no image persistence |
+| AIH-INT-017 | Hybrid mission interrupted by event | Mission state consistent; event evidence and patrol interruption logged |
+| AIH-INT-018 | 100 m² and 150 m² floor scenarios | Per-floor coverage/revisit and missed-zone metrics reported separately |
+
+All tests require approved procedures, calibrated instruments, exact hardware/software/model revisions, sample IDs, raw evidence and reviewer sign-off. No threshold is considered approved solely by appearing in this proposed matrix.
+
+## 8. Release decision
+
+**Current decision: HOLD — NOT READY FOR FACTORY PRODUCTION RELEASE OR EU MARKET PLACEMENT.**
+
+The repository has useful requirements, reference geometry, model adapters, deterministic perception logic and software safety boundaries. It does not yet demonstrate an integrated mobile robot, complete AI capability set, physical 360° coverage, 150 m² per-floor operation, verified component BOM/COO, product-level safety, or EU conformity.
+
+The next engineering milestone is a controlled, testable sensor/compute/mobility interface baseline and executable integration skeleton—not a marketing claim or a certification statement.
