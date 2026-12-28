@@ -1141,3 +1141,8 @@ All manufacturing partners, suppliers, components, materials, equipment, and pro
 ## Engineering CAD Standard
 
 The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MASTER_STANDARD_V1.0.md) for mechanical CAD, electronics CAD, robotics description, simulation, file authority, BOM completeness and engineering evidence gates. This is a tooling/design policy, not a claim of a released or validated product model.
+
+
+## Indoor area-coverage target
+
+The initial planning/design-and-validation target is **150 m² per robot on one accessible indoor floor**. This is not validated performance and must not be marketed as a proven coverage guarantee. Validate at 50, 100 and 150 m²; treat 150–200 m² as a stretch tier. See [AI HOME Area Coverage Requirements v0.1](docs/AI_HOME_AREA_COVERAGE_REQUIREMENTS_V0.1.md).
