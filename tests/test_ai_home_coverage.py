@@ -12,13 +12,13 @@ class FloorCoverageTests(unittest.TestCase):
         return {"c1": 1.0, "c2": 2.0, "c3": 1.0}
 
     def visit(self, cell="c1", **changes):
-        data = dict(floor_id="floor-1", cell_id=cell, timestamp_s=10.0,
+        data = dict(mission_id="mission-1", floor_id="floor-1", cell_id=cell, timestamp_s=10.0,
                     localization_confidence=0.9, pose_valid=True)
         data.update(changes)
         return CoverageVisit(**data)
 
     def test_all_cells_covered(self):
-        report = evaluate_floor_coverage("floor-1", self.areas(),
+        report = evaluate_floor_coverage("mission-1", "floor-1", self.areas(),
             [self.visit("c1"), self.visit("c2"), self.visit("c3")], now_s=10.1)
         self.assertEqual(report.status, "COMPLETE")
         self.assertEqual(report.coverage_fraction, 1.0)
@@ -32,6 +32,11 @@ class FloorCoverageTests(unittest.TestCase):
     def test_no_coverage(self):
         report = evaluate_floor_coverage("floor-1", self.areas(), [], now_s=10.1)
         self.assertEqual(report.status, "NOT_COVERED")
+
+    def test_wrong_mission_rejected(self):
+        report = evaluate_floor_coverage("mission-1", "floor-1", self.areas(),
+            [self.visit(mission_id="mission-2")], now_s=10.1)
+        self.assertIn("MISSION_ID_MISMATCH", report.rejected_visits[0])
 
     def test_wrong_floor_rejected(self):
         report = evaluate_floor_coverage("floor-1", self.areas(),
