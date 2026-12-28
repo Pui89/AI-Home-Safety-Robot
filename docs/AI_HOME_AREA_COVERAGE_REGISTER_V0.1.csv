@@ -1,4 +1,5 @@
 id,workstream,deliverable,status,evidence_required,release_gate
+AREA-000,Capacity rule,1 floor / 1 robot,PROPOSED RULE,One robot assigned to one accessible indoor floor,PRD
 AREA-001,Product requirement,150 m2 per robot per accessible floor,PROPOSED TARGET,Founder/product approval,PRD
 AREA-002,Operating domain,One indoor floor; no stairs/lifts,PROPOSED,ODD and risk review,PRD
 AREA-003,Small layout,50 m2 repeatable trial,NOT RUN,Ground-truth map and repeat trial logs,V&V
