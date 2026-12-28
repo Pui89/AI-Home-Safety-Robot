@@ -243,7 +243,7 @@ This package is an index and Founder-side work boundary. The detailed technical 
 - `docs/AI_HOME_SENSOR_SIGNAL_ICD_AND_CAMERA_PLACEMENT_V1.0.md` and matching JSON registers — candidate sensors and signal interface placeholders.
 - `config/ai_home_power_thermal_budget_v1.json` — power/thermal input template; currently null/TEMPLATE_HOLD.
 - `docs/AI_HOME_PHYSICAL_END_TO_END_QUALIFICATION_PLAN_V1.0.md` — physical qualification procedures; no physical results claimed.
-- `docs/AI_HOME_PHYSICAL_PRIVACY_SHUTTER_V1.md` — owner-operated physical camera shutter requirement.
+- `docs/requirements/AI_HOME_PHYSICAL_PRIVACY_SHUTTER_V1.md` — owner-operated physical camera shutter requirement.
 - `docs/AI_HOME_OFFLINE_VERIFICATION_TOOLS_V1.0.md` — local verification instructions without GitHub Actions.
 
 If sources conflict, do not silently overwrite. Raise a controlled Technical Query, record the source/revision and obtain Founder disposition.
