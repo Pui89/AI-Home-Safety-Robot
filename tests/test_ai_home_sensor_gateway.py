@@ -91,6 +91,15 @@ class SensorGatewayTests(unittest.TestCase):
         result = self.make().report_health("unknown", DeviceHealth.HEALTHY)
         self.assertEqual(result.reason, "UNCOMMISSIONED_SOURCE")
 
+    def test_fault_is_latched_until_explicit_healthy_report(self):
+        gateway = self.make()
+        gateway.report_health("front_depth", DeviceHealth.FAULT)
+        held = gateway.ingest(self.event())
+        self.assertEqual(held.reason, "DRIVER_HEALTH_NOT_RECOVERED")
+        recovered = gateway.report_health("front_depth", DeviceHealth.HEALTHY)
+        self.assertEqual(recovered.disposition, ObservationDisposition.ACCEPT)
+        self.assertTrue(gateway.ingest(self.event()).accepted)
+
     def test_invalid_health_type_degrades_source(self):
         result = self.make().report_health("front_depth", "HEALTHY")
         self.assertEqual(result.reason, "INVALID_HEALTH_STATE")
