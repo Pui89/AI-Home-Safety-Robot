@@ -83,9 +83,13 @@ class SensorGateway:
         for key, config in sources.items():
             if not isinstance(config, SensorSourceConfig):
                 raise ValueError("source configuration has invalid type")
-            if key != config.source_id or not key.strip():
+            if (not isinstance(key, str) or not key.strip()
+                    or not isinstance(config.source_id, str)
+                    or key != config.source_id):
                 raise ValueError("source map key must match a non-empty source_id")
-            if not config.frame_id.strip() or not config.clock_domain.strip():
+            if (not isinstance(config.frame_id, str) or not config.frame_id.strip()
+                    or not isinstance(config.clock_domain, str)
+                    or not config.clock_domain.strip()):
                 raise ValueError("frame_id and clock_domain are required")
             if type(config.require_calibration) is not bool:
                 raise ValueError("require_calibration must be boolean")
@@ -126,6 +130,10 @@ class SensorGateway:
         if source not in self.sources:
             return hold("UNCOMMISSIONED_SOURCE", source)
         config = self.sources[source]
+        # A driver-reported FAULT/DISCONNECTED state is latched. Valid-looking
+        # samples cannot clear it; an explicit HEALTHY report is required.
+        if self._health[source] in (DeviceHealth.FAULT, DeviceHealth.DISCONNECTED):
+            return hold("DRIVER_HEALTH_NOT_RECOVERED", source)
 
         if not self._finite(event.receive_timestamp_s) or event.receive_timestamp_s < 0:
             return hold("INVALID_RECEIVE_TIMESTAMP", source)
@@ -176,7 +184,7 @@ class SensorGateway:
 
     def report_health(self, source_id: str, health: DeviceHealth) -> GatewayResult:
         """Accept explicit driver health; disconnected/fault states fail closed."""
-        if source_id not in self._health:
+        if not isinstance(source_id, str) or source_id not in self._health:
             return GatewayResult(
                 ObservationDisposition.HOLD, "UNCOMMISSIONED_SOURCE",
                 source_id if isinstance(source_id, str) else None,
