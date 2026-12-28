@@ -241,7 +241,7 @@ No row may move to PASS solely because the specification exists. Link each subse
 **Purpose:** bind physical 360° sweeps, surveyed 15 × 10 m floor trials, SLAM ground-truth, tracking/prediction, hardware fault injection, docking, performance, runtime and thermal endurance to the actual AI HOME prototype serial/configuration.  
 **Status:** PROCEDURE DOCUMENTED / NO PHYSICAL TEST RESULTS. A planned 150 m² waypoint grid is not a coverage result.
 
-**Expanded test source count before sensor-contract tests:** 73 methods across eight test files by static source inspection. With 16 additional sensor-contract test methods, the current authored source count is 114 methods across 12 test files; this is not an execution result. This is not a test execution result. No repository-wide test suite has been run in this environment.
+**Expanded test source count before sensor-contract tests:** 73 methods across eight test files by static source inspection. With 16 additional sensor-contract test methods, the current authored source count is 116 methods across 12 test files; this is not an execution result. This is not a test execution result. No repository-wide test suite has been run in this environment.
 
 
 ## 2026-12-28 — Mission orchestration implementation
@@ -303,7 +303,7 @@ A release date is intentionally not assigned. Engineering Preview (software/docs
 
 **Specification:** [AI HOME Mission Checkpoint & Restart Recovery V1.0](docs/AI_HOME_MISSION_CHECKPOINT_RECOVERY_V1.0.md)  
 **Implementation:** `src/pui89_home/mission_checkpoint.py`  
-**Tests authored:** `tests/test_ai_home_mission_checkpoint.py` — 12 methods; NOT RUN.
+**Tests authored:** `tests/test_ai_home_mission_checkpoint.py` — 14 methods; NOT RUN.
 
 | Register ID | Control | Implemented software behavior | Evidence status |
 |---|---|---|---|
