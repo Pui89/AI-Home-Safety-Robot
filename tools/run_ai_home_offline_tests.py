@@ -25,7 +25,6 @@ def run_suite(root: Path, pattern: str = "test*.py", verbosity: int = 2) -> int:
     suite = loader.discover(
         start_dir=str(tests_dir),
         pattern=pattern,
-        top_level_dir=str(root),
     )
     runner = unittest.TextTestRunner(stream=sys.stderr, verbosity=verbosity)
     result = runner.run(suite)
