@@ -18,4 +18,4 @@
 - The current state machine clears mission progress after explicit safety-fault clearing; no automatic continuation is allowed.
 
 ## Qualification
-The test source is authored but not run in the repository. Validate crash consistency, truncation, replay, tampering, plan migration, clock anomalies and restart recovery on the target computer before enabling persistence in a product build. Product release remains HOLD.
+The 12 checkpoint test methods are authored but not run in the repository. Validate crash consistency, truncation, replay, tampering, plan migration, clock anomalies and restart recovery on the target computer before enabling persistence in a product build. Product release remains HOLD.
