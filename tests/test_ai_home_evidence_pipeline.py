@@ -169,5 +169,33 @@ class AIHomeEvidencePipelineTests(unittest.TestCase):
         self.assertFalse(result.review_result.actuator_authority)
 
 
+
+    def test_calibration_mismatch_between_gateway_and_evidence_holds(self):
+        result = self.make_pipeline().process(
+            [self.event("depth"), self.event("radar")],
+            [self.evidence("depth", calibration_id="wrong-calibration"), self.evidence("radar")],
+            self.clocks(), now_s=10.1)
+        self.assertEqual(result.status, "HOLD")
+        self.assertIsNone(result.alignment_report)
+        self.assertEqual(result.reasons, ("GATEWAY_EVIDENCE_METADATA_MISMATCH[0]",))
+
+    def test_clock_domain_mismatch_between_gateway_and_evidence_holds(self):
+        result = self.make_pipeline().process(
+            [self.event("depth"), self.event("radar")],
+            [self.evidence("depth", clock_domain="unrelated-clock"), self.evidence("radar")],
+            self.clocks(), now_s=10.1)
+        self.assertEqual(result.status, "HOLD")
+        self.assertIsNone(result.alignment_report)
+        self.assertEqual(result.reasons, ("GATEWAY_EVIDENCE_METADATA_MISMATCH[0]",))
+
+    def test_duplicate_gateway_source_event_holds(self):
+        result = self.make_pipeline().process(
+            [self.event("depth", seq=1), self.event("depth", seq=2), self.event("radar")],
+            [self.evidence("depth"), self.evidence("radar")],
+            self.clocks(), now_s=10.1)
+        self.assertEqual(result.status, "HOLD")
+        self.assertIsNone(result.alignment_report)
+        self.assertEqual(result.reasons, ("DUPLICATE_GATEWAY_SOURCE_EVENT",))
+
 if __name__ == "__main__":
     unittest.main()
