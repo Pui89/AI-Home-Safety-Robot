@@ -1,0 +1,74 @@
+{
+  "document_id": "AIH-POWER-THERMAL-001",
+  "revision": "1.0",
+  "status": "TEMPLATE_HOLD",
+  "battery": {
+    "nominal_voltage_v": null,
+    "capacity_ah": null,
+    "usable_energy_fraction": null,
+    "discharge_efficiency": null,
+    "maximum_continuous_power_w": null
+  },
+  "loads": [
+    {
+      "load_id": "EDGE-COMPUTE",
+      "average_power_w": null,
+      "peak_power_w": null,
+      "duty_cycle": null,
+      "thermal_dissipation_w": null
+    },
+    {
+      "load_id": "CAMERA-SYSTEM",
+      "average_power_w": null,
+      "peak_power_w": null,
+      "duty_cycle": null,
+      "thermal_dissipation_w": null
+    },
+    {
+      "load_id": "RANGING-SENSORS",
+      "average_power_w": null,
+      "peak_power_w": null,
+      "duty_cycle": null,
+      "thermal_dissipation_w": null
+    },
+    {
+      "load_id": "RADIO",
+      "average_power_w": null,
+      "peak_power_w": null,
+      "duty_cycle": null,
+      "thermal_dissipation_w": null
+    },
+    {
+      "load_id": "MOTOR-LEFT",
+      "average_power_w": null,
+      "peak_power_w": null,
+      "duty_cycle": null,
+      "thermal_dissipation_w": null
+    },
+    {
+      "load_id": "MOTOR-RIGHT",
+      "average_power_w": null,
+      "peak_power_w": null,
+      "duty_cycle": null,
+      "thermal_dissipation_w": null
+    },
+    {
+      "load_id": "AUXILIARY-SAFETY",
+      "average_power_w": null,
+      "peak_power_w": null,
+      "duty_cycle": null,
+      "thermal_dissipation_w": null
+    }
+  ],
+  "thermal": {
+    "ambient_max_c": null,
+    "compute_thermal_resistance_c_per_w": null,
+    "compute_dissipation_w": null,
+    "maximum_junction_temperature_c": null
+  },
+  "acceptance_targets": {
+    "mixed_duty_runtime_hours_min": 2,
+    "peak_power_margin_fraction_min": 0.2
+  },
+  "assumptions": "All values require exact component datasheets or measured bench data. No runtime or thermal result is valid while any required input is null. Runtime target is a preliminary engineering target, not demonstrated."
+}
