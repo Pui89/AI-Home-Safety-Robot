@@ -66,7 +66,9 @@ class AnonymousTracker:
 class Pose2D:
     x_m: float; y_m: float; yaw_rad: float
     def validate(self):
-        if not all(isfinite(v) for v in (self.x_m,self.y_m,self.yaw_rad)): raise ValueError("pose must be finite")
+        values=(self.x_m,self.y_m,self.yaw_rad)
+        if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not isfinite(v) for v in values):
+            raise ValueError("pose must contain finite numeric values")
 
 class OccupancyGrid:
     """2-D log-odds grid updated from externally estimated pose + range rays."""
@@ -98,20 +100,33 @@ class OccupancyGrid:
     def is_occupied(self,cell):
         x,y=cell
         return not (0<=x<self.w and 0<=y<self.h) or self.cells[y][x]>0.7
+    def is_known_free(self,cell):
+        x,y=cell
+        return 0<=x<self.w and 0<=y<self.h and self.cells[y][x]<-0.7
+    def mark_free(self,cell):
+        x,y=cell
+        if not (0<=x<self.w and 0<=y<self.h): raise IndexError("cell outside grid")
+        self.cells[y][x]=-1.0
     def snapshot(self):
         return tuple(tuple(1 if v>0.7 else -1 if v< -0.7 else 0 for v in row) for row in self.cells)
 
 class AStarPlanner:
-    def plan(self,grid:OccupancyGrid,start_xy,goal_xy):
+    def plan(self,grid:OccupancyGrid,start_xy,goal_xy,*,allow_unknown=False):
         start=grid._cell(*start_xy); goal=grid._cell(*goal_xy)
-        if start is None or goal is None or grid.is_occupied(start) or grid.is_occupied(goal): return None
+        if start is None or goal is None: return None
+        if grid.is_occupied(start) or grid.is_occupied(goal): return None
+        if not allow_unknown and (not grid.is_known_free(start) or not grid.is_known_free(goal)): return None
         frontier=[]; heappush(frontier,(0,start)); came={start:None}; cost={start:0}
         while frontier:
             _,cur=heappop(frontier)
             if cur==goal: break
             for dx,dy in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
                 nxt=(cur[0]+dx,cur[1]+dy)
-                if grid.is_occupied(nxt): continue
+                if grid.is_occupied(nxt) or (not allow_unknown and not grid.is_known_free(nxt)): continue
+                if dx and dy:
+                    side_a=(cur[0]+dx,cur[1]); side_b=(cur[0],cur[1]+dy)
+                    if grid.is_occupied(side_a) or grid.is_occupied(side_b): continue
+                    if not allow_unknown and (not grid.is_known_free(side_a) or not grid.is_known_free(side_b)): continue
                 step=1.41421356 if dx and dy else 1.0
                 new=cost[cur]+step
                 if new<cost.get(nxt,float("inf")):
@@ -154,8 +169,10 @@ class PatrolScheduler:
         if not isfinite(now_s): raise ValueError("invalid time")
         if not self.waypoints:return None
         def score(w):
-            elapsed=now_s-self.last_visit.get(w.waypoint_id,float("-inf"))
-            return (w.priority,elapsed/self.revisit)
+            if w.waypoint_id not in self.last_visit:
+                return (1, float("inf"), w.priority)
+            elapsed=now_s-self.last_visit[w.waypoint_id]
+            return (0, elapsed/self.revisit, w.priority)
         return max(self.waypoints,key=score)
     def mark_visited(self,waypoint_id,now_s):
         if waypoint_id not in {w.waypoint_id for w in self.waypoints}: raise KeyError(waypoint_id)
@@ -168,7 +185,10 @@ class DockingController:
     """Dock proposal state machine; does not command a motor or charger."""
     def __init__(self): self.state=DockState.IDLE
     def step(self,*,request:bool,beacon_seen:bool,alignment_error_m:Optional[float],contact:bool,charge_current_a:Optional[float],fault:bool=False):
-        if fault or any(type(v) is not bool for v in (request,beacon_seen,contact)): self.state=DockState.FAULT
+        if (fault or any(type(v) is not bool for v in (request,beacon_seen,contact))
+            or (alignment_error_m is not None and (isinstance(alignment_error_m,bool) or not isinstance(alignment_error_m,(int,float)) or not isfinite(alignment_error_m)))
+            or (charge_current_a is not None and (isinstance(charge_current_a,bool) or not isinstance(charge_current_a,(int,float)) or not isfinite(charge_current_a)))):
+            self.state=DockState.FAULT
         elif self.state in (DockState.IDLE,DockState.COMPLETE) and request:self.state=DockState.SEARCH
         elif self.state==DockState.SEARCH:
             if beacon_seen:self.state=DockState.ALIGN
@@ -194,8 +214,10 @@ class SelfDiagnostics:
     def evaluate(self,d:DiagnosticInput):
         faults=[]
         if not d.sensor_health or any(type(v) is not bool or not v for v in d.sensor_health.values()): faults.append("SENSOR_HEALTH")
-        if d.battery_voltage_v is None or not isfinite(d.battery_voltage_v) or d.battery_voltage_v<=0:faults.append("BATTERY_TELEMETRY")
-        if d.compute_temp_c is None or not isfinite(d.compute_temp_c) or d.compute_temp_c>=85:faults.append("COMPUTE_THERMAL")
+        if (isinstance(d.battery_voltage_v,bool) or not isinstance(d.battery_voltage_v,(int,float))
+            or not isfinite(d.battery_voltage_v) or d.battery_voltage_v<=0):faults.append("BATTERY_TELEMETRY")
+        if (isinstance(d.compute_temp_c,bool) or not isinstance(d.compute_temp_c,(int,float))
+            or not isfinite(d.compute_temp_c) or d.compute_temp_c>=85):faults.append("COMPUTE_THERMAL")
         if d.motor_faults:faults.append("MOTOR_FAULT")
         if d.watchdog_alive is not True:faults.append("WATCHDOG")
         return {"status":"HEALTHY" if not faults else "DEGRADED_SAFE_HOLD","faults":tuple(faults),"actuator_authority":False}
@@ -205,7 +227,9 @@ class PerformanceMonitor:
         if window<1:raise ValueError("window must be positive")
         self.window=window; self.samples={}
     def record(self,name:str,value:float,timestamp_s:float):
-        if not name or not isfinite(value) or not isfinite(timestamp_s):raise ValueError("invalid metric")
+        if (not name or isinstance(value,bool) or not isinstance(value,(int,float)) or not isfinite(value)
+            or isinstance(timestamp_s,bool) or not isinstance(timestamp_s,(int,float)) or not isfinite(timestamp_s)):
+            raise ValueError("invalid metric")
         q=self.samples.setdefault(name,deque(maxlen=self.window)); q.append((timestamp_s,value))
     def summary(self):
         return {name:{"count":len(q),"mean":mean(v for _,v in q),"min":min(v for _,v in q),"max":max(v for _,v in q),"latest":q[-1][1]}
@@ -215,7 +239,8 @@ def camera_azimuth_coverage(sensor_yaw_fov_pairs):
     """Angular union coverage in degrees; idealized, no occlusion or vertical/FOV model."""
     intervals=[]
     for yaw,fov in sensor_yaw_fov_pairs:
-        if not all(isfinite(v) for v in (yaw,fov)) or not 0<fov<=360: raise ValueError("invalid yaw/FOV")
+        if (any(isinstance(v,bool) or not isinstance(v,(int,float)) or not isfinite(v) for v in (yaw,fov))
+            or not 0<fov<=360): raise ValueError("invalid yaw/FOV")
         start=(yaw-fov/2)%360; end=(yaw+fov/2)%360
         intervals.extend([(start,end)] if start<=end else [(start,360),(0,end)])
     intervals.sort(); merged=[]
@@ -238,8 +263,9 @@ def simulate_floor_coverage(width_m:float,height_m:float,spacing_m:float=1.0):
     for j in range(ny):
         xs=range(nx) if j%2==0 else range(nx-1,-1,-1)
         for i in xs:points.append((min(i*spacing_m,width_m),min(j*spacing_m,height_m)))
-    return {"area_m2":width_m*height_m,"waypoint_count":len(points),"route_length_m":sum(hypot(b[0]-a[0],b[1]-a[1]) for a,b in zip(points,points[1:])),
-            "nominal_grid_spacing_m":spacing_m,"idealized_area_fraction":1.0,"waypoints":tuple(points),
+    return {"status":"SCENARIO_GENERATED_NOT_COVERAGE_VERIFIED","area_m2":width_m*height_m,
+            "waypoint_count":len(points),"route_length_m":sum(hypot(b[0]-a[0],b[1]-a[1]) for a,b in zip(points,points[1:])),
+            "nominal_grid_spacing_m":spacing_m,"coverage_fraction":None,"waypoints":tuple(points),
             "limitations":["No robot footprint or camera/sensor swath model.","No obstacles, furniture, dynamic objects, doors, no-go zones or missed waypoints.","No localization, wheel slip, battery, speed, dwell, revisit or physical coverage model."]}
 
 class AIHomeRuntime:
