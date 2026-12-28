@@ -52,3 +52,31 @@ The 150 m² value is a design-and-validation target, not measured coverage, vali
 6. Run repeatable physical area trials and record accessible/patrolled/observed area, route completion, battery, docking and failures.
 
 **Release status:** HOLD. This baseline harmonises documentation only; it does not close engineering gates or prove product performance.
+
+## Controlled floor-by-floor capacity allocation — 150 m² planning target
+
+**Rule:** allocate one robot to one accessible indoor floor for up to 150 m² per robot per floor. Calculate each floor independently: robots per floor = ceil(accessible floor area ÷ 150 m²). One robot must never be counted across multiple floors; a floor larger than 150 m² may require multiple robots.
+
+| Example | Planning result |
+|---|---:|
+| One floor, 100 m² | 1 robot |
+| Two floors, 100 m² each | 2 robots total (one per floor) |
+| One floor, 300 m² | 2 robots on that floor |
+
+**Evidence boundary:** 150 m² is an unvalidated design/planning target, not measured coverage, a guarantee, a certified capacity or proven performance. The physical 50/100/150 m² trials are NOT RUN. Suitability depends on accessible mapped area, room access, obstacles, sensor visibility, patrol schedule, battery reserve, docking and uptime. Independently certified life-safety devices remain primary. Do not use “guaranteed 150 m² coverage” or “proven 150 m² coverage” in sales materials before representative physical tests.
+
+**Approved future customer-facing wording:** “Plan AI HOME by floor: the design target is one robot for up to 150 m² of accessible indoor area per floor. Larger floors may need multiple units; multi-storey homes are planned floor by floor. Coverage has not yet been physically validated.”
+
+## หลักเกณฑ์จัดสรรพื้นที่รายชั้น — เป้าหมายวางแผน 150 m²
+
+กำหนด 1 เครื่องต่อพื้นที่ภายในอาคารที่เข้าถึงได้ 150 m² ต่อชั้น คำนวณแยกชั้นด้วยสูตร จำนวนเครื่อง = ceil(พื้นที่ชั้น ÷ 150 m²) เครื่องหนึ่งรับผิดชอบชั้นเดียว ชั้นใหญ่กว่า 150 m² อาจต้องใช้หลายเครื่อง
+
+| ตัวอย่าง | เป้าหมาย |
+|---|---:|
+| บ้าน 1 ชั้น 100 m² | 1 เครื่อง |
+| บ้าน 2 ชั้น ชั้นละ 100 m² | รวม 2 เครื่อง (ชั้นละ 1) |
+| บ้าน 1 ชั้น 300 m² | 2 เครื่องในชั้นเดียวกัน |
+
+150 m² ยังเป็นเป้าหมายวางแผนที่ไม่ได้ทดสอบยืนยัน ไม่ใช่ผลครอบคลุมหรือคำรับประกัน การทดสอบจริง 50/100/150 m² ยัง NOT RUN ความเหมาะสมขึ้นกับพื้นที่เข้าถึงได้ แผนที่ ห้อง สิ่งกีดขวาง มุมมองเซนเซอร์ ตารางทำงาน พลังงาน แท่นชาร์จ และ uptime ห้ามโฆษณาว่ารับประกันหรือพิสูจน์พื้นที่ 150 m² ก่อนมีผลทดสอบจริง
+
+**ข้อความสื่อสารลูกค้าในอนาคต:** “วางแผนติดตั้ง AI HOME แยกตามชั้น: เป้าหมายการออกแบบคือ 1 เครื่องต่อพื้นที่ภายในอาคารที่เข้าถึงได้สูงสุด 150 m² ต่อชั้น ชั้นที่มีพื้นที่มากกว่านี้อาจต้องใช้หลายเครื่อง และบ้านหลายชั้นต้องคำนวณแยกแต่ละชั้น ทั้งนี้ยังไม่ได้ทดสอบยืนยันการครอบคลุมพื้นที่จริง”
