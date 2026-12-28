@@ -2,9 +2,11 @@
 """AI HOME preliminary floor-to-robot assignment planner (stdlib only)."""
 from __future__ import annotations
 import argparse, json, math
+from decimal import Decimal, ROUND_CEILING
 from typing import Iterable
 
 DESIGN_TARGET_M2_PER_ROBOT_PER_FLOOR = 150.0
+MAX_ROBOTS_PER_FLOOR = 10_000
 
 def _positive_finite(value: float, name: str) -> None:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
@@ -20,7 +22,10 @@ def plan_floor(area_m2: float, target_m2: float = DESIGN_TARGET_M2_PER_ROBOT_PER
     """Estimate robot assignments for one floor; >1 robot may serve that same floor."""
     _positive_finite(area_m2, "area_m2")
     _positive_finite(target_m2, "target_m2")
-    count = math.ceil(area_m2 / target_m2)
+    # Decimal avoids float division overflow and underflow changing the ceil result.
+    count = int((Decimal(str(area_m2)) / Decimal(str(target_m2))).to_integral_value(rounding=ROUND_CEILING))
+    if count > MAX_ROBOTS_PER_FLOOR:
+        raise ValueError(f"robot count exceeds safety limit of {MAX_ROBOTS_PER_FLOOR} per floor")
     return {
         "floor_area_m2": area_m2,
         "planning_target_m2_per_robot_per_floor": target_m2,
