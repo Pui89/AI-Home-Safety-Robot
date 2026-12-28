@@ -9,7 +9,7 @@ W = 260; D = 315; H = 334;
 // Explicitly provisional packaging assumptions; change only with evidence.
 shell_wall = 2.5;
 base_z = 18;
-wheel_d = 64; wheel_w = 24; wheel_x = 102; wheel_y = 122;
+wheel_d = 64; wheel_w = 24; wheel_x = 90; wheel_y = 122;
 wheel_z = 34;
 battery_w = 132; battery_d = 88; battery_h = 42;
 compute_w = 92; compute_d = 76; compute_h = 28;
