@@ -184,3 +184,9 @@ AI HOME is the first PUI89 product to target a verified physical prototype. Coco
 **Current status at issue:** execution plan DOCUMENTED; parallel engineering streams defined; R05 geometry reference available in project library; no verified non-China BOM, no approved procurement, no confirmed technician/factory engagement, no newly built physical prototype and no passed physical safety or mobility validation are claimed.
 
 **Build. Prove. Deliver.**
+
+## Controlled product baseline update — 2026-12-29
+
+The nominal product target is **270 × 320 × 304 mm (W × D × H)**; complete mass target 4–6 kg including battery and installed hardware; 10 kg maximum design ceiling; payload TBD. These are not measured prototype results. Rev X2 exported STL currently measures 270 × 320 × 262 mm, 42 mm below target height; this is an open CAD closure item.
+
+Capacity planning target: **150 m² per robot per accessible floor**. Each robot is assigned to one floor only; one floor may require multiple robots. No 150 m² physical trial has been run. See [controlled baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
