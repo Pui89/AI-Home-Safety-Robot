@@ -1,0 +1,153 @@
+{
+  "document_id": "AIH-CAD-SENSOR-PLACEMENT-001",
+  "revision": "1.0",
+  "status": "LAYOUT_CANDIDATE_NOT_DIMENSIONED",
+  "coordinate_convention": {
+    "origin": "robot geometric datum to be frozen in master CAD",
+    "x": "forward",
+    "y": "left",
+    "z": "up",
+    "units": "mm",
+    "rotation": "right-handed yaw-pitch-roll degrees"
+  },
+  "robot_envelope_mm": {
+    "width": [
+      250,
+      280
+    ],
+    "depth": [
+      300,
+      330
+    ],
+    "height": [
+      300,
+      350
+    ],
+    "reference_envelope_mm": [
+      260,
+      315,
+      334
+    ]
+  },
+  "placement_candidates": [
+    {
+      "sensor_id": "CAM-RGB-FRONT",
+      "role": "front scene coverage",
+      "position_mm": null,
+      "orientation_deg": {
+        "yaw": 0,
+        "pitch": null,
+        "roll": 0
+      },
+      "fov_h_deg": null,
+      "fov_v_deg": null,
+      "occlusion_model": null
+    },
+    {
+      "sensor_id": "CAM-RGB-REAR",
+      "role": "rear scene coverage",
+      "position_mm": null,
+      "orientation_deg": {
+        "yaw": 180,
+        "pitch": null,
+        "roll": 0
+      },
+      "fov_h_deg": null,
+      "fov_v_deg": null,
+      "occlusion_model": null
+    },
+    {
+      "sensor_id": "CAM-RGB-LEFT",
+      "role": "left scene coverage",
+      "position_mm": null,
+      "orientation_deg": {
+        "yaw": 90,
+        "pitch": null,
+        "roll": 0
+      },
+      "fov_h_deg": null,
+      "fov_v_deg": null,
+      "occlusion_model": null
+    },
+    {
+      "sensor_id": "CAM-RGB-RIGHT",
+      "role": "right scene coverage",
+      "position_mm": null,
+      "orientation_deg": {
+        "yaw": 270,
+        "pitch": null,
+        "roll": 0
+      },
+      "fov_h_deg": null,
+      "fov_v_deg": null,
+      "occlusion_model": null
+    },
+    {
+      "sensor_id": "CAM-DEPTH-FRONT",
+      "role": "front metric geometry candidate",
+      "position_mm": null,
+      "orientation_deg": {
+        "yaw": 0,
+        "pitch": null,
+        "roll": 0
+      },
+      "fov_h_deg": null,
+      "fov_v_deg": null,
+      "occlusion_model": null
+    },
+    {
+      "sensor_id": "CLIFF-FRONT-LEFT",
+      "role": "floor-edge protection candidate",
+      "position_mm": null,
+      "orientation_deg": null,
+      "fov_h_deg": null,
+      "fov_v_deg": null,
+      "occlusion_model": null
+    },
+    {
+      "sensor_id": "CLIFF-FRONT-RIGHT",
+      "role": "floor-edge protection candidate",
+      "position_mm": null,
+      "orientation_deg": null,
+      "fov_h_deg": null,
+      "fov_v_deg": null,
+      "occlusion_model": null
+    },
+    {
+      "sensor_id": "CLIFF-REAR-LEFT",
+      "role": "floor-edge protection candidate",
+      "position_mm": null,
+      "orientation_deg": null,
+      "fov_h_deg": null,
+      "fov_v_deg": null,
+      "occlusion_model": null
+    },
+    {
+      "sensor_id": "CLIFF-REAR-RIGHT",
+      "role": "floor-edge protection candidate",
+      "position_mm": null,
+      "orientation_deg": null,
+      "fov_h_deg": null,
+      "fov_v_deg": null,
+      "occlusion_model": null
+    }
+  ],
+  "analysis_requirements": [
+    "import exact manufacturer CAD only after origin and licence approval",
+    "define camera intrinsics and distortion from calibration",
+    "compute ray/FOV intersection against robot shell and installed components",
+    "calculate floor-plane coverage and blind zones at specified target heights",
+    "include occlusion by chassis, wheels, bumpers, cable harness and payload",
+    "test sensor overlap, seams and near-field dead zones",
+    "publish coverage heatmaps and uncovered polygons with revision/hash",
+    "validate simulated FOV against measured bench/physical target sweeps"
+  ],
+  "release_blockers": [
+    "exact device/lens not selected",
+    "mount coordinates and transforms not defined",
+    "optical calibration unavailable",
+    "component occlusion CAD incomplete",
+    "physical coverage sweep not run"
+  ],
+  "result": "NO_360_DEGREE_COVERAGE_CLAIM"
+}
