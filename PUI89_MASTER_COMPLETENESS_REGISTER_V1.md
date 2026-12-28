@@ -242,3 +242,12 @@ No row may move to PASS solely because the specification exists. Link each subse
 **Status:** PROCEDURE DOCUMENTED / NO PHYSICAL TEST RESULTS. A planned 150 m² waypoint grid is not a coverage result.
 
 **Expanded test source count:** 73 methods across eight test files by static source inspection. This is not a test execution result. No repository-wide test suite has been run in this environment.
+
+
+## 2026-12-28 — Mission orchestration implementation
+- `src/pui89_home/mission.py`: actuator-free deterministic mission state machine for patrol, zone-watch, interrupt/resume, return-to-dock, waypoint progress, cancellation and latched SAFE_HOLD.
+- `tests/test_ai_home_mission.py`: 10 test methods authored; execution status NOT RUN.
+- `docs/AI_HOME_MISSION_ORCHESTRATION_V1.0.md`: scope, limitations and qualification requirements.
+- Safety boundary: every snapshot reports `actuator_authority=false`; waypoint and docking events are assumed inputs, not sensor-verified facts.
+- Not implemented/verified: ROS 2 integration, route execution, localization/SLAM, persistent mission state, authenticated remote commands, physical E-stop, motor/charger actuation, HIL and physical tests.
+- Repository-wide tests and simulation: NOT RUN in this environment. Test methods authored are not test passes.
