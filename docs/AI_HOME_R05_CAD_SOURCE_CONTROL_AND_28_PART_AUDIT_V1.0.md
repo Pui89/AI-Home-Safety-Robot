@@ -48,7 +48,7 @@ FreeCAD official download and release notes:
 
 - Units: millimetres, degrees, kilograms; state units explicitly in every export.
 - Establish global origin, base plane, centreline, wheel/contact plane and named interface datums.
-- Maintain a parameter sheet for the locked external envelope: width 270 mm, depth 320 mm, height 304 mm.
+- Record the provisional owner target in the parameter sheet: width 270 mm, depth 320 mm, height 304 mm. This target is not locked, validated or approved as a CAD envelope; retain Design Freeze HOLD until packaging and verification evidence is accepted.
 - Complete robot mass target: 4–6 kg including battery and installed hardware; 10 kg is the maximum design ceiling, not the target.
 - Payload: TBD pending calculations and controlled tests.
 - Fully constrain critical sketches; use named parameters/expressions for controlled dimensions.
