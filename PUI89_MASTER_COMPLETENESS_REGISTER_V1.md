@@ -241,13 +241,35 @@ No row may move to PASS solely because the specification exists. Link each subse
 **Purpose:** bind physical 360° sweeps, surveyed 15 × 10 m floor trials, SLAM ground-truth, tracking/prediction, hardware fault injection, docking, performance, runtime and thermal endurance to the actual AI HOME prototype serial/configuration.  
 **Status:** PROCEDURE DOCUMENTED / NO PHYSICAL TEST RESULTS. A planned 150 m² waypoint grid is not a coverage result.
 
-**Expanded test source count:** 73 methods across eight test files by static source inspection. This is not a test execution result. No repository-wide test suite has been run in this environment.
+**Expanded test source count before sensor-contract tests:** 73 methods across eight test files by static source inspection. With 16 additional sensor-contract test methods, the current authored source count is 89 methods across nine test files; this is not an execution result. This is not a test execution result. No repository-wide test suite has been run in this environment.
 
 
 ## 2026-12-28 — Mission orchestration implementation
 - `src/pui89_home/mission.py`: actuator-free deterministic mission state machine for patrol, zone-watch, interrupt/resume, return-to-dock, waypoint progress, cancellation and latched SAFE_HOLD.
-- `tests/test_ai_home_mission.py`: 10 test methods authored; execution status NOT RUN.
+- `tests/test_ai_home_mission.py`: 12 test methods authored; execution status NOT RUN.
 - `docs/AI_HOME_MISSION_ORCHESTRATION_V1.0.md`: scope, limitations and qualification requirements.
 - Safety boundary: every snapshot reports `actuator_authority=false`; waypoint and docking events are assumed inputs, not sensor-verified facts.
 - Not implemented/verified: ROS 2 integration, route execution, localization/SLAM, persistent mission state, authenticated remote commands, physical E-stop, motor/charger actuation, HIL and physical tests.
 - Repository-wide tests and simulation: NOT RUN in this environment. Test methods authored are not test passes.
+
+
+## 13. Sensor event contract and fail-closed input validation — 29 December 2026
+
+**Specification:** [AI HOME Sensor Event Contracts V1.0](docs/AI_HOME_SENSOR_EVENT_CONTRACTS_V1.0.md)  
+**Implementation:** `src/pui89_home/sensor_contracts.py`  
+**Tests authored:** `tests/test_ai_home_sensor_contracts.py` — 16 methods; NOT RUN.
+
+| Register ID | Control | Implemented software behavior | Evidence status |
+|---|---|---|---|
+| AIH-SENS-VAL-001 | Source allow-list | Only explicitly configured source IDs accepted | CODE IMPLEMENTED / DEVICE COMMISSIONING HOLD |
+| AIH-SENS-VAL-002 | Coordinate frame | Only configured frame IDs accepted | CODE IMPLEMENTED / TRANSFORM CALIBRATION HOLD |
+| AIH-SENS-VAL-003 | Schema and numeric integrity | Sequence, finite timestamp/coordinates, confidence and validity flag checks | CODE IMPLEMENTED / TESTS NOT RUN |
+| AIH-SENS-VAL-004 | Freshness and clock bounds | Maximum age and future timestamp tolerance | CODE IMPLEMENTED / CLOCK SYNC NOT VERIFIED |
+| AIH-SENS-VAL-005 | Replay/order protection | Per-source increasing sequence and non-regressing timestamp | CODE IMPLEMENTED / PERSISTENCE AND DEVICE COUNTERS NOT VERIFIED |
+| AIH-SENS-VAL-006 | Fail-closed result | Invalid input returns HOLD; accepted result has no actuator authority | CODE IMPLEMENTED / SYSTEM INTEGRATION NOT TESTED |
+
+**Important limits:** this layer does not authenticate devices, prove sensor provenance, synchronize clocks, calibrate transforms, detect spoofing, fuse sensors, or provide a safety-rated function. The allow-lists and numeric bounds are software configuration inputs, not product-qualified values. Rejected events do not advance in-memory sequence state; restart persistence/replay behavior is not implemented. No real sensor driver or HIL test is claimed.
+
+**Current authored test source inventory:** 89 methods across nine test files by static inspection. Repository tests are NOT RUN; no GitHub Actions workflow was triggered. No test-pass claim is made.
+
+**Release impact:** software input-contract layer implemented; product sensor integration remains HOLD. Mechanical, CG, drive/stop distance, battery/BMS, electrical safety, electronics, AI performance, Wi-Fi/RF, sensor performance, durability, manufacturing/QC and regulatory qualification remain separate open gates. Product/EVT/production release remains HOLD.
