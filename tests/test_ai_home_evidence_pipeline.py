@@ -152,6 +152,14 @@ class AIHomeEvidencePipelineTests(unittest.TestCase):
             self.clocks(), now_s=10.1)
         self.assertEqual(result.status, "HOLD")
 
+    def test_invalid_reference_time_fails_closed(self):
+        result = self.make_pipeline().process(
+            [self.event("depth"), self.event("radar")],
+            [self.evidence("depth"), self.evidence("radar")],
+            self.clocks(), now_s=float("nan"))
+        self.assertEqual(result.status, "HOLD")
+        self.assertEqual(result.reasons, ("ALIGNMENT_INPUT_INVALID",))
+
     def test_no_actuator_authority_even_on_positive_result(self):
         result = self.make_pipeline().process(
             [self.event("depth"), self.event("radar")],
