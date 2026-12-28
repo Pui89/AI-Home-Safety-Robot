@@ -1,7 +1,7 @@
 # PUI89 AI HOME — Compact Layout and Current Mass Budget
 
 **Status:** Preliminary design study only. No components are selected, purchased, assembled, weighed or validated.  
-**Revised design envelope:** 25–28 cm wide × 30–33 cm deep × 30–35 cm high, including wheels and fixed external features.  
+**Revised design envelope:** 270 mm wide × 320 mm deep × 304 mm high, including wheels and fixed external features.  
 **Complete robot mass target:** 4–6 kg, including battery and all installed parts.  
 **Maximum complete-robot design ceiling:** 10 kg, including battery and all installed parts; this is a ceiling, not a target.  
 **Payload:** TBD until structural, traction, braking and stability calculations and controlled tests establish a defensible limit.  
@@ -21,9 +21,9 @@
 
 | Parameter | Proposed range | CAD envelope for initial fit check |
 |---|---:|---:|
-| Width | 250–280 mm | 280 mm maximum |
-| Length / depth | 300–330 mm | 330 mm maximum |
-| Height | 300–350 mm | 350 mm maximum |
+| Width | 270 mm | 280 mm maximum |
+| Length / depth | 320 mm | 330 mm maximum |
+| Height | 304 mm | 350 mm maximum |
 
 The envelope includes wheels, fixed sensor housing, guards and permanent external features. Internal zones are not frozen until a CAD layout and exact component dimensions are available.
 
@@ -92,3 +92,8 @@ This document does not establish that the proposed compact envelope or 4–6 kg 
 ## 7. Review record
 
 Record revisions, reviewers, exact changed values, supporting datasheets/calculations, physical weighing records and unresolved risks. Never convert a planning target or supplier-listed mass into a measured result without weighing the actual installed part.
+
+
+---
+
+**Geometry control — GEO-DCN-001:** Owner target W 270 × D 320 × H 304 mm is provisional and not validated/frozen. Historical R05 W 260 × D 315 × H 334 mm is reference-only and not for manufacture. Native CAD reconciliation, packaging/clearance, mass/CG review and Founder Design Freeze remain HOLD. See `docs/AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md`.
