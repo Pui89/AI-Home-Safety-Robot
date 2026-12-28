@@ -48,3 +48,8 @@ Nominal target: **270 × 320 × 304 mm (W × D × H)**; complete mass **4–6 kg
 Rev X2 exported STL currently measures **270 × 320 × 262 mm**, 42 mm below the nominal height target. The current exported geometry is preliminary; resolve this mismatch before design freeze. Historical v0.1 / R05 envelopes remain reference-only.
 
 Area planning target: **150 m² per robot per accessible floor**, not validated. Each robot is assigned to one floor only; a floor may require multiple robots. See [controlled baseline](../../docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
+
+
+## การจัดสรรพื้นที่แยกตามชั้น — เป้าหมายวางแผน 150 m²
+
+วางแผน 1 เครื่องต่อพื้นที่ภายในอาคารที่เข้าถึงได้ 150 m² ต่อชั้น คำนวณแยกแต่ละชั้นด้วย `ceil(floor_area_m2 / 150)` ตัวอย่าง: 1 ชั้น 100 m² → 1 เครื่อง; 2 ชั้น ชั้นละ 100 m² → รวม 2 เครื่อง (ชั้นละ 1); 1 ชั้น 300 m² → 2 เครื่องในชั้นเดียวกัน เครื่องหนึ่งรับผิดชอบชั้นเดียว ชั้นใหญ่กว่าอาจต้องใช้หลายเครื่อง เป้าหมายนี้ยังไม่ได้ทดสอบยืนยัน ไม่ใช่ผลครอบคลุมหรือคำรับประกัน การทดสอบจริง 50/100/150 m² ยัง NOT RUN สื่อสาธารณะ/สื่อขายต้องระบุข้อจำกัดนี้ และห้ามกล่าวอ้างว่าพิสูจน์หรือรับประกันพื้นที่ 150 m² แล้ว
