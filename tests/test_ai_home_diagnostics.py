@@ -49,6 +49,10 @@ class ResourceHealthMonitorTests(unittest.TestCase):
         result = self.make().evaluate(self.sample(gpu_memory_percent=None), now_s=10.2)
         self.assertIn("GPU_MEMORY_METRIC_MISSING_OR_INVALID", result.reasons)
 
+    def test_percentage_metric_above_physical_range_degrades(self):
+        result = self.make().evaluate(self.sample(cpu_percent=101), now_s=10.2)
+        self.assertIn("CPU_METRIC_OUT_OF_RANGE", result.reasons)
+
     def test_temperature_limit_degrades(self):
         result = self.make().evaluate(self.sample(temperature_c=90), now_s=10.2)
         self.assertIn("TEMPERATURE_LIMIT_EXCEEDED", result.reasons)
