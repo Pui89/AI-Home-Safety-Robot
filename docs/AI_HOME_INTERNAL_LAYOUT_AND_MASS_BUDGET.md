@@ -92,3 +92,9 @@ This document does not establish that the proposed compact envelope or 4–6 kg 
 ## 7. Review record
 
 Record revisions, reviewers, exact changed values, supporting datasheets/calculations, physical weighing records and unresolved risks. Never convert a planning target or supplier-listed mass into a measured result without weighing the actual installed part.
+
+## Controlled nominal product target — 2026-12-29
+
+Use **270 × 320 × 304 mm (W × D × H)** as the nominal product design target within the broader envelope band W 250–280 mm, D 300–330 mm, H 300–350 mm. Complete robot mass target remains 4–6 kg including battery and all installed hardware; maximum design ceiling 10 kg; payload TBD.
+
+**CAD evidence warning:** Rev X2 exported STL currently measures 270 × 320 × 262 mm, 42 mm below the nominal target height. The envelope is not yet closed. Historical R05 260 × 315 × 334 mm remains a separately labelled historical reference. No mass target is measured or validated. See [controlled baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
