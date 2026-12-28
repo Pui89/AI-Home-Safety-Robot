@@ -22,9 +22,9 @@ All six PUI89 products remain active in the portfolio. This priority changes exe
 | Parameter | Current target / rule | Evidence status |
 |---|---|---|
 | Use | Supervised indoor four-wheel home assistant | Product direction |
-| Width | 250–280 mm | Design target |
-| Depth | 300–330 mm | Design target |
-| Height | 300–350 mm | Design target |
+| Width | 270 mm | Design target |
+| Depth | 320 mm | Design target |
+| Height | 304 mm | Design target |
 | Complete mass | 4–6 kg including battery and all installed hardware | Design target |
 | Maximum complete mass | 10 kg including battery and all installed hardware | Design ceiling, not a target |
 | Payload | TBD after structural, traction, braking and stability calculations | NOT VERIFIED |
@@ -32,7 +32,7 @@ All six PUI89 products remain active in the portfolio. This priority changes exe
 | Compute and sensors | Exact manufacturer, model, revision, datasheet, interfaces, lifecycle and origin must be evidenced | NOT SELECTED / NOT VERIFIED |
 | Operating mode | Indoor, supervised, low speed during initial mobility validation | Proposed operating constraint |
 
-The R05 reference geometry report in the PUI89 project library records 28 parts, 28 STEP exports and a measured envelope of 260 × 315 × 334 mm. These are CAD/export and bounding-box facts only. They do not establish manufacturability, collision-free assembly, mass properties, strength, electrical safety, thermal performance, mobility or physical operation. The R05 report records zero verified manufacturer parts and zero verified non-China-origin parts. **Procurement remains HOLD.**
+The R05 reference geometry report in the PUI89 project library records 28 parts, 28 STEP exports and a measured envelope of 260 × 315 × 334 mm (historical R05; reference only). These are CAD/export and bounding-box facts only. They do not establish manufacturability, collision-free assembly, mass properties, strength, electrical safety, thermal performance, mobility or physical operation. The R05 report records zero verified manufacturer parts and zero verified non-China-origin parts. **Procurement remains HOLD.**
 
 The R05 geometry report is a design input, not a released manufacturing package. Before factory handoff, the exact source revision, editable CAD, assembly structure, drawings, STEP files, tolerances and checksums must be consolidated into the controlled repository.
 
@@ -184,3 +184,8 @@ AI HOME is the first PUI89 product to target a verified physical prototype. Coco
 **Current status at issue:** execution plan DOCUMENTED; parallel engineering streams defined; R05 geometry reference available in project library; no verified non-China BOM, no approved procurement, no confirmed technician/factory engagement, no newly built physical prototype and no passed physical safety or mobility validation are claimed.
 
 **Build. Prove. Deliver.**
+
+
+---
+
+**Geometry control — GEO-DCN-001:** Owner target W 270 × D 320 × H 304 mm is provisional and not validated/frozen. Historical R05 W 260 × D 315 × H 334 mm is reference-only and not for manufacture. Native CAD reconciliation, packaging/clearance, mass/CG review and Founder Design Freeze remain HOLD. See `docs/AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md`.

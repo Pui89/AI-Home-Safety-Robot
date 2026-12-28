@@ -3,7 +3,7 @@
 **Status:** REFERENCE ENVELOPE GEOMETRY IMPLEMENTED; complete mechanical architecture and manufacturing release NOT YET VERIFIED.
 
 ## Controlled envelope
-- Width: 250–280 mm; depth/length: 300–330 mm; height: 300–350 mm.
+- Provisional owner target: W 270 mm × D 320 mm × H 304 mm; not validated/frozen and not an approved CAD envelope.
 - Complete mass target: 4–6 kg including battery and installed hardware.
 - Maximum complete mass design ceiling: 10 kg.
 - Payload: TBD pending structural, traction, braking and stability calculations.

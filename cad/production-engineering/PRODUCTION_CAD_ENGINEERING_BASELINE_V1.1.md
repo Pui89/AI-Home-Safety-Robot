@@ -4,7 +4,7 @@
 **Maturity:** Engineering baseline implemented; component geometry and production release NOT YET VERIFIED.
 
 ## Product scope
-Four-wheel indoor home safety robot; no face ID. Envelope W 250–280 × D 300–330 × H 300–350 mm; complete mass target 4–6 kg; design ceiling 10 kg; payload TBD.
+Four-wheel indoor home safety robot; no face ID. Provisional owner target W 270 × D 320 × H 304 mm (not validated/frozen; not approved for manufacture); historical R05 W 260 × D 315 × H 334 mm is reference-only. Complete mass target 4–6 kg; design ceiling 10 kg; payload TBD. See GEO-DCN-001.
 
 ## CAD authority
 - FreeCAD native `.FCStd` is the mechanical master with linked dependencies and controlled revision.
