@@ -1196,6 +1196,6 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 ## Mission checkpoint and restart recovery — 29 Dec 2026
 
 - [AI HOME Mission Checkpoint & Restart Recovery V1.0](docs/AI_HOME_MISSION_CHECKPOINT_RECOVERY_V1.0.md) — versioned checkpoint, plan fingerprint, integrity/schema validation and fail-closed SAFE_HOLD after restart.
-- Implementation: `src/pui89_home/mission_checkpoint.py`; tests authored: `tests/test_ai_home_mission_checkpoint.py` (12 methods; NOT RUN).
+- Implementation: `src/pui89_home/mission_checkpoint.py`; tests authored: `tests/test_ai_home_mission_checkpoint.py` (14 methods; NOT RUN).
 - Restore never auto-resumes a mission. Checkpoint hashing detects accidental corruption but does not authenticate the state. Storage durability, HIL and physical restart tests remain NOT TESTED.
-- Current static test inventory: 114 test methods across 12 Python test files; not a pass count.
+- Current static test inventory: 116 test methods across 12 Python test files; not a pass count.
