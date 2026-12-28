@@ -216,3 +216,10 @@ The time-alignment module consumes external clock records; it does not synchroni
 Fifteen model-provenance methods, sixteen coverage methods and fifteen synthetic-GT methods were authored (46 total). Together with the previous 60-method wave and the previous README inventory of 116, the documented source inventory is 222 methods across 19 test files. This remains static source inventory only; tests were not executed.
 
 The model gate does not establish the truth of supplier/legal declarations. The synthetic GT contract does not generate images or validate simulator realism. Coverage accounting does not localize or navigate the robot. No Actions, model download, simulation, HIL or physical test was performed. Product-level PASS, factory release and EU release remain HOLD.
+
+
+## 14. Sensor calibration/frame transform implementation addendum — 29 December 2026
+
+`src/pui89_home/calibration.py` adds a direct rigid-transform contract and forward/inverse point transform. Static validation covers frame IDs, translation, rotation orthonormality and handedness, residual threshold, approval, evidence reference and validity interval. Fifteen test methods are authored but not executed.
+
+This does not implement camera intrinsic/extrinsic estimation, lens distortion correction, clock sync, multi-hop transform graph, ROS TF integration or physical metrology. Updated documented source inventory: 237 methods across 20 test files (116 previous baseline + 121 authored methods across eight new files). No tests executed; no product-level PASS.
