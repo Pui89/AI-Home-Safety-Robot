@@ -26,3 +26,11 @@
 
 ## Current result
 **STOP / HOLD.** The repository currently contains an external reference envelope, not physical component geometry. The input register is intentionally HOLD. No complete assembly, validated BOM, released manufacturing drawings, prototype or production readiness is claimed.
+
+## Controlled product baseline
+
+The current nominal product target is **270 × 320 × 304 mm (W × D × H)**, complete mass **4–6 kg target**, **10 kg maximum design ceiling**, payload TBD. The broader permitted envelope band is W 250–280 mm, D 300–330 mm, H 300–350 mm. These are not measured hardware results.
+
+**Important CAD discrepancy:** Rev X2 exported STL is 270 × 320 × 262 mm; its exported solid is 42 mm below the nominal height target because the preview-only envelope is excluded. Resolve and re-export before design freeze. Historical R05 260 × 315 × 334 mm is a separate reference and must not be confused with the current nominal target.
+
+Area planning: 150 m² per robot per accessible floor, unvalidated; one robot is assigned to one floor only, while one floor may require multiple robots. See [controlled baseline](../../docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
