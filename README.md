@@ -1184,3 +1184,10 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - [AI HOME Sensor Event Contracts V1.0](docs/AI_HOME_SENSOR_EVENT_CONTRACTS_V1.0.md) — source/frame allow-lists, strict schema and numeric validation, freshness, timestamp/sequence ordering, replay rejection and fail-closed HOLD.
 - Implementation: `src/pui89_home/sensor_contracts.py`; tests authored: `tests/test_ai_home_sensor_contracts.py` (16 methods; NOT RUN).
 - Contract validation is not device authentication, clock synchronisation, calibration, sensor fusion, HIL or physical qualification. Product sensor integration and release remain HOLD.
+
+
+## 12-domain qualification and release gates — 29 Dec 2026
+
+- [AI HOME 12-Domain Qualification & Release Gate Matrix V1.0](docs/AI_HOME_12_DOMAIN_QUALIFICATION_RELEASE_MATRIX_V1.0.md) records all 12 current statuses, evidence needed to close each gate, stop-test rules and release definitions.
+- Drive system / collision distance remains FAIL; stability/CG and manufacturing/QC await data; the other domains remain untested or pending assessment as recorded. No calendar hardware-release date is assigned until evidence gates close.
+- Engineering Preview (software/docs only) is not EVT, product qualification, production release or market authorisation.
