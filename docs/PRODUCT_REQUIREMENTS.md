@@ -91,3 +91,9 @@ Requirements:
 - The quantity rule supports package planning only; it is not a final price, installation promise or coverage guarantee.
 
 Acceptance evidence must include repeatable 1-, 2- and 3-unit tests for registration, floor assignment, event delivery, duplicate handling, offline behaviour, network recovery, privacy boundaries, alert history and dock fault handling. All requirements remain PROPOSED / NOT VERIFIED until evidence is reviewed.
+
+## Controlled physical size and area allocation baseline — 2026-12-29
+
+Nominal target dimensions are **270 × 320 × 304 mm (W × D × H)**. Complete mass target is 4–6 kg including battery and all installed hardware; maximum design ceiling is 10 kg; payload remains TBD. These are targets, not measured prototype specifications. Rev X2 exported STL currently measures 270 × 320 × 262 mm, so CAD height closure remains open.
+
+Area target is **150 m² per robot per accessible indoor floor**, not validated. One robot is assigned to one floor only; one floor may require multiple robots. See [controlled baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
