@@ -40,3 +40,11 @@ Every physical instance must map to one unique Part ID, one BOM line and one ass
 
 ## Current implementation boundary
 The v0.1 envelope remains reference-only. No selected/purchased/assembled/weighed/validated hardware is established; no released BOM or manufacturing drawings exist. The next CAD increment must use approved component data, not guessed internal dimensions.
+
+## Controlled product baseline (2026-12-29)
+
+Nominal target: **270 × 320 × 304 mm (W × D × H)**; complete mass **4–6 kg target**, 10 kg maximum design ceiling; payload TBD. Broader design envelope band: W 250–280 mm, D 300–330 mm, H 300–350 mm. These values are not measured prototype results.
+
+Rev X2 exported STL currently measures **270 × 320 × 262 mm**, 42 mm below the nominal height target. The current exported geometry is preliminary; resolve this mismatch before design freeze. Historical v0.1 / R05 envelopes remain reference-only.
+
+Area planning target: **150 m² per robot per accessible floor**, not validated. Each robot is assigned to one floor only; a floor may require multiple robots. See [controlled baseline](../../docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
