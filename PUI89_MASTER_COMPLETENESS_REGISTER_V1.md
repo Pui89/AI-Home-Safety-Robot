@@ -273,3 +273,27 @@ No row may move to PASS solely because the specification exists. Link each subse
 **Current authored test source inventory:** 89 methods across nine test files by static inspection. Repository tests are NOT RUN; no GitHub Actions workflow was triggered. No test-pass claim is made.
 
 **Release impact:** software input-contract layer implemented; product sensor integration remains HOLD. Mechanical, CG, drive/stop distance, battery/BMS, electrical safety, electronics, AI performance, Wi-Fi/RF, sensor performance, durability, manufacturing/QC and regulatory qualification remain separate open gates. Product/EVT/production release remains HOLD.
+
+
+## 14. Twelve-domain qualification and release gates — 29 December 2026
+
+**Controlled matrix:** [AI HOME 12-Domain Qualification & Release Gate Matrix V1.0](docs/AI_HOME_12_DOMAIN_QUALIFICATION_RELEASE_MATRIX_V1.0.md)
+
+The supplied baseline remains: mechanical strength NOT TESTED; stability/CG WAITING FOR DATA; drive/collision distance FAIL; battery/BMS NOT TESTED; electrical safety NOT TESTED; electronics NOT TESTED; AI NOT TESTED; Wi-Fi/RF NOT TESTED; sensors NOT TESTED; durability NOT TESTED; manufacturing/QC WAITING FOR DATA; regulations PENDING ASSESSMENT.
+
+| Gate ID | Domain group | Current controlling blocker | Release consequence |
+|---|---|---|---|
+| AIH-Q-01 | Mechanical strength | No physical strength test evidence | EVT acceptance HOLD |
+| AIH-Q-02 | Stability / CG | Complete mass and measured CG data absent | Powered mobility envelope HOLD |
+| AIH-Q-03 | Drive / stopping distance | FAIL; root cause and repeatable retest required | Critical stop-ship/stop-test blocker |
+| AIH-Q-04 | Battery / BMS | Pack/BMS and protection qualification absent | Energised prototype HOLD |
+| AIH-Q-05 | Electrical safety | Pre-power safety evidence absent | Energisation HOLD |
+| AIH-Q-06 | Electronics | Verified hardware and fault-test evidence absent | EVT electronics HOLD |
+| AIH-Q-07 | AI | Task-specific metrics/robustness evidence absent | AI performance claim HOLD |
+| AIH-Q-08 | Wi-Fi / RF | Exact radio/antenna and RF compliance evidence absent | RF/market gate HOLD |
+| AIH-Q-09 | Sensors | Exact devices, calibration, sync and physical sweep absent | Perception integration HOLD |
+| AIH-Q-10 | Durability | Endurance/environmental tests absent | DVT HOLD |
+| AIH-Q-11 | Manufacturing / QC | Prime contractor and controlled QC evidence absent | Factory release HOLD |
+| AIH-Q-12 | Regulations | Target-market applicability and technical file assessment pending | Market release HOLD |
+
+A release date is intentionally not assigned. Engineering Preview (software/docs only) is distinct from EVT, DVT, production and market release. No physical or regulatory status is inferred from software implementation. Drive/stopping FAIL remains the immediate critical blocker.
