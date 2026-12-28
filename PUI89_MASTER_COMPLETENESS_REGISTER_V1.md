@@ -399,3 +399,19 @@ These tools were not executed in this session. The 222-method/19-file inventory 
 | AIH-CAL-004 | Calibration tests | 15 test methods authored | NOT_EXECUTED | Run local test suite and retain raw results |
 
 **Updated inventory:** 116 baseline + 60 first wave + 46 second wave + 15 calibration = **237 authored test methods across 20 Python test files**. This remains a static source inventory; no tests have been executed. Calibration estimation, camera intrinsics, lens distortion, clock synchronization, multi-hop transform graph and physical metrology remain not implemented/not verified.
+
+
+## 17. GPT-side evidence pipeline hardening and verification — 29 December 2026
+
+| Register ID | Work item | Implementation / evidence | Status | Remaining closure |
+|---|---|---|---|---|
+| AIH-E2E-001 | Gateway-to-evidence source binding | Exact accepted source-set match retained | IMPLEMENTED / FOCUSED TESTED | Full repository regression and system integration |
+| AIH-E2E-002 | Calibration identity binding | Timed evidence calibration ID must match the accepted source event | IMPLEMENTED / FOCUSED TESTED | Add event sequence/frame identity to the production evidence contract when modality adapters are integrated |
+| AIH-E2E-003 | Clock-domain identity binding | Timed evidence clock domain must match the accepted source event | IMPLEMENTED / FOCUSED TESTED | Verify against measured device clock configuration |
+| AIH-E2E-004 | Duplicate source event rejection | More than one accepted gateway event for a source in one batch fails closed | IMPLEMENTED / FOCUSED TESTED | Define multi-sample batch contract before relaxing this restriction |
+| AIH-E2E-005 | Regression tests | 3 new tests; focused pipeline suite 16/16 passed in isolated GPT-side source-readback harness | PASS — FOCUSED ONLY | Run the complete 21-file repository suite from an exact checkout |
+| AIH-E2E-006 | Syntax validation | Python compileall passed for reconstructed source and tests | PASS — HARNESS ONLY | Repeat from exact repository checkout |
+
+**Current static source inventory:** 253 authored test methods across 21 Python test files (250 prior + 3 new). This count is not an execution count. The 16/16 result applies only to the focused evidence-pipeline test file in an isolated GPT-side harness built from GitHub-readback source and tests; it is not a full repository run or byte-for-byte checkout. No GitHub Actions minutes were used. No ROS 2, model inference, HIL, simulation, hardware or physical validation was run.
+
+**Independent engineering blockers remain:** the 28-device signal ICD is still an unapproved template; nine placement candidates lack defined positions/FOV; the BOM and assembly instance registers contain ten placeholder rows each; the 13 CAD input-closure items remain HOLD; power/thermal inputs are null; the 12-domain qualification matrix retains drive/stopping distance as FAIL and the other physical qualification domains as untested or awaiting data. Hardware EVT acceptance, manufacturing release and market release remain HOLD.
