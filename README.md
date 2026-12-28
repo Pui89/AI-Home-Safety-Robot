@@ -1156,3 +1156,6 @@ The initial planning/design-and-validation target is **150 m² per robot on one 
 - [Area coverage completeness register](docs/AI_HOME_AREA_COVERAGE_REGISTER_V0.1.csv)
 
 These records are proposed design and test requirements. Trials are NOT RUN; the 150 m² target is not approved as a proven customer-facing performance claim.
+
+
+Capacity rule: **1 floor / 1 robot**. 150 m² refers to one accessible indoor floor served by one robot only.
