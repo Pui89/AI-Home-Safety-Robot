@@ -10,14 +10,14 @@
 |---|---|---|---|
 | Anonymous tracking | `AnonymousTracker` | Ephemeral IoU association, expiry, no identity fields | Camera inference, occlusion/re-ID robustness, privacy validation |
 | Mapping | `OccupancyGrid` | 2-D log-odds map updates from range rays and externally supplied pose | SLAM pose estimation, loop closure, scan matching, drift correction |
-| Path planning | `AStarPlanner` | 8-connected A* over occupancy grid | Dynamic costmaps, footprint inflation, kinodynamic constraints, motor execution |
+| Path planning | `AStarPlanner` | 8-connected A* over known-free cells; unknown blocked by default; diagonal corner cutting blocked | Dynamic costmaps, footprint inflation, kinodynamic constraints, motor execution |
 | Dynamic prediction | `ConstantVelocityPredictor` | Bounded constant-velocity short-horizon estimate | Multi-object benchmark, uncertainty model, learned prediction |
 | Patrol scheduling | `PatrolScheduler` | Priority/revisit scheduling of named waypoints | Zone coverage, dwell execution, floor maps, mission interruption/resume |
 | Self-diagnostics | `SelfDiagnostics` | Sensor, battery, thermal, motor-fault and watchdog health summary | Real device telemetry, fault injection at hardware, safety-rated response |
 | Docking | `DockingController` | Beacon/alignment/contact/charge-current state machine | Dock sensor driver, charger handshake, motion control, physical docking |
 | Performance monitoring | `PerformanceMonitor` | Bounded rolling metrics | CPU/GPU/RAM/latency telemetry collectors and long-run profiling |
 | Camera azimuth coverage | `camera_azimuth_coverage` | Idealized horizontal-angle union and blind-gap calculation | Vertical FOV, lens distortion, body occlusion, calibration, physical sweep |
-| 150 m² route scenario | `simulate_floor_coverage` | Idealized boustrophedon waypoint lattice and route length | Robot footprint, obstacle map, missed coverage, localization, real-world test |
+| 150 m² route scenario | `simulate_floor_coverage` | Idealized boustrophedon waypoint lattice and route length; coverage_fraction intentionally null | Robot footprint, obstacle map, missed coverage, localization, real-world test |
 
 ## Safety architecture boundary
 
@@ -34,7 +34,7 @@ Run the software unit tests:
 python -m unittest discover -s tests -p 'test_ai_home_autonomy.py' -v
 ```
 
-These are deterministic software tests only. The 360° and 150 m² functions are idealized analysis tools; passing them does not verify camera coverage or robot patrol coverage. Product gates require, at minimum:
+24 autonomy unit-test methods have been authored. These are deterministic software tests only and have not yet been executed in the repository runtime. The 360° and 150 m² functions are idealized analysis tools; the 150 m² scenario deliberately reports no coverage fraction. Passing them would not verify camera coverage or robot patrol coverage. Product gates require, at minimum:
 1. sensor-specific bench characterization and calibration;
 2. complete component CAD and optical FOV/occlusion ray tracing;
 3. independent physical 360° target sweep;
