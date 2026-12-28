@@ -238,6 +238,8 @@ No deposit or procurement commitment should be made before contractor identity, 
 
 This package is an index and Founder-side work boundary. The detailed technical authority remains in the existing source documents:
 - `docs/AI_HOME_FIRST_PROTOTYPE_FACTORY_RFQ_AND_BUILD_PACKAGE_REV_A.md` — P89-AH-RFQ-001, prime-contractor scope and factory gates.
+- `docs/AI_HOME_FOUNDER_PRODUCT_REQUIREMENTS_SPEC_REV_A.md` — consolidated Founder PRS and 32 requirement IDs; all remain PROPOSED / NOT VERIFIED.
+- `tools/validate_ai_home_founder_package.py` and `tests/test_ai_home_founder_package.py` — structural consistency validator and regression tests for this Founder package.
 - `docs/AI_HOME_UNIFIED_ENGINEERING_CAD_SIGNAL_INTEGRATION_V1.0.md` — system, CAD, signal, AI, software, sourcing and verification standard.
 - `docs/AI_HOME_12_DOMAIN_QUALIFICATION_RELEASE_MATRIX_V1.0.md` — current qualification and stop-test status.
 - `docs/AI_HOME_SENSOR_SIGNAL_ICD_AND_CAMERA_PLACEMENT_V1.0.md` and matching JSON registers — candidate sensors and signal interface placeholders.
