@@ -98,3 +98,12 @@ Record revisions, reviewers, exact changed values, supporting datasheets/calcula
 Use **270 × 320 × 304 mm (W × D × H)** as the nominal product design target within the broader envelope band W 250–280 mm, D 300–330 mm, H 300–350 mm. Complete robot mass target remains 4–6 kg including battery and all installed hardware; maximum design ceiling 10 kg; payload TBD.
 
 **CAD evidence warning:** Rev X2 exported STL currently measures 270 × 320 × 262 mm, 42 mm below the nominal target height. The envelope is not yet closed. Historical R05 260 × 315 × 334 mm remains a separately labelled historical reference. No mass target is measured or validated. See [controlled baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
+
+## Floor-by-floor capacity allocation — 150 m² planning target
+
+Plan one robot per accessible indoor floor for up to 150 m² per robot per floor; calculate each floor independently with `ceil(floor_area_m2 / 150)`. Examples: one floor of 100 m² → 1 robot; two floors of 100 m² each → 2 robots total (one per floor); one floor of 300 m² → 2 robots on that floor. A robot is assigned to one floor only; larger floors may require multiple units. This is an unvalidated planning target, not measured coverage or a guarantee. Physical 50/100/150 m² trials are NOT RUN. Public/sales wording must disclose this limitation and must not claim proven or guaranteed 150 m² coverage.
+
+
+## การจัดสรรพื้นที่แยกตามชั้น — เป้าหมายวางแผน 150 m²
+
+วางแผน 1 เครื่องต่อพื้นที่ภายในอาคารที่เข้าถึงได้ 150 m² ต่อชั้น คำนวณแยกแต่ละชั้นด้วย `ceil(floor_area_m2 / 150)` ตัวอย่าง: 1 ชั้น 100 m² → 1 เครื่อง; 2 ชั้น ชั้นละ 100 m² → รวม 2 เครื่อง (ชั้นละ 1); 1 ชั้น 300 m² → 2 เครื่องในชั้นเดียวกัน เครื่องหนึ่งรับผิดชอบชั้นเดียว ชั้นใหญ่กว่าอาจต้องใช้หลายเครื่อง เป้าหมายนี้ยังไม่ได้ทดสอบยืนยัน ไม่ใช่ผลครอบคลุมหรือคำรับประกัน การทดสอบจริง 50/100/150 m² ยัง NOT RUN สื่อสาธารณะ/สื่อขายต้องระบุข้อจำกัดนี้ และห้ามกล่าวอ้างว่าพิสูจน์หรือรับประกันพื้นที่ 150 m² แล้ว
