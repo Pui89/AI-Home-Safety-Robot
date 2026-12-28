@@ -1175,3 +1175,13 @@ The planner is arithmetic for preliminary assignment only. It does not simulate 
 - [Pre-EVT Integrated Engineering Gate Review](docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md) — consolidated workstream status, blockers and EVT entry criteria. Current state remains **PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE**.
 - [Area Capacity Planner v0.2](docs/AI_HOME_AREA_CAPACITY_PLANNER_V0.2.md) — clarifies that each robot is assigned to one floor; a large floor may require multiple robots. The 150 m² value remains an unvalidated design target.
 - [Local test report — 10/10 unit tests passed](docs/AI_HOME_AREA_CAPACITY_PLANNER_LOCAL_TEST_REPORT_2026-12-29.md) — ChatGPT-managed local execution; not a GitHub Actions run or product validation.
+
+## Controlled product size and area baseline
+
+**Current nominal design target:** 270 × 320 × 304 mm (W × D × H); complete mass target 4–6 kg including battery and installed hardware; 10 kg maximum design ceiling; payload TBD. These are targets, not measured prototype values. The Rev X2 exported STL is currently 270 × 320 × 262 mm, 42 mm below target height; see the controlled baseline for the CAD evidence boundary.
+
+**Area planning target:** 150 m² per robot on one accessible indoor floor. Each robot is assigned to one floor only; a large floor may require multiple robots. The 150 m² target is not validated physical performance.
+
+- [Controlled dimensions and area-capacity baseline](docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md)
+- [Area planner v0.2](docs/AI_HOME_AREA_CAPACITY_PLANNER_V0.2.md)
+- [Local test report](docs/AI_HOME_AREA_CAPACITY_PLANNER_LOCAL_TEST_REPORT_2026-12-29.md)
