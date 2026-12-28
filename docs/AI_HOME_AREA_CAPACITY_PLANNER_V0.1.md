@@ -33,3 +33,7 @@ Optional planning target override:
 The output is a unit-assignment estimate, not a prediction that the robot can navigate, patrol, observe, or protect the stated area. It does not account for inaccessible rooms, obstacles, map quality, patrol frequency, sensor occlusion, battery runtime, charging downtime, uptime, or layout complexity. Do not use it for a sales promise, quote, safety case, or final fleet-sizing decision.
 
 Prototype validation remains required at 50, 100 and 150 m² representative layouts, with documented accessible/patrolled/observed area and battery/docking results. Certified life-safety devices remain independent primary protections.
+
+## Revision and controlled baseline notice
+
+This v0.1 document is retained for revision history. Its original shorthand policy **1 floor / 1 robot** is superseded by the precise v0.2 allocation rule: one robot is assigned to one floor only; a floor may require multiple robots. The 150 m² value remains an unvalidated planning target. See [Planner v0.2](AI_HOME_AREA_CAPACITY_PLANNER_V0.2.md) and the [controlled dimensions and area-capacity baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
