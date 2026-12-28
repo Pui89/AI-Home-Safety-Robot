@@ -329,7 +329,7 @@ A release date is intentionally not assigned. Engineering Preview (software/docs
 | AIH-SGW-003 | Freshness and receive-latency checks | IMPLEMENTED_UNTESTED | Software bounds only; requires already comparable clocks | Measure clock offset/drift and skew |
 | AIH-SGW-004 | Calibration/synchronization metadata gate | IMPLEMENTED_UNTESTED | Missing/invalid calibration or unsynchronized input returns HOLD | Integrate calibrated device records |
 | AIH-SGW-005 | Explicit per-device health state | IMPLEMENTED_UNTESTED | Driver-reported state; HEALTHY is not physical proof | Implement drivers, watchdog and disconnect detection |
-| AIH-SGW-006 | Gateway test coverage | SPECIFIED / NOT EXECUTED | 16 test methods authored; no repository test run claimed | Execute locally when runtime is available |
+| AIH-SGW-006 | Gateway test coverage | SPECIFIED / NOT EXECUTED | 17 test methods authored; no repository test run claimed | Execute locally when runtime is available |
 | AIH-SGW-007 | Physical sensor and HIL qualification | NOT_STARTED | No physical sensor evidence | Plan bench/HIL after hardware selection |
 
 All results retain `actuator_authority=false`. This gateway does not provide sensor fusion, cryptographic authentication, clock synchronization, calibration, ROS 2 integration or a safety-rated function. Factory and procurement remain HOLD.
