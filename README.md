@@ -1199,3 +1199,8 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - Implementation: `src/pui89_home/mission_checkpoint.py`; tests authored: `tests/test_ai_home_mission_checkpoint.py` (14 methods; NOT RUN).
 - Restore never auto-resumes a mission. Checkpoint hashing detects accidental corruption but does not authenticate the state. Storage durability, HIL and physical restart tests remain NOT TESTED.
 - Current static test inventory: 116 test methods across 12 Python test files; not a pass count.
+
+
+## Canonical sensor gateway (29 December 2026)
+
+The deterministic sensor gateway adds a typed event envelope, source/frame/clock-domain checks, calibration and synchronization metadata gates, receive-latency checks and explicit driver-health states. It delegates freshness, sequence and numeric validation to the sensor contract. This is a software scaffold only: device drivers, measured clock synchronization, physical calibration, ROS 2 integration, fusion and hardware safety interlocks remain unimplemented or unverified. Sixteen test methods are authored but not executed. See [gateway specification](docs/AI_HOME_CANONICAL_SENSOR_GATEWAY_V1.0.md). Product integration and release remain HOLD.
