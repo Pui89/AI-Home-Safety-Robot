@@ -25,11 +25,25 @@ class MappingPlanningTests(unittest.TestCase):
  def test_bad_pose_rejected(self):
   with self.assertRaises(ValueError): OccupancyGrid().update_scan(Pose2D(float("nan"),0,0),[1],0,0,2)
  def test_astar_finds_route(self):
-  g=OccupancyGrid(5,5,.5); p=AStarPlanner().plan(g,(.5,.5),(4,4))
+  g=OccupancyGrid(5,5,.5)
+  for y in range(g.h):
+   for x in range(g.w): g.mark_free((x,y))
+  p=AStarPlanner().plan(g,(.5,.5),(4,4))
   self.assertIsNotNone(p); self.assertEqual(p[0],(.5,.5)); self.assertAlmostEqual(p[-1][0],4)
  def test_astar_rejects_occupied_goal(self):
-  g=OccupancyGrid(2,2,.1); c=g._cell(.5,.5); g.cells[c[1]][c[0]]=2
+  g=OccupancyGrid(2,2,.1)
+  for y in range(g.h):
+   for x in range(g.w): g.mark_free((x,y))
+  c=g._cell(.5,.5); g.cells[c[1]][c[0]]=2
   self.assertIsNone(AStarPlanner().plan(g,(.1,.1),(.5,.5)))
+ def test_unknown_space_is_not_planned_by_default(self):
+  self.assertIsNone(AStarPlanner().plan(OccupancyGrid(),(.1,.1),(1,1)))
+ def test_diagonal_corner_cutting_is_blocked(self):
+  g=OccupancyGrid(2,2,1)
+  for y in range(g.h):
+   for x in range(g.w): g.mark_free((x,y))
+  g.cells[0][1]=2; g.cells[1][0]=2
+  self.assertIsNone(AStarPlanner().plan(g,(0,0),(1,1)))
 
 class PredictionPatrolTests(unittest.TestCase):
  def test_velocity_prediction(self):
@@ -42,6 +56,10 @@ class PredictionPatrolTests(unittest.TestCase):
   s=PatrolScheduler([PatrolWaypoint("a",0,0),PatrolWaypoint("b",1,1)])
   self.assertEqual(s.next_waypoint(0).waypoint_id,"a")
   s.mark_visited("a",0); self.assertEqual(s.next_waypoint(1).waypoint_id,"b")
+ def test_patrol_revisits_oldest_waypoint(self):
+  s=PatrolScheduler([PatrolWaypoint("a",0,0),PatrolWaypoint("b",1,1)])
+  s.mark_visited("a",0); s.mark_visited("b",10)
+  self.assertEqual(s.next_waypoint(20).waypoint_id,"a")
 
 class DockDiagnosticsTests(unittest.TestCase):
  def test_docking_happy_path_is_proposal_only(self):
@@ -61,6 +79,13 @@ class DockDiagnosticsTests(unittest.TestCase):
  def test_thermal_limit_safe_hold(self):
   r=SelfDiagnostics().evaluate(DiagnosticInput({"camera":True},24,90))
   self.assertIn("COMPUTE_THERMAL",r["faults"])
+ def test_malformed_battery_telemetry_fails_closed(self):
+  r=SelfDiagnostics().evaluate(DiagnosticInput({"camera":True},"24",40))
+  self.assertIn("BATTERY_TELEMETRY",r["faults"])
+ def test_malformed_docking_alignment_faults(self):
+  d=DockingController(); d.step(request=True,beacon_seen=True,alignment_error_m=None,contact=False,charge_current_a=None)
+  r=d.step(request=True,beacon_seen=True,alignment_error_m="aligned",contact=False,charge_current_a=None)
+  self.assertEqual(r["state"],"FAULT")
 
 class MonitoringCoverageTests(unittest.TestCase):
  def test_performance_window(self):
@@ -74,7 +99,8 @@ class MonitoringCoverageTests(unittest.TestCase):
   self.assertLess(r["coverage_fraction"],1.0); self.assertTrue(r["blind_gaps_deg"])
  def test_150sqm_idealized_patrol_grid(self):
   r=simulate_floor_coverage(15,10,1)
-  self.assertEqual(r["area_m2"],150); self.assertEqual(r["idealized_area_fraction"],1.0)
+  self.assertEqual(r["area_m2"],150); self.assertIsNone(r["coverage_fraction"])
+  self.assertEqual(r["status"],"SCENARIO_GENERATED_NOT_COVERAGE_VERIFIED")
   self.assertGreater(r["waypoint_count"],100)
  def test_integrated_runtime_degrades_on_sensor_fault(self):
   rt=AIHomeRuntime(OccupancyGrid(),PatrolScheduler([]))
