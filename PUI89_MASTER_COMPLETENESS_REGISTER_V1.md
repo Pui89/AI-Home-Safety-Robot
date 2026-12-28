@@ -333,3 +333,26 @@ A release date is intentionally not assigned. Engineering Preview (software/docs
 | AIH-SGW-007 | Physical sensor and HIL qualification | NOT_STARTED | No physical sensor evidence | Plan bench/HIL after hardware selection |
 
 All results retain `actuator_authority=false`. This gateway does not provide sensor fusion, cryptographic authentication, clock synchronization, calibration, ROS 2 integration or a safety-rated function. Factory and procurement remain HOLD.
+
+
+## 13. Parallel implementation wave — time alignment, evidence conflict, safety review and diagnostics (29 December 2026)
+
+**Change boundary:** software-only reference scaffolds; all runtime tests remain NOT EXECUTED; no GitHub Actions workflow was triggered.
+
+| Register ID | Capability | Implementation | Status | Closure evidence still required |
+|---|---|---|---|---|
+| AIH-TIME-001 | Clock-domain identity | Evidence records bind source, clock domain and clock-sync ID | IMPLEMENTED_UNTESTED | Authenticated device mapping and measured clock discipline |
+| AIH-TIME-002 | Clock-offset correction | Applies externally measured offset to a reference time | IMPLEMENTED_UNTESTED | Hardware offset/drift measurements and uncertainty calibration |
+| AIH-TIME-003 | Freshness / skew | Rejects stale/future evidence and excessive cross-modal skew | IMPLEMENTED_UNTESTED | Physical timing tests under load, packet loss and clock drift |
+| AIH-FUSE-001 | Semantic-key evidence grouping | Groups only explicitly matching semantic keys and units | IMPLEMENTED_UNTESTED | Approved ontology and modality-specific semantic mapping |
+| AIH-FUSE-002 | Conflict / UNKNOWN handling | Preserves disagreement; unit/type/skew ambiguity returns UNKNOWN | IMPLEMENTED_UNTESTED | Ground-truth validation, false conflict and missed conflict metrics |
+| AIH-FUSE-003 | Numeric tolerance | Explicit per-key tolerance; no averaging of incomparable values | IMPLEMENTED_UNTESTED | Engineering-approved tolerance and uncertainty budget per signal |
+| AIH-SAFE-001 | Fusion-to-human-review bridge | Requires >=2 source IDs per key, exact agreement, no rejected evidence; restricted actions blocked | IMPLEMENTED_UNTESTED | Prove source independence, authenticated evidence, policy review and end-to-end negative tests |
+| AIH-DIAG-001 | Resource diagnostics | Evaluates supplied CPU/RAM/GPU/temperature/heartbeat samples | IMPLEMENTED_UNTESTED | OS/GPU telemetry adapters, calibrated limits, long-duration profiling |
+| AIH-DIAG-002 | Critical-fault latch | Requires explicit inspection acknowledgement before fresh samples can restore UNKNOWN state | IMPLEMENTED_UNTESTED | Independent hardware watchdog and fault-recovery qualification |
+| AIH-DIAG-003 | Diagnostic test coverage | 13 test methods authored | NOT_EXECUTED | Execute test suite locally and retain logs |
+| AIH-VERIFY-001 | New test inventory | 17 gateway + 20 time-alignment + 13 diagnostics + 10 safety-bridge = 60 new test methods | NOT_EXECUTED | Run all repository tests; static method count is not a pass count |
+
+**Repository inventory:** the previous README static inventory reported 116 methods across 12 Python test files before this wave. Adding 60 methods across four new test files yields a documented source inventory of **176 methods across 16 test files**. This arithmetic is a source inventory only; none of these 176 tests is claimed to have passed or been executed in this change.
+
+**Explicit limitations:** no physical clock synchronization, sensor authentication, sensor drivers, calibration service, modality-specific uncertainty model, full probabilistic fusion, ROS 2 node/runtime, OS telemetry collector, hardware watchdog, independent E-stop, actuator path, HIL or physical validation is delivered by these modules. Software HEALTHY/AGREEMENT is not physical truth or a safety claim. Factory, procurement, EVT hardware and manufacturing release remain HOLD.
