@@ -93,7 +93,13 @@ def restore_checkpoint(
         return fail("INVALID_MAX_AGE")
     if isinstance(future_tolerance_s, bool) or not isinstance(future_tolerance_s, (int, float)) or not isfinite(future_tolerance_s) or future_tolerance_s < 0:
         return fail("INVALID_FUTURE_TOLERANCE")
-    if not isinstance(checkpoint, str) or len(checkpoint.encode("utf-8")) > MAX_CHECKPOINT_BYTES:
+    if not isinstance(checkpoint, str):
+        return fail("INVALID_CHECKPOINT_SIZE_OR_TYPE")
+    try:
+        checkpoint_size = len(checkpoint.encode("utf-8"))
+    except UnicodeEncodeError:
+        return fail("INVALID_CHECKPOINT_ENCODING")
+    if checkpoint_size > MAX_CHECKPOINT_BYTES:
         return fail("INVALID_CHECKPOINT_SIZE_OR_TYPE")
     try:
         envelope = json.loads(checkpoint, object_pairs_hook=_reject_duplicate_keys)
@@ -102,6 +108,8 @@ def restore_checkpoint(
     if not isinstance(envelope, dict) or set(envelope) != {"schema_version", "saved_at_s", "plan_sha256", "state", "sha256"}:
         return fail("INVALID_CHECKPOINT_SCHEMA")
     body = {k: envelope[k] for k in ("schema_version", "saved_at_s", "plan_sha256", "state")}
+    if type(envelope["schema_version"]) is not int:
+        return fail("INVALID_SCHEMA_VERSION_TYPE")
     if envelope["schema_version"] != SCHEMA_VERSION:
         return fail("UNSUPPORTED_SCHEMA_VERSION")
     if not isinstance(envelope["sha256"], str) or hashlib.sha256(_canonical(body)).hexdigest() != envelope["sha256"]:
