@@ -113,3 +113,33 @@ Initial status is **NOT YET AUDITED ITEM-BY-ITEM**. Populate rows by reconciling
 | AIH-EXP-016 | Export-market release dossier | NOT_STARTED | Market-specific technical file, test reports, declarations, registrations, labels and instructions | Build destination-country matrix; EU first |
 
 No item above is PASS merely because this register exists. Each requires its own objective evidence, review and approval.
+
+
+## 8. Factory & export specification control — Rev 1.0
+
+**Authority:** [AI HOME Factory & Export Engineering Specification](docs/AI_HOME_FACTORY_EXPORT_ENGINEERING_SPEC_REV1.0.md)  
+**Selected decisions:** hybrid area-care; single- and multi-storey deployment; Thailand and export markets.  
+**Status:** specification committed; requirements verification, design implementation and physical qualification remain open. The document is a factory RFQ/design input, not production release or certification.
+
+| Register ID | Controlled item | Owner/workstream | Acceptance evidence required | Status |
+|---|---|---|---|---|
+| AIH-FES-001 | Hybrid zone-watch + autonomous patrol requirements | Systems | approved PRS, mission state machine, route/dwell/revisit tests | SPECIFIED / NOT VERIFIED |
+| AIH-FES-002 | Single-storey deployment and per-floor commissioning | Systems/Navigation | floor identity, map isolation, commissioning records | SPECIFIED / NOT VERIFIED |
+| AIH-FES-003 | Multi-storey deployment; no autonomous stair/lift transfer | Safety/Systems | hazard analysis, floor-to-robot association tests | SPECIFIED / NOT VERIFIED |
+| AIH-FES-004 | Thailand and destination-market compliance matrix | Regulatory | country-specific signed applicability matrix and evidence | OPEN |
+| AIH-FES-005 | Factory mechanical envelope and mass | Mechanical/CAD | released drawings, measured prototype, stability evidence | TARGET / NOT VERIFIED |
+| AIH-FES-006 | Camera architecture and coverage | Perception/Optics | part-level datasheets, FOV/occlusion/calibration reports | CANDIDATE / NOT VERIFIED |
+| AIH-FES-007 | Non-camera sensors and independent safety sensing | Electrical/Safety | exact BOM, fault injection and edge/obstacle tests | OPEN |
+| AIH-FES-008 | Signal/radio/antenna and offline operation | Electrical/Connectivity | ICD, radio approvals, RF survey, offline test | OPEN |
+| AIH-FES-009 | AIH-AI-001…020 product-level implementation | AI/Software | code, model hashes, product-level DVP&R per capability | SPECIFIED / IMPLEMENTATION AUDIT REQUIRED |
+| AIH-FES-010 | Hybrid mission task catalogue | Firmware/Systems | mission logs and end-to-end task tests | SPECIFIED / NOT VERIFIED |
+| AIH-FES-011 | Power, battery, charging and thermal | Electrical | verified pack BOM, safety reports, runtime/thermal test | OPEN |
+| AIH-FES-012 | Provisional qualification thresholds Q-001…Q-022 | V&V | approved DVP&R, raw data, calibrated instruments, signed review | PROVISIONAL / NOT APPROVED |
+| AIH-FES-013 | DVP&R, FAT, SAT and endurance campaign | Quality/V&V | completed traceable test reports and NCR closure | OPEN |
+| AIH-FES-014 | Thailand compliance addendum | Regulatory | NBTC/TISI/product-scope assessment, labels/manuals | OPEN |
+| AIH-FES-015 | EU/export compliance addenda | Regulatory | market-specific technical file, conformity evidence and declarations | OPEN |
+| AIH-FES-016 | Zero-China-Origin / Zero-China-Control provenance | Supply Chain | upstream COO/site/ownership/software lineage evidence for each BOM/dependency | HOLD UNTIL VERIFIED |
+| AIH-FES-017 | Configuration, serial traceability and change control | Quality/Manufacturing | released configuration index, ECO and production records | OPEN |
+| AIH-FES-018 | Factory approval gates G0–G6 | PUI89 Design Authority/Factory | signed gate reviews and evidence package | OPEN |
+
+No row may move to PASS solely because the specification exists. Link each subsequent drawing, CAD item, BOM line, test case, raw evidence and approval to its own stable register entry. Decompose these parent controls into item-level child IDs during detailed design; this table is not a substitute for the complete BOM/test-level register.
