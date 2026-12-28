@@ -1164,3 +1164,8 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - [AI HOME Autonomy Software Stack](docs/AI_HOME_AUTONOMY_SOFTWARE_STACK_V1.0.md) — anonymous ephemeral tracking, occupancy mapping backend, conservative A* path planning, constant-velocity prediction, patrol scheduling, diagnostics logic, docking proposal state machine, rolling performance metrics, idealized azimuth analysis and 150 m² route scenario.
 - Code: `src/pui89_home/autonomy.py`; tests authored: `tests/test_ai_home_autonomy.py` (24 methods).
 - Important boundary: mapping is not SLAM; no camera/range/IMU/odometry drivers, ROS 2 runtime, motor or charger integration, safety-rated interlocks, physical FOV sweep or measured floor-coverage result. Test suite has not been run. Production release, EU/CE, physical 360°, 150 m² per-floor verification and non-China BOM remain HOLD / NOT TESTED / NOT VERIFIED.
+
+
+## AI HOME physical qualification plan
+
+- [AI HOME Physical & End-to-End Qualification Plan](docs/AI_HOME_PHYSICAL_END_TO_END_QUALIFICATION_PLAN_V1.0.md) — actual robot 360° sweep, surveyed 150 m² floor mission, SLAM ground-truth, privacy-safe tracking, dynamic prediction, hardware fault injection, docking, performance, battery, thermal and endurance test procedures. **Procedure only; no physical test results claimed.**
