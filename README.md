@@ -1224,3 +1224,11 @@ This wave adds 43 test methods to the earlier 17 gateway tests (60 new methods t
 - [Floor coverage accounting](docs/AI_HOME_FLOOR_COVERAGE_ACCOUNTING_V1.0.md): area-weighted, mission-scoped surveyed-cell coverage; only qualified pose visits count; historical visits within the same mission are retained. Not SLAM or route execution.
 - New test methods: 15 model provenance + 15 synthetic GT + 16 coverage = 46. Total added across the two waves: 105; previous source inventory 116 + 105 = 221 methods across 19 test files. Tests NOT RUN.
 - No Actions, paid services, model downloads, simulation or physical tests used. Procurement, EVT and manufacturing release remain HOLD.
+
+
+## Offline verification without GitHub Actions
+
+- Run local standard-library unit tests: `python tools/run_ai_home_offline_tests.py`.
+- Count authored test methods without executing: `python tools/count_ai_home_test_inventory.py`.
+- See [offline verification instructions](docs/AI_HOME_OFFLINE_VERIFICATION_TOOLS_V1.0.md).
+- These tools consume no GitHub Actions minutes. The local runner has been committed but not executed in this session; test execution status remains NOT RUN.
