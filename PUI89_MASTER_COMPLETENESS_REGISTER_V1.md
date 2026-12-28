@@ -205,3 +205,31 @@ No row may move to PASS solely because the specification exists. Link each subse
 **Critical open gates:** exact devices and part numbers; verified datasheets and firmware; electrical rails/pinouts/bus rates; origin and ownership/control; calibration; physical mounting transforms; component-level CAD; camera intrinsics/FOV; occlusion and blind-zone ray tracing; battery and thermal measurements; simulation and hardware/physical tests.
 
 **Release remains HOLD.** No 360° coverage, runtime, thermal, safety, non-China BOM, CE or production-readiness claim is supported by this implementation package.
+
+
+## 11. Autonomy stack implementation — 28 December 2026
+
+**Authority:** [AI HOME Autonomy Software Stack Rev 1.0](docs/AI_HOME_AUTONOMY_SOFTWARE_STACK_V1.0.md)  
+**Code:** `src/pui89_home/autonomy.py`  
+**Tests:** `tests/test_ai_home_autonomy.py` (24 methods authored)
+
+| Register ID | Capability | Implemented software scope | Evidence status |
+|---|---|---|---|
+| AIH-AUTO-001 | Anonymous tracking | Ephemeral IoU association, TTL expiry, no identity/face fields | CODE IMPLEMENTED / TESTS AUTHORED |
+| AIH-AUTO-002 | SLAM/Mapping | 2-D log-odds occupancy mapping from externally supplied pose + range rays | MAPPING ONLY; SLAM NOT IMPLEMENTED |
+| AIH-AUTO-003 | Path planning | A* over known-free cells; unknown space blocked by default; diagonal corner-cutting blocked | CODE IMPLEMENTED / TESTS AUTHORED |
+| AIH-AUTO-004 | Dynamic prediction | Bounded constant-velocity short-horizon predictor | CODE IMPLEMENTED / TESTS AUTHORED |
+| AIH-AUTO-005 | Patrol scheduling | Priority and revisit-age waypoint scheduler | CODE IMPLEMENTED / TESTS AUTHORED |
+| AIH-AUTO-006 | Self-diagnostics | Sensor, battery telemetry, compute temperature, motor-fault and watchdog status | LOGIC IMPLEMENTED / REAL TELEMETRY ABSENT |
+| AIH-AUTO-007 | Docking | Beacon/alignment/contact/charge-current state machine | PROPOSAL LOGIC ONLY / HARDWARE ABSENT |
+| AIH-AUTO-008 | Performance monitoring | Bounded rolling metrics summary | LOGIC IMPLEMENTED / COLLECTORS ABSENT |
+| AIH-AUTO-009 | 360° azimuth analysis | Idealized horizontal FOV union and angular blind-gap computation | SOFTWARE ANALYSIS ONLY / PHYSICAL NOT TESTED |
+| AIH-AUTO-010 | 150 m² scenario | 15 × 10 m waypoint lattice and nominal route length | SCENARIO ONLY / AREA COVERAGE NOT PROVEN |
+
+**Safety correction:** A* now blocks unknown occupancy cells by default and disallows diagonal corner cutting through blocked cells. The 150 m² scenario explicitly returns `coverage_fraction: null`; a waypoint lattice must not be mislabeled as measured area coverage.
+
+**Test inventory:** 49 prior source-level methods + 24 autonomy methods = 73 test methods. Repository suite remains NOT RUN. No GitHub Actions workflow was triggered.
+
+**Not yet implemented as product capability:** sensor/camera drivers; clock synchronization; visual/LiDAR-inertial SLAM, scan matching, loop closure and drift correction; dynamic costmaps and robot-footprint inflation; obstacle-aware mission execution; object world-coordinate tracking; prediction uncertainty; ROS 2 runtime; actuator controller; safety-rated interlocks; real diagnostics collectors; dock beacon/contacts/charger driver; CPU/GPU/RAM/latency/thermal collectors.
+
+**Release:** factory production HOLD; EU/CE HOLD; physical 360° NOT TESTED; 150 m² per-floor NOT TESTED; non-China BOM NOT VERIFIED.
