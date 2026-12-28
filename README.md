@@ -1099,7 +1099,7 @@ Keep the first AI HOME use case narrow: owner-authorised awareness in a defined 
 
 ## Preliminary global product dimensions — design targets only
 
-- **External envelope:** 250–280 W × 300–330 D × 300–350 H mm.
+- **Provisional owner target envelope:** 270 W × 320 D × 304 H mm. This is not yet validated or frozen; historical R05 (260 × 315 × 334 mm) is reference-only and not for manufacture. See [GEO-DCN-001](docs/AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md).
 - **Complete mass target:** 4–6 kg; maximum design ceiling 10 kg including battery and installed hardware.
 - **Form factor:** compact, low-profile, four-wheel indoor platform; final wheelbase, turning radius, sensor height and docking clearance require CAD and user-environment checks.
 
