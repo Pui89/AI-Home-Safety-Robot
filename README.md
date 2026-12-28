@@ -20,7 +20,7 @@ PUI89 prioritises hands-on Thai technicians and manufacturers who can interpret 
 
 Engineering workstreams are to run in parallel across CAD/DFMA, fabrication, electrical/power, mobility/stopping, embedded safety, sensors/local AI, privacy/cybersecurity, Non-China sourcing, Thai technician/factory screening, verification/quality and cost/serviceability.
 
-**Current evidence boundary:** R05 reference geometry reports 28 parts and a 260 × 315 × 334 mm envelope, but the geometry is not a manufacturing release. The report records no verified manufacturer parts and no verified non-China-origin parts. Procurement remains HOLD; no physical prototype, approved supplier or passed mobility/safety validation is claimed.
+**Controlled geometry statement:** the owner target is W 270 × D 320 × H 304 mm (provisional; not validated or frozen). Historical R05 measures W 260 × D 315 × H 334 mm—10 mm narrower, 5 mm shallower and 30 mm taller. R05 is reference-only, not approved Rev X1 CAD or a manufacturing release. Native CAD reconciliation, component fit/clearance, mass properties and Founder Design Freeze remain HOLD. R05 records no verified manufacturer parts or non-China-origin parts; procurement remains HOLD. No physical prototype or passed mobility/safety validation is claimed.
 
 - [AI HOME First Physical Product Parallel Execution Plan](docs/AI_HOME_FIRST_PRODUCT_PARALLEL_EXECUTION_PLAN_V1.0.md)
 - [Thai Build-Team & Manufacturer Screening Standard](docs/AI_HOME_BUILD_TEAM_AND_MANUFACTURER_SCREENING_V1.0.md)
@@ -44,7 +44,7 @@ Engineering workstreams are to run in parallel across CAD/DFMA, fabrication, ele
 
 **AI technology direction:** computer vision and selected object/motion detection; anomaly detection against configured context; optional sound-event classification; edge AI; IoT sensor integration; event fusion, timestamped history, privacy permissions and phone notifications. Sensor types must be selected for the hazard and installed/calibrated appropriately.
 
-**Physical design target:** four-wheel indoor robot; 25–28 cm wide, 30–33 cm deep, 30–35 cm high; 4–6 kg target complete mass and 10 kg maximum design ceiling. These remain design targets; payload and detailed mechanical performance require validation.
+**Physical design target:** four-wheel indoor robot; 270 mm wide, 320 mm deep, 304 mm high; 4–6 kg target complete mass and 10 kg maximum design ceiling. These remain design targets; payload and detailed mechanical performance require validation.
 
 **Safety boundary:** AI HOME is an additional awareness layer, not a replacement for certified smoke, fire, carbon-monoxide, gas, electrical or water-protection devices. No physical robot, live sensor integration, alert-delivery reliability or validated home-safety performance is claimed. Consequential alerts require human verification and privacy-aware configuration.
 
@@ -113,9 +113,9 @@ The revised compact form factor is a **proposed design target**, subject to CAD,
 
 | Parameter | Revised target |
 |---|---:|
-| Width (W) | **25–28 cm** |
-| Length / depth (D) | **30–33 cm** |
-| Height (H) | **30–35 cm** |
+| Width (W) | **270 mm** |
+| Length / depth (D) | **320 mm** |
+| Height (H) | **304 mm** |
 | Complete robot mass | **4–6 kg target**, including battery and all installed hardware |
 | Maximum complete robot mass | **10 kg design ceiling**, including battery and all installed hardware |
 | Payload | **TBD**; define after structural, traction, braking and stability calculations |
@@ -746,7 +746,7 @@ AI HOME แต่ละตัวทำหน้าที่รับข้อม
 
 ### 1. Physical capacity
 - Four-wheel, low-profile indoor platform.
-- Width: **25–28 cm target**; depth: **30–33 cm target**; height: **30–35 cm target**.
+- Width: **270 mm target**; depth: **320 mm target**; height: **304 mm target**.
 - Complete robot mass: **4–6 kg target; 10 kg maximum design ceiling**, including battery and installed hardware.
 - Payload: **TBD**. Existing engineering notes identify a 1 kg initial evaluation and 2 kg stretch target for analysis/testing; neither is a validated payload rating.
 - Define centre of gravity, tip resistance, wheel loading, enclosure strength and safe contact limits before design freeze.
