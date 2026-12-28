@@ -1249,6 +1249,8 @@ This wave adds 43 test methods to the earlier 17 gateway tests (60 new methods t
 
 
 ## Controlled delivery records — 29 December 2026
+- [Founder Engineering Input Package — Prototype Rev A](docs/AI_HOME_FOUNDER_ENGINEERING_INPUT_PACKAGE_REV_A.md) — Founder-side work boundary, current known baseline, open engineering inputs, cost-down rules and Main Contractor review/acceptance controls. Companion to the existing RFQ; not a duplicate RFQ or production release.
+
 
 - [First Prototype Factory RFQ & Turnkey Build Package Rev A](docs/AI_HOME_FIRST_PROTOTYPE_FACTORY_RFQ_AND_BUILD_PACKAGE_REV_A.md) — one accountable prime contractor, one complete prototype, cost-optimised without safety or quality downgrades; RFQ only, not production release.
 - [Six-Product GPT Test & Validation Report](docs/PUI89_SIX_PRODUCT_GPT_TEST_VALIDATION_REPORT_2026-12-29.md) — pinned repository refs, test inventory, focused execution evidence and explicit unrun/blocked scope.
