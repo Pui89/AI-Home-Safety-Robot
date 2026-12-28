@@ -7,7 +7,13 @@ from typing import Iterable
 DESIGN_TARGET_M2_PER_ROBOT_PER_FLOOR = 150.0
 
 def _positive_finite(value: float, name: str) -> None:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+        raise ValueError(f"{name} must be a finite positive number")
+    try:
+        finite = math.isfinite(value)
+    except OverflowError:
+        finite = False
+    if not finite:
         raise ValueError(f"{name} must be a finite positive number")
 
 def plan_floor(area_m2: float, target_m2: float = DESIGN_TARGET_M2_PER_ROBOT_PER_FLOOR) -> dict:
