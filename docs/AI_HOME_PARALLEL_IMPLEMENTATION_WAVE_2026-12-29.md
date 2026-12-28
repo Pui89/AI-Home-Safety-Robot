@@ -91,3 +91,10 @@ Area-weighted surveyed-cell accounting, mission/floor identity, valid-pose and l
 
 ### Updated source inventory
 106 new test methods across seven new test files in the two waves (17 gateway + 20 time alignment + 13 diagnostics + 10 safety bridge + 15 model provenance + 15 synthetic GT + 16 coverage). Previous README inventory 116 methods across 12 files. Updated documented inventory: **222 methods across 19 files**. All counts are source inventory only; no tests were executed.
+
+
+### H. Sensor calibration and frame transforms
+A direct rigid-transform validator now checks calibration identity, parent/child frames, translation, right-handed orthonormal rotation, residual, validity interval and approval before applying forward/inverse XYZ transforms. It does not estimate calibration or implement camera intrinsics, lens correction or ROS TF graph. Fifteen test methods authored, not run.
+
+### Updated cumulative inventory
+121 new methods across eight new test files (17 gateway + 20 time alignment + 13 diagnostics + 10 safety bridge + 15 model provenance + 15 synthetic GT + 16 coverage + 15 calibration). Previous README baseline 116 methods across 12 files. Updated documented inventory: **237 methods across 20 files**. Static count only; no tests executed.
