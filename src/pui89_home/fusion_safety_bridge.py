@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .safety_gate import ActionRequest, Decision, EvidenceStatus, evaluate_proposal
-from .time_alignment import AlignmentReport, KeyDisposition
+from .time_alignment import AlignmentReport, AlignedEvidence, KeyAssessment, KeyDisposition
 
 
 @dataclass(frozen=True)
@@ -34,6 +34,16 @@ def evaluate_fusion_for_human_review(
     if not isinstance(action_category, str) or not action_category.strip():
         return FusionReviewResult(Decision.BLOCKED, ("INVALID_ACTION_CATEGORY",), 0, 0)
 
+    if (not isinstance(report.status, str)
+            or not isinstance(report.assessments, (tuple, list))
+            or type(report.actuator_authority) is not bool
+            or report.actuator_authority):
+        return FusionReviewResult(Decision.HOLD, ("INVALID_OR_AUTHORIZED_REPORT",), 0, 0)
+    if any(not isinstance(a, KeyAssessment) for a in report.assessments):
+        return FusionReviewResult(Decision.HOLD, ("INVALID_KEY_ASSESSMENT",), 0, 0)
+    if any(not isinstance(item, AlignedEvidence)
+           for assessment in report.assessments for item in assessment.evidence):
+        return FusionReviewResult(Decision.HOLD, ("INVALID_ALIGNED_EVIDENCE",), 0, 0)
     assessments = report.assessments
     all_sources = {
         item.source_id
@@ -53,7 +63,9 @@ def evaluate_fusion_for_human_review(
     no_rejected = not report.rejected
     has_timestamps = bool(assessments) and all(
         bool(assessment.evidence)
-        and all(item.corrected_timestamp_s >= 0 for item in assessment.evidence)
+        and all(isinstance(item.corrected_timestamp_s, (int, float))
+                and not isinstance(item.corrected_timestamp_s, bool)
+                and item.corrected_timestamp_s >= 0 for item in assessment.evidence)
         for assessment in assessments
     )
     has_provenance = bool(assessments) and all(
