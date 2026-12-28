@@ -79,10 +79,18 @@ _OBSTACLE_LABELS = frozenset({
 _PERSON_LABELS = frozenset({"person", "human"})
 
 def _valid_detection(detection: Detection) -> bool:
-    if not detection.label or not detection.source or len(detection.bbox_xyxy) != 4:
+    if not isinstance(detection, Detection):
         return False
-    values = (*detection.bbox_xyxy, detection.confidence)
-    if not all(isfinite(v) for v in values):
+    if not isinstance(detection.label, str) or not detection.label.strip():
+        return False
+    if not isinstance(detection.source, str) or not detection.source.strip():
+        return False
+    if not isinstance(detection.bbox_xyxy, (tuple, list)) or len(detection.bbox_xyxy) != 4:
+        return False
+    numeric_values = (*detection.bbox_xyxy, detection.confidence)
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in numeric_values):
+        return False
+    if not all(isfinite(v) for v in numeric_values):
         return False
     x1, y1, x2, y2 = detection.bbox_xyxy
     if not (0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1):
@@ -90,7 +98,10 @@ def _valid_detection(detection: Detection) -> bool:
     if not 0 <= detection.confidence <= 1:
         return False
     if detection.distance_m is not None and (
-        not isfinite(detection.distance_m) or detection.distance_m < 0
+        isinstance(detection.distance_m, bool)
+        or not isinstance(detection.distance_m, (int, float))
+        or not isfinite(detection.distance_m)
+        or detection.distance_m < 0
     ):
         return False
     return True
@@ -106,10 +117,26 @@ def build_indoor_world_state(
     Bounding-box size is never converted into physical distance. Invalid,
     stale or unavailable critical input results in SAFE_HOLD, not a safe claim.
     """
+    if not isinstance(frame, IndoorFrame):
+        raise TypeError("frame must be an IndoorFrame")
+    if not isinstance(frame.timestamp, str) or not frame.timestamp.strip():
+        raise ValueError("frame timestamp must be a non-empty string")
+    if not isinstance(frame.frame_id, str) or not frame.frame_id.strip():
+        raise ValueError("frame_id must be a non-empty string")
+    if type(frame.camera_available) is not bool:
+        raise ValueError("camera_available must be boolean")
+    if isinstance(frame.frame_age_seconds, bool) or not isinstance(frame.frame_age_seconds, (int, float)):
+        raise ValueError("frame_age_seconds must be numeric")
+    if isinstance(frame.localization_confidence, bool) or not isinstance(frame.localization_confidence, (int, float)):
+        raise ValueError("localization_confidence must be numeric")
+    if not isinstance(frame.detections, (tuple, list)):
+        raise ValueError("detections must be a tuple or list")
     failures: list[FailureReport] = []
     uncertainty: list[str] = []
     thresholds = (confidence_threshold, stale_after_seconds,
                   near_obstacle_distance_m, minimum_localization_confidence)
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in thresholds):
+        raise ValueError("thresholds must be numeric values")
     if not all(isfinite(v) for v in thresholds):
         raise ValueError("thresholds must be finite numbers")
     if not 0 <= confidence_threshold <= 1:
