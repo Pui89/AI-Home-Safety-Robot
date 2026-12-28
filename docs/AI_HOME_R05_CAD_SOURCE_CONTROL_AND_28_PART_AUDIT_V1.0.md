@@ -124,3 +124,8 @@ A missing source file, unknown material, unknown quantity, conflicting interface
 ---
 
 **Geometry control — GEO-DCN-001:** Owner target W 270 × D 320 × H 304 mm is provisional and not validated/frozen. Historical R05 W 260 × D 315 × H 334 mm is reference-only and not for manufacture. Native CAD reconciliation, packaging/clearance, mass/CG review and Founder Design Freeze remain HOLD. See `docs/AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md`.
+
+
+## Geometry baseline reconciliation — GEO-DCN-001
+
+The owner-defined target is W 270 × D 320 × H 304 mm (provisional, not validated or frozen). Historical R05 measures W 260 × D 315 × H 334 mm, i.e. 10 mm narrower, 5 mm shallower and 30 mm taller. R05 remains reference-only and must not be manufactured. Native CAD source, assembly tree, STEP reconciliation, fit/clearance, mass properties and Founder Design Freeze remain HOLD. See [GEO-DCN-001](AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md).
