@@ -3,8 +3,9 @@
 **Purpose:** Convert the current envelope-only CAD into a traceable part-level design without inventing internal dimensions or component specifications.
 
 ## Controlled geometry
-- External envelope reference: 260 × 315 × 334 mm (W × D × H), from the reported R05 bounding box only.
-- Allowed product envelope: 250–280 × 300–330 × 300–350 mm.
+- Provisional owner target: W 270 × D 320 × H 304 mm; not validated, not frozen and not approved for manufacture.
+- Historical R05 reference: W 260 × D 315 × H 334 mm; reference-only, not for manufacture.
+- Rev X1 target-envelope smoke test: `../ai_home_rev_x1_reference/`; one envelope solid only, no physical components. See GEO-DCN-001.
 - Global coordinates: X = width, Y = depth, Z = height; origin at plan centre on floor datum.
 - Complete robot mass target: 4–6 kg; maximum complete mass ceiling: 10 kg; payload remains TBD.
 - Four-wheel indoor mobility; exact drive/support topology remains TBD.
