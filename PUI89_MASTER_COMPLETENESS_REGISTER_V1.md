@@ -241,7 +241,7 @@ No row may move to PASS solely because the specification exists. Link each subse
 **Purpose:** bind physical 360° sweeps, surveyed 15 × 10 m floor trials, SLAM ground-truth, tracking/prediction, hardware fault injection, docking, performance, runtime and thermal endurance to the actual AI HOME prototype serial/configuration.  
 **Status:** PROCEDURE DOCUMENTED / NO PHYSICAL TEST RESULTS. A planned 150 m² waypoint grid is not a coverage result.
 
-**Expanded test source count before sensor-contract tests:** 73 methods across eight test files by static source inspection. With 16 additional sensor-contract test methods, the current authored source count is 90 methods across nine test files; this is not an execution result. This is not a test execution result. No repository-wide test suite has been run in this environment.
+**Expanded test source count before sensor-contract tests:** 73 methods across eight test files by static source inspection. With 16 additional sensor-contract test methods, the current authored source count is 114 methods across 12 test files; this is not an execution result. This is not a test execution result. No repository-wide test suite has been run in this environment.
 
 
 ## 2026-12-28 — Mission orchestration implementation
@@ -297,3 +297,22 @@ The supplied baseline remains: mechanical strength NOT TESTED; stability/CG WAIT
 | AIH-Q-12 | Regulations | Target-market applicability and technical file assessment pending | Market release HOLD |
 
 A release date is intentionally not assigned. Engineering Preview (software/docs only) is distinct from EVT, DVT, production and market release. No physical or regulatory status is inferred from software implementation. Drive/stopping FAIL remains the immediate critical blocker.
+
+
+## 15. Mission checkpoint and restart recovery — 29 December 2026
+
+**Specification:** [AI HOME Mission Checkpoint & Restart Recovery V1.0](docs/AI_HOME_MISSION_CHECKPOINT_RECOVERY_V1.0.md)  
+**Implementation:** `src/pui89_home/mission_checkpoint.py`  
+**Tests authored:** `tests/test_ai_home_mission_checkpoint.py` — 12 methods; NOT RUN.
+
+| Register ID | Control | Implemented software behavior | Evidence status |
+|---|---|---|---|
+| AIH-MCP-001 | Versioned checkpoint | Canonical JSON envelope with schema version and SHA-256 corruption check | CODE IMPLEMENTED / TESTS NOT RUN |
+| AIH-MCP-002 | Plan binding | Checkpoint binds to allowed-zone and waypoint-plan fingerprint | CODE IMPLEMENTED / MAP MIGRATION NOT QUALIFIED |
+| AIH-MCP-003 | Semantic validation | Duplicate keys, schema, timestamps, zones and waypoint progress validated | CODE IMPLEMENTED / TESTS NOT RUN |
+| AIH-MCP-004 | Restart behavior | Successful restore always enters latched SAFE_HOLD; never auto-resumes | CODE IMPLEMENTED / RESTART/HIL NOT TESTED |
+| AIH-MCP-005 | Invalid state handling | Corrupt, stale, future or incompatible checkpoint latches SAFE_HOLD | CODE IMPLEMENTED / FAULT INJECTION NOT RUN |
+
+**Security boundary:** SHA-256 is an unkeyed integrity digest, not authentication. Secure storage, MAC/signatures, atomic persistence, access control, rollback protection and target-device restart tests remain absent. Explicit safety clear resets the mission; a new mission is required.
+
+**Current static test inventory:** 114 `test_*` methods across 12 Python test files, counted from the branch test directory. This is source inventory only. The sensor-contract logic had 17 isolated mirror checks pass; the committed sensor test file, mission checkpoint tests and repository-wide suite remain NOT RUN.
