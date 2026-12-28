@@ -383,3 +383,12 @@ AI HOME ออกแบบสำหรับพื้นที่ภายใน
 ## การตรวจสอบหลังติดตั้งแพตช์และการกู้คืนจากการบุกรุก
 
 [การประเมินการบุกรุกคงค้างหลังแพตช์](POST_PATCH_COMPROMISE_ASSESSMENT.md) — ตรวจบัญชีผู้ดูแลและช่องทางคงอยู่ หมุนเวียนข้อมูลลับ ตรวจระบบปลายทาง และยืนยันความถูกต้องก่อนคืนระบบใช้งาน เอกสารนี้เป็น baseline; ยังไม่ใช่หลักฐานการทดสอบจริง
+
+
+## Pipeline หลักฐานแบบ End-to-End — 29 ธ.ค. 2026
+
+- [เอกสาร AI HOME End-to-End Evidence Pipeline V1.0](docs/AI_HOME_END_TO_END_EVIDENCE_PIPELINE_V1.0.md) รวมการตรวจสอบ sensor gateway การจับคู่ source ของ event/evidence การตรวจ calibration ID และ clock domain การจัดแนวเวลาด้วย clock record การประเมินความขัดแย้ง และ human-review safety gate
+- โค้ด: `src/pui89_home/evidence_pipeline.py`; ชุดทดสอบ: `tests/test_ai_home_evidence_pipeline.py` มี 16 methods และผ่าน 16/16 ใน GPT-side isolated harness ที่สร้างจาก source readback ของ branch
+- ระบบ HOLD เมื่อ gateway ปฏิเสธข้อมูล มี source ไม่ตรงกัน มี event ซ้ำจาก source เดียวกัน calibration/clock domain ไม่ตรงกัน ข้อมูลเก่าหรือไม่ถูกต้อง clock ผิดปกติ หลักฐานขัดแย้ง หรือมี action ที่ถูกจำกัด ผลลัพธ์ที่ผ่านได้มีเพียง `REVIEW_REQUIRED` เพื่อให้มนุษย์พิจารณา ไม่มีอำนาจสั่ง actuator
+- Static inventory ล่าสุด: 253 authored test methods ใน 21 Python test files (เดิม 250 เพิ่ม regression tests 3 รายการ) จำนวนนี้เป็นจำนวน methods ใน source ไม่ใช่จำนวน tests ที่รันผ่าน
+- ขอบเขตการตรวจ: ดึง source/test จาก branch แล้วสร้าง isolated GPT-side harness ไม่ใช่การ checkout repository แบบ byte-for-byte และยังไม่ได้รันชุดทดสอบเต็ม 21 files; Python compileall ผ่านใน harness ส่วน ROS 2, sensor drivers, hardware, HIL, simulation และ physical tests ยังไม่ได้รัน การรับรองผลิตภัณฑ์และการ release ยังคง HOLD
