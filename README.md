@@ -674,8 +674,8 @@ PUI89's engineering principle for this product is to start with the simplest use
 
 **Status: PROPOSED PRODUCT STANDARD / NOT IMPLEMENTED OR VALIDATED.**
 
-- **One floor = one AI HOME robot + one dedicated charging dock.**
-- **Three floors = three AI HOME robots + three dedicated charging docks.**
+- **Each AI HOME robot is assigned to exactly one floor.** Every serviced floor needs at least one assigned robot; floors above the 150 m² planning target may need multiple robots.
+- **Three floors, each up to the 150 m² planning target = at least three robots and three dedicated charging docks.** Larger floors require additional units by the per-floor calculation.
 - Each robot is assigned to its designated floor/zone. The units coordinate as one logical **AI HOME Household Network**.
 
 Each unit performs its own authorised local sensing, event assessment, on-device status, alerts and event history. The proposed Household Network coordinates device identity, floor assignment, battery/dock/health status, timestamped event summaries, severity, evidence references, uncertainty, acknowledgement, cross-floor event correlation and household-level status.
@@ -692,10 +692,11 @@ Each unit performs its own authorised local sensing, event assessment, on-device
 
 | Household configuration | AI HOME robots | Charging docks |
 |---|---:|---:|
-| One floor | 1 | 1 |
-| Two floors | 2 | 2 |
-| Three floors | 3 | 3 |
-| N floors | N | N |
+| One floor up to 150 m² | 1 | 1 |
+| One floor above 150 m² | `ceil(floor area / 150 m²)` | One per assigned robot |
+| Two floors, each up to 150 m² | 2 | 2 |
+| Three floors, each up to 150 m² | 3 | 3 |
+| N floors | Sum `ceil(area_i / 150 m²)` for each floor | One per assigned robot |
 
 This is a quantity-planning rule, not a final retail price, installation quote, SKU or coverage guarantee. Final packages must account for floor layout, sensing needs, network coverage, dock placement, installation and support.
 
@@ -709,8 +710,8 @@ Before claiming a working network, verify device registration and floor assignme
 
 **สถานะ: ข้อกำหนดผลิตภัณฑ์ที่เสนอ / ยังไม่ได้ติดตั้งหรือทดสอบยืนยัน**
 
-- **1 ชั้น = AI HOME 1 ตัว + แท่นชาร์จเฉพาะ 1 จุด**
-- **บ้าน 3 ชั้น = AI HOME 3 ตัว + แท่นชาร์จเฉพาะ 3 จุด**
+- **หุ่นยนต์ AI HOME หนึ่งเครื่องรับผิดชอบได้เพียงหนึ่งชั้น** แต่ละชั้นที่ให้บริการต้องมีอย่างน้อยหนึ่งเครื่อง และชั้นที่เกินเป้าหมาย 150 ตร.ม. อาจต้องใช้หลายเครื่อง
+- **บ้าน 3 ชั้น ซึ่งแต่ละชั้นไม่เกินเป้าหมายวางแผน 150 ตร.ม. = อย่างน้อย 3 เครื่องและแท่นชาร์จ 3 จุด** หากชั้นใดใหญ่กว่านี้ต้องคำนวณเพิ่มแยกตามชั้น
 - หุ่นยนต์แต่ละตัวรับผิดชอบชั้นและพื้นที่ที่กำหนด และประสานงานเป็นระบบเดียวชื่อ **AI HOME Household Network**
 
 AI HOME แต่ละตัวทำหน้าที่รับข้อมูลจากเซนเซอร์ที่เจ้าของอนุญาต วิเคราะห์เหตุการณ์ แสดงสถานะ แจ้งเตือน และเก็บประวัติภายในเครื่อง ส่วนเครือข่ายส่วนกลางมีแนวทางประสานรหัสอุปกรณ์ ชั้นที่รับผิดชอบ สถานะแบตเตอรี่/แท่นชาร์จ/สุขภาพอุปกรณ์ สรุปเหตุการณ์พร้อมเวลา ระดับความรุนแรง หลักฐาน ความไม่แน่นอน การรับทราบ การเชื่อมโยงเหตุการณ์ข้ามชั้น และสถานะภาพรวมของบ้าน
@@ -727,10 +728,11 @@ AI HOME แต่ละตัวทำหน้าที่รับข้อม
 
 | รูปแบบบ้าน | จำนวน AI HOME | จำนวนแท่นชาร์จ |
 |---|---:|---:|
-| 1 ชั้น | 1 ตัว | 1 จุด |
-| 2 ชั้น | 2 ตัว | 2 จุด |
-| 3 ชั้น | 3 ตัว | 3 จุด |
-| N ชั้น | N ตัว | N จุด |
+| 1 ชั้น ไม่เกิน 150 ตร.ม. | 1 ตัว | 1 จุด |
+| 1 ชั้น เกิน 150 ตร.ม. | `ceil(พื้นที่ชั้น / 150)` ตัว | 1 จุดต่อเครื่อง |
+| 2 ชั้น แต่ละชั้นไม่เกิน 150 ตร.ม. | 2 ตัว | 2 จุด |
+| 3 ชั้น แต่ละชั้นไม่เกิน 150 ตร.ม. | 3 ตัว | 3 จุด |
+| N ชั้น | รวม `ceil(พื้นที่แต่ละชั้น / 150)` แยกทุกชั้น | 1 จุดต่อเครื่อง |
 
 เป็นหลักเกณฑ์วางแผนจำนวน ไม่ใช่ราคาจำหน่าย ใบเสนอราคาติดตั้ง SKU ขั้นสุดท้าย หรือคำรับประกันพื้นที่ครอบคลุม ต้องพิจารณาผังบ้าน ความต้องการเซนเซอร์ สัญญาณเครือข่าย ตำแหน่งแท่นชาร์จ การติดตั้ง และบริการหลังการขายก่อนกำหนดแพ็กเกจจริง
 

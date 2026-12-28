@@ -77,7 +77,7 @@ Record each change with ID, reason, author, date, affected tests and evidence. A
 
 ## 9. Multi-floor product configuration — AI HOME Household Network
 
-**Status: PROPOSED / NOT VERIFIED.** The standard configuration is one AI HOME robot plus one dedicated charging dock per serviced floor. A three-floor home is planned as three robots and three docks; for N serviced floors, plan N robots and N docks.
+**Status: PROPOSED / NOT VERIFIED.** Each AI HOME robot is assigned to exactly one serviced floor and has one dedicated charging dock. Each serviced floor requires at least one robot; a floor above the 150 m² planning target may require multiple robots. Calculate the total as the sum of `ceil(floor area / 150 m²)` independently for every floor. Three floors each up to 150 m² therefore require at least three robots and three docks.
 
 Each unit is assigned to a floor/zone and owns its local sensing, alerts, status and event history. The proposed Household Network coordinates device health, floor assignment, timestamped event summaries, severity, uncertainty, acknowledgement, cross-floor correlation and household-level status.
 
