@@ -203,3 +203,16 @@ The following source-level scaffolds were added after the 28 December audit. The
 ### Release interpretation
 
 The time-alignment module consumes external clock records; it does not synchronize clocks. The fusion module preserves conflicts and abstains; it does not infer semantic equivalence or provide probabilistic sensor fusion. The review bridge can only return a human-review requirement, never execution authority. Resource diagnostics consume supplied samples; they do not collect telemetry or replace an independent watchdog. No GitHub Actions, model inference, simulation, HIL or physical test was run in this wave. Factory, EVT hardware and manufacturing release remain HOLD.
+
+
+## 13. Follow-on implementation addendum — model provenance, synthetic GT and coverage (29 December 2026)
+
+| Capability | New source | Static status | Still required |
+|---|---|---|---|
+| Model artifact integrity and sourcing | `src/pui89_home/model_provenance.py` | IMPLEMENTED_UNTESTED | Verify actual model bytes, licence, origin, developer, beneficial control and hosting evidence |
+| Synthetic GT schema and geometry | `src/pui89_home/synthetic_ground_truth.py` | IMPLEMENTED_UNTESTED | Deterministic simulator run, asset-rights evidence, geometry-to-label comparison and dataset audit |
+| Floor coverage accounting | `src/pui89_home/coverage.py` | IMPLEMENTED_UNTESTED | Surveyed cell map, qualified pose source, mission integration and 100/150 m² simulation/physical tests |
+
+Fifteen test methods were authored for each new workstream (45 total). Together with the previous 60-method wave and the previous README inventory of 116, the documented source inventory is 221 methods across 19 test files. This remains static source inventory only; tests were not executed.
+
+The model gate does not establish the truth of supplier/legal declarations. The synthetic GT contract does not generate images or validate simulator realism. Coverage accounting does not localize or navigate the robot. No Actions, model download, simulation, HIL or physical test was performed. Product-level PASS, factory release and EU release remain HOLD.
