@@ -28,6 +28,13 @@ class AreaCapacityPlannerTests(unittest.TestCase):
     def test_custom_target(self):
         self.assertEqual(plan_floor(201, 100)["robots_for_floor"], 3)
 
+    def test_decimal_ratio_avoids_float_underflow(self):
+        self.assertEqual(plan_floor(1e-308, 1e308)["robots_for_floor"], 1)
+
+    def test_extreme_ratio_fails_closed_before_large_allocation(self):
+        with self.assertRaisesRegex(ValueError, "safety limit"):
+            plan_floor(1e308, 1e-308)
+
     def test_rejects_zero_negative_nan_infinity_bool_and_huge_integer_area(self):
         cases = (("zero", 0), ("negative", -1), ("nan", math.nan),
                  ("positive infinity", math.inf), ("negative infinity", -math.inf),
