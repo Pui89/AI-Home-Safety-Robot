@@ -20,4 +20,4 @@ Clock offset and uncertainty must come from a separately validated synchronizati
 
 ## Limitations and release
 
-This is not a ROS 2 node, probabilistic Bayesian fusion, tracking engine, safety controller or physical sensor integration. Test methods are authored but not executed in this change. No model inference, HIL, physical test or GitHub Actions workflow was run. AI HOME integration and factory release remain HOLD.
+This is not a ROS 2 node, probabilistic Bayesian fusion, tracking engine, safety controller or physical sensor integration. Twenty deterministic test methods are authored but not executed in this change. No model inference, HIL, physical test or GitHub Actions workflow was run. AI HOME integration and factory release remain HOLD.
