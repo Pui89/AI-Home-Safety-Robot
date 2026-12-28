@@ -28,3 +28,7 @@ python -m unittest tests/test_area_capacity_planner.py -v
 The planner applies `ceil(floor_area / target)` independently to each floor. It does not predict navigability, patrol completion, sensor observation, hazard detection, uptime, battery endurance or docking success. It does not account for inaccessible rooms, doors, thresholds, furniture, obstacles, sensor occlusion, map drift, patrol schedule or charging downtime. It must not be used as a sales promise, safety case, quotation basis or final fleet-sizing decision.
 
 Before any customer-facing performance claim, validate representative 50, 100 and 150 m² floor plans with repeatable measurements of accessible, patrolled and observed area, route completion, missed regions, patrol duration, battery energy, return-to-dock reliability and fault handling. A 200 m² case remains a stretch test. Certified life-safety devices remain independent primary protections.
+
+## Controlled physical product context
+
+The nominal external size target is **270 × 320 × 304 mm (W × D × H)**; complete mass target **4–6 kg**, maximum design ceiling **10 kg**, payload TBD. These are not measured prototype values. Rev X2 exported STL is currently 270 × 320 × 262 mm and does not yet meet the target height. See [controlled baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
