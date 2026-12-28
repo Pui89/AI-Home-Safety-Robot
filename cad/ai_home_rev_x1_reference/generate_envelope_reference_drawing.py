@@ -5,7 +5,7 @@ OUT = Path(__file__).with_name("AI_HOME_REV_X1_ENVELOPE_REFERENCE_ONLY.svg")
 S = 1.2
 W, D, H = 270*S, 320*S, 304*S
 parts = [
-'<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120">',
+'<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1180" viewBox="0 0 1400 1180">',
 '<rect width="1400" height="1120" fill="#fff"/>',
 '<style>text{font-family:Arial,sans-serif;fill:#18212b}.title{font-size:30px;font-weight:bold}.sub{font-size:18px}.view{font-size:22px;font-weight:bold}.dim{font-size:17px}.note{font-size:16px}.edge{fill:#f5f8fb;stroke:#18212b;stroke-width:2}.dimline{stroke:#235a86;stroke-width:1.7;fill:none}.ext{stroke:#235a86;stroke-width:1.2}.center{stroke:#9aa6b2;stroke-dasharray:8 6;stroke-width:1}</style>',
 '<text x="70" y="55" class="title">PUI89 AI HOME REV X1 — PROVISIONAL ENVELOPE REFERENCE</text>',
@@ -35,7 +35,7 @@ txt(sx+D/2,145,"SIDE VIEW","view"); dim_h(sx,sx+D,sy+H+48,sy+H,"320 mm")
 dim_v(sy,sy+H,sx+D+48,sx+D,"304 mm")
 tx,ty=110,760
 rect(tx,ty,W,D); line(tx+W/2,ty-20,tx+W/2,ty+D+20,"center"); line(tx-20,ty+D/2,tx+W+20,ty+D/2,"center")
-txt(tx+W/2,730,"TOP VIEW","view"); dim_h(tx,tx+W,ty+D+48,ty+D,"270 mm")
+txt(tx+W/2,620,"TOP VIEW","view"); dim_h(tx,tx+W,ty+D+48,ty+D,"270 mm")
 dim_v(ty,ty+D,tx-48,tx,"320 mm")
 nx,ny=690,690
 parts.append(f'<rect x="{nx}" y="{ny}" width="600" height="310" fill="#fbfcfd" stroke="#9aa6b2"/>')
@@ -50,6 +50,6 @@ notes=[
 "7. This drawing does not approve the target envelope for manufacture."
 ]
 for i,n in enumerate(notes): txt(nx+24,ny+78+i*32,n,"note","start")
-parts += ['<text x="70" y="1080" class="sub">DOCUMENT CLASS: REFERENCE ONLY / REV X1 / RELEASE: HOLD NOT FOR MANUFACTURE</text>','</svg>']
+parts += ['<text x="70" y="1140" class="sub">DOCUMENT CLASS: REFERENCE ONLY / REV X1 / RELEASE: HOLD NOT FOR MANUFACTURE</text>','</svg>']
 OUT.write_text("\n".join(parts),encoding="utf-8")
 print(OUT)
