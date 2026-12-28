@@ -1157,3 +1157,10 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - Machine-readable registers: `config/ai_home_sensor_signal_icd_v1.json`, `config/ai_home_camera_sensor_placement_v1.json`, and `config/ai_home_power_thermal_budget_v1.json`.
 - Preflight/calculation tools: `tools/validate_ai_home_interfaces.py` and `tools/calc_ai_home_power_thermal.py`.
 - Regression tests added: 18 new test methods. Repository tests have not been executed; five isolated power/thermal calculation checks passed only. Camera FOV, blind zones, physical sensor integration, runtime, thermal and EU conformity remain NOT VERIFIED / HOLD.
+
+
+## Autonomy implementation status — 28 Dec 2026
+
+- [AI HOME Autonomy Software Stack](docs/AI_HOME_AUTONOMY_SOFTWARE_STACK_V1.0.md) — anonymous ephemeral tracking, occupancy mapping backend, conservative A* path planning, constant-velocity prediction, patrol scheduling, diagnostics logic, docking proposal state machine, rolling performance metrics, idealized azimuth analysis and 150 m² route scenario.
+- Code: `src/pui89_home/autonomy.py`; tests authored: `tests/test_ai_home_autonomy.py` (24 methods).
+- Important boundary: mapping is not SLAM; no camera/range/IMU/odometry drivers, ROS 2 runtime, motor or charger integration, safety-rated interlocks, physical FOV sweep or measured floor-coverage result. Test suite has not been run. Production release, EU/CE, physical 360°, 150 m² per-floor verification and non-China BOM remain HOLD / NOT TESTED / NOT VERIFIED.
