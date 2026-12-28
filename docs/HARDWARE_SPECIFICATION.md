@@ -8,7 +8,7 @@
 |---|---|---|
 | Platform | Four-wheel indoor mobile assistant | Concept only |
 | Complete robot mass | **4–6 kg target; 10 kg maximum design ceiling**, including battery and all installed hardware | Proposed; not measured |
-| Dimensions | **25–28 cm W × 30–33 cm D × 30–35 cm H**, complete external envelope including wheels and fixed sensor housing | Proposed; not measured |
+| Dimensions | **270 mm W × 320 mm D × 304 mm H**, complete external envelope including wheels and fixed sensor housing | Proposed; not measured |
 | Initial payload | **TBD until structural, traction, braking and stability calculations and controlled tests** | Proposed; not load-tested |
 | Speed and acceleration | Not yet specified; low-speed supervised movement is the design intent | TBD |
 | Turning radius and floor clearance | Not yet specified | TBD |
@@ -72,3 +72,8 @@ This document authorises **research only**, not purchasing. Do not contact suppl
 ## 6. Selection record
 
 For each candidate, record subsystem, exact manufacturer/model/revision, official source, country/origin evidence, datasheet date, price and ongoing costs, licence/terms, safety approvals, power/resource needs, known limitations, comparison result and decision (**APPROVED FOR BENCH TEST / RESEARCH ONLY / REJECTED**). No candidate is approved by appearing in this template.
+
+
+---
+
+**Geometry control — GEO-DCN-001:** Owner target W 270 × D 320 × H 304 mm is provisional and not validated/frozen. Historical R05 W 260 × D 315 × H 334 mm is reference-only and not for manufacture. Native CAD reconciliation, packaging/clearance, mass/CG review and Founder Design Freeze remain HOLD. See `docs/AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md`.
