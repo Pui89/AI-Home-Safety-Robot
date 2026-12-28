@@ -7,7 +7,7 @@
 
 ## 1. Product scope
 
-four-wheel indoor robot; envelope 250–280 mm W × 300–330 mm D × 300–350 mm H; complete mass target 4–6 kg including battery/hardware, absolute design ceiling 10 kg; payload TBD pending structural, traction, braking and stability calculations/tests. Two powered + two support wheels is only a candidate, not selected.
+four-wheel indoor robot; provisional owner target W 270 mm × D 320 mm × H 304 mm (not validated/frozen; not approved for manufacture); historical R05 W 260 × D 315 × H 334 mm is reference-only; complete mass target 4–6 kg including battery/hardware, absolute design ceiling 10 kg; payload TBD pending structural, traction, braking and stability calculations/tests. Two powered + two support wheels is only a candidate, not selected.
 
 This document adopts the PUI89 shared CAD toolchain for this product. It does not claim that a complete native CAD model, released drawings, approved BOM, prototype, supplier qualification or physical validation exists.
 
