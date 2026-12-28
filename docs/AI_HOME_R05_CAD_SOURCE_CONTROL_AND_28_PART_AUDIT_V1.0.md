@@ -48,7 +48,7 @@ FreeCAD official download and release notes:
 
 - Units: millimetres, degrees, kilograms; state units explicitly in every export.
 - Establish global origin, base plane, centreline, wheel/contact plane and named interface datums.
-- Maintain a parameter sheet for the locked external envelope: width 250–280 mm, depth 300–330 mm, height 300–350 mm.
+- Maintain a parameter sheet for the locked external envelope: width 270 mm, depth 320 mm, height 304 mm.
 - Complete robot mass target: 4–6 kg including battery and installed hardware; 10 kg is the maximum design ceiling, not the target.
 - Payload: TBD pending calculations and controlled tests.
 - Fully constrain critical sketches; use named parameters/expressions for controlled dimensions.
@@ -119,3 +119,8 @@ The R05 design remains **REFERENCE ONLY / NOT FOR MANUFACTURE** until:
 - independent engineering review approves the prototype release package.
 
 A missing source file, unknown material, unknown quantity, conflicting interface or unverified origin is OPEN/HOLD, not an assumed pass.
+
+
+---
+
+**Geometry control — GEO-DCN-001:** Owner target W 270 × D 320 × H 304 mm is provisional and not validated/frozen. Historical R05 W 260 × D 315 × H 334 mm is reference-only and not for manufacture. Native CAD reconciliation, packaging/clearance, mass/CG review and Founder Design Freeze remain HOLD. See `docs/AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md`.
