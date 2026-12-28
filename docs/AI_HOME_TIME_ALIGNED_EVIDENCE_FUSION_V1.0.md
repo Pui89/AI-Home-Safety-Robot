@@ -1,11 +1,11 @@
 # AI HOME Time-Aligned Evidence Fusion V1.0
 
 **Status:** SOFTWARE SCAFFOLD IMPLEMENTED / TEST EXECUTION NOT VERIFIED  
-**Purpose:** Deterministic alignment of independently timestamped sensor evidence using externally measured clock synchronization records.
+**Purpose:** Deterministic alignment of independently timestamped sensor evidence using externally measured clock synchronization records with explicit clock-domain and clock-sync IDs.
 
 ## Implemented contract
 
-- Requires a per-source clock record with offset to a reference clock, uncertainty, measurement time, expiry, synchronization flag and calibration ID.
+- Requires a per-source clock record with offset to a reference clock, uncertainty, measurement time, expiry, synchronization flag and sensor-calibration ID and distinct clock-sync ID.
 - Rejects missing, unsynchronized, expired, high-uncertainty, stale, future, degraded, uncalibrated or provenance-free evidence.
 - Applies the supplied clock offset to each source timestamp and enforces a cross-modal skew limit.
 - Groups evidence by an explicit semantic key; it never compares unrelated labels or units.
