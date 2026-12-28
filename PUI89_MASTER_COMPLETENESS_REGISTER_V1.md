@@ -58,3 +58,19 @@ L1 requirements baselined → L2 design reviewed → L3 engineering verified →
 Initial status is **NOT YET AUDITED ITEM-BY-ITEM**. Populate rows by reconciling the entire repository tree, existing requirements and engineering documents, Core capability registry, product adapter code, tests, BOM and evidence. Prioritise missing implementation and tests, not cosmetic documentation. Record failures and unresolved items; never erase history. Do not trigger paid services, paid compute, or unnecessary Actions runs. No physical actuation or factory release is authorised by this register.
 
 **100% completion rule:** every applicable item must have direct evidence and approved acceptance criteria; every N/A must have approved rationale; no unresolved blocker or untracked required item may remain.
+
+## 9. Area coverage requirement — factory design input
+
+**Requirement ID:** AIH-REQ-COV-001 · **Source:** docs/AI_HOME_AREA_COVERAGE_REQUIREMENT_V1.0.md
+
+| Register ID | Item | Status | Acceptance evidence required | Next action |
+|---|---|---|---|---|
+| AIH-COV-001 | One AI HOME unit patrol-coverage design target of 150 m² per indoor floor | SPECIFIED | Approved floor-plan definition, zone map, route trace and 150 m² qualification report | Factory/engineering partner to propose architecture and test layout |
+| AIH-COV-002 | 100 m² baseline area validation scenario | SPECIFIED | Pre-approved criteria and retained test evidence | Define metrics and thresholds before qualification |
+| AIH-COV-003 | Distinguish patrol coverage from simultaneous continuous surveillance | SPECIFIED | Product wording, UI/status model and test evidence accurately distinguish the two | Keep patrol as baseline; do not claim all-room simultaneous observation |
+| AIH-COV-004 | Sensor-specific range, FOV, overlap, occlusion and blind-spot analysis | NOT_STARTED | Exact sensor PN/datasheet, placement drawings, coverage maps and physical verification | Select provenance-verified sensors; unknown origin/control = HOLD |
+| AIH-COV-005 | Battery endurance, patrol duty cycle and docking for 150 m² target | NOT_STARTED | Power budget, runtime test, reserve and docking/recovery evidence | Produce energy model and test protocol |
+| AIH-COV-006 | Preserve compact envelope and mass target while meeting coverage | SPECIFIED | Controlled CAD envelope, complete mass ledger, thermal/power analysis and change approval if needed | Verify against current CAD; no unapproved enlargement |
+| AIH-COV-007 | Physical qualification at 100 m² and 150 m² | NOT_STARTED | Pre-approved numeric thresholds, floor-plan ground truth, route logs, coverage maps, failure log and signed report | Execute only after prototype and test setup exist |
+
+**Coverage claim control:** 150 m² is a design target only. It is not validated, guaranteed or authorised for marketing/manufacturing acceptance until the 150 m² qualification test passes PUI89-approved criteria. Passing 100 m² alone permits, at most, a validated 100 m² claim. Sensor range is not equivalent to floor-area coverage. See the linked requirement document for definitions and test protocol.
