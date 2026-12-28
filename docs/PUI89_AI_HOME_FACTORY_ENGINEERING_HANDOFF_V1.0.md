@@ -1,69 +1,269 @@
-# PUI89 AI HOME — Factory Engineering Feasibility & Handoff
+# PUI89 AI HOME — Factory Engineering & First Prototype Build Handoff
 
-**ID:** PUI89-HOME-FACTORY-001 | **Version:** 1.0 | **Status:** PRELIMINARY — FEASIBILITY / ENGINEERING RFQ ONLY
+**Document ID:** PUI89-HOME-FACTORY-001  
+**Version:** 1.1  
+**Product baseline:** AI HOME Rev X1 / GEO-DCN-001  
+**Issue status:** CONTROLLED RFQ PACKAGE — ENGINEERING DEVELOPMENT + ONE-PROTOTYPE PROPOSAL  
+**Build authorization:** **NOT GRANTED**  
+**Design freeze / procurement / fabrication:** **HOLD**
 
-## 1. Factory request
-Assess a compact four-wheel indoor home-assistant robot for owner-authorised home-condition awareness. Return mechanical/electrical architecture, open questions, non-binding engineering/prototype/tooling/test quotation and schedule. Not a production release.
+## 1. Purpose and request to the prime contractor
 
-## 2. Known product envelope (targets, not released tolerances)
-- Provisional owner target: W 270 mm × D 320 mm × H 304 mm; not validated/frozen and not approved for manufacture. Historical R05: W 260 × D 315 × H 334 mm; reference-only.
-- Complete mass target 4–6 kg; 10 kg is the maximum design ceiling, not a target.
-- Four wheels; indoor use only.
-- Payload: TBD until structural, traction, braking and stability calculations and controlled tests establish a defensible limit. Do not assume a 1 kg or 2 kg payload target.
-- No face identification. Owner-authorised sensing and privacy-by-design are mandatory.
+PUI89 is preparing the first physical AI HOME prototype. The selected contractor is expected to take end-to-end responsibility for engineering completion and delivery of **one integrated, working prototype**, not merely fabricate isolated parts.
 
-## 3. Subsystems
-- Low-profile four-wheel chassis; factory to compare differential-drive and other justified arrangements. Do not assume omnidirectional movement.
-- Frame, enclosure, wheel guards, bumpers, service panels, protected wiring and lifting/handling provisions.
-- Battery with BMS, fuse, overcurrent/short-circuit protection, charge connector, thermal monitoring and safe isolation. Chemistry, voltage and capacity TBD.
-- Local compute for AI plus motor/safety controller where required; essential stop and local control cannot depend on cloud.
-- Sensors selected for defined use cases; no face-ID capability or unnecessary recording.
-- Local status/alerts and owner notification; define offline behaviour and alert delivery evidence.
-- Physical emergency stop, safe stopping, low-speed limits, contact/obstacle response and manual recovery.
+Request a non-binding proposal covering:
+- engineering discovery, requirements closure and design review;
+- mechanical, electrical, embedded-control, sensing, local-AI and safety architecture;
+- native CAD, drawings, calculations, BOM and traceability;
+- sourcing and verification of eligible non-China-origin components;
+- fabrication, machining, electronics assembly, wiring, integration and software bring-up;
+- verification, controlled prototype testing, troubleshooting and corrective action;
+- complete as-built documentation, source/configuration handover, training and service plan.
 
-AI HOME is an additional awareness layer, not a replacement for certified smoke, fire, carbon-monoxide, gas, electrical or water-protection devices.
+This document is a controlled engineering-development/RFQ basis. It is **not** a build-to-print drawing set, purchase order, production release, or permission to start procurement or fabrication. The contractor must close the missing engineering inputs and submit the complete prototype design package for written Founder approval before any build activity.
 
-## 4. Inputs to freeze
-Measure doorways, corridors, furniture clearance, floor transitions, rugs, cables, thresholds and turning space. Define wheel diameter/material, traction, floor marking, noise, braking and stopping distance. Calculate complete mass/CoG, wheel loads, tip stability, payload position and retention. Specify enclosure material, impact/cleaning/thermal/ventilation needs, battery runtime and charge conditions, sensor FOV/blind zones/calibration, connector retention, service access, alert meanings, accessibility and offline fallback.
+## 2. Contract and accountability model — one prime contractor
 
-## 5. Factory deliverables
-1. Dimensioned industrial design and full native CAD assembly; STEP and dimensioned PDF/DXF.
-2. Chassis strength, wheel load and tip-stability calculations.
-3. Wheel/motor/gearbox selection with exact MPN, torque/speed/duty and thermal datasheets.
-4. Electrical block diagram, schematics, harness, connector pinouts, fusing/protection and charging design.
-5. Battery/BMS specification and safety evidence.
-6. Sensor/compute mounting, thermal design and interface-control document.
-7. Draft BOM with exact manufacturer/MPN, material grade, origin, manufacturing site and sub-tier traceability.
-8. Assembly instructions, torque schedule, inspection and end-of-line tests.
-9. Safe-state, stop and communications-loss behaviour.
-10. Prototype plan, quote, verification matrix and service/spares proposal.
+PUI89 intends to engage **one main factory / turnkey engineering contractor** as the single accountable prime contractor for the complete prototype.
 
-## 6. Verification
-Bench-test electrical protection, charging, battery temperature, compute thermal limits, emergency stop and link-loss. Then test unloaded mobility, floor transitions, turning, stopping, contact/obstacle response, tip resistance, payload retention, noise, runtime, cleaning, sensor coverage, privacy controls and alert delivery. Establish acceptance limits before testing and preserve raw results.
+The prime contractor shall remain responsible for:
+1. requirements clarification and systems engineering;
+2. mechanical design, CAD, drawings, materials and DFMA;
+3. electrical design, power distribution, battery/BMS/charging and wiring;
+4. embedded control, deterministic safety functions and fault handling;
+5. sensor integration, local AI/software integration and privacy controls;
+6. supplier selection, component verification and Non-China traceability;
+7. fabrication, machining, electronics assembly, mechanical assembly and integration;
+8. verification planning, test execution, defect correction and evidence;
+9. as-built records, software/source/configuration handover, service documentation and warranty.
 
-## 7. China-free procurement
-No China-origin materials, wheels, motors, cells, PCBs, sensors, cables, fasteners, tooling, machines or production inputs. Record actual manufacturer, origin, manufacturing site, MPN and sub-tier evidence for every line. Unknown origin = HOLD / NOT VERIFIED. No substitutions without written approval.
+The prime may use subcontractors or specialist suppliers, but remains fully accountable for their work, competence, safety, quality, origin evidence, schedule, interface control, defects and final acceptance. PUI89 does not intend to manage several unrelated contractors for separate disciplines.
 
-## 8. RFQ and release
-Return design options, assumptions/questions, CAD/drawing scope, BOM maturity, NRE, prototype quantity/price, tooling, testing, schedule, warranty/service and origin evidence. **Allowed now:** feasibility and engineering-services RFQ. **Not allowed:** production BOM release, unattended operation or certified life-safety claims. Prototype gate requires approved use cases/ODD, CAD, mass/stability analysis, selected component evidence, safety review and test plan.
+The prime must identify every proposed subcontractor, actual manufacturing site, supplier and sub-tier supplier before approval. No undisclosed subcontracting, supplier substitution or manufacturing-site change is permitted.
 
-**Thai:** AI HOME เป็นหุ่นยนต์ 4 ล้อสำหรับภายในอาคาร ขนาดในเอกสารเป็นเป้าหมายเบื้องต้น ต้องยืนยันด้วย CAD และการเลือกชิ้นส่วน ห้ามใช้ face ID และห้ามอ้างว่าทดแทนอุปกรณ์ตรวจจับควัน ไฟ หรือก๊าซที่ได้รับการรับรอง
+## 3. Controlled product definition and design inputs
 
-**STOP — DO NOT GUESS:** raise a Technical Query for every missing or conflicting value.
+| Parameter | Controlled input | Status / instruction |
+|---|---|---|
+| Product | PUI89 AI HOME | First physical PUI89 prototype priority |
+| Product revision | Rev X1 | Current engineering baseline |
+| External envelope | W 270 × D 320 × H 304 mm | Provisional owner target only; not validated, frozen or released |
+| Historical R05 | W 260 × D 315 × H 334 mm | Reference only; do not fabricate from R05 |
+| Complete robot mass | 4–6 kg target | Includes battery and all installed hardware; not measured |
+| Maximum complete mass | 10 kg | Design ceiling, not target; must not be exceeded |
+| Payload | TBD | No payload rating may be assumed |
+| Mobility | Four-wheel indoor concept | Exact drive architecture, wheel arrangement and speed remain open |
+| Initial operation | Supervised indoor prototype | No unattended operation approval |
+| Identity/privacy | No face identification, biometric identification or resident profiling | Mandatory |
+| Home-system authority | AI HOME must not control locks, breakers, valves, appliances or certified alarms | Advisory / owner-authorised assistance only |
+| Cloud dependence | Essential safety and local control must work without cloud | No mandatory paid API, hosted inference or subscription |
+| Safety devices | Certified smoke/fire/CO/gas/electrical protection remain independent and primary | AI HOME is not a certified alarm or replacement |
 
-## 9. First physical product execution and hands-on team priority — 26 December 2026
+The owner target envelope is governed by [GEO-DCN-001](AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md). The contractor shall conduct a packaging trade study and must not silently enlarge, shrink or freeze the envelope. Any proposed change requires a documented trade study and written Founder decision.
 
-AI HOME is the first PUI89 product targeted for a verified physical prototype. The other five active products remain in the portfolio. Prioritise practical Thai technicians and manufacturers with demonstrable experience in CAD interpretation, fabrication, wiring, mechanical/electrical integration, assembly, fault diagnosis and testing. A Ph.D. is not required and does not replace build evidence.
+### 3.1 Current engineering evidence boundary
 
-Run CAD/DFMA, fabrication planning, electrical/power design, mobility/stopping calculations, embedded safety, local AI/sensor planning, privacy/cybersecurity, Non-China due diligence, Thai technician/factory screening, verification/quality and cost/serviceability workstreams in parallel. Resolve interfaces through controlled drawings and technical queries; do not allow a stream to assume unverified dimensions or parts.
+The current Rev X1 working branch contains:
+- a FreeCAD macro source for a native reference-document foundation, provisional envelope, datums and unresolved interface register;
+- an OpenSCAD provisional envelope reference and a validated envelope STL;
+- a three-view SVG reference drawing;
+- preliminary calculation utilities for mass/CoG, idealised drive torque, stopping distance and static support-polygon margin;
+- a component interface/provenance register and test report.
 
-The historical R05 geometry reference reports 28 parts and a 260 × 315 × 334 mm envelope; this is reference-only and not a manufacturing release. The provisional owner target is W 270 × D 320 × H 304 mm, not yet validated or frozen. See GEO-DCN-001. The reference report records zero verified manufacturer parts and zero verified non-China-origin parts. Procurement remains HOLD until each exact BOM line has authoritative manufacturer, model, datasheet, manufacturing site, country-of-origin and supply-chain evidence.
+These items are **engineering foundations only**. The FreeCAD macro has not been executed in FreeCAD and no native .FCStd assembly has been verified. The OpenSCAD/SVG artifacts are not component-level manufacturing drawings. No selected component geometry, mounting location, wheel layout, real BOM, fit/clearance, mass/CoG, wheel loads, structural strength, braking, E-stop, electrical, battery, thermal or physical performance has been verified.
 
-**Payload correction:** payload remains TBD. The former 1 kg investigation / 2 kg stretch wording is withdrawn and must not be used as an approved target.
+The current motor entry FAULHABER 3274G024BP4 is research-only. Its exact lot origin, sub-tier origins and ownership/control evidence are not verified; it is not an approved component and must not be placed in the prototype BOM without closing every provenance gate.
 
-Use the companion documents:
-- [AI HOME First Physical Product Parallel Execution Plan](AI_HOME_FIRST_PRODUCT_PARALLEL_EXECUTION_PLAN_V1.0.md)
+## 4. Operating and safety requirements for the first prototype
+
+The prime contractor shall define and document a narrow, measurable initial operating design domain (ODD) before detailed design. At minimum:
+- indoor residential floors only;
+- supervised operation during all prototype mobility tests;
+- low-speed, bounded movement with a documented stop distance and safe recovery method;
+- no stair climbing, outdoor use, flood operation or operation on unassessed surfaces;
+- no face recognition or biometric identification;
+- physical camera privacy control and unmistakable camera-active indication if an imaging sensor is retained;
+- no remote or AI-initiated override of the physical privacy control;
+- no AI, cloud service or language-model output may bypass deterministic safety interlocks;
+- loss of communications, stale/invalid sensor input, watchdog fault, controller fault, battery/BMS fault, over-temperature or emergency-stop activation must lead to a documented safe state;
+- movement must be inhibited when the safety controller cannot establish a valid safe-to-move state;
+- manual recovery, isolation and service procedures must be documented;
+- no direct control of locks, mains breakers, valves, appliances or certified alarms.
+
+The design shall include a physical emergency-stop / movement-inhibit strategy, guarded moving parts, bump/contact response, tip/overturning analysis, battery isolation, fusing and overcurrent/short-circuit protection, charging interlocks, thermal monitoring, strain-relieved wiring and accessible service isolation. The prime contractor must propose the detailed architecture and demonstrate it through design review and test evidence.
+
+## 5. Required engineering work packages and deliverables
+
+The prime contractor shall provide the following controlled deliverables. Each file must carry document number, revision, date, author/checker, units, applicable product configuration and change history.
+
+### WP-01 — Requirements and systems engineering
+- Product Requirements Specification (PRS) and measurable requirement IDs.
+- Initial ODD, use cases, exclusions, user interaction and privacy states.
+- System architecture, subsystem boundaries, interface-control document (ICD).
+- Requirements traceability matrix linking requirement → design output → test method → result.
+- Assumptions, open questions, Technical Queries (TQ), hazard log and decision register.
+
+### WP-02 — Mechanical design, CAD and DFMA
+- Full native, editable CAD assembly with complete assembly tree and component identifiers.
+- Controlled 2D drawings with datums, dimensions, tolerances, material/finish, critical characteristics and revision.
+- STEP exports reconciled to native CAD; PDF/DXF drawing package.
+- Wheel/drive layout, guards, bumper, chassis, enclosure, access panels, fasteners, lifting/handling points and service clearances.
+- Fit/interference, wheel sweep, floor clearance, cable bend radius, connector access, assembly sequence and tolerance-stack reports.
+- Structural load paths, fastening/joint design, impact/handling assumptions and serviceability review.
+- Material specifications and certificates/traceability for all structural and enclosure materials.
+
+### WP-03 — Electrical, battery and power
+- Electrical architecture and power-tree diagram.
+- Complete schematics, harness drawings, connector pinouts, wire gauge, insulation, grounding/bonding and labelling.
+- Rail voltage/current budget including continuous, peak, startup and fault conditions.
+- Fuse/protection coordination, disconnect, reverse-polarity, short-circuit, overcurrent and undervoltage strategy.
+- Exact battery/cell/pack, BMS and charger specification with datasheets, pack drawing, thermal limits and origin evidence.
+- Charging interface, interlocks, isolation and safe maintenance procedure.
+- Electrical inspection and bench-test procedures with pre-approved acceptance limits.
+
+### WP-04 — Drive, mobility and mechanical analysis
+- Drive architecture trade study; no wheel/motor count or layout may be assumed.
+- Exact wheel, motor, gearbox, encoder, driver and bearing models with MPNs and dimensioned drawings.
+- Torque, speed, duty, current, efficiency and thermal calculations using traceable inputs.
+- Installed mass ledger, component coordinates, CoG, wheel reactions and payload-case sensitivity.
+- Static and dynamic tip/stability assessment for turning, acceleration, braking and applicable floor slopes.
+- Stopping-distance and fault-response analysis, including independent stop path.
+- Floor transition, turning, obstacle/contact and manual recovery test procedures.
+
+### WP-05 — Sensors, compute, local AI and signal interfaces
+- Sensor-to-use-case matrix explaining why each sensor is necessary.
+- Exact sensor and compute candidates with MPN, revision, dimensions, interfaces, power, performance limits, lifecycle and origin.
+- Mounting/FOV/coverage/blind-zone/calibration plan and sensor health monitoring.
+- Local-first software architecture, model/runtime dependency list and offline behaviour.
+- Signal/antenna/radio interface specification where wireless links are used: frequency band, protocol, antenna type/location, connector, cable loss, coexistence, EMC assumptions, link-loss behaviour and legal-market constraints.
+- No unapproved cloud, paid API, subscription, China-origin model/weights, compute, hardware or platform dependency.
+- Data-flow, retention, access-control, cybersecurity and software bill of materials (SBOM).
+
+### WP-06 — Deterministic safety, privacy and cybersecurity
+- Hazard analysis and risk-control traceability for collision, pinch/crush, tipping, entanglement, electrical, battery, charging, thermal, fire, maintenance, transport, privacy and foreseeable misuse.
+- Safety-state machine, E-stop circuit/interface, watchdog, motor inhibit and fault-injection plan.
+- Camera privacy shutter and hardware-active indicator design if camera hardware is included.
+- Threat model, secure update/recovery, local authentication, logging, vulnerability and dependency review.
+- Evidence that AI/advisory functions cannot override deterministic safety controls.
+
+### WP-07 — BOM, sourcing and Non-China due diligence
+For every BOM line, including fasteners, wires, PCBAs, cells, sensors, motors, tooling and production consumables, provide:
+- exact manufacturer legal name, exact MPN/revision and official product page;
+- official datasheet and dimensioned drawing;
+- quantity, unit mass, material/grade, finish, lifecycle and safety approvals;
+- actual country of manufacture and actual manufacturing site for the supplied item/lot;
+- COO, lot/serial or equivalent traceability and supplier declarations;
+- subassembly, material, process and sub-tier origin evidence;
+- manufacturer ownership, ultimate beneficial ownership/control, parent/subsidiary, JV and strategic-partner screening;
+- distributor identity kept separate from actual manufacturer and manufacturing site;
+- firmware/software/model/cloud/compute/platform dependencies and their origin/control;
+- unit price quotation, lead time, MOQ, warranty, alternatives and end-of-life risk.
+
+**PUI89 Non-China policy is mandatory:** no Chinese shareholders, beneficial ownership/control, joint ventures or strategic partners; no China-origin parts, materials, subassemblies, equipment, machines, tools or production inputs; no China-origin models/weights, cloud, compute, hardware, sensors or platform dependencies. Thai or other non-Chinese ownership is acceptable only after evidence-based screening. A brand's nationality, seller address or distributor location is not proof of actual origin. Unknown, conflicting or unsupported evidence = **HOLD / NOT VERIFIED**. No substitutions without written Founder approval.
+
+### WP-08 — Fabrication, assembly and quality
+- Process plan for each fabricated part, material certificates and lot traceability.
+- Fabrication drawings, machining/cutting/bending/joining specifications and inspection characteristics.
+- Assembly work instructions, torque schedule, harness build instructions, connector/crimp inspection and ESD controls where applicable.
+- Build traveller / serial-number record, incoming inspection, in-process inspection, final inspection and nonconformance report (NCR) process.
+- Calibration status and measurement-equipment register.
+- Approved deviation and engineering-change process; no undocumented rework.
+
+### WP-09 — Verification, testing and acceptance
+- Verification matrix with requirement ID, method, setup, equipment, calibration, sample/configuration, acceptance limit, raw-data record, responsible person and witness.
+- Bench tests before powered movement: continuity, insulation/protection as applicable, polarity, current draw, battery/BMS, charger, thermal, watchdog, E-stop and communications-loss response.
+- Controlled mobility tests: unloaded movement, low-speed limits, turning, stopping, floor transitions, obstacle/contact response, stability/tip margin and manual recovery.
+- Sensor and AI tests: missing/stale/conflicting inputs, degraded quality, false alarms, uncertainty/abstention, privacy states, local/offline operation and evidence logging.
+- Reliability/service tests: runtime measurement, cleaning, connector retention, access, replacement, repeated start/stop and fault recovery.
+- All numeric acceptance limits must be proposed with engineering justification and approved **before** the test. Do not invent pass thresholds after seeing results.
+- Preserve raw measurements, logs, configuration, calibration records, software/model hashes, test video where permitted, failures, corrective actions and retest results.
+
+### WP-10 — As-built handover and support
+- As-built native CAD, STEP, drawings, schematics, harness files, BOM, supplier/COO evidence and complete revision/checksum manifest.
+- Firmware and application source code, build instructions, dependency lockfiles, SBOM, model/weight provenance and configuration.
+- Test procedures, raw results, reports, calibration records, NCR/TQ/ECN history and risk register.
+- Assembly, operation, charging, maintenance, fault recovery, service and spare-parts manuals.
+- Warranty, support response, spare-part availability, repairability and end-of-life plan.
+- Training and handover session; list all known limitations and unresolved defects.
+
+## 6. Milestone and payment/acceptance gates
+
+The contractor shall propose a milestone schedule and itemised quotation. Payment milestones, if any, must be tied to accepted deliverables, not calendar dates alone.
+
+| Gate | Required contractor output | Acceptance condition | Work allowed after acceptance |
+|---|---|---|---|
+| G0 — Discovery | Requirements, ODD, TQ register, hazard log, architecture options, schedule and quote | Founder approves scope and measurable requirements | Detailed design |
+| G1 — Design package | Native CAD, drawings, ICD, calculations, electrical design, safety architecture, draft BOM and provenance dossier | Independent review complete; no unresolved critical interface or safety question | Prototype BOM and build plan review |
+| G2 — Build readiness | Final prototype BOM, verified MPN/datasheets/origin, approved materials/processes, test plan and acceptance limits | Written Founder build authorisation | Purchase and fabrication for one unit only |
+| G3 — Fabrication and assembly | One prototype, build traveller, inspection records, traceability and deviation log | Configuration matches approved package; all deviations dispositioned | Bench verification |
+| G4 — Bench verification | Electrical, battery, thermal, E-stop, watchdog, privacy, offline and fault-test evidence | All pre-approved bench acceptance criteria pass; critical defects closed | Controlled mobility testing |
+| G5 — Mobility and integrated verification | Controlled movement, stopping, stability, obstacle/contact, sensor/AI and recovery results | All pre-approved prototype criteria pass; remaining limitations documented | Final handover review |
+| G6 — Handover | Complete as-built package, source/configuration, manuals, training, spares and warranty | Deliverables complete, reproducible and accepted in writing | Prototype close-out only |
+
+A failed gate stops dependent work. Rework and retest must be documented. No production scale-up, unattended operation, customer deployment or certification claim is authorised by acceptance of a one-off prototype.
+
+## 7. Cost and manufacturing approach for one prototype
+
+The target is the lowest technically responsible cost for **one** prototype, without reducing safety, material integrity, traceability, test coverage or required performance.
+
+The contractor should reduce cost by:
+- using standard catalogue components with complete technical and origin evidence;
+- using simple, locally available, non-China-origin fabrication processes;
+- minimising custom tooling and one-off machined features where safe alternatives exist;
+- designing for simple assembly, access, repair and replacement;
+- consolidating operations and avoiding duplicate controllers, sensors or decorative features that do not support approved requirements;
+- quoting optional design alternatives transparently with their engineering trade-offs.
+
+Do not reduce cost by using untraceable parts, unsupported materials, undersized protection, unsafe battery/charging components, missing guards, skipped testing or undocumented substitutions.
+
+Provide separate line items for engineering/NRE, CAD, electrical design, software integration, components, materials, fabrication, machining, PCBA/harness, assembly, tooling/fixtures, testing, certification assessment (if applicable), packaging, delivery, taxes, warranty and support. State assumptions, exclusions, quotation validity, lead times and price risks. PUI89 has not approved a budget or purchase commitment in this document.
+
+## 8. Factory proposal response format
+
+Please return:
+1. legal entity and actual build-site details;
+2. ownership/beneficial-control, parent/JV/strategic-partner declarations;
+3. proposed prime-contractor project lead and responsible engineering disciplines;
+4. subcontractor and supplier list with exact scope;
+5. relevant examples of comparable machines/robots personally engineered and built, with the contractor's actual contribution;
+6. equipment, CAD formats, measurement/calibration capability and quality-system evidence;
+7. proposed technical approach and alternatives;
+8. initial TQ/open-input list — do not guess missing values;
+9. milestone schedule and named deliverables;
+10. itemised one-prototype quotation and payment/acceptance proposal;
+11. preliminary Non-China supply-chain approach and evidence plan;
+12. risks, exclusions, warranty, service and handover commitments.
+
+Preference is for a capable Thailand-based prime contractor and practical hands-on engineering/fabrication/assembly personnel. Demonstrated build skill matters more than academic title. A Ph.D. is not required and does not replace evidence of personally completed CAD, fabrication, wiring, assembly, troubleshooting and test work.
+
+## 9. Stop-work and change-control rules
+
+- Any missing, conflicting or ambiguous dimension, interface, material, rating or acceptance limit must be raised as a TQ.
+- Do not scale, infer or reverse-engineer a manufacturing dimension from an illustrative image or envelope model.
+- Do not fabricate from historical R05 geometry.
+- Do not buy, substitute, import or install a component before its exact MPN, datasheet, origin and ownership/dependency evidence is approved.
+- Do not start procurement or fabrication before written G2 build authorisation.
+- Any design, BOM, supplier, manufacturing-site, software, model, firmware or test-configuration change requires an ECN and impact review.
+- A safety-critical failure, unknown state, provenance gap or missing test evidence is a stop condition, not a waiver.
+- Preserve failed tests and negative results; do not delete or relabel them as passes.
+
+## 10. Current controlled references
+
+- [Geometry Baseline Decision GEO-DCN-001](AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md)
+- [Rev X1 Engineering Interface Register](AI_HOME_REV_X1_ENGINEERING_INTERFACE_REGISTER_V1.0.md)
+- [Rev X1 BOM Research Register](AI_HOME_REV_X1_BOM_RESEARCH_REGISTER_V1.0.md)
+- [Rev X1 CAD and Analysis Gate Plan](AI_HOME_REV_X1_CAD_AND_ANALYSIS_GATE_PLAN_V1.0.md)
+- [Rev X1 Automated Test Report](AI_HOME_REV_X1_AUTOMATED_TEST_REPORT_20261229.md)
+- [First Product Parallel Execution Plan](AI_HOME_FIRST_PRODUCT_PARALLEL_EXECUTION_PLAN_V1.0.md)
 - [Thai Build-Team & Manufacturer Screening Standard](AI_HOME_BUILD_TEAM_AND_MANUFACTURER_SCREENING_V1.0.md)
-- [Parallel execution tracker](AI_HOME_PARALLEL_EXECUTION_TRACKER_V1.0.csv)
+- [Internal Layout and Mass Budget](AI_HOME_INTERNAL_LAYOUT_AND_MASS_BUDGET.md)
+- [Power, Battery and Five-Sense Engineering Baseline](AI_HOME_POWER_AND_FIVE_SENSE_ENGINEERING_BASELINE.md)
+- [Home/Away Privacy and Sensor Architecture](AI_HOME_HOME_AWAY_PRIVACY_AND_SENSOR_ARCHITECTURE_V1.0.md)
 
-No supplier, workshop or technician is approved by this handoff. No external contact, purchase or production order is authorised.
+## 11. Document control and release statement
+
+This is an independent founder-led PUI89 initiative. This document does not represent a registered company, manufacturing authorisation, certification, product readiness or purchase commitment.
+
+**Current status:** prepared for future controlled issue to a prospective prime contractor as an engineering-development and one-prototype proposal request. External sending, disclosure of proprietary CAD, supplier engagement, purchase, fabrication and build authorisation require separate explicit Founder approval.
+
+**Current build decision: HOLD.** The contractor may quote the engineering work and one-prototype route. The contractor must not begin procurement or fabrication until the complete G2 package is reviewed and written build authorisation is issued.
