@@ -37,8 +37,8 @@ class InterfaceRegisterTests(unittest.TestCase):
         data = json.loads((ROOT / "config/ai_home_sensor_signal_icd_v1.json").read_text())
         device = data["devices"][0]
         device["country_of_origin"] = "China"
-        self.assertTrue(any("PROHIBITED_ORIGIN" in f for f in module.validate()["findings"]))
-        device["country_of_origin"] = None
+        placement = json.loads((ROOT / "config/ai_home_camera_sensor_placement_v1.json").read_text())
+        self.assertTrue(any("PROHIBITED_ORIGIN" in f for f in module.validate(data, placement)["findings"]))
 
 if __name__ == "__main__":
     unittest.main()
