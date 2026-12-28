@@ -122,16 +122,22 @@ class ResourceHealthMonitor:
                 reasons.append(f"{field}_METRIC_INVALID")
             elif value > maximum:
                 reasons.append(f"{field}_LIMIT_EXCEEDED")
+        if self._number(sample.cpu_percent) and not 0 <= sample.cpu_percent <= 100:
+            reasons.append("CPU_METRIC_OUT_OF_RANGE")
+        if self._number(sample.memory_percent) and not 0 <= sample.memory_percent <= 100:
+            reasons.append("MEMORY_METRIC_OUT_OF_RANGE")
         if limits.gpu_memory_percent_max is not None:
             if not self._number(sample.gpu_memory_percent):
                 reasons.append("GPU_MEMORY_METRIC_MISSING_OR_INVALID")
+            elif not 0 <= sample.gpu_memory_percent <= 100:
+                reasons.append("GPU_MEMORY_METRIC_OUT_OF_RANGE")
             elif sample.gpu_memory_percent > limits.gpu_memory_percent_max:
                 reasons.append("GPU_MEMORY_LIMIT_EXCEEDED")
         self._state[source] = HealthState.DEGRADED if reasons else HealthState.HEALTHY
         return DiagnosticResult(source, self._state[source], tuple(reasons), age)
 
     def acknowledge_recovery(self, source_id: str, *, explicit_inspection_passed: bool) -> DiagnosticResult:
-        if source_id not in self._state:
+        if not isinstance(source_id, str) or source_id not in self._state:
             return DiagnosticResult(source_id, HealthState.DEGRADED, ("UNKNOWN_SOURCE",), None)
         if type(explicit_inspection_passed) is not bool or not explicit_inspection_passed:
             return DiagnosticResult(source_id, self._state[source_id], ("RECOVERY_NOT_AUTHORISED",), None)
