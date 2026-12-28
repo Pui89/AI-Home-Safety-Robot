@@ -1198,7 +1198,7 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - [AI HOME Mission Checkpoint & Restart Recovery V1.0](docs/AI_HOME_MISSION_CHECKPOINT_RECOVERY_V1.0.md) — versioned checkpoint, plan fingerprint, integrity/schema validation and fail-closed SAFE_HOLD after restart.
 - Implementation: `src/pui89_home/mission_checkpoint.py`; tests authored: `tests/test_ai_home_mission_checkpoint.py` (14 methods; NOT RUN).
 - Restore never auto-resumes a mission. Checkpoint hashing detects accidental corruption but does not authenticate the state. Storage durability, HIL and physical restart tests remain NOT TESTED.
-- Previous static test inventory: 116 methods across 12 Python test files. After the gateway, time-alignment, diagnostics and fusion-review additions, the source inventory is 237 methods across 20 test files after adding 121 methods in eight new test files; none is a pass count.
+- Previous static test inventory: 116 methods across 12 Python test files. After the gateway, time-alignment, diagnostics and fusion-review additions, the source inventory at that point was 237 methods across 20 test files after adding 121 methods in eight new test files; none is a pass count.
 
 
 ## Canonical sensor gateway (29 December 2026)
@@ -1237,3 +1237,12 @@ This wave adds 43 test methods to the earlier 17 gateway tests (60 new methods t
 ## Sensor calibration and frame transforms
 
 [Sensor calibration/frame transform specification](docs/AI_HOME_SENSOR_CALIBRATION_FRAME_TRANSFORMS_V1.0.md) and `src/pui89_home/calibration.py` add direct rigid-transform record validation, right-handed orthonormal rotation checks, residual/time validity gates and forward/inverse point transforms. This does not estimate calibration, perform camera intrinsics/lens correction or create a ROS TF tree. Fifteen test methods are authored but not executed.
+
+
+## End-to-end evidence pipeline — 29 Dec 2026
+
+- [AI HOME End-to-End Evidence Pipeline V1.0](docs/AI_HOME_END_TO_END_EVIDENCE_PIPELINE_V1.0.md) composes canonical sensor gateway validation, exact event/evidence source-set matching, externally clock-aligned evidence, conflict assessment and the human-review safety bridge.
+- Implementation: `src/pui89_home/evidence_pipeline.py`; tests: `tests/test_ai_home_evidence_pipeline.py` (11 methods authored; NOT RUN).
+- Any gateway rejection stops the batch before alignment. Missing/extra evidence sources, stale or invalid evidence, clock problems, conflicts and restricted action categories fail closed. Only a corroborated software evidence path can return `REVIEW_REQUIRED`; actuator authority remains false.
+- Updated static source inventory: 248 authored test methods across 21 Python test files (237 prior + 11 pipeline tests). This is a source count, not an execution or pass count.
+- No GitHub Actions, paid compute, ROS 2 runtime, sensor drivers, hardware, HIL, simulation or physical tests were used. Repository test execution remains NOT RUN; product qualification and release remain HOLD.
