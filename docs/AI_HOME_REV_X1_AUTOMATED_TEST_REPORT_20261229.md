@@ -16,8 +16,8 @@
 | Envelope extents | 270 × 320 × 304 mm | PASS |
 | Envelope volume | 26,265,600 mm³ | PASS |
 | Pytest | FreeCAD macro contract + preliminary calculators + OpenSCAD mesh + SVG drawing checks | 12 passed |
-| GitHub Actions security audit | Workflow run #418 | PASS |
-| GitHub Actions repository quality gate | Workflow run #233 (earlier PR head) | PASS |
+| GitHub Actions security audit | Workflow run #427 | PASS |
+| GitHub Actions repository quality gate | Workflow run #242 | PASS |
 
 ## Important limitations
 
