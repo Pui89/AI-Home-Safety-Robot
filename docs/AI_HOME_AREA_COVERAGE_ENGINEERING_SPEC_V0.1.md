@@ -19,3 +19,9 @@ Navigation/localisation; map quality; drive traction and stopping; obstacle hand
 - Localisation error, map drift, contacts and fault/recovery events
 
 No coverage percentage or guaranteed detection rate is specified until a representative test protocol and thresholds are frozen. Area in square metres alone is not a sensor-performance metric.
+
+## Controlled product context and allocation clarification
+
+Nominal size target: **270 × 320 × 304 mm (W × D × H)**; mass target 4–6 kg complete; 10 kg maximum design ceiling; payload TBD. These are not measured hardware values. Rev X2 exported STL remains 42 mm below target height.
+
+Allocation rule: **one robot is assigned to one accessible floor only; one floor may require multiple robots.** Planning target 150 m² per robot per floor remains unvalidated. See [controlled baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
