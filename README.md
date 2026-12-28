@@ -1242,7 +1242,7 @@ This wave adds 43 test methods to the earlier 17 gateway tests (60 new methods t
 ## End-to-end evidence pipeline — 29 Dec 2026
 
 - [AI HOME End-to-End Evidence Pipeline V1.0](docs/AI_HOME_END_TO_END_EVIDENCE_PIPELINE_V1.0.md) composes canonical sensor gateway validation, exact event/evidence source-set matching, externally clock-aligned evidence, conflict assessment and the human-review safety bridge.
-- Implementation: `src/pui89_home/evidence_pipeline.py`; tests: `tests/test_ai_home_evidence_pipeline.py` (11 methods authored; NOT RUN).
+- Implementation: `src/pui89_home/evidence_pipeline.py`; tests: `tests/test_ai_home_evidence_pipeline.py` (12 methods authored; NOT RUN).
 - Any gateway rejection stops the batch before alignment. Missing/extra evidence sources, stale or invalid evidence, clock problems, conflicts and restricted action categories fail closed. Only a corroborated software evidence path can return `REVIEW_REQUIRED`; actuator authority remains false.
-- Updated static source inventory: 248 authored test methods across 21 Python test files (237 prior + 11 pipeline tests). This is a source count, not an execution or pass count.
+- Updated static source inventory: 249 authored test methods across 21 Python test files (237 prior + 12 pipeline tests). This is a source count, not an execution or pass count.
 - No GitHub Actions, paid compute, ROS 2 runtime, sensor drivers, hardware, HIL, simulation or physical tests were used. Repository test execution remains NOT RUN; product qualification and release remain HOLD.
