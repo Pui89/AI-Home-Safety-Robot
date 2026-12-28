@@ -1250,6 +1250,7 @@ This wave adds 43 test methods to the earlier 17 gateway tests (60 new methods t
 
 ## Controlled delivery records — 29 December 2026
 - [Founder Package Consistency Validator](tools/validate_ai_home_founder_package.py) and [tests](tests/test_ai_home_founder_package.py) — dependency-free structural gate for source files, 32 requirement IDs, 12 qualification domains, retained drive/stop FAIL and unverified power inputs.
+- [Founder Package Structural Validation Record](docs/AI_HOME_FOUNDER_PACKAGE_STRUCTURAL_VALIDATION_2026-12-29.md) — read-back structural result and explicit test-execution limitations.
 - [Founder Product Requirements Specification — Rev A](docs/AI_HOME_FOUNDER_PRODUCT_REQUIREMENTS_SPEC_REV_A.md) — consolidated product, safety and cybersecurity requirements; all remain proposed until verified.
 - [Founder Engineering Input Package — Prototype Rev A](docs/AI_HOME_FOUNDER_ENGINEERING_INPUT_PACKAGE_REV_A.md) — Founder-side work boundary, current known baseline, open engineering inputs, cost-down rules and Main Contractor review/acceptance controls. Companion to the existing RFQ; not a duplicate RFQ or production release.
 
