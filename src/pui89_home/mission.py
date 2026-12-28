@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+from math import isfinite
 from typing import Iterable, Optional
 
 
@@ -85,8 +86,8 @@ class MissionOrchestrator:
     def handle(self, command: MissionCommand, *, safety_healthy: bool) -> MissionSnapshot:
         if not isinstance(command, MissionCommand) or not isinstance(command.event, MissionEvent):
             raise ValueError("invalid mission command")
-        if not isinstance(command.timestamp_s, (int, float)) or command.timestamp_s < 0:
-            raise ValueError("timestamp_s must be non-negative")
+        if isinstance(command.timestamp_s, bool) or not isinstance(command.timestamp_s, (int, float)) or not isfinite(command.timestamp_s) or command.timestamp_s < 0:
+            raise ValueError("timestamp_s must be a finite non-negative number")
         event = command.event
 
         # Faults are always accepted and latched. Recovery requires explicit
