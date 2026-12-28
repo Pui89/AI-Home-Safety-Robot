@@ -1,0 +1,82 @@
+# AI HOME — Pre-EVT Integrated Engineering Gate Review
+
+**Review date:** 29 December 2026  
+**Status:** PRE-EVT / INTEGRATED ENGINEERING BASELINE IN PROGRESS  
+**Decision:** NOT READY FOR EVT BUILD; NOT FOR MANUFACTURE  
+**Evidence rule:** documentation, candidate architecture, scripts and CAD previews do not prove selected hardware, integrated operation, physical performance, certification or manufacturing readiness.
+
+## 1. Current roadmap position
+
+The project is in **Pre-EVT: Rev X1 integrated engineering baseline closure, with partial Rev X2 mechanical development**. A Rev X2 file label is a revision identifier, not proof that Rev X1 is closed or Rev X2 has passed design verification.
+
+| Roadmap gate | Current disposition | Evidence / remaining closure |
+|---|---|---|
+| Rev X1 integrated baseline | IN PROGRESS | Requirements and architecture docs exist; exact hardware interfaces, complete source CAD, electrical design and integrated software evidence remain open. |
+| Rev X2–X3 advanced design | PARTIAL | Preliminary wheel-clearance geometry and selected pairwise checks exist in a separate engineering workspace; not the controlled complete source assembly, not full tolerance/DFMA validation. |
+| Rev Ω1–Ω5 verification | NOT CLOSED | Safety, reliability, cybersecurity and digital-twin requirements are documented; complete verification evidence is not available. |
+| EVT | NOT STARTED | No integrated physical prototype or approved EVT build package. |
+| DVT | NOT STARTED | No design-validation prototype or representative test evidence. |
+| PVT | NOT STARTED | No production-process validation. |
+| Final manufacturing release | HOLD | BOM, drawings, supplier/origin evidence, inspection plans and approvals are incomplete. |
+| Mass production | NOT AUTHORIZED | No release approval, production qualification or market compliance evidence. |
+
+## 2. Workstream completeness register
+
+| Workstream | Current evidence state | Blocking items | Gate |
+|---|---|---|---|
+| Product requirements / PRD | DOCUMENTED / OPEN | Freeze operating domain, measurable acceptance criteria, exclusions and traceability to tests. | G1 |
+| System architecture | DOCUMENTED / IMPLEMENTATION NOT VERIFIED | Controlled interface contracts, timing, data quality, failure modes and subsystem integration evidence. | G1–G3 |
+| Mechanical CAD | SOURCE CLOSURE HOLD | Native master assembly and linked parts unavailable in inspected default-branch tree; geometry and BOM cannot be reconciled. | G2–G3 |
+| Mobility / stopping | ARCHITECTURE ONLY | Exact motors, gearboxes, wheels, braking/stop method, torque/current/thermal calculations and tests. | G2–G6 |
+| BOM / procurement | ALL PLACEHOLDERS HOLD | Exact MPN, manufacturer, factory, mass, datasheet, price, lifecycle, origin and ownership evidence. | G2–G7 |
+| Non-China supply chain | NOT VERIFIED | Country-of-origin and manufacturing-site evidence for every part/material/process input; ownership/control screening. | G2–G7 |
+| Battery / power / charging | HOLD | Pack/cell/BMS/charger selection, protection architecture, energy budget, wiring, thermal and fault analysis. | G2–G6 |
+| Compute / electronics / PCB | HOLD | Exact controller/compute, schematics, PCB, drivers, interfaces, thermal design and EMC plan. | G2–G6 |
+| Sensors / signal | CANDIDATES ONLY | Select minimum justified modalities; datasheets, FOV/range, calibration, privacy and origin verification. | G1–G6 |
+| Camera privacy | REQUIREMENT DOCUMENTED | Physical shutter and independent capture inhibit design, fault-state and verification evidence. | G2–G6 |
+| AI / perception / fusion | TARGET ARCHITECTURE DOCUMENTED | Implemented sensor adapters, timestamped observation schema, uncertainty, abstention, fault injection and benchmarks. | G3–G6 |
+| Software / ROS 2 | PARTIAL / NOT END-TO-END VERIFIED | Reproducible build, drivers, configuration, logs, recovery, security controls and hardware-in-loop evidence. | G3–G6 |
+| Safety / cybersecurity | REQUIREMENTS AND TEST PLANS | Hazard analysis, safety requirements, threat model, secure boot/update, permissions, interlocks and executed tests. | G1–G7 |
+| Simulation / digital twin | NOT VERIFIED | Model fidelity, parameter provenance, scenario coverage, correlation to bench/physical results. | G3–G6 |
+| Thermal / structural / stability | OPEN | Material evidence, load cases, FEA assumptions/convergence, CG/inertia, tipping, impact and thermal tests. | G2–G6 |
+| DFMA / serviceability | GUIDANCE ONLY | Controlled drawings, process plans, tool access, service sequence, inspection and observed build walkthrough. | G3–G7 |
+| Verification / quality | PLANNED; EXECUTION NOT EVIDENCED | Frozen test protocols, calibrated instruments, acceptance limits, results, defects and retest records. | G4–G7 |
+| Area capacity | PLANNING TOOL ONLY | 50/100/150 m² trials NOT RUN; 150 m² is not a validated capability or sales claim. | G4–G6 |
+| Prime contractor package | REQUIREMENTS IN DOCUMENTS | Single accountable contractor scope, deliverables, milestone acceptance, costed quote and contract not executed. | EVT readiness |
+| Regulatory / market access | NOT APPROVED | Target-market classification, applicable standards, conformity route, labeling, manuals and country-specific review. | Final release |
+
+## 3. Source-of-truth findings
+
+1. `docs/AI_HOME_UNIFIED_ENGINEERING_CAD_SIGNAL_INTEGRATION_V1.0.md` describes a target architecture; it explicitly does not prove an implemented end-to-end pipeline. Sensor entries are candidates, not selected SKUs.
+2. `docs/AI_HOME_R05_CAD_SOURCE_CONTROL_AND_28_PART_AUDIT_V1.0.md` records that the R05 source geometry was not present in the inspected default-branch tree. The reported 28-part count is not a verified part/instance/BOM audit.
+3. `cad/ai_home_v0_2/CAD_INPUT_CLOSURE_REGISTER.csv` has 13 critical input rows, all HOLD.
+4. `engineering/one-person-build/MASTER_BOM.csv` contains 10 subsystem placeholders, all HOLD; no exact manufacturer part numbers or verified origins.
+5. `docs/VERIFICATION_AND_VALIDATION_PLAN.md` is a planned test strategy, not executed product validation.
+6. The area coverage verification plan lists all 50/100/150 m² trials as NOT RUN.
+
+These are repository-snapshot findings. They do not prove that files do not exist outside the inspected repository or branches.
+
+## 4. Critical path to EVT readiness
+
+Execute independent tasks in parallel, but do not release a dependent task until its inputs are controlled:
+
+1. **Source intake and CAD authority:** obtain native R05 source, linked parts, STEP exports, drawings and revision manifest; hash and inventory; establish one master assembly.
+2. **Requirements and interfaces:** freeze operating domain, product-level acceptance criteria, mechanical/electrical/software/sensor interfaces and traceability.
+3. **Component and origin closure:** shortlist exact non-China parts only from primary manufacturer evidence; record manufacturer, MPN, manufacturing site, COO, ownership, mass, power, dimensions, lifecycle and commercial rights.
+4. **Mechanical/electrical integration:** reconcile CAD, harness, connectors, mounts, battery, compute, sensors and BOM; calculate mass, CG, stability, thermal and power budgets.
+5. **AI/software/safety integration:** implement sensor adapters and typed observations; ensure safety functions and motor interlocks are independent of AI; add privacy/capture inhibit and secure update/recovery controls.
+6. **Simulation and bench plans:** define model assumptions, fault injection, measurement methods, acceptance thresholds and traceable results.
+7. **EVT package:** issue controlled CAD/STEP/drawings, BOM, wiring, firmware/software, assembly instructions, inspection plan, risk file and acceptance test plan for one prototype under a single accountable prime contractor.
+
+## 5. Release rules
+
+- No component is approved until exact part identity, manufacturer evidence, manufacturing site and non-China origin/ownership checks are complete.
+- No unknown or missing safety evidence is interpreted as PASS.
+- No performance, coverage, reliability, battery runtime, detection or safety claim without reproducible test evidence.
+- No EVT/DVT/PVT or manufacturing release label is granted by document completion alone.
+- Certified life-safety devices remain independent primary protections.
+- All changes require revision control, evidence links and impact review.
+
+## 6. Decision
+
+**Remain at PRE-EVT.** Continue Rev X1 integration closure and Rev X2–X3 engineering in parallel. EVT remains blocked by source CAD intake, complete component/interface selection, power/electrical closure, safety evidence and an approved integrated prototype build package.
