@@ -4,17 +4,12 @@ width_x = 270;
 depth_y = 320;
 height_z = 304;
 show_reference_envelope = true;
-show_datum_axes = true;
-
+show_datum_axes = false; // Enable for viewport inspection; keep off for envelope-only STL audit.
 echo("STATUS=PROVISIONAL_OWNER_TARGET_NOT_VALIDATED_NOT_FOR_MANUFACTURE");
 echo("BBOX_XYZ_MM", width_x, depth_y, height_z);
-
 if (show_reference_envelope) {
-    %translate([-width_x/2, -depth_y/2, 0])
-        cube([width_x, depth_y, height_z], center=false);
+    color([0.25,0.55,0.85,0.18]) translate([-width_x/2, -depth_y/2, 0]) cube([width_x, depth_y, height_z], center=false);
 }
-
-// Global datum axes: X red, Y green, Z blue; visual references only.
 if (show_datum_axes) {
     axis_len = 180;
     axis_r = 1.2;
