@@ -74,6 +74,17 @@ These items are **engineering foundations only**. The FreeCAD macro has not been
 
 The current motor entry FAULHABER 3274G024BP4 is research-only. Its exact lot origin, sub-tier origins and ownership/control evidence are not verified; it is not an approved component and must not be placed in the prototype BOM without closing every provenance gate.
 
+### 3.2 Current software and model-readiness snapshot (2026-12-29)
+
+- AI HOME current-main software tests were inspected and a GPT-side isolated harness was reconstructed from the retrieved source and test logic. **31 assertions passed** across the five software test modules. A separate CadQuery STEP round-trip test passed for the single provisional 270 × 320 × 304 mm envelope solid.
+- This GPT-side harness is not a canonical Git checkout or the repository's official full-suite CI run. It verifies only the retrieved reference logic and the provisional envelope geometry.
+- AI HOME PR #187 quality-gate run 52374857574 and security-audit run 52374857573 completed successfully on the PR head. These are repository audit workflows, not physical-product validation.
+- The Shared AI Core model registry contains 17 candidate records: 11 PENDING_REVIEW and 6 HOLD. No candidate is approved as a validated AI HOME model; no model weights were loaded and no real-image/video inference, accuracy, calibration, robustness, latency or target-device test is claimed.
+- The model registry's product mappings are being normalised to the canonical six-product identifiers in a separate Draft Shared AI Core PR #682. That PR is not merged; this handoff does not treat the mapping correction as released.
+- Camera/sensor choice, model checkpoint, compute, antenna/radio configuration, motor/gearbox/wheel configuration and all installed component locations remain engineering decisions for WP-02 through WP-07, subject to origin/licence/ownership evidence and written Founder approval.
+
+**Factory instruction:** quote the engineering work and one-prototype route only. Do not select, purchase, substitute or install hardware or materials on the assumption that the software/model stack is validated. G2 remains blocked until model/task evidence, requirements, safety architecture, exact MPN BOM, Non-China provenance and pre-approved test acceptance limits are complete and accepted in writing.
+
 ## 4. Operating and safety requirements for the first prototype
 
 The prime contractor shall define and document a narrow, measurable initial operating design domain (ODD) before detailed design. At minimum:
