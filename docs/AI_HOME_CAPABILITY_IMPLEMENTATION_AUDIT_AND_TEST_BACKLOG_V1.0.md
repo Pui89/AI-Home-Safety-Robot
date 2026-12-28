@@ -213,6 +213,6 @@ The time-alignment module consumes external clock records; it does not synchroni
 | Synthetic GT schema and geometry | `src/pui89_home/synthetic_ground_truth.py` | IMPLEMENTED_UNTESTED | Deterministic simulator run, asset-rights evidence, geometry-to-label comparison and dataset audit |
 | Floor coverage accounting | `src/pui89_home/coverage.py` | IMPLEMENTED_UNTESTED | Surveyed cell map, qualified pose source, mission integration and 100/150 m² simulation/physical tests |
 
-Fifteen test methods were authored for each new workstream (45 total). Together with the previous 60-method wave and the previous README inventory of 116, the documented source inventory is 221 methods across 19 test files. This remains static source inventory only; tests were not executed.
+Fifteen model-provenance methods, sixteen coverage methods and fifteen synthetic-GT methods were authored (46 total). Together with the previous 60-method wave and the previous README inventory of 116, the documented source inventory is 222 methods across 19 test files. This remains static source inventory only; tests were not executed.
 
 The model gate does not establish the truth of supplier/legal declarations. The synthetic GT contract does not generate images or validate simulator realism. Coverage accounting does not localize or navigate the robot. No Actions, model download, simulation, HIL or physical test was performed. Product-level PASS, factory release and EU release remain HOLD.
