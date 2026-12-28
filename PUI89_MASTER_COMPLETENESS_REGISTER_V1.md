@@ -387,3 +387,15 @@ All results retain `actuator_authority=false`. This gateway does not provide sen
 | AIH-VERIFY-005 | Offline verification guide | COMMITTED | Documents local commands, evidence capture and the distinction between unit tests and physical qualification |
 
 These tools were not executed in this session. The 222-method/19-file inventory remains a documented static source count. No Actions minutes were consumed.
+
+
+## 16. Sensor calibration and frame-transform workstream
+
+| Register ID | Capability | Implementation | Status | Closure evidence still required |
+|---|---|---|---|---|
+| AIH-CAL-001 | Calibration record contract | Requires calibration ID, direct parent/child frames, translation, rotation matrix, residual, validity interval, approval and evidence reference | IMPLEMENTED_UNTESTED | Exact camera/range/IMU calibration procedure and signed calibration artifacts |
+| AIH-CAL-002 | Rigid transform validation | Checks finite translation, orthonormal right-handed rotation, residual and time validity | IMPLEMENTED_UNTESTED | Compare against surveyed reference fixtures and instrument uncertainty |
+| AIH-CAL-003 | Direct forward/inverse transform | Applies one approved transform in either direction; no implicit transform chain | IMPLEMENTED_UNTESTED | Multi-sensor frame tree integration, TF authority and ROS 2 replay |
+| AIH-CAL-004 | Calibration tests | 15 test methods authored | NOT_EXECUTED | Run local test suite and retain raw results |
+
+**Updated inventory:** 116 baseline + 60 first wave + 46 second wave + 15 calibration = **237 authored test methods across 20 Python test files**. This remains a static source inventory; no tests have been executed. Calibration estimation, camera intrinsics, lens distortion, clock synchronization, multi-hop transform graph and physical metrology remain not implemented/not verified.
