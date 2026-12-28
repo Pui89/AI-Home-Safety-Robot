@@ -11,9 +11,11 @@ The companion Python tool converts floor areas into a preliminary robot assignme
     robots_for_floor = ceil(floor_area_m2 / 150)
 
 Examples:
-- One 120 m² floor → 1 robot assigned to that floor.
-- Two floors of 80 m² each → 2 robots, one assigned to each floor.
-- One 310 m² floor → 3 robots in the preliminary capacity plan.
+- One floor of 100 m² → 1 robot.
+- Two floors of 100 m² each → 2 robots total, one assigned to each floor.
+- One floor of 300 m² → 2 robots assigned to that floor.
+
+The rule is calculated independently for each floor using `ceil(floor_area_m2 / 150)`. One robot is never counted across multiple floors; floors larger than 150 m² may need multiple robots.
 
 ## Run
 
