@@ -233,3 +233,12 @@ No row may move to PASS solely because the specification exists. Link each subse
 **Not yet implemented as product capability:** sensor/camera drivers; clock synchronization; visual/LiDAR-inertial SLAM, scan matching, loop closure and drift correction; dynamic costmaps and robot-footprint inflation; obstacle-aware mission execution; object world-coordinate tracking; prediction uncertainty; ROS 2 runtime; actuator controller; safety-rated interlocks; real diagnostics collectors; dock beacon/contacts/charger driver; CPU/GPU/RAM/latency/thermal collectors.
 
 **Release:** factory production HOLD; EU/CE HOLD; physical 360° NOT TESTED; 150 m² per-floor NOT TESTED; non-China BOM NOT VERIFIED.
+
+
+## 12. AI HOME-specific physical and end-to-end qualification plan
+
+**Procedure:** [AI HOME Physical & End-to-End Qualification Plan Rev 1.0](docs/AI_HOME_PHYSICAL_END_TO_END_QUALIFICATION_PLAN_V1.0.md).  
+**Purpose:** bind physical 360° sweeps, surveyed 15 × 10 m floor trials, SLAM ground-truth, tracking/prediction, hardware fault injection, docking, performance, runtime and thermal endurance to the actual AI HOME prototype serial/configuration.  
+**Status:** PROCEDURE DOCUMENTED / NO PHYSICAL TEST RESULTS. A planned 150 m² waypoint grid is not a coverage result.
+
+**Expanded test source count:** 73 methods across eight test files by static source inspection. This is not a test execution result. No repository-wide test suite has been run in this environment.
