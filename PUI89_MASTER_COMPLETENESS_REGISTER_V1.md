@@ -356,3 +356,23 @@ All results retain `actuator_authority=false`. This gateway does not provide sen
 **Repository inventory:** the previous README static inventory reported 116 methods across 12 Python test files before this wave. Adding 60 methods across four new test files yields a documented source inventory of **176 methods across 16 test files**. This arithmetic is a source inventory only; none of these 176 tests is claimed to have passed or been executed in this change.
 
 **Explicit limitations:** no physical clock synchronization, sensor authentication, sensor drivers, calibration service, modality-specific uncertainty model, full probabilistic fusion, ROS 2 node/runtime, OS telemetry collector, hardware watchdog, independent E-stop, actuator path, HIL or physical validation is delivered by these modules. Software HEALTHY/AGREEMENT is not physical truth or a safety claim. Factory, procurement, EVT hardware and manufacturing release remain HOLD.
+
+
+## 14. Parallel implementation wave extension — model provenance, synthetic GT and floor coverage (29 December 2026)
+
+| Register ID | Capability | Implementation | Status | Closure evidence still required |
+|---|---|---|---|---|
+| AIH-MODEL-001 | Model artifact SHA-256 | Verifies supplied local artifact bytes against pinned hash | IMPLEMENTED_UNTESTED | Verify actual selected weight files and retain signed artifact manifest |
+| AIH-MODEL-002 | Model licence/provenance | Requires commercial, modification and product deployment permissions; legal review; source and provenance | IMPLEMENTED_UNTESTED | Independent legal review of exact licence/version and redistribution/deployment rights |
+| AIH-MODEL-003 | Non-China model control | Requires ISO alpha-2 origin/developer/owner-control/hosting fields; CN rejected, unknown = HOLD | IMPLEMENTED_UNTESTED | Independently verify manufacturer/developer, beneficial control, upstream weights and hosting |
+| AIH-COV-001 | Mission-scoped floor coverage | Area-weighted cell accounting with mission/floor identity | IMPLEMENTED_UNTESTED | Surveyed floor map, approved cell geometry and plan revision |
+| AIH-COV-002 | Qualified visit evidence | Counts only valid poses with sufficient localization confidence; preserves historic visits within mission | IMPLEMENTED_UNTESTED | Ground-truth localization, drift, revisit and physical route evidence |
+| AIH-COV-003 | Coverage metrics | Reports covered/missed cells, area fraction and rejected visits | IMPLEMENTED_UNTESTED | Repeatable 100/150 m² simulation, bench and physical trials |
+| AIH-GT-001 | Synthetic sample provenance | Requires simulator/version/seed, world/sensor config hashes, payload SHA-256 and asset provenance | IMPLEMENTED_UNTESTED | Verify simulator determinism, asset rights, simulator version and reproducible outputs |
+| AIH-GT-002 | Automatic label geometry | Validates instance IDs, normalized boxes, visibility/occlusion and 3D centers | IMPLEMENTED_UNTESTED | Compare labels against simulator geometry; validate masks/depth/poses and edge cases |
+| AIH-GT-003 | No human/pseudo labels | Rejects human annotation, pseudo-labels and manual corrections | IMPLEMENTED_UNTESTED | Dataset pipeline audit and immutable generation logs |
+| AIH-VERIFY-002 | Added test inventory | 15 model provenance + 15 floor coverage + 15 synthetic GT = 45 new methods | NOT_EXECUTED | Execute all test modules and preserve logs |
+
+**Updated source inventory:** 116 methods in the earlier README baseline + 60 methods from the first parallel wave + 45 methods from this extension = **221 authored test methods across 19 Python test files**. This is a documented source count only. No test has been run or marked PASS by this extension.
+
+**Limits:** the model gate verifies bytes and metadata, not the truth of legal/ownership/origin declarations; it does not download/load weights. Coverage accounting consumes externally qualified visits and a supplied surveyed-cell map; it is not SLAM, localization or route execution. The synthetic GT validator checks metadata, geometry and payload hash; it does not generate synthetic images or prove sim-to-real validity. All three workstreams remain IMPLEMENTED_UNTESTED; factory and product release remain HOLD.
