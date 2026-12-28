@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 
 from .safety_gate import ActionRequest, Decision, EvidenceStatus, evaluate_proposal
 from .time_alignment import AlignmentReport, AlignedEvidence, KeyAssessment, KeyDisposition
@@ -39,11 +40,28 @@ def evaluate_fusion_for_human_review(
             or type(report.actuator_authority) is not bool
             or report.actuator_authority):
         return FusionReviewResult(Decision.HOLD, ("INVALID_OR_AUTHORIZED_REPORT",), 0, 0)
-    if any(not isinstance(a, KeyAssessment) for a in report.assessments):
+    if any(not isinstance(a, KeyAssessment)
+           or not isinstance(a.semantic_key, str) or not a.semantic_key.strip()
+           or not isinstance(a.evidence, (tuple, list))
+           or not isinstance(a.disposition, KeyDisposition)
+           for a in report.assessments):
         return FusionReviewResult(Decision.HOLD, ("INVALID_KEY_ASSESSMENT",), 0, 0)
     if any(not isinstance(item, AlignedEvidence)
+           or not isinstance(item.source_id, str) or not item.source_id.strip()
+           or not isinstance(item.modality, str) or not item.modality.strip()
+           or not isinstance(item.corrected_timestamp_s, (int, float))
+           or isinstance(item.corrected_timestamp_s, bool)
+           or not isfinite(item.corrected_timestamp_s)
+           or not isinstance(item.clock_uncertainty_s, (int, float))
+           or isinstance(item.clock_uncertainty_s, bool)
+           or not isfinite(item.clock_uncertainty_s)
+           or item.clock_uncertainty_s < 0
            for assessment in report.assessments for item in assessment.evidence):
         return FusionReviewResult(Decision.HOLD, ("INVALID_ALIGNED_EVIDENCE",), 0, 0)
+    if not isinstance(report.rejected, (tuple, list)) or any(
+        not isinstance(reason, str) for reason in report.rejected
+    ):
+        return FusionReviewResult(Decision.HOLD, ("INVALID_REJECTION_LOG",), 0, 0)
     assessments = report.assessments
     all_sources = {
         item.source_id
@@ -63,9 +81,7 @@ def evaluate_fusion_for_human_review(
     no_rejected = not report.rejected
     has_timestamps = bool(assessments) and all(
         bool(assessment.evidence)
-        and all(isinstance(item.corrected_timestamp_s, (int, float))
-                and not isinstance(item.corrected_timestamp_s, bool)
-                and item.corrected_timestamp_s >= 0 for item in assessment.evidence)
+        and all(item.corrected_timestamp_s >= 0 for item in assessment.evidence)
         for assessment in assessments
     )
     has_provenance = bool(assessments) and all(
