@@ -132,3 +132,24 @@ All tests require approved procedures, calibrated instruments, exact hardware/so
 The repository has useful requirements, reference geometry, model adapters, deterministic perception logic and software safety boundaries. It does not yet demonstrate an integrated mobile robot, complete AI capability set, physical 360° coverage, 150 m² per-floor operation, verified component BOM/COO, product-level safety, or EU conformity.
 
 The next engineering milestone is a controlled, testable sensor/compute/mobility interface baseline and executable integration skeleton—not a marketing claim or a certification statement.
+
+
+## 9. Follow-on implementation — sensor ICD, placement and power/thermal scaffolding
+
+Committed after the static audit:
+- `config/ai_home_sensor_signal_icd_v1.json`: 28 candidate device/function records, class-specific mandatory interface fields and provenance/ownership/licence gates. All records remain HOLD; no device has been selected.
+- `config/ai_home_camera_sensor_placement_v1.json`: candidate five-camera topology and four cliff-sensor locations; physical transforms/FOV/occlusion remain null. No 360° coverage claim.
+- `docs/AI_HOME_SENSOR_SIGNAL_ICD_AND_CAMERA_PLACEMENT_V1.0.md`: controlled integration baseline.
+- `tools/validate_ai_home_interfaces.py` and `tests/test_ai_home_interface_registers.py`: dependency-free structural/provenance preflight and tests.
+- `tools/calc_ai_home_power_thermal.py`, `config/ai_home_power_thermal_budget_v1.json`, and `tests/test_ai_home_power_thermal.py`: explicit-input runtime/power/thermal calculator; null values are rejected rather than guessed.
+- `tests/test_ai_home_input_hardening.py`: malformed input regression tests.
+- `pui89_perception/indoor.py`: rejects malformed types/numeric values before perception aggregation.
+- `src/pui89_home/safety_gate.py`: non-boolean evidence and action flags fail closed.
+
+### Test status after this change
+
+18 new test methods were authored across three files. The pre-existing 31 + new 18 = 49 methods are present by source count. The repository's Python test suite was **not executed** in this environment, and no GitHub Actions workflow was started. Five isolated Python checks of the power/runtime/thermal arithmetic fixture passed; they are not repository test execution.
+
+### Remaining physical/integration blockers
+
+No exact sensor/camera/compute/motor/battery/charger/radio part numbers, vendor datasheets, approved non-China origin evidence, measured electrical interfaces, calibrated camera intrinsics/extrinsics, component CAD, ray-traced FOV, physical blind-zone sweep, measured battery capacity/current, enclosure thermal resistance, runtime test, ROS 2 runtime, simulator, HIL or physical robot evidence is available in this implementation. Factory and EU release remain HOLD.
