@@ -110,10 +110,20 @@ class TimeAlignedEvidenceFusionTests(unittest.TestCase):
                                     {"cam": self.clock("cam")}, now_s=10.1)
         self.assertIn("PROVENANCE_OR_CALIBRATION_MISSING", report.rejected[0])
 
-    def test_mismatched_calibration_id_rejected(self):
-        report = self.make().assess([self.ev(calibration_id="wrong")],
+    def test_mismatched_clock_sync_id_rejected(self):
+        report = self.make().assess([self.ev(clock_sync_id="wrong")],
                                     {"cam": self.clock("cam")}, now_s=10.1)
         self.assertIn("CLOCK_SYNC_NOT_VALID", report.rejected[0])
+
+    def test_clock_domain_mismatch_rejected(self):
+        report = self.make().assess([self.ev(clock_domain="wall")],
+                                    {"cam": self.clock("cam")}, now_s=10.1)
+        self.assertIn("CLOCK_SYNC_NOT_VALID", report.rejected[0])
+
+    def test_invalid_unit_rejected(self):
+        report = self.make().assess([self.ev(unit="   ")],
+                                    {"cam": self.clock("cam")}, now_s=10.1)
+        self.assertIn("INVALID_UNIT", report.rejected[0])
 
     def test_nonfinite_values_rejected(self):
         report = self.make().assess([self.ev(value=float("nan"))],
