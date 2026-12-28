@@ -8,6 +8,7 @@ from typing import Mapping, Optional
 
 @dataclass(frozen=True)
 class CoverageVisit:
+    mission_id: str
     floor_id: str
     cell_id: str
     timestamp_s: float
@@ -17,6 +18,7 @@ class CoverageVisit:
 
 @dataclass(frozen=True)
 class FloorCoverageReport:
+    mission_id: str
     floor_id: str
     required_area_m2: float
     visited_area_m2: float
@@ -31,15 +33,18 @@ class FloorCoverageReport:
 
 
 def evaluate_floor_coverage(
+    mission_id: str,
     floor_id: str,
     required_cell_areas_m2: Mapping[str, float],
     visits: tuple[CoverageVisit, ...] | list[CoverageVisit],
     *,
     now_s: float,
-    max_visit_age_s: float = 5.0,
+    max_future_skew_s: float = 0.05,
     minimum_localization_confidence: float = 0.7,
 ) -> FloorCoverageReport:
     """Account for visited cells using externally qualified poses only."""
+    if not isinstance(mission_id, str) or not mission_id.strip():
+        raise ValueError("mission_id is required")
     if not isinstance(floor_id, str) or not floor_id.strip():
         raise ValueError("floor_id is required")
     if not isinstance(required_cell_areas_m2, Mapping) or not required_cell_areas_m2:
@@ -47,12 +52,12 @@ def evaluate_floor_coverage(
     if not isinstance(visits, (tuple, list)):
         raise TypeError("visits must be a sequence")
     for name, value in (
-        ("now_s", now_s), ("max_visit_age_s", max_visit_age_s),
+        ("now_s", now_s), ("max_future_skew_s", max_future_skew_s),
         ("minimum_localization_confidence", minimum_localization_confidence),
     ):
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value):
             raise ValueError(f"{name} must be finite")
-    if now_s < 0 or max_visit_age_s <= 0 or not 0 <= minimum_localization_confidence <= 1:
+    if now_s < 0 or max_future_skew_s < 0 or not 0 <= minimum_localization_confidence <= 1:
         raise ValueError("invalid time or confidence limits")
 
     areas: dict[str, float] = {}
@@ -70,6 +75,9 @@ def evaluate_floor_coverage(
         if not isinstance(visit, CoverageVisit):
             rejected.append(f"{tag}:INVALID_RECORD_TYPE")
             continue
+        if visit.mission_id != mission_id:
+            rejected.append(f"{tag}:MISSION_ID_MISMATCH")
+            continue
         if visit.floor_id != floor_id:
             rejected.append(f"{tag}:FLOOR_ID_MISMATCH")
             continue
@@ -83,9 +91,8 @@ def evaluate_floor_coverage(
                 or not isfinite(visit.timestamp_s)):
             rejected.append(f"{tag}:INVALID_TIMESTAMP")
             continue
-        age = now_s - visit.timestamp_s
-        if age < 0 or age > max_visit_age_s:
-            rejected.append(f"{tag}:VISIT_STALE_OR_FUTURE")
+        if visit.timestamp_s < 0 or visit.timestamp_s > now_s + max_future_skew_s:
+            rejected.append(f"{tag}:INVALID_OR_FUTURE_TIMESTAMP")
             continue
         confidence = visit.localization_confidence
         if (isinstance(confidence, bool) or not isinstance(confidence, (int, float))
@@ -101,11 +108,9 @@ def evaluate_floor_coverage(
     visited_area = sum(areas[cell] for cell in covered)
     fraction = visited_area / required_area
     all_times = [t for times in accepted_times.values() for t in times]
-    status = "COMPLETE" if not missed and not rejected else (
-        "PARTIAL" if covered else "NOT_COVERED"
-    )
+    status = "COMPLETE" if not missed else ("PARTIAL" if covered else "NOT_COVERED")
     return FloorCoverageReport(
-        floor_id, required_area, visited_area, fraction, covered, missed,
+        mission_id, floor_id, required_area, visited_area, fraction, covered, missed,
         tuple(rejected), min(all_times) if all_times else None,
         max(all_times) if all_times else None, status, False,
     )
