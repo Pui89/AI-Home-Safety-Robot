@@ -15,7 +15,7 @@ Compose the existing software contracts into one explicit fail-closed path:
 ## Interface
 
 - Implementation: `src/pui89_home/evidence_pipeline.py`
-- Tests: `tests/test_ai_home_evidence_pipeline.py` (11 methods authored; NOT RUN)
+- Tests: `tests/test_ai_home_evidence_pipeline.py` (12 methods authored; NOT RUN)
 - Main API: `AIHomeEvidencePipeline(gateway, aligner=None).process(events, timed_evidence, clock_records, now_s=..., action_category="notify")`
 
 A batch containing any gateway rejection stops before alignment. Accepted source IDs must exactly match the timed-evidence source IDs. Missing/extra sources fail closed. Gateway sequence state is not rolled back after a rejected batch; accepted sequence numbers remain consumed to prevent replay.
