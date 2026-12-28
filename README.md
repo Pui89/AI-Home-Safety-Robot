@@ -1158,15 +1158,15 @@ The initial planning/design-and-validation target is **150 m² per robot on one 
 These records are proposed design and test requirements. Trials are NOT RUN; the 150 m² target is not approved as a proven customer-facing performance claim.
 
 
-Capacity rule: **1 floor / 1 robot**. 150 m² refers to one accessible indoor floor served by one robot only.
+Capacity rule: **1 floor / 1 robot assignment**. Each robot is assigned to exactly one accessible floor and is never counted across multiple floors. A floor larger than the 150 m² planning target may require multiple robots assigned to that same floor. The 150 m² value remains an unvalidated design target.
 
 
-### Area-capacity planning tool (v0.1)
-- [Python planner](tools/area_capacity_planner.py) — standard-library-only calculator; assigns robot counts independently per floor using the proposed 150 m² planning target.
-- [Planner guide and limitations](docs/AI_HOME_AREA_CAPACITY_PLANNER_V0.1.md)
+### Area-capacity planning tool (v0.2)
+- [Python planner](tools/area_capacity_planner.py) — standard-library-only calculator; calculates preliminary robot assignments independently for each floor using the proposed 150 m²-per-robot-per-floor planning target.
+- [Planner guide and limitations](docs/AI_HOME_AREA_CAPACITY_PLANNER_V0.2.md)
 - [Unit tests](tests/test_area_capacity_planner.py)
 
-The planner is arithmetic for preliminary unit assignment only. It does not simulate or validate navigation, patrol completion, sensor observation, runtime, or safety performance. Rule remains **1 floor / 1 robot**.
+The planner is arithmetic for preliminary assignment only. It does not simulate or validate navigation, patrol completion, sensor observation, runtime, or safety performance. **Each robot serves one floor only; a floor may require multiple robots.**
 
 
 ## Current engineering gate — 29 December 2026
