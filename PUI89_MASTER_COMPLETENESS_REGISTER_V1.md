@@ -178,3 +178,30 @@ No row may move to PASS solely because the specification exists. Link each subse
 **CAD finding:** inspected envelope generator creates only a single 260 × 315 × 334 mm reference box. It does not contain chassis or components and cannot prove camera placement, FOV, blind spots, fit, mass, stability or manufacturability.
 
 **Release decision:** HOLD — not ready for factory production release or EU market placement. See audit report for source paths, per-capability findings and 18 proposed integration tests.
+
+
+## 10. Sensor/Signal ICD, camera placement, input hardening & power model — 28 December 2026
+
+**Implementation package:** [Sensor/Signal ICD & Camera Placement Baseline](docs/AI_HOME_SENSOR_SIGNAL_ICD_AND_CAMERA_PLACEMENT_V1.0.md)  
+**Machine-readable registers:** `config/ai_home_sensor_signal_icd_v1.json` (28 device/function records); `config/ai_home_camera_sensor_placement_v1.json`; `config/ai_home_power_thermal_budget_v1.json`.  
+**Tools:** `tools/validate_ai_home_interfaces.py`; `tools/calc_ai_home_power_thermal.py`.
+
+| Register ID | Work item | Evidence now present | Status |
+|---|---|---|---|
+| AIH-ICD-001 | Sensor/Signal ICD device register | 28 records; device-class-specific mandatory fields; origin/control/rights evidence fields | TEMPLATE IMPLEMENTED / DEVICE HOLD |
+| AIH-ICD-002 | Five-camera candidate topology | Front/rear/left/right RGB + front depth candidate records | CANDIDATE ONLY |
+| AIH-ICD-003 | Camera/sensor placement coordinate baseline | Right-handed X-forward/Y-left/Z-up frame; candidate yaw directions | PARTIAL / NOT DIMENSIONED |
+| AIH-ICD-004 | FOV and blind-zone analysis | Required analysis workflow recorded | NOT RUN; lens and CAD geometry absent |
+| AIH-ICD-005 | Power/runtime budget | Explicit-input calculator and null-valued input template | IMPLEMENTED / NO PRODUCT RESULT |
+| AIH-ICD-006 | Compute thermal budget | One-node steady-state estimate tool | IMPLEMENTED / NOT PHYSICAL VALIDATION |
+| AIH-ICD-007 | Malformed sensor input hardening | Strict numeric/frame checks in indoor perception | IMPLEMENTED / TESTS NOT RUN IN REPO |
+| AIH-ICD-008 | Safety-gate type hardening | Non-boolean evidence/action flags fail closed | IMPLEMENTED / TESTS NOT RUN IN REPO |
+| AIH-ICD-009 | New software regression tests | 18 methods across 3 new test files | AUTHORED / NOT RUN IN REPO |
+
+**Current test inventory:** 31 pre-existing methods + 18 newly authored methods = 49 source-level test methods. This is a count, not a pass result. No repository-wide test runner was executed; no Actions workflow was triggered.
+
+**Isolated calculation check:** 5 Python unit checks against the calculator equations/fixtures were executed in an isolated harness: 5 passed, 0 failed. This does not constitute execution of the committed repository test files or product validation.
+
+**Critical open gates:** exact devices and part numbers; verified datasheets and firmware; electrical rails/pinouts/bus rates; origin and ownership/control; calibration; physical mounting transforms; component-level CAD; camera intrinsics/FOV; occlusion and blind-zone ray tracing; battery and thermal measurements; simulation and hardware/physical tests.
+
+**Release remains HOLD.** No 360° coverage, runtime, thermal, safety, non-China BOM, CE or production-readiness claim is supported by this implementation package.
