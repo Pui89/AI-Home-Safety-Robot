@@ -89,3 +89,34 @@ PUI89 must approve numerical pass/fail thresholds for each metric before formal 
 | Factory acceptance / manufacturing release | NOT AUTHORISED |
 
 This document is a design input for factory discussion. It is not a purchase order, manufacturing authorization, certification, validated performance statement or production release.
+
+
+## 7. Camera and optical-sensor architecture — preliminary factory proposal
+
+**Recommended baseline to evaluate:** four perimeter wide-angle RGB cameras plus one forward-facing RGB-D/depth camera (five optical camera modules total), subject to packaging, compute, thermal, power, privacy, cost and provenance validation. This is a design proposal for factory feasibility review, not a frozen BOM or proven coverage result.
+
+- **C1–C4 perimeter RGB:** place around the upper body at approximately front, rear, left and right orientations. Each camera must have a measured horizontal field of view greater than 90 degrees with deliberate overlap to tolerate calibration error and near-field blind zones. Exact lens/FOV and mounting angles must be selected from datasheets and CAD ray/occlusion analysis.
+- **C5 forward RGB-D/depth:** provide near-to-mid-range depth for navigation, obstacle geometry and closer event inspection. Its actual range, minimum range, sunlight/lighting limits, material failure modes and field of view must be stated separately. It does not replace the perimeter cameras.
+- **360° coverage verification:** demonstrate azimuth coverage at multiple heights and distances, including floor-level obstacles, human-height targets, near-body zones, seams between cameras, sensor-housing occlusion and partially open/closed doors. No camera count alone guarantees 360° coverage.
+- **Non-camera ranging:** evaluate a 360° ranging sensor (e.g., LiDAR) and/or suitable radar as a separate subsystem for navigation/range redundancy. Do not count it as a camera or assume it sees through walls or all transparent/reflective objects.
+- **Alternative architecture to price:** four RGB cameras plus separate depth and 360° ranging sensor versus two opposing fisheye RGB cameras plus depth and 360° ranging. Compare usable resolution at the edge, overlap, distortion, compute bandwidth, calibration burden, failure tolerance, cost and supply-chain provenance. Two fisheye cameras are not automatically sufficient; seams, distortion and body occlusion must be proven.
+- **Privacy:** no face identification or persistent biometric templates. Prefer on-device processing, minimal retention and privacy masking/controls.
+- **Supply chain:** exact manufacturer, model, production site, beneficial ownership/control, COO, upstream provenance, firmware/SDK and licence must pass PUI89 Zero-China-Origin and Zero-China-Control review. Unknown = HOLD.
+
+The factory shall submit camera placement drawings, measured FOV, overlap maps, blind-spot maps, target-specific range/resolution tests, synchronized multi-camera bandwidth/compute budget, thermal and power budget, calibration procedure, failure/degraded-mode behaviour, complete BOM and provenance evidence before design freeze.
+
+## 8. Multi-floor deployment rule
+
+The planning assumption is **one AI HOME unit per floor**: a two-floor building uses two units; a three-floor building uses three units, provided each floor is within the validated per-unit area and layout envelope. Each unit patrols only its assigned floor. Do not assume it can use stairs or cover other floors. Shared monitoring may combine reports from units, but cross-floor aggregation does not mean continuous simultaneous visual coverage. If a floor exceeds 150 m² or contains inaccessible/segmented zones, perform a site survey and either validate a larger coverage envelope or allocate additional units.
+
+## 9. Camera architecture status
+
+| Item | Status |
+|---|---|
+| Four perimeter RGB + one forward RGB-D candidate architecture | PROPOSED — NOT VERIFIED |
+| Exact camera manufacturer / part numbers | NOT SELECTED |
+| Optical FOV / overlap / occlusion in CAD | NOT VERIFIED |
+| Image quality and target detection at defined ranges | NOT TESTED |
+| Compute, bandwidth, power and thermal budget | NOT VERIFIED |
+| 360° camera coverage on physical unit | NOT TESTED |
+| Per-floor unit allocation | SPECIFIED AS PLANNING RULE; site validation required |
