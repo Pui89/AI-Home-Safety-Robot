@@ -81,7 +81,7 @@ No product-level capability is marked PASS by this implementation wave.
 ## Extension workstreams — model provenance, synthetic ground truth and floor coverage
 
 ### E. Model artifact gate
-Local SHA-256 verification, pinned version and explicit commercial/modification/product-deployment permissions; known ISO country codes for origin/developer/owner-control/hosting; China-controlled/origin records rejected and unknown values held. No weights were downloaded or loaded. Fifteen test methods authored, not run.
+Local SHA-256 verification, pinned version and explicit commercial/modification/product-deployment permissions; known ISO country codes for origin/developer/owner-control/hosting; China-controlled/origin records rejected and unknown values held. No weights were downloaded or loaded. Sixteen test methods authored, not run.
 
 ### F. Synthetic ground-truth contract
 Simulator/version/seed, world/sensor configuration hashes, payload hash, coordinate frame, sensor/modality, asset provenance/licence and object geometry metadata. Human annotation, pseudo-labels and manual correction are rejected. No images or datasets generated. Fifteen test methods authored, not run.
@@ -90,4 +90,4 @@ Simulator/version/seed, world/sensor configuration hashes, payload hash, coordin
 Area-weighted surveyed-cell accounting, mission/floor identity, valid-pose and localization-confidence gates, historical visits retained within the same mission, future visits rejected, and missed-cell reporting. Not SLAM or route execution. Fifteen test methods authored, not run.
 
 ### Updated source inventory
-105 new test methods across seven new test files in the two waves (17 gateway + 20 time alignment + 13 diagnostics + 10 safety bridge + 15 model provenance + 15 synthetic GT + 15 coverage). Previous README inventory 116 methods across 12 files. Updated documented inventory: **221 methods across 19 files**. All counts are source inventory only; no tests were executed.
+106 new test methods across seven new test files in the two waves (17 gateway + 20 time alignment + 13 diagnostics + 10 safety bridge + 15 model provenance + 15 synthetic GT + 16 coverage). Previous README inventory 116 methods across 12 files. Updated documented inventory: **222 methods across 19 files**. All counts are source inventory only; no tests were executed.
