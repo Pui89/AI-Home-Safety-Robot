@@ -97,3 +97,11 @@ Record revisions, reviewers, exact changed values, supporting datasheets/calcula
 ---
 
 **Geometry control — GEO-DCN-001:** Owner target W 270 × D 320 × H 304 mm is provisional and not validated/frozen. Historical R05 W 260 × D 315 × H 334 mm is reference-only and not for manufacture. Native CAD reconciliation, packaging/clearance, mass/CG review and Founder Design Freeze remain HOLD. See `docs/AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md`.
+
+## Controlled dimensions and area-capacity baseline — 2026-12-29
+
+Nominal design target: **270 × 320 × 304 mm (W × D × H)** within the broader envelope W 250–280 mm, D 300–330 mm, H 300–350 mm. Complete mass target 4–6 kg including battery and installed hardware; maximum design ceiling 10 kg; payload TBD. These are targets, not measured values.
+
+**CAD closure item:** Rev X2 exported STL measures **270 × 320 × 262 mm**, 42 mm below nominal height. The internal package and mass/CG cannot be frozen until the actual CAD geometry, selected component instances and BOM are reconciled. Historical R05 remains a separate reference.
+
+Area planning target: **150 m² per robot per accessible floor**, not validated. One robot is assigned to one floor only; larger floors may require multiple robots. Physical 50/100/150 m² trials are NOT RUN. See [controlled baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).

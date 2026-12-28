@@ -1141,3 +1141,16 @@ All manufacturing partners, suppliers, components, materials, equipment, and pro
 ## Engineering CAD Standard
 
 The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MASTER_STANDARD_V1.0.md) for mechanical CAD, electronics CAD, robotics description, simulation, file authority, BOM completeness and engineering evidence gates. This is a tooling/design policy, not a claim of a released or validated product model.
+
+## Controlled AI HOME dimensions and floor-capacity baseline (2026-12-29)
+
+**Nominal design target:** 270 × 320 × 304 mm (W × D × H); complete mass target 4–6 kg including battery and installed hardware; 10 kg maximum design ceiling; payload TBD. These are targets, not measured prototype values. The Rev X2 exported STL measures 270 × 320 × 262 mm, 42 mm below the nominal height target; CAD closure remains HOLD.
+
+**Area planning target:** 150 m² per robot per accessible indoor floor. Calculate each floor independently using `ceil(floor_area_m2 / 150)`. A robot is assigned to one floor only; a large floor may require multiple robots. This is an unvalidated planning target, not demonstrated coverage or a customer guarantee. Physical 50/100/150 m² trials are NOT RUN.
+
+- [Controlled dimensions and area baseline](docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md)
+- [Area coverage requirements](docs/AI_HOME_AREA_COVERAGE_REQUIREMENTS_V0.1.md)
+- [Area capacity planner](tools/area_capacity_planner.py) and [test suite](tests/test_area_capacity_planner.py)
+- [Pre-EVT integrated engineering gate review](docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md)
+
+**Current gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE. No validated BOM, approved non-China component origin evidence, physical prototype, field coverage result, safety test pass or conformity certification is claimed.
