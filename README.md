@@ -1246,3 +1246,10 @@ This wave adds 43 test methods to the earlier 17 gateway tests (60 new methods t
 - Any gateway rejection stops the batch before alignment. Missing/extra evidence sources, duplicate source events, calibration/clock-domain mismatch, stale or invalid evidence, clock problems, conflicts and restricted action categories fail closed. Only a corroborated software evidence path can return `REVIEW_REQUIRED`; actuator authority remains false.
 - Updated static source inventory: 253 authored test methods across 21 Python test files (250 prior + 3 new regression tests). This is a source count, not an execution or pass count.
 - Verification scope: exact branch source/test files were fetched and reconstructed in an isolated GPT-side harness; this was not a byte-for-byte repository checkout or the full 21-file suite. Python compileall passed for the harness. Full repository test execution, ROS 2, sensor drivers, hardware, HIL, simulation and physical tests remain NOT RUN. Product qualification and release remain HOLD.
+
+
+## Controlled delivery records — 29 December 2026
+
+- [First Prototype Factory RFQ & Turnkey Build Package Rev A](docs/AI_HOME_FIRST_PROTOTYPE_FACTORY_RFQ_AND_BUILD_PACKAGE_REV_A.md) — one accountable prime contractor, one complete prototype, cost-optimised without safety or quality downgrades; RFQ only, not production release.
+- [Six-Product GPT Test & Validation Report](docs/PUI89_SIX_PRODUCT_GPT_TEST_VALIDATION_REPORT_2026-12-29.md) — pinned repository refs, test inventory, focused execution evidence and explicit unrun/blocked scope.
+- [Six-Product Test Inventory CSV](docs/PUI89_SIX_PRODUCT_TEST_INVENTORY_2026-12-29.csv) — all 195 matched test-named files/assets with repository/ref/commit and current execution status.
