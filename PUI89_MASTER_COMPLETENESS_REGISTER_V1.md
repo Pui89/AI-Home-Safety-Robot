@@ -74,3 +74,18 @@ Initial status is **NOT YET AUDITED ITEM-BY-ITEM**. Populate rows by reconciling
 | AIH-COV-007 | Physical qualification at 100 m² and 150 m² | NOT_STARTED | Pre-approved numeric thresholds, floor-plan ground truth, route logs, coverage maps, failure log and signed report | Execute only after prototype and test setup exist |
 
 **Coverage claim control:** 150 m² is a design target only. It is not validated, guaranteed or authorised for marketing/manufacturing acceptance until the 150 m² qualification test passes PUI89-approved criteria. Passing 100 m² alone permits, at most, a validated 100 m² claim. Sensor range is not equivalent to floor-area coverage. See the linked requirement document for definitions and test protocol.
+
+
+## 10. Camera architecture and multi-floor deployment register
+
+| Register ID | Item | Status | Acceptance evidence required | Next action |
+|---|---|---|---|---|
+| AIH-CAM-001 | Evaluate four perimeter wide-angle RGB cameras plus one forward RGB-D/depth camera | SPECIFIED — PROPOSED ONLY | Approved camera architecture trade study, exact part numbers and validated CAD placement | Factory to price and assess feasibility; do not freeze BOM yet |
+| AIH-CAM-002 | 360° azimuth/elevation FOV, overlap and occlusion | NOT_STARTED | Measured datasheet FOV, CAD ray/occlusion study and physical coverage map at multiple heights/ranges | Define target sizes/ranges and verify all blind zones |
+| AIH-CAM-003 | Camera sync, compute, bandwidth, thermal and power budget | NOT_STARTED | Timing budget, throughput calculation, measured resource and thermal tests | Engineer camera pipeline and compute platform |
+| AIH-CAM-004 | Compare four-camera perimeter layout with dual-fisheye alternative | NOT_STARTED | Resolution, distortion, seam, redundancy, cost and provenance comparison | Produce documented trade study |
+| AIH-CAM-005 | Privacy and no-face-identification boundary | SPECIFIED | Architecture/code review confirms no biometric templates or face identification | Keep non-biometric person detection/tracking only |
+| AIH-DEP-001 | One unit per floor as deployment planning rule | SPECIFIED | Site survey and per-floor coverage qualification | Two floors: plan two units; three floors: plan three units |
+| AIH-DEP-002 | Floors over 150 m² or segmented/inaccessible layouts | HOLD FOR SITE SURVEY | Validated floor plan and additional-unit or expanded-envelope test | Do not extrapolate beyond validated area |
+
+**Important:** camera count is not proof of 360° perception, detection range or 150 m² coverage. The proposed five-camera arrangement is an engineering candidate only; exact components, image performance, integration, origin and tests remain unverified.
