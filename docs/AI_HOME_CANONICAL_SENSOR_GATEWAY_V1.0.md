@@ -27,4 +27,4 @@ This is not a physical device driver, cryptographic device authentication, clock
 
 ## Verification status
 
-Sixteen deterministic unit-test methods have been authored in `tests/test_ai_home_sensor_gateway.py`. They have **not** been executed against the repository in this change. No GitHub Actions workflow, paid compute, physical device or HIL test was run. Product sensor integration and release remain HOLD.
+Seventeen deterministic unit-test methods have been authored in `tests/test_ai_home_sensor_gateway.py`. They have **not** been executed against the repository in this change. No GitHub Actions workflow, paid compute, physical device or HIL test was run. Product sensor integration and release remain HOLD.
