@@ -10,7 +10,7 @@ A single competent builder must be able to identify every part, quantity, orient
 
 ## 2. Product-specific scope
 
-Controlled envelope: width 250–280 mm, depth 300–330 mm, height 300–350 mm. Complete mass target 4–6 kg including battery and installed hardware; 10 kg is the maximum design ceiling, not target. Payload, wheel/motor layout, exact sensors, materials and all component quantities remain TBD until calculated and verified. No face identification.
+Provisional owner target: W 270 mm × D 320 mm × H 304 mm; not validated/frozen and not approved for manufacture. Historical R05 W 260 × D 315 × H 334 mm is reference-only; see GEO-DCN-001. Complete mass target 4–6 kg including battery and installed hardware; 10 kg is the maximum design ceiling, not target. Payload, wheel/motor layout, exact sensors, materials and all component quantities remain TBD until calculated and verified. No face identification.
 
 ## 3. Required connected engineering records
 
