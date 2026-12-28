@@ -316,3 +316,20 @@ A release date is intentionally not assigned. Engineering Preview (software/docs
 **Security boundary:** SHA-256 is an unkeyed integrity digest, not authentication. Secure storage, MAC/signatures, atomic persistence, access control, rollback protection and target-device restart tests remain absent. Explicit safety clear resets the mission; a new mission is required.
 
 **Current static test inventory:** 114 `test_*` methods across 12 Python test files, counted from the branch test directory. This is source inventory only. The sensor-contract logic had 17 isolated mirror checks pass; the committed sensor test file, mission checkpoint tests and repository-wide suite remain NOT RUN.
+
+
+## 12. Follow-on implementation — canonical sensor gateway
+
+**Implementation record:** `src/pui89_home/sensor_gateway.py`; test inventory: `tests/test_ai_home_sensor_gateway.py`; specification: `docs/AI_HOME_CANONICAL_SENSOR_GATEWAY_V1.0.md`.
+
+| Register ID | Item | Status | Evidence / limitation | Next action |
+|---|---|---|---|---|
+| AIH-SGW-001 | Canonical sensor event envelope | IMPLEMENTED_UNTESTED | Typed event includes source/receive time, sequence, frame, clock domain, calibration, firmware, provenance and quality fields | Bind to reviewed device adapters |
+| AIH-SGW-002 | Source/frame/clock-domain allow-lists | IMPLEMENTED_UNTESTED | Configured identity checks; not cryptographic authentication | Verify device identity and transforms |
+| AIH-SGW-003 | Freshness and receive-latency checks | IMPLEMENTED_UNTESTED | Software bounds only; requires already comparable clocks | Measure clock offset/drift and skew |
+| AIH-SGW-004 | Calibration/synchronization metadata gate | IMPLEMENTED_UNTESTED | Missing/invalid calibration or unsynchronized input returns HOLD | Integrate calibrated device records |
+| AIH-SGW-005 | Explicit per-device health state | IMPLEMENTED_UNTESTED | Driver-reported state; HEALTHY is not physical proof | Implement drivers, watchdog and disconnect detection |
+| AIH-SGW-006 | Gateway test coverage | SPECIFIED / NOT EXECUTED | 16 test methods authored; no repository test run claimed | Execute locally when runtime is available |
+| AIH-SGW-007 | Physical sensor and HIL qualification | NOT_STARTED | No physical sensor evidence | Plan bench/HIL after hardware selection |
+
+All results retain `actuator_authority=false`. This gateway does not provide sensor fusion, cryptographic authentication, clock synchronization, calibration, ROS 2 integration or a safety-rated function. Factory and procurement remain HOLD.
