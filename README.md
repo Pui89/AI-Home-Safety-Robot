@@ -1169,3 +1169,11 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 ## AI HOME physical qualification plan
 
 - [AI HOME Physical & End-to-End Qualification Plan](docs/AI_HOME_PHYSICAL_END_TO_END_QUALIFICATION_PLAN_V1.0.md) — actual robot 360° sweep, surveyed 150 m² floor mission, SLAM ground-truth, privacy-safe tracking, dynamic prediction, hardware fault injection, docking, performance, battery, thermal and endurance test procedures. **Procedure only; no physical test results claimed.**
+
+
+### Mission orchestration (software reference)
+- [AI HOME Mission Orchestration V1.0](docs/AI_HOME_MISSION_ORCHESTRATION_V1.0.md)
+- Implementation: `src/pui89_home/mission.py`
+- Tests: `tests/test_ai_home_mission.py` (12 test methods authored; NOT RUN)
+- Scope: patrol/zone-watch state, interrupt/resume, waypoint bookkeeping, return-to-dock intent and latched SAFE_HOLD. It has no actuator authority.
+- Qualification: repository-wide tests, software simulation, HIL and physical tests remain NOT RUN / NOT TESTED; production and EU release remain HOLD.
