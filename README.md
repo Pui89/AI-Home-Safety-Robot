@@ -1177,3 +1177,10 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - Tests: `tests/test_ai_home_mission.py` (12 test methods authored; NOT RUN)
 - Scope: patrol/zone-watch state, interrupt/resume, waypoint bookkeeping, return-to-dock intent and latched SAFE_HOLD. It has no actuator authority.
 - Qualification: repository-wide tests, software simulation, HIL and physical tests remain NOT RUN / NOT TESTED; production and EU release remain HOLD.
+
+
+## Sensor event contracts — 29 Dec 2026
+
+- [AI HOME Sensor Event Contracts V1.0](docs/AI_HOME_SENSOR_EVENT_CONTRACTS_V1.0.md) — source/frame allow-lists, strict schema and numeric validation, freshness, timestamp/sequence ordering, replay rejection and fail-closed HOLD.
+- Implementation: `src/pui89_home/sensor_contracts.py`; tests authored: `tests/test_ai_home_sensor_contracts.py` (16 methods; NOT RUN).
+- Contract validation is not device authentication, clock synchronisation, calibration, sensor fusion, HIL or physical qualification. Product sensor integration and release remain HOLD.
