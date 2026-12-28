@@ -1185,3 +1185,13 @@ The planner is arithmetic for preliminary assignment only. It does not simulate 
 - [Controlled dimensions and area-capacity baseline](docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md)
 - [Area planner v0.2](docs/AI_HOME_AREA_CAPACITY_PLANNER_V0.2.md)
 - [Local test report](docs/AI_HOME_AREA_CAPACITY_PLANNER_LOCAL_TEST_REPORT_2026-12-29.md)
+
+
+## Floor-by-floor capacity planning
+
+- **Planning target:** 1 robot per 150 m² of accessible indoor area on each floor.
+- **Formula:** robots per floor = ceil(floor area ÷ 150 m²); calculate each floor independently.
+- **Examples:** 1 floor × 100 m² → 1 robot; 2 floors × 100 m² each → 2 robots total (one per floor); 1 floor × 300 m² → 2 robots.
+- One robot is assigned to one floor only. A large floor may need multiple robots.
+- **Not validated:** 150 m² is a planning target, not a proven coverage guarantee. Physical 50/100/150 m² trials are NOT RUN. See [controlled capacity baseline](../../docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
+- Future sales materials must use the same qualified wording and must not claim guaranteed or proven 150 m² coverage before physical validation.
