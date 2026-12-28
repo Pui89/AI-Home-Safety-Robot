@@ -1149,3 +1149,11 @@ All manufacturing partners, suppliers, components, materials, equipment, and pro
 ## Engineering CAD Standard
 
 The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MASTER_STANDARD_V1.0.md) for mechanical CAD, electronics CAD, robotics description, simulation, file authority, BOM completeness and engineering evidence gates. This is a tooling/design policy, not a claim of a released or validated product model.
+
+
+## Sensor, Signal, Camera & Power Engineering — 28 Dec 2026
+
+- [AI HOME Sensor/Signal ICD & Camera Placement Baseline](docs/AI_HOME_SENSOR_SIGNAL_ICD_AND_CAMERA_PLACEMENT_V1.0.md) — 28 candidate device/function records; all exact devices and provenance remain HOLD.
+- Machine-readable registers: `config/ai_home_sensor_signal_icd_v1.json`, `config/ai_home_camera_sensor_placement_v1.json`, and `config/ai_home_power_thermal_budget_v1.json`.
+- Preflight/calculation tools: `tools/validate_ai_home_interfaces.py` and `tools/calc_ai_home_power_thermal.py`.
+- Regression tests added: 18 new test methods. Repository tests have not been executed; five isolated power/thermal calculation checks passed only. Camera FOV, blind zones, physical sensor integration, runtime, thermal and EU conformity remain NOT VERIFIED / HOLD.
