@@ -9,7 +9,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 from math import isfinite
-from statistics import median
 from typing import Mapping, Optional
 
 
@@ -35,7 +34,7 @@ class ClockSyncRecord:
     measured_at_s: float
     valid_until_s: float
     synchronized: bool
-    calibration_id: str
+    clock_sync_id: str
 
 
 @dataclass(frozen=True)
@@ -49,6 +48,8 @@ class TimedEvidence:
     quality: EvidenceQuality
     provenance_ref: str
     calibration_id: str
+    clock_domain: str
+    clock_sync_id: str
 
 
 @dataclass(frozen=True)
@@ -151,11 +152,18 @@ class TimeAlignedEvidenceFusion:
             if not self._finite(item.timestamp_s) or item.timestamp_s < 0:
                 rejected.append(f"{tag}:INVALID_TIMESTAMP")
                 continue
-            if item.value is None or isinstance(item.value, (dict, list, set, tuple)):
+            if not isinstance(item.value, (str, bool, int, float)):
                 rejected.append(f"{tag}:UNSUPPORTED_OR_UNKNOWN_VALUE")
                 continue
             if isinstance(item.value, float) and not isfinite(item.value):
                 rejected.append(f"{tag}:NONFINITE_VALUE")
+                continue
+            if item.unit is not None and (not isinstance(item.unit, str) or not item.unit.strip()):
+                rejected.append(f"{tag}:INVALID_UNIT")
+                continue
+            if (not isinstance(item.clock_domain, str) or not item.clock_domain.strip()
+                    or not isinstance(item.clock_sync_id, str) or not item.clock_sync_id.strip()):
+                rejected.append(f"{tag}:CLOCK_IDENTITY_MISSING")
                 continue
             record = clock_records.get(item.source_id)
             if not isinstance(record, ClockSyncRecord):
@@ -163,8 +171,10 @@ class TimeAlignedEvidenceFusion:
                 continue
             if (record.source_id != item.source_id
                     or not isinstance(record.clock_domain, str) or not record.clock_domain.strip()
-                    or not isinstance(record.calibration_id, str) or not record.calibration_id.strip()
-                    or record.calibration_id != item.calibration_id
+                    or not isinstance(record.clock_sync_id, str) or not record.clock_sync_id.strip()
+                    or record.clock_sync_id != item.clock_sync_id
+                    or record.clock_domain != item.clock_domain
+                    or not isinstance(item.calibration_id, str) or not item.calibration_id.strip()
                     or type(record.synchronized) is not bool or not record.synchronized):
                 rejected.append(f"{tag}:CLOCK_SYNC_NOT_VALID")
                 continue
@@ -178,6 +188,7 @@ class TimeAlignedEvidenceFusion:
             if (record.uncertainty_s < 0
                     or record.uncertainty_s > self.max_clock_uncertainty_s
                     or record.measured_at_s > now_s
+                    or record.valid_until_s < record.measured_at_s
                     or record.valid_until_s < now_s):
                 rejected.append(f"{tag}:CLOCK_SYNC_EXPIRED_OR_UNCERTAIN")
                 continue
