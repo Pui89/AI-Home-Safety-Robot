@@ -143,3 +143,38 @@ No item above is PASS merely because this register exists. Each requires its own
 | AIH-FES-018 | Factory approval gates G0–G6 | PUI89 Design Authority/Factory | signed gate reviews and evidence package | OPEN |
 
 No row may move to PASS solely because the specification exists. Link each subsequent drawing, CAD item, BOM line, test case, raw evidence and approval to its own stable register entry. Decompose these parent controls into item-level child IDs during detailed design; this table is not a substitute for the complete BOM/test-level register.
+
+
+## 9. Capability source audit — 28 December 2026
+
+**Audit:** [AI HOME Capability Implementation Audit & Test Backlog Rev 1.0](docs/AI_HOME_CAPABILITY_IMPLEMENTATION_AUDIT_AND_TEST_BACKLOG_V1.0.md)  
+**Scope:** static inspection of listed repository files only. Tests were not executed in this audit. No hardware, model inference, simulation or physical tests were run. No AI capability is PASS.
+
+| Capability | Audit status | Required next evidence |
+|---|---|---|
+| AIH-AI-001 Sensor ingestion/health | PARTIAL | physical adapters, health manager, fault tests |
+| AIH-AI-002 Calibration/synchronization | SPECIFICATION ONLY | calibration and time-sync implementation + measured residual/skew |
+| AIH-AI-003 360° environment | NOT IMPLEMENTED | calibrated sensor coverage map + physical sweep |
+| AIH-AI-004 Person detection | PARTIAL | pinned/licensed model, dataset metrics and inference evidence |
+| AIH-AI-005 Anonymous tracking | NOT IMPLEMENTED | ephemeral multi-frame tracker and privacy tests |
+| AIH-AI-006 Object/obstacle detection | PARTIAL | approved ontology, range and product-level metrics |
+| AIH-AI-007 Depth/spatial | PARTIAL | metric range calibration and uncertainty validation |
+| AIH-AI-008 Localization/mapping | NOT IMPLEMENTED | SLAM/map/pose implementation and drift tests |
+| AIH-AI-009 Traversability/path planning | NOT IMPLEMENTED | planner, costmap and route tests |
+| AIH-AI-010 Dynamic prediction | NOT IMPLEMENTED | temporal prediction and conservative-yield tests |
+| AIH-AI-011 Audio event | NOT IMPLEMENTED / OPTIONAL | if retained: hardware, mute/privacy and acoustic tests |
+| AIH-AI-012 Environmental anomaly | SPECIFICATION ONLY | selected calibrated sensors and anomaly tests |
+| AIH-AI-013 Event fusion/risk | PARTIAL | time-aligned fusion, uncertainty and conflict tests |
+| AIH-AI-014 Patrol/zone coverage | NOT IMPLEMENTED | mission scheduler and 100/150 m² per-floor qualification |
+| AIH-AI-015 Alerts | PARTIAL | local notification pipeline, acknowledgement and latency tests |
+| AIH-AI-016 Self-diagnostics | NOT IMPLEMENTED | system health collector and injected-fault tests |
+| AIH-AI-017 Degraded mode | PARTIAL | system-wide mode manager and independent interlocks |
+| AIH-AI-018 Recovery/docking | NOT IMPLEMENTED | dock controller and failed-dock tests |
+| AIH-AI-019 Model lifecycle/provenance | PARTIAL | pinned hashes, licence/origin enforcement and rollback |
+| AIH-AI-020 Performance monitoring | NOT IMPLEMENTED | runtime metrics and resource/thermal profiling |
+
+**Test inventory:** 31 test methods found by static inspection across five test files; execution status in this audit is NOT RUN. Do not convert this count into a test-pass claim.
+
+**CAD finding:** inspected envelope generator creates only a single 260 × 315 × 334 mm reference box. It does not contain chassis or components and cannot prove camera placement, FOV, blind spots, fit, mass, stability or manufacturability.
+
+**Release decision:** HOLD — not ready for factory production release or EU market placement. See audit report for source paths, per-capability findings and 18 proposed integration tests.
