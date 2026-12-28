@@ -2,6 +2,8 @@
 
 **Status:** Planned; all trials NOT RUN.
 
+**Capacity rule: 1 floor / 1 robot.** The 150 m² target applies to one robot serving one accessible indoor floor only. It does not mean one robot covers multiple floors.
+
 | Layout | Role | Required result |
 |---:|---|---|
 | 50 m² | Small-home baseline | Repeatable patrol and gap report |
