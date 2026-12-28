@@ -241,7 +241,7 @@ No row may move to PASS solely because the specification exists. Link each subse
 **Purpose:** bind physical 360° sweeps, surveyed 15 × 10 m floor trials, SLAM ground-truth, tracking/prediction, hardware fault injection, docking, performance, runtime and thermal endurance to the actual AI HOME prototype serial/configuration.  
 **Status:** PROCEDURE DOCUMENTED / NO PHYSICAL TEST RESULTS. A planned 150 m² waypoint grid is not a coverage result.
 
-**Expanded test source count before sensor-contract tests:** 73 methods across eight test files by static source inspection. With 16 additional sensor-contract test methods, the current authored source count is 89 methods across nine test files; this is not an execution result. This is not a test execution result. No repository-wide test suite has been run in this environment.
+**Expanded test source count before sensor-contract tests:** 73 methods across eight test files by static source inspection. With 16 additional sensor-contract test methods, the current authored source count is 90 methods across nine test files; this is not an execution result. This is not a test execution result. No repository-wide test suite has been run in this environment.
 
 
 ## 2026-12-28 — Mission orchestration implementation
@@ -257,7 +257,7 @@ No row may move to PASS solely because the specification exists. Link each subse
 
 **Specification:** [AI HOME Sensor Event Contracts V1.0](docs/AI_HOME_SENSOR_EVENT_CONTRACTS_V1.0.md)  
 **Implementation:** `src/pui89_home/sensor_contracts.py`  
-**Tests authored:** `tests/test_ai_home_sensor_contracts.py` — 16 methods; NOT RUN.
+**Tests authored:** `tests/test_ai_home_sensor_contracts.py` — 17 methods; NOT RUN.
 
 | Register ID | Control | Implemented software behavior | Evidence status |
 |---|---|---|---|
@@ -270,7 +270,7 @@ No row may move to PASS solely because the specification exists. Link each subse
 
 **Important limits:** this layer does not authenticate devices, prove sensor provenance, synchronize clocks, calibrate transforms, detect spoofing, fuse sensors, or provide a safety-rated function. The allow-lists and numeric bounds are software configuration inputs, not product-qualified values. Rejected events do not advance in-memory sequence state; restart persistence/replay behavior is not implemented. No real sensor driver or HIL test is claimed.
 
-**Current authored test source inventory:** 89 methods across nine test files by static inspection. Repository tests are NOT RUN; no GitHub Actions workflow was triggered. No test-pass claim is made.
+**Current authored test source inventory:** 90 methods across nine test files by static inspection. Repository tests are NOT RUN; no GitHub Actions workflow was triggered. No test-pass claim is made.
 
 **Release impact:** software input-contract layer implemented; product sensor integration remains HOLD. Mechanical, CG, drive/stop distance, battery/BMS, electrical safety, electronics, AI performance, Wi-Fi/RF, sensor performance, durability, manufacturing/QC and regulatory qualification remain separate open gates. Product/EVT/production release remains HOLD.
 
