@@ -8,6 +8,7 @@ Product-specific engineering workflow covering component/datasheet verification,
 
 
 
+- [Line-level Non-China Origin & Ownership Evidence Register](engineering/one-person-build/AI_HOME_ORIGIN_OWNERSHIP_EVIDENCE_REGISTER.csv) — 22 candidate line groups; all remain HOLD pending manufacturer evidence.
 - [First Prototype Engineering Closure Workpack — CAD, drive sizing, battery/electrical, MPN, origin, privacy hardware and physical test gates](docs/P89-HOME-ENG-CLOSE-001_FIRST_PROTOTYPE_ENGINEERING_CLOSURE_WORKPACK_V0.1.md) — engineering draft; not released for manufacture.
 
 **Engineering standard:** [PUI89 AI-First Engineering Adoption Profile](docs/PUI89_AI_FIRST_ENGINEERING_ADOPTION_V1_2026-12-20.md)
