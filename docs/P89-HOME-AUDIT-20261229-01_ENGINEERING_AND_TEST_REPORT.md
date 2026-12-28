@@ -131,3 +131,8 @@ The following current-main files were inspected:
 7. Only then issue the RFQ and allow the selected prime to proceed within the separately approved scope, budget and G4 written build authorisation.
 
 **Final disposition: RFQ DRAFT PREPARED; ENGINEERING BUILD READINESS = HOLD; NO FACTORY RELEASE.**
+
+
+## 10. Additional engineering closure workpack — 29 December 2026
+
+Added `docs/P89-HOME-ENG-CLOSE-001_FIRST_PROTOTYPE_ENGINEERING_CLOSURE_WORKPACK_V0.1.md` and an input-driven SI-unit drive/stopping screening calculator at `engineering/ai_home_calculations/ai_home_sizing.py`, with five unit tests. The calculator tests passed locally (5/5) and validate arithmetic/input rejection only. The workpack defines native FreeCAD assembly structure, CAD/drawing closure criteria, drive and stopping equations, battery/electrical closure, MPN/origin evidence, physical camera shutter and capture-inhibit architecture, E-stop, stability/mobility procedures, and gate acceptance evidence. It does not select components or close physical gates. FreeCAD runtime and exact vendor geometry were unavailable; no FCStd assembly, production drawings, physical tests, or build authorisation are claimed. All eight build-readiness items remain HOLD.
