@@ -89,3 +89,27 @@ Initial status is **NOT YET AUDITED ITEM-BY-ITEM**. Populate rows by reconciling
 | AIH-DEP-002 | Floors over 150 m² or segmented/inaccessible layouts | HOLD FOR SITE SURVEY | Validated floor plan and additional-unit or expanded-envelope test | Do not extrapolate beyond validated area |
 
 **Important:** camera count is not proof of 360° perception, detection range or 150 m² coverage. The proposed five-camera arrangement is an engineering candidate only; exact components, image performance, integration, origin and tests remain unverified.
+
+
+## 11. Integrated system / export-readiness completeness register
+
+| Register ID | Work item | Status | Required evidence / acceptance | Next action |
+|---|---|---|---|---|
+| AIH-EXP-001 | Integrated architecture and interface-control baseline | SPECIFIED | Approved system architecture, ICD and traceability matrix | Factory engineering review |
+| AIH-EXP-002 | Camera layout, optical performance, synchronization and blind spots | CANDIDATE / NOT VERIFIED | Exact PNs, FOV/overlap/occlusion maps, bench and physical tests | Trade study and CAD placement |
+| AIH-EXP-003 | Non-camera sensing and ranging | NOT_STARTED | Sensor selection, datasheets, calibration, target-specific performance and provenance | Define safety/perception needs and select candidates |
+| AIH-EXP-004 | Internal signals and external radio/connectivity | NOT_STARTED | ICD, timing, electrical interfaces, RF/EMC evidence and threat model | Interface and radio architecture |
+| AIH-EXP-005 | AI/perception/autonomy task coverage | PARTIAL / AUDIT REQUIRED | Per-capability product-level tests, metrics, logs and model lineage | Map implementation to AIH-AI-001…020 |
+| AIH-EXP-006 | Patrol/task state machines and recovery | NOT_STARTED | Task-level state transition tests and fault-injection evidence | Implement and test mission catalogue |
+| AIH-EXP-007 | Safety engineering and functional safety | NOT_STARTED | Hazard analysis, safety requirements, verification and physical test reports | Conduct risk assessment before detailed design freeze |
+| AIH-EXP-008 | Cybersecurity / CRA lifecycle readiness | NOT_STARTED | Threat model, SBOM, secure update, vulnerability process and support period | Create secure product lifecycle plan |
+| AIH-EXP-009 | Privacy / GDPR readiness | NOT_STARTED | Data-flow map, privacy assessment, retention/deletion and user controls | Keep no-face-ID baseline; assess camera/audio processing |
+| AIH-EXP-010 | Battery, charging, electrical and thermal design | NOT_STARTED | Schematics, BMS evidence, transport docs, runtime and thermal tests | Build power/thermal budgets and battery compliance file |
+| AIH-EXP-011 | Mechanical robustness and serviceability | NOT_STARTED | Controlled CAD, drawings, structural/stability/ingress/service tests | Complete mechanical verification |
+| AIH-EXP-012 | EU-first legal and standards applicability | SCREENING ONLY | Specialist-approved applicability matrix, current standards editions and conformity route | Confirm intended use, classification and market obligations |
+| AIH-EXP-013 | Factory manufacturing and end-of-line quality | NOT_STARTED | Process plan, calibration, EOL test, serialisation and traceability | Prepare manufacturing quality package |
+| AIH-EXP-014 | 150 m² floor patrol qualification | NOT TESTED | Pre-approved metrics, representative floor plans, route/coverage/battery evidence | Execute 100 m² baseline then 150 m² qualification |
+| AIH-EXP-015 | Zero-China-Origin / Zero-China-Control evidence | HOLD / NOT VERIFIED | Supplier ownership, COO, upstream BOM, software/model lineage and hashes | Screen every candidate before approval |
+| AIH-EXP-016 | Export-market release dossier | NOT_STARTED | Market-specific technical file, test reports, declarations, registrations, labels and instructions | Build destination-country matrix; EU first |
+
+No item above is PASS merely because this register exists. Each requires its own objective evidence, review and approval.
