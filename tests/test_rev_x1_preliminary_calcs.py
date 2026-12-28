@@ -1,3 +1,6 @@
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).parents[1]))
 import pytest
 from engineering.calculators.rev_x1_preliminary_calcs import (
     RESULT_CLASS, mass_properties, drive_torque_required,
