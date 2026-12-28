@@ -6,7 +6,7 @@
 Assess a compact four-wheel indoor home-assistant robot for owner-authorised home-condition awareness. Return mechanical/electrical architecture, open questions, non-binding engineering/prototype/tooling/test quotation and schedule. Not a production release.
 
 ## 2. Known product envelope (targets, not released tolerances)
-- Width 250–280 mm; depth 300–330 mm; height 300–350 mm.
+- Provisional owner target: W 270 mm × D 320 mm × H 304 mm; not validated/frozen and not approved for manufacture. Historical R05: W 260 × D 315 × H 334 mm; reference-only.
 - Complete mass target 4–6 kg; 10 kg is the maximum design ceiling, not a target.
 - Four wheels; indoor use only.
 - Payload: TBD until structural, traction, braking and stability calculations and controlled tests establish a defensible limit. Do not assume a 1 kg or 2 kg payload target.
@@ -57,7 +57,7 @@ AI HOME is the first PUI89 product targeted for a verified physical prototype. T
 
 Run CAD/DFMA, fabrication planning, electrical/power design, mobility/stopping calculations, embedded safety, local AI/sensor planning, privacy/cybersecurity, Non-China due diligence, Thai technician/factory screening, verification/quality and cost/serviceability workstreams in parallel. Resolve interfaces through controlled drawings and technical queries; do not allow a stream to assume unverified dimensions or parts.
 
-The current R05 geometry reference records 28 parts and a 260 × 315 × 334 mm envelope, but it is not a manufacturing release. The reference report records zero verified manufacturer parts and zero verified non-China-origin parts. Procurement remains HOLD until each exact BOM line has authoritative manufacturer, model, datasheet, manufacturing site, country-of-origin and supply-chain evidence.
+The historical R05 geometry reference reports 28 parts and a 260 × 315 × 334 mm envelope; this is reference-only and not a manufacturing release. The provisional owner target is W 270 × D 320 × H 304 mm, not yet validated or frozen. See GEO-DCN-001. The reference report records zero verified manufacturer parts and zero verified non-China-origin parts. Procurement remains HOLD until each exact BOM line has authoritative manufacturer, model, datasheet, manufacturing site, country-of-origin and supply-chain evidence.
 
 **Payload correction:** payload remains TBD. The former 1 kg investigation / 2 kg stretch wording is withdrawn and must not be used as an approved target.
 
