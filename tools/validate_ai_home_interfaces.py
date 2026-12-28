@@ -11,12 +11,14 @@ PLACEMENT = ROOT / "config" / "ai_home_camera_sensor_placement_v1.json"
 def validate(icd_data=None, placement_data=None):
     icd = icd_data if icd_data is not None else json.loads(ICD.read_text(encoding="utf-8"))
     placement = placement_data if placement_data is not None else json.loads(PLACEMENT.read_text(encoding="utf-8"))
-    required = set(icd["required_fields"])
+    common_required = set(icd["required_fields_common"])
+    class_required = icd["required_fields_by_class"]
     findings = []
     device_ids = [d["device_id"] for d in icd["devices"]]
     if len(device_ids) != len(set(device_ids)):
         findings.append("DUPLICATE_DEVICE_ID")
     for device in icd["devices"]:
+        required = common_required | set(class_required.get(device.get("device_class"), []))
         missing = sorted(k for k in required if device.get(k) in (None, "", [], {}))
         if missing:
             findings.append(f'{device["device_id"]}:MISSING:{",".join(missing)}')
