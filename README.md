@@ -30,6 +30,8 @@ Engineering workstreams are to run in parallel across CAD/DFMA, fabrication, ele
 
 **Design target:** one AI HOME unit shall be designed to patrol and provide mobile environmental-awareness coverage for **150 m² per indoor floor**. This is not a validated or guaranteed capability. A 100 m² baseline and 150 m² target qualification test are required before any verified area-coverage claim. Patrol coverage is not simultaneous continuous surveillance. See [AI HOME Area Coverage Requirement — Factory Design Input](docs/AI_HOME_AREA_COVERAGE_REQUIREMENT_V1.0.md).
 
+**Preliminary camera architecture for factory evaluation:** assess four perimeter wide-angle RGB cameras plus one forward RGB-D/depth camera (five optical modules), with 360° FOV/overlap/occlusion validation and a separate 360° ranging-sensor assessment. This is a proposal only; exact parts, placement, performance and provenance are not verified. Deployment planning assumes one robot per floor (two floors = two units; three floors = three units), subject to each floor passing coverage validation. Details: [Factory area coverage and camera architecture requirement](docs/AI_HOME_AREA_COVERAGE_REQUIREMENT_V1.0.md).
+
 ## Image Evidence & Licensing Standard
 
 **Real-world reference:** cite genuine indoor mobile robots, home-monitoring sensors, RGB/depth cameras and representative home environments. References show available technologies, not an integrated PUI89 home robot.
