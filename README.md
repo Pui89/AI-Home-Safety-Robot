@@ -12,7 +12,7 @@ Product-specific engineering workflow covering component/datasheet verification,
 [English](README.md) · [ภาษาไทย](README.th.md)
 
 
-## First physical product priority — AI HOME (26 December 2026)
+## Factory & export engineering specification (28 December 2026)\n\n**Selected scope:** hybrid area-care · single- and multi-storey deployment · Thailand and export markets. [Factory & Export Engineering Specification Rev 1.0](docs/AI_HOME_FACTORY_EXPORT_ENGINEERING_SPEC_REV1.0.md) defines requirements, provisional qualification targets Q-001…Q-022, DVP&R, factory gates G0–G6 and market-specific compliance evidence. It is a design/RFQ input, not a production release or certification.\n\n## First physical product priority — AI HOME (26 December 2026)
 
 **Execution priority:** AI HOME is the first PUI89 product targeted for a verified, working physical prototype. The other five active products remain in the portfolio.
 
