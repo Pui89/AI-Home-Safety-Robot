@@ -1,28 +1,28 @@
-# AI HOME CAD input-closure track v0.2
+# AI HOME v0.2 — Camera-Free Concept Packaging
 
-**Purpose:** Convert the current envelope-only CAD into a traceable part-level design without inventing internal dimensions or component specifications.
+**Status:** CONCEPT / NOT FOR MANUFACTURE.
 
-## Controlled geometry
-- External envelope reference: 260 × 315 × 334 mm (W × D × H), from the reported R05 bounding box only.
-- Allowed product envelope: 250–280 × 300–330 × 300–350 mm.
-- Global coordinates: X = width, Y = depth, Z = height; origin at plan centre on floor datum.
-- Complete robot mass target: 4–6 kg; maximum complete mass ceiling: 10 kg; payload remains TBD.
-- Four-wheel indoor mobility; exact drive/support topology remains TBD.
-- No face identification. Manual camera shutter and independent hardware capture inhibit are required by the current safety specification.
+## Artifacts
+- `AI_HOME_CAMERA_FREE_PACKAGING_CONCEPT_V0_2.scad`: parametric 3D packaging envelopes.
+- `AI_HOME_CAMERA_FREE_PACKAGING_CONCEPT_V0_2.svg`: 2D top/front/side concept views.
+- `../../docs/AI_HOME_CONCEPT_ARCHITECTURE_AND_FOUNDER_WORKSTREAM_V0.2.md`: product concept and architecture.
+- `../../engineering/one-person-build/AI_HOME_COMPONENT_SELECTION_REGISTER_V0.2.csv`: 22 component-selection categories, all HOLD.
+- `../../tools/validate_ai_home_v0_2.py`: standard-library consistency checks.
 
-## v0.2 implementation
-- `CAD_INPUT_CLOSURE_REGISTER.csv` enumerates the minimum evidence required before each subsystem can become parametric part geometry.
-- `validate_cad_release_inputs.py` audits the live master BOM and assembly-instance register. It blocks release when rows remain placeholders, values are TBD, quantities are not verified, or sourcing traceability is incomplete.
-- The validator is a gate/checking tool, not a CAD generator and not evidence that any component has been selected.
+## Controlled targets
+External concept envelope 260 × 315 × 334 mm (W × D × H), within the product envelope 250–280 × 300–330 × 300–350 mm. Complete robot mass target 4–6 kg; maximum design ceiling 10 kg. Four-wheel indoor platform. Payload TBD.
 
-## Build sequence
-1. Close approved product requirements and ODD.
-2. Approve wheel/drive topology and component candidates with exact non-China origin evidence.
-3. Freeze interfaces and datums from official datasheets and calculations.
-4. Create unique part definitions and installed instances in FreeCAD.
-5. Reconcile complete BOM and assembly register.
-6. Run fit/interference/tolerance, mass/CoG, stability, thermal and safety analyses.
-7. Release drawings and assembly instructions only after evidence review.
+## Camera-free architecture
+This concept excludes optical cameras. Candidate sensing includes mmWave radar, ToF, ultrasonic, IMU, wheel encoders, bumper/edge sensing and battery telemetry. Local RF/antenna keep-outs are represented as placeholders. Exact parts, range, accuracy, RF behaviour, origin and ownership remain unverified. This proposed variant must be reconciled with the existing requirements before design freeze.
 
-## Current result
-**STOP / HOLD.** The repository currently contains an external reference envelope, not physical component geometry. The input register is intentionally HOLD. No complete assembly, validated BOM, released manufacturing drawings, prototype or production readiness is claimed.
+## Run
+Open the SCAD file in OpenSCAD. Optional mesh preview:
+```bash
+openscad -o AI_HOME_CAMERA_FREE_PACKAGING_CONCEPT_V0_2.stl AI_HOME_CAMERA_FREE_PACKAGING_CONCEPT_V0_2.scad
+```
+Run the consistency checker:
+```bash
+python tools/validate_ai_home_v0_2.py
+```
+
+All internal block dimensions are provisional envelopes, not selected component dimensions. The checker does not prove geometry-kernel validity, fit, mass, stability, manufacturability or safety. No STEP/FCStd manufacturing release is included.

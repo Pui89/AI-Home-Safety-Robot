@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780">
+<rect width="1200" height="780" fill="#fff"/>
+<style>
+.t{font: bold 24px Arial;fill:#172b3a}.h{font:bold 17px Arial;fill:#172b3a}.s{font:14px Arial;fill:#263746}.d{font:12px Arial;fill:#5b6570}.line{stroke:#263746;stroke-width:2;fill:none}.box{stroke:#263746;stroke-width:2;fill:#dbe6ef}.ghost{stroke:#9a6b20;stroke-width:2;stroke-dasharray:7 5;fill:#fff5df}.rf{stroke:#7a3c8c;stroke-width:2;stroke-dasharray:6 4;fill:#f6eafa}
+</style>
+<text x="40" y="42" class="t">PUI89 AI HOME — Camera-Free Packaging Concept v0.2</text>
+<text x="40" y="68" class="d">CONCEPT / ENVELOPE AND PLACEHOLDERS ONLY — NOT FOR MANUFACTURE — dimensions in mm</text>
+<!-- top view -->
+<text x="70" y="120" class="h">TOP VIEW — 260 W × 315 D envelope</text>
+<rect x="100" y="145" width="260" height="315" rx="12" class="box"/>
+<rect x="126" y="171" width="208" height="263" rx="8" class="ghost"/>
+<rect x="162" y="235" width="136" height="88" class="box"/>
+<text x="177" y="280" class="s">Battery envelope</text>
+<text x="177" y="299" class="d">132 × 88 × 42</text>
+<rect x="184" y="345" width="92" height="76" class="box"/>
+<text x="191" y="377" class="d">Compute</text>
+<text x="191" y="394" class="d">92 × 76</text>
+<circle cx="125" cy="190" r="27" class="ghost"/><circle cx="335" cy="190" r="27" class="ghost"/>
+<circle cx="125" cy="415" r="27" class="ghost"/><circle cx="335" cy="415" r="27" class="ghost"/>
+<text x="105" y="492" class="d">4 wheel/motor envelopes (provisional)</text>
+<path d="M100 135 L360 135 M100 128 L100 142 M360 128 L360 142" class="line"/>
+<text x="208" y="126" class="d">260</text>
+<path d="M82 145 L82 460 M75 145 L89 145 M75 460 L89 460" class="line"/>
+<text x="45" y="310" class="d" transform="rotate(-90 45 310)">315</text>
+<!-- front -->
+<text x="450" y="120" class="h">FRONT VIEW — max envelope 260 W × 334 H</text>
+<rect x="480" y="190" width="260" height="334" rx="10" class="box"/>
+<rect x="494" y="450" width="232" height="14" class="ghost"/>
+<rect x="520" y="330" width="180" height="75" class="box"/>
+<text x="545" y="370" class="s">Battery / power zone</text>
+<rect x="560" y="275" width="100" height="28" class="box"/>
+<text x="575" y="293" class="d">Compute</text>
+<rect x="580" y="205" width="60" height="24" class="ghost"/>
+<text x="648" y="222" class="d">Camera-free sensor zone</text>
+<rect x="490" y="484" width="40" height="40" class="ghost"/><rect x="690" y="484" width="40" height="40" class="ghost"/>
+<path d="M480 180 L740 180 M480 173 L480 187 M740 173 L740 187" class="line"/>
+<text x="600" y="170" class="d">260</text>
+<path d="M760 190 L760 524 M753 190 L767 190 M753 524 L767 524" class="line"/>
+<text x="772" y="360" class="d" transform="rotate(90 772 360)">334</text>
+<!-- side -->
+<text x="840" y="120" class="h">SIDE VIEW — 315 D × 334 H</text>
+<rect x="860" y="190" width="315" height="334" rx="10" class="box"/>
+<rect x="878" y="450" width="279" height="14" class="ghost"/>
+<rect x="900" y="330" width="130" height="75" class="box"/>
+<text x="910" y="370" class="d">Battery</text>
+<rect x="1045" y="275" width="95" height="28" class="box"/>
+<text x="1050" y="293" class="d">Compute</text>
+<rect x="990" y="205" width="60" height="24" class="ghost"/>
+<text x="860" y="550" class="d">Illustrative packaging zones only; not a dimensioned manufacturing drawing.</text>
+<path d="M860 180 L1175 180 M860 173 L860 187 M1175 173 L1175 187" class="line"/>
+<text x="1010" y="170" class="d">315</text>
+<!-- footer -->
+<rect x="40" y="600" width="1120" height="130" rx="10" fill="#f5f7f9" stroke="#c7d0d8"/>
+<text x="60" y="632" class="h">Design controls / unresolved</text>
+<text x="60" y="660" class="s">Envelope target: 250–280 W × 300–330 D × 300–350 H. Mass target 4–6 kg complete; 10 kg ceiling.</text>
+<text x="60" y="685" class="s">Four wheels required. Camera-free baseline concept; radar / ToF / ultrasonic / IMU / encoders / bumper / cliff sensing are candidates.</text>
+<text x="60" y="710" class="s">All internal blocks are provisional packaging placeholders. Exact parts, materials, tolerances, origin, mass and performance are NOT VERIFIED.</text>
+</svg>
