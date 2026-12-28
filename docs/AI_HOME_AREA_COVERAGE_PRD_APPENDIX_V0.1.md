@@ -2,6 +2,8 @@
 
 **Status:** Product planning target only; not validated capability.
 
+**Capacity rule: 1 floor / 1 robot.** The 150 m² target applies to one robot serving one accessible indoor floor only. It does not mean one robot covers multiple floors.
+
 - Product target: 150 m² per robot on one accessible indoor floor.
 - Primary validation layouts: 50, 100 and 150 m².
 - Stretch tier: 150–200 m² only after separate validation.
