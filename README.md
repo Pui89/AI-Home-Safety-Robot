@@ -1146,3 +1146,13 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 ## Indoor area-coverage target
 
 The initial planning/design-and-validation target is **150 m² per robot on one accessible indoor floor**. This is not validated performance and must not be marketed as a proven coverage guarantee. Validate at 50, 100 and 150 m²; treat 150–200 m² as a stretch tier. See [AI HOME Area Coverage Requirements v0.1](docs/AI_HOME_AREA_COVERAGE_REQUIREMENTS_V0.1.md).
+
+
+### Area-coverage documents (v0.1)
+- [Area coverage requirement and terminology](docs/AI_HOME_AREA_COVERAGE_REQUIREMENTS_V0.1.md)
+- [PRD appendix](docs/AI_HOME_AREA_COVERAGE_PRD_APPENDIX_V0.1.md)
+- [Engineering specification and metrics](docs/AI_HOME_AREA_COVERAGE_ENGINEERING_SPEC_V0.1.md)
+- [Verification plan — 50/100/150 m² and 200 m² stretch](docs/AI_HOME_AREA_COVERAGE_VERIFICATION_PLAN_V0.1.md)
+- [Area coverage completeness register](docs/AI_HOME_AREA_COVERAGE_REGISTER_V0.1.csv)
+
+These records are proposed design and test requirements. Trials are NOT RUN; the 150 m² target is not approved as a proven customer-facing performance claim.
