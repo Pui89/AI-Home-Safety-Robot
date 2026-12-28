@@ -1,0 +1,80 @@
+"""Fail-closed bridge from time-aligned evidence to human-review safety gate."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from .safety_gate import ActionRequest, Decision, EvidenceStatus, evaluate_proposal
+from .time_alignment import AlignmentReport, KeyDisposition
+
+
+@dataclass(frozen=True)
+class FusionReviewResult:
+    decision: Decision
+    reasons: tuple[str, ...]
+    evidence_source_count: int
+    reviewed_key_count: int
+    actuator_authority: bool = False
+
+
+def evaluate_fusion_for_human_review(
+    report: AlignmentReport,
+    *,
+    action_category: str,
+    minimum_independent_sources: int = 2,
+) -> FusionReviewResult:
+    """Permit only a human-review request when every fused key is corroborated.
+
+    A REVIEW_REQUIRED result is not permission to execute. The bridge does not
+    add evidence or infer safety from absent modalities.
+    """
+    if type(minimum_independent_sources) is not int or minimum_independent_sources < 2:
+        return FusionReviewResult(Decision.HOLD, ("INVALID_MINIMUM_SOURCE_POLICY",), 0, 0)
+    if not isinstance(report, AlignmentReport):
+        return FusionReviewResult(Decision.HOLD, ("INVALID_ALIGNMENT_REPORT",), 0, 0)
+    if not isinstance(action_category, str) or not action_category.strip():
+        return FusionReviewResult(Decision.BLOCKED, ("INVALID_ACTION_CATEGORY",), 0, 0)
+
+    assessments = report.assessments
+    all_sources = {
+        item.source_id
+        for assessment in assessments
+        for item in assessment.evidence
+        if isinstance(item.source_id, str) and item.source_id.strip()
+    }
+    enough_sources = bool(assessments) and all(
+        len({item.source_id for item in assessment.evidence}) >= minimum_independent_sources
+        for assessment in assessments
+    )
+    all_agreed = bool(assessments) and all(
+        assessment.disposition is KeyDisposition.AGREEMENT
+        and assessment.representative_value is not None
+        for assessment in assessments
+    )
+    no_rejected = not report.rejected
+    has_timestamps = bool(assessments) and all(
+        bool(assessment.evidence)
+        and all(item.corrected_timestamp_s >= 0 for item in assessment.evidence)
+        for assessment in assessments
+    )
+    has_provenance = bool(assessments) and all(
+        bool(assessment.evidence)
+        and all(isinstance(item.provenance_ref, str) and item.provenance_ref.strip()
+                for item in assessment.evidence)
+        for assessment in assessments
+    )
+    consistent = all_agreed and report.status == "ALIGNED_EVIDENCE"
+    evidence = EvidenceStatus(
+        source_present=enough_sources,
+        timestamp_present=has_timestamps,
+        provenance_present=has_provenance,
+        sensor_healthy=enough_sources and no_rejected,
+        evidence_fresh=has_timestamps,
+        evidence_consistent=consistent,
+        uncertainty_resolved=consistent,
+    )
+    decision, reasons = evaluate_proposal(
+        evidence,
+        ActionRequest(category=action_category, human_review_required=True,
+                      execution_requested=False),
+    )
+    return FusionReviewResult(decision, reasons, len(all_sources), len(assessments), False)
