@@ -153,3 +153,28 @@ Committed after the static audit:
 ### Remaining physical/integration blockers
 
 No exact sensor/camera/compute/motor/battery/charger/radio part numbers, vendor datasheets, approved non-China origin evidence, measured electrical interfaces, calibrated camera intrinsics/extrinsics, component CAD, ray-traced FOV, physical blind-zone sweep, measured battery capacity/current, enclosure thermal resistance, runtime test, ROS 2 runtime, simulator, HIL or physical robot evidence is available in this implementation. Factory and EU release remain HOLD.
+
+
+## 10. Additional AI HOME-specific gaps and physical qualification
+
+A physical test procedure is now committed at `docs/AI_HOME_PHYSICAL_END_TO_END_QUALIFICATION_PLAN_V1.0.md`. It specifies the actual robot tests for full azimuth/height/range coverage, a surveyed 15 × 10 m (150 m²) floor, ground-truth SLAM/navigation, privacy-safe tracking, dynamic prediction, fault injection, docking, resource/thermal/runtime and endurance.
+
+### Missing from the earlier capability list / still required before a real product
+
+- Camera and ranging hardware drivers, sensor-health telemetry and raw timestamp preservation.
+- Hardware clock synchronization and measured inter-sensor skew.
+- Camera intrinsics/extrinsics, lens distortion, depth metric calibration and uncertainty.
+- Multi-camera stitching/fusion and vertical FOV/near-field coverage analysis.
+- ROS 2 nodes, lifecycle management, QoS, watchdogs, launch/bring-up, diagnostics and recorded replay.
+- Full SLAM: scan/visual-inertial odometry, loop closure, relocalization, pose graph, map persistence and drift/uncertainty evaluation. Current occupancy mapper requires externally supplied pose and is not SLAM.
+- Robot-footprint-aware dynamic costmaps, inflation, speed/turning constraints, door/threshold/rug handling and safe recovery.
+- Sensor-world-coordinate object tracking, uncertainty-aware prediction, privacy retention controls and event fusion.
+- Mission execution state machine, zone-watch, patrol dwell/revisit, interruption/resume, no-go zones, per-floor identity and mission logs.
+- Real telemetry collectors for CPU/GPU/RAM/storage/network/bus/frame rate/latency/thermal/battery.
+- Dock hardware beacon, alignment sensing, contact detection, charge handshake, BMS/charger interlocks and failed-dock recovery.
+- Independent safety hardware: E-stop, motor power removal, cliff/bumper, brake/drive inhibit, battery protections and verified response times.
+- Cybersecurity product implementation: secure boot, signed updates, key/credential handling, authenticated local interfaces, encrypted communications/storage, SBOM, vulnerability response and CRA technical file.
+- Mechanical product assembly CAD, optical/mechanical mounting, wiring harness, connector retention, IP/environmental protection, acoustic/EMC, cleanability and maintainability.
+- Market-specific compliance applicability, technical file, risk assessment, instructions/labels, radio/battery/charger tests, declarations and post-market process.
+
+These gaps are tracked as explicit implementation and evidence requirements, not assumed capabilities. Factory production release and EU/CE remain HOLD; physical 360° and 150 m² remain NOT TESTED; non-China BOM remains NOT VERIFIED.
