@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ICD = ROOT / "config" / "ai_home_sensor_signal_icd_v1.json"
 PLACEMENT = ROOT / "config" / "ai_home_camera_sensor_placement_v1.json"
 
-def validate():
-    icd = json.loads(ICD.read_text(encoding="utf-8"))
-    placement = json.loads(PLACEMENT.read_text(encoding="utf-8"))
+def validate(icd_data=None, placement_data=None):
+    icd = icd_data if icd_data is not None else json.loads(ICD.read_text(encoding="utf-8"))
+    placement = placement_data if placement_data is not None else json.loads(PLACEMENT.read_text(encoding="utf-8"))
     required = set(icd["required_fields"])
     findings = []
     device_ids = [d["device_id"] for d in icd["devices"]]
@@ -23,7 +23,7 @@ def validate():
         if device.get("approval_status") != "APPROVED":
             findings.append(f'{device["device_id"]}:NOT_APPROVED')
         origin = str(device.get("country_of_origin") or "").strip().lower()
-        if origin in {"china", "cn", "prc", "made in china"}:
+        if origin in {"cn", "prc"} or "china" in origin:
             findings.append(f'{device["device_id"]}:PROHIBITED_ORIGIN')
     pids = [p["sensor_id"] for p in placement["placement_candidates"]]
     if len(pids) != len(set(pids)):
