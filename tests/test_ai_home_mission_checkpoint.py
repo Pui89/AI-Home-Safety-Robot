@@ -77,6 +77,21 @@ class MissionCheckpointTests(unittest.TestCase):
         target=self.make(); r=restore_checkpoint(target,json.dumps(env),now_s=3.1)
         self.assertEqual(r.reason,"MISSION_PROGRESS_MISMATCH")
 
+    def test_boolean_schema_version_rejected(self):
+        import json,hashlib
+        from pui89_home.mission_checkpoint import _canonical
+        payload=create_checkpoint(self.active(),saved_at_s=3)
+        env=json.loads(payload); env["schema_version"]=True
+        body={k:env[k] for k in ("schema_version","saved_at_s","plan_sha256","state")}
+        env["sha256"]=hashlib.sha256(_canonical(body)).hexdigest()
+        target=self.make(); r=restore_checkpoint(target,json.dumps(env),now_s=3.1)
+        self.assertEqual(r.reason,"INVALID_SCHEMA_VERSION_TYPE")
+
+    def test_invalid_unicode_checkpoint_fails_closed(self):
+        target=self.make(); r=restore_checkpoint(target,"\\ud800",now_s=1)
+        self.assertEqual(r.reason,"INVALID_CHECKPOINT_ENCODING")
+        self.assertEqual(target.mode,MissionMode.SAFE_HOLD)
+
     def test_checkpoint_rejects_boolean_time(self):
         with self.assertRaises(ValueError):
             create_checkpoint(self.make(),saved_at_s=True)
