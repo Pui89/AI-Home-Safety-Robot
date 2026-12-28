@@ -95,9 +95,15 @@ class AIHomeEvidencePipeline:
                 accepted_sources,
             )
 
-        alignment = self.aligner.assess(
-            timed_evidence, clock_records, now_s=now_s,
-        )
+        try:
+            alignment = self.aligner.assess(
+                timed_evidence, clock_records, now_s=now_s,
+            )
+        except (TypeError, ValueError):
+            return EvidencePipelineResult(
+                "HOLD", gateway_results, None, None,
+                ("ALIGNMENT_INPUT_INVALID",), accepted_sources,
+            )
         review = evaluate_fusion_for_human_review(
             alignment, action_category=action_category,
         )
