@@ -190,3 +190,12 @@ AI HOME is the first PUI89 product to target a verified physical prototype. Coco
 The nominal product target is **270 × 320 × 304 mm (W × D × H)**; complete mass target 4–6 kg including battery and installed hardware; 10 kg maximum design ceiling; payload TBD. These are not measured prototype results. Rev X2 exported STL currently measures 270 × 320 × 262 mm, 42 mm below target height; this is an open CAD closure item.
 
 Capacity planning target: **150 m² per robot per accessible floor**. Each robot is assigned to one floor only; one floor may require multiple robots. No 150 m² physical trial has been run. See [controlled baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
+
+## Floor-by-floor capacity allocation — 150 m² planning target
+
+Plan one robot per accessible indoor floor for up to 150 m² per robot per floor; calculate each floor independently with `ceil(floor_area_m2 / 150)`. Examples: one floor of 100 m² → 1 robot; two floors of 100 m² each → 2 robots total (one per floor); one floor of 300 m² → 2 robots on that floor. A robot is assigned to one floor only; larger floors may require multiple units. This is an unvalidated planning target, not measured coverage or a guarantee. Physical 50/100/150 m² trials are NOT RUN. Public/sales wording must disclose this limitation and must not claim proven or guaranteed 150 m² coverage.
+
+
+## การจัดสรรพื้นที่แยกตามชั้น — เป้าหมายวางแผน 150 m²
+
+วางแผน 1 เครื่องต่อพื้นที่ภายในอาคารที่เข้าถึงได้ 150 m² ต่อชั้น คำนวณแยกแต่ละชั้นด้วย `ceil(floor_area_m2 / 150)` ตัวอย่าง: 1 ชั้น 100 m² → 1 เครื่อง; 2 ชั้น ชั้นละ 100 m² → รวม 2 เครื่อง (ชั้นละ 1); 1 ชั้น 300 m² → 2 เครื่องในชั้นเดียวกัน เครื่องหนึ่งรับผิดชอบชั้นเดียว ชั้นใหญ่กว่าอาจต้องใช้หลายเครื่อง เป้าหมายนี้ยังไม่ได้ทดสอบยืนยัน ไม่ใช่ผลครอบคลุมหรือคำรับประกัน การทดสอบจริง 50/100/150 m² ยัง NOT RUN สื่อสาธารณะ/สื่อขายต้องระบุข้อจำกัดนี้ และห้ามกล่าวอ้างว่าพิสูจน์หรือรับประกันพื้นที่ 150 m² แล้ว
