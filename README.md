@@ -1198,9 +1198,20 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - [AI HOME Mission Checkpoint & Restart Recovery V1.0](docs/AI_HOME_MISSION_CHECKPOINT_RECOVERY_V1.0.md) — versioned checkpoint, plan fingerprint, integrity/schema validation and fail-closed SAFE_HOLD after restart.
 - Implementation: `src/pui89_home/mission_checkpoint.py`; tests authored: `tests/test_ai_home_mission_checkpoint.py` (14 methods; NOT RUN).
 - Restore never auto-resumes a mission. Checkpoint hashing detects accidental corruption but does not authenticate the state. Storage durability, HIL and physical restart tests remain NOT TESTED.
-- Current static test inventory: 116 test methods across 12 Python test files; not a pass count.
+- Previous static test inventory: 116 methods across 12 Python test files. After the gateway, time-alignment, diagnostics and fusion-review additions, the source inventory is 176 methods across 16 test files; none is a pass count.
 
 
 ## Canonical sensor gateway (29 December 2026)
 
 The deterministic sensor gateway adds a typed event envelope, source/frame/clock-domain checks, calibration and synchronization metadata gates, receive-latency checks and explicit driver-health states. It delegates freshness, sequence and numeric validation to the sensor contract. This is a software scaffold only: device drivers, measured clock synchronization, physical calibration, ROS 2 integration, fusion and hardware safety interlocks remain unimplemented or unverified. Seventeen test methods are authored but not executed. See [gateway specification](docs/AI_HOME_CANONICAL_SENSOR_GATEWAY_V1.0.md). Product integration and release remain HOLD.
+
+
+## Parallel engineering implementation wave — 29 December 2026
+
+Added independent software scaffolds:
+- `src/pui89_home/time_alignment.py`: externally calibrated clock-offset records, explicit clock-domain/sync identity, freshness/skew rejection, semantic-key grouping, conflict preservation and UNKNOWN abstention. Numeric values within tolerance are not averaged.
+- `src/pui89_home/fusion_safety_bridge.py`: fail-closed bridge to human review; requires two source IDs per key, exact agreement and no rejected evidence. Only REVIEW_REQUIRED can result; no execution authority.
+- `src/pui89_home/diagnostics.py`: CPU/RAM/GPU/temperature/heartbeat sample evaluator, stale-sample rejection and latched critical fault requiring explicit inspection acknowledgement.
+- Specs: [time-aligned evidence fusion](docs/AI_HOME_TIME_ALIGNED_EVIDENCE_FUSION_V1.0.md), [fusion safety review bridge](docs/AI_HOME_FUSION_SAFETY_REVIEW_BRIDGE_V1.0.md), [resource diagnostics](docs/AI_HOME_RESOURCE_DIAGNOSTICS_V1.0.md).
+
+This wave adds 43 test methods to the earlier 17 gateway tests (60 new methods total). They are authored, not executed. Previous repository inventory + this wave = 176 authored test methods across 16 files by source count. No GitHub Actions workflow was run. No sensor drivers, measured clock sync, calibrated uncertainty, ROS 2, OS telemetry collector, hardware watchdog, HIL or physical test is delivered. All software outputs remain non-actuating; factory and product release remain HOLD.
