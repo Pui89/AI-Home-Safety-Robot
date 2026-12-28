@@ -19,11 +19,11 @@
 
 ## 2. Preliminary packaging envelope
 
-| Parameter | Proposed range | CAD envelope for initial fit check |
+| Parameter | Provisional owner target | Approved CAD envelope |
 |---|---:|---:|
-| Width | 270 mm | 280 mm maximum |
-| Length / depth | 320 mm | 330 mm maximum |
-| Height | 304 mm | 350 mm maximum |
+| Width | 270 mm | HOLD — not defined or verified |
+| Length / depth | 320 mm | HOLD — not defined or verified |
+| Height | 304 mm | HOLD — not defined or verified |
 
 The envelope includes wheels, fixed sensor housing, guards and permanent external features. Internal zones are not frozen until a CAD layout and exact component dimensions are available.
 
@@ -72,7 +72,7 @@ No purchases, supplier contact, account creation, trials, package installations 
 
 ## 5. Engineering gates before design freeze
 
-- [ ] CAD proves the complete external envelope is within 280 × 330 × 350 mm.
+- [ ] Reconciled native CAD and controlled drawings establish the complete external envelope against GEO-DCN-001; no CAD envelope or tolerance is approved while Design Freeze is HOLD.
 - [ ] Component-level mass ledger targets 4–6 kg and proves the complete robot remains at or below 10 kg.
 - [ ] Physical weighing confirms the assembled mass; estimates are not reported as measurements.
 - [ ] Centre-of-gravity and tip-resistance analysis covers turns, slopes and emergency stops.
