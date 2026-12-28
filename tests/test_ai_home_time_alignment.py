@@ -19,14 +19,15 @@ class TimeAlignedEvidenceFusionTests(unittest.TestCase):
     def clock(self, source, **changes):
         data = dict(source_id=source, clock_domain="mono", offset_to_reference_s=0.0,
                     uncertainty_s=0.001, measured_at_s=9.0, valid_until_s=20.0,
-                    synchronized=True, calibration_id="cal-1")
+                    synchronized=True, clock_sync_id="sync-1")
         data.update(changes)
         return ClockSyncRecord(**data)
 
     def ev(self, source="cam", key="presence", value=True, **changes):
         data = dict(source_id=source, modality="rgb", semantic_key=key, value=value,
                     timestamp_s=10.0, unit=None, quality=EvidenceQuality.VALID,
-                    provenance_ref="sha256:source", calibration_id="cal-1")
+                    provenance_ref="sha256:source", calibration_id="sensor-cal-1",
+                    clock_domain="mono", clock_sync_id="sync-1")
         data.update(changes)
         return TimedEvidence(**data)
 
