@@ -5,7 +5,7 @@
 **Research lock:** H01 privacy-preserving identity-free occupancy; H02 sensor-fault-aware multimodal home hazard detection.
 
 ## Product envelope and privacy lock
-Four-wheel indoor robot; target width 250–280 mm, depth 300–330 mm, height 300–350 mm; complete mass target 4–6 kg including battery/hardware; maximum design ceiling 10 kg. Payload TBD until structural, traction, braking and stability calculations. No face recognition, identity inference, demographic inference or persistent cross-session identity. AI HOME is not a replacement for certified smoke/fire/CO/gas/electrical/water-protection devices; consequential alerts require human verification.
+Four-wheel indoor robot; provisional owner target W 270 mm × D 320 mm × H 304 mm (not validated/frozen; not approved for manufacture); historical R05 W 260 × D 315 × H 334 mm is reference-only; complete mass target 4–6 kg including battery/hardware; maximum design ceiling 10 kg. Payload TBD until structural, traction, braking and stability calculations. No face recognition, identity inference, demographic inference or persistent cross-session identity. AI HOME is not a replacement for certified smoke/fire/CO/gas/electrical/water-protection devices; consequential alerts require human verification.
 
 ## Sensor baseline (candidates)
 2D LiDAR for mapping/localization; RGB-D camera for geometry/context; 60 GHz mmWave presence radar (stationary presence capability must be verified per exact model); PIR as low-power motion trigger; ToF for near-field/edge coverage; ultrasonic as supplementary ranging; bumper switches; downward cliff sensors; wheel encoders; IMU; optional hazard-specific certified/rated smoke/gas/CO/water/temperature modules; hardware E-stop, motor disable and battery protection.
