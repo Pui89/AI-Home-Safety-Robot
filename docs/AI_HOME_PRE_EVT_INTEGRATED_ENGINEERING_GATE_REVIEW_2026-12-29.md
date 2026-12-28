@@ -80,3 +80,13 @@ Execute independent tasks in parallel, but do not release a dependent task until
 ## 6. Decision
 
 **Remain at PRE-EVT.** Continue Rev X1 integration closure and Rev X2–X3 engineering in parallel. EVT remains blocked by source CAD intake, complete component/interface selection, power/electrical closure, safety evidence and an approved integrated prototype build package.
+
+## Controlled product baseline status update
+
+- Nominal target dimensions: **270 × 320 × 304 mm (W × D × H)**.
+- Rev X2 exported STL: **270 × 320 × 262 mm**; 42 mm below nominal target height — **OPEN / HOLD**.
+- Complete mass target: **4–6 kg**; maximum design ceiling **10 kg**; payload **TBD**. No assembled physical mass is measured.
+- Area planning target: **150 m² per robot per accessible floor**; 50/100/150 m² physical trials remain NOT RUN.
+- Allocation: one robot per assigned floor; a floor may require multiple robots.
+
+See [controlled dimensions and area-capacity baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md). This update is documentation alignment only; EVT remains NOT STARTED.
