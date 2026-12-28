@@ -1167,3 +1167,9 @@ Capacity rule: **1 floor / 1 robot**. 150 m² refers to one accessible indoor fl
 - [Unit tests](tests/test_area_capacity_planner.py)
 
 The planner is arithmetic for preliminary unit assignment only. It does not simulate or validate navigation, patrol completion, sensor observation, runtime, or safety performance. Rule remains **1 floor / 1 robot**.
+
+
+## Current engineering gate — 29 December 2026
+
+- [Pre-EVT Integrated Engineering Gate Review](docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md) — consolidated workstream status, blockers and EVT entry criteria. Current state remains **PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE**.
+- [Area Capacity Planner v0.2](docs/AI_HOME_AREA_CAPACITY_PLANNER_V0.2.md) — clarifies that each robot is assigned to one floor; a large floor may require multiple robots. The 150 m² value remains an unvalidated design target.
