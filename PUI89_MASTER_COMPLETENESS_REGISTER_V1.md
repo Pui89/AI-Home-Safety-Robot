@@ -376,3 +376,14 @@ All results retain `actuator_authority=false`. This gateway does not provide sen
 **Updated source inventory:** 116 methods in the earlier README baseline + 60 methods from the first parallel wave + 46 methods from this extension = **222 authored test methods across 19 Python test files**. This is a documented source count only. No test has been run or marked PASS by this extension.
 
 **Limits:** the model gate verifies bytes and metadata, not the truth of legal/ownership/origin declarations; it does not download/load weights. Coverage accounting consumes externally qualified visits and a supplied surveyed-cell map; it is not SLAM, localization or route execution. The synthetic GT validator checks metadata, geometry and payload hash; it does not generate synthetic images or prove sim-to-real validity. All three workstreams remain IMPLEMENTED_UNTESTED; factory and product release remain HOLD.
+
+
+## 15. Offline verification tooling
+
+| Register ID | Tool | Status | Purpose / limits |
+|---|---|---|---|
+| AIH-VERIFY-003 | `tools/run_ai_home_offline_tests.py` | COMMITTED / NOT EXECUTED | Dependency-free unittest discovery and JSON summary for local execution; no GitHub Actions required |
+| AIH-VERIFY-004 | `tools/count_ai_home_test_inventory.py` | COMMITTED / NOT EXECUTED | Static `test_*` method inventory; not a test runner or pass report |
+| AIH-VERIFY-005 | Offline verification guide | COMMITTED | Documents local commands, evidence capture and the distinction between unit tests and physical qualification |
+
+These tools were not executed in this session. The 222-method/19-file inventory remains a documented static source count. No Actions minutes were consumed.
