@@ -178,3 +178,28 @@ A physical test procedure is now committed at `docs/AI_HOME_PHYSICAL_END_TO_END_
 - Market-specific compliance applicability, technical file, risk assessment, instructions/labels, radio/battery/charger tests, declarations and post-market process.
 
 These gaps are tracked as explicit implementation and evidence requirements, not assumed capabilities. Factory production release and EU/CE remain HOLD; physical 360° and 150 m² remain NOT TESTED; non-China BOM remains NOT VERIFIED.
+
+
+## 12. Follow-on implementation addendum — 29 December 2026
+
+The following source-level scaffolds were added after the 28 December audit. These updates refine the static findings but do not close any product-level PASS gate.
+
+| Capability | New source | Updated static status | Not delivered / evidence still required |
+|---|---|---|---|
+| Sensor intake metadata | `src/pui89_home/sensor_gateway.py` | PARTIAL / NOT EXECUTED | Physical drivers, authentication, measured clock sync, calibration and disconnect detection |
+| Time alignment | `src/pui89_home/time_alignment.py` | PARTIAL / NOT EXECUTED | Actual clock-offset/drift estimator, calibrated uncertainty and hardware timestamp tests |
+| Multimodal evidence assessment | `src/pui89_home/time_alignment.py` | PARTIAL / NOT EXECUTED | Probabilistic fusion, semantic ontology, modality uncertainty, learned association and ground-truth metrics |
+| Safety review boundary | `src/pui89_home/fusion_safety_bridge.py` | PARTIAL / NOT EXECUTED | Independent sensor proof, human interface, authenticated sources and full safety case |
+| Resource diagnostics | `src/pui89_home/diagnostics.py` | PARTIAL / NOT EXECUTED | Live OS/GPU/battery/motor/radio telemetry, independent hardware watchdog and thermal qualification |
+
+### New authored tests
+
+- Sensor gateway: 17 methods.
+- Time alignment/evidence assessment: 20 methods.
+- Resource diagnostics: 13 methods.
+- Fusion-to-safety review bridge: 10 methods.
+- Total new methods: 60. Previous README source inventory: 116 methods across 12 files. Updated documented inventory: 176 methods across 16 files. **All counts are source inspection only; no test execution or pass result is claimed.**
+
+### Release interpretation
+
+The time-alignment module consumes external clock records; it does not synchronize clocks. The fusion module preserves conflicts and abstains; it does not infer semantic equivalence or provide probabilistic sensor fusion. The review bridge can only return a human-review requirement, never execution authority. Resource diagnostics consume supplied samples; they do not collect telemetry or replace an independent watchdog. No GitHub Actions, model inference, simulation, HIL or physical test was run in this wave. Factory, EVT hardware and manufacturing release remain HOLD.
