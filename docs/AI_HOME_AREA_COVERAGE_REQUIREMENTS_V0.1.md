@@ -6,7 +6,7 @@
 
 ## 1. Proposed product target
 
-**Capacity rule: 1 floor / 1 robot.** The 150 m² target applies to one robot serving one accessible indoor floor only. It does not mean one robot covers multiple floors.
+**Capacity rule: 1 floor / 1 robot assignment.** Each robot is assigned to exactly one accessible floor and must not be counted as serving another floor. A floor may require multiple robots when its area exceeds the planning target. The 150 m² target is per robot, per accessible floor.
 
 
 Set **150 m² per robot, per accessible floor** as the initial standard design-and-validation target. This is a planning target for engineering and prototype test design only. No current AI HOME prototype has demonstrated reliable coverage of 150 m².
