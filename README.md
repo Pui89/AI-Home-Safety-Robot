@@ -32,6 +32,8 @@ Engineering workstreams are to run in parallel across CAD/DFMA, fabrication, ele
 
 **Preliminary camera architecture for factory evaluation:** assess four perimeter wide-angle RGB cameras plus one forward RGB-D/depth camera (five optical modules), with 360° FOV/overlap/occlusion validation and a separate 360° ranging-sensor assessment. This is a proposal only; exact parts, placement, performance and provenance are not verified. Deployment planning assumes one robot per floor (two floors = two units; three floors = three units), subject to each floor passing coverage validation. Details: [Factory area coverage and camera architecture requirement](docs/AI_HOME_AREA_COVERAGE_REQUIREMENT_V1.0.md).
 
+**Integrated export engineering baseline:** all camera/sensor, signal, AI/perception/task, safety, cybersecurity, privacy, battery/power, thermal, maintenance, factory validation and EU-first regulatory screening requirements are controlled in [AI HOME Integrated System Architecture & Export Engineering Baseline](docs/AI_HOME_SYSTEM_ARCHITECTURE_EXPORT_BASELINE_V1.0.md). This is an engineering baseline, not a certification, CE declaration, validated 150 m² performance claim or manufacturing release.
+
 ## Image Evidence & Licensing Standard
 
 **Real-world reference:** cite genuine indoor mobile robots, home-monitoring sensors, RGB/depth cameras and representative home environments. References show available technologies, not an integrated PUI89 home robot.
