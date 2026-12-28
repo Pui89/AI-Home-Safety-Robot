@@ -15,9 +15,9 @@
 | Envelope bounds | STL bounds: X [-135, 135], Y [-160, 160], Z [0, 304] mm | PASS |
 | Envelope extents | 270 × 320 × 304 mm | PASS |
 | Envelope volume | 26,265,600 mm³ | PASS |
-| Pytest | test_rev_x1_openscad_mesh.py | 1 passed |
+| Pytest | FreeCAD macro contract + preliminary calculators + OpenSCAD mesh + SVG drawing checks | 12 passed |
 | GitHub Actions security audit | Workflow run #418 | PASS |
-| GitHub Actions repository quality gate | Workflow run #233 | PASS |
+| GitHub Actions repository quality gate | Workflow run #233 (earlier PR head) | PASS |
 
 ## Important limitations
 
@@ -26,6 +26,7 @@
 - FreeCAD is not installed in the execution environment; no .FCStd file was generated or reopened.
 - No component geometry, mounting positions, wheel layout, fit/interference/clearance, tolerance stack, BOM/MPN, manufacturing origin, ownership evidence, mass/CoG, wheel loads, stability, drive/braking, E-stop, electrical/battery/thermal verification or physical test was performed.
 - No ROS 2/Gazebo simulation was run.
+- The calculation utilities are not component-verified and their synthetic outputs are not robot performance predictions.
 - The successful mesh test validates only the reference envelope geometry, not whether the target envelope is suitable or whether real components fit.
 
 ## Release decision
