@@ -1,5 +1,8 @@
 import unittest
-from math import pi
+import sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"src"))
 from pui89_home.autonomy import (
  AnonymousTracker,Detection,Pose2D,OccupancyGrid,AStarPlanner,ConstantVelocityPredictor,
  PatrolWaypoint,PatrolScheduler,DockingController,DockState,DiagnosticInput,SelfDiagnostics,
