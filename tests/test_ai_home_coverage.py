@@ -47,6 +47,10 @@ class FloorCoverageTests(unittest.TestCase):
         report = self.evaluate([self.visit("c99")])
         self.assertIn("UNKNOWN_CELL", report.rejected_visits[0])
 
+    def test_invalid_cell_id_rejected(self):
+        report = self.evaluate([self.visit(cell_id=["unhashable"])])
+        self.assertIn("INVALID_CELL_ID", report.rejected_visits[0])
+
     def test_invalid_pose_rejected(self):
         report = self.evaluate([self.visit(pose_valid=False)])
         self.assertIn("POSE_NOT_VALID", report.rejected_visits[0])
