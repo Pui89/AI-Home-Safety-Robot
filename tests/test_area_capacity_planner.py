@@ -18,10 +18,10 @@ class AreaCapacityPlannerTests(unittest.TestCase):
         self.assertIn("NO_ROBOT_ASSIGNED_TO_MORE_THAN_ONE_FLOOR", result["rule"])
     def test_custom_target(self): self.assertEqual(plan_floor(201, 100)["robots_for_floor"], 3)
     def test_rejects_zero_negative_nan_infinity_and_bool(self):
-        for value in (0, -1, math.nan, math.inf, -math.inf, True):
+        for value in (0, -1, math.nan, math.inf, -math.inf, True, 10**10000):
             with self.subTest(value=value), self.assertRaises(ValueError): plan_floor(value)
     def test_rejects_invalid_target(self):
-        for value in (0, -1, math.nan, math.inf, True):
+        for value in (0, -1, math.nan, math.inf, True, 10**10000):
             with self.subTest(value=value), self.assertRaises(ValueError): plan_floor(100, value)
     def test_empty_building(self):
         with self.assertRaises(ValueError): plan_building([])
