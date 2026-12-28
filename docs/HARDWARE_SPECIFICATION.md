@@ -72,3 +72,9 @@ This document authorises **research only**, not purchasing. Do not contact suppl
 ## 6. Selection record
 
 For each candidate, record subsystem, exact manufacturer/model/revision, official source, country/origin evidence, datasheet date, price and ongoing costs, licence/terms, safety approvals, power/resource needs, known limitations, comparison result and decision (**APPROVED FOR BENCH TEST / RESEARCH ONLY / REJECTED**). No candidate is approved by appearing in this template.
+
+## Controlled nominal dimensions and capacity reference — 2026-12-29
+
+Nominal target: **270 × 320 × 304 mm (W × D × H)**; complete mass target 4–6 kg including battery and installed hardware; 10 kg maximum design ceiling; payload TBD. These are design targets, not measured prototype values. The Rev X2 exported STL currently measures 270 × 320 × 262 mm and is 42 mm below the nominal target height.
+
+Area planning target: **150 m² per robot per accessible floor**, unvalidated. Each robot is assigned to one floor only; a large floor may require multiple robots. See [controlled baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
