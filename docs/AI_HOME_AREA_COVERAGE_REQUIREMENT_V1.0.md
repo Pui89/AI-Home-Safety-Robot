@@ -120,3 +120,8 @@ The planning assumption is **one AI HOME unit per floor**: a two-floor building 
 | Compute, bandwidth, power and thermal budget | NOT VERIFIED |
 | 360° camera coverage on physical unit | NOT TESTED |
 | Per-floor unit allocation | SPECIFIED AS PLANNING RULE; site validation required |
+
+
+## 11. Integrated all-system / export engineering baseline
+
+The controlling integrated specification is [AI HOME Integrated System Architecture & Export Engineering Baseline](AI_HOME_SYSTEM_ARCHITECTURE_EXPORT_BASELINE_V1.0.md). It governs camera/sensor selection, all signal interfaces, AI/perception/autonomy tasks, safety, cybersecurity, privacy, power/thermal, battery, maintenance, factory evidence and EU-first regulatory screening. The five-camera arrangement remains a candidate only. One robot per floor is a deployment planning rule, subject to per-floor qualification. No CE, certification, market conformity, 150 m² validation or manufacturing release is claimed.
