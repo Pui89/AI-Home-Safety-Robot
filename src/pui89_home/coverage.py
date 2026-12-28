@@ -81,6 +81,9 @@ def evaluate_floor_coverage(
         if visit.floor_id != floor_id:
             rejected.append(f"{tag}:FLOOR_ID_MISMATCH")
             continue
+        if not isinstance(visit.cell_id, str) or not visit.cell_id.strip():
+            rejected.append(f"{tag}:INVALID_CELL_ID")
+            continue
         if visit.cell_id not in areas:
             rejected.append(f"{tag}:UNKNOWN_CELL")
             continue
@@ -105,6 +108,8 @@ def evaluate_floor_coverage(
     covered = tuple(sorted(cell for cell, times in accepted_times.items() if times))
     missed = tuple(sorted(cell for cell, times in accepted_times.items() if not times))
     required_area = sum(areas.values())
+    if not isfinite(required_area) or required_area <= 0:
+        raise ValueError("total required area must be finite and positive")
     visited_area = sum(areas[cell] for cell in covered)
     fraction = visited_area / required_area
     all_times = [t for times in accepted_times.values() for t in times]
