@@ -26,6 +26,10 @@ Engineering workstreams are to run in parallel across CAD/DFMA, fabrication, ele
 - [Thai Build-Team & Manufacturer Screening Standard](docs/AI_HOME_BUILD_TEAM_AND_MANUFACTURER_SCREENING_V1.0.md)
 - [Parallel execution tracker](docs/AI_HOME_PARALLEL_EXECUTION_TRACKER_V1.0.csv)
 
+## Factory area-coverage design input
+
+**Design target:** one AI HOME unit shall be designed to patrol and provide mobile environmental-awareness coverage for **150 m² per indoor floor**. This is not a validated or guaranteed capability. A 100 m² baseline and 150 m² target qualification test are required before any verified area-coverage claim. Patrol coverage is not simultaneous continuous surveillance. See [AI HOME Area Coverage Requirement — Factory Design Input](docs/AI_HOME_AREA_COVERAGE_REQUIREMENT_V1.0.md).
+
 ## Image Evidence & Licensing Standard
 
 **Real-world reference:** cite genuine indoor mobile robots, home-monitoring sensors, RGB/depth cameras and representative home environments. References show available technologies, not an integrated PUI89 home robot.
