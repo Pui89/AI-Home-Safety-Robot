@@ -65,6 +65,16 @@ class MissionOrchestratorTests(unittest.TestCase):
             r=self.send(m,event,"floor-1")
             self.assertFalse(r.actuator_authority)
 
+    def test_non_finite_timestamp_rejected(self):
+        m=self.make()
+        with self.assertRaises(ValueError):
+            m.handle(MissionCommand(MissionEvent.START_PATROL,"floor-1",float("nan")),safety_healthy=True)
+
+    def test_boolean_timestamp_rejected(self):
+        m=self.make()
+        with self.assertRaises(ValueError):
+            m.handle(MissionCommand(MissionEvent.START_PATROL,"floor-1",True),safety_healthy=True)
+
     def test_invalid_plan_rejected(self):
         with self.assertRaises(ValueError):
             MissionOrchestrator({"floor-1"},{"floor-2":("a",)})
