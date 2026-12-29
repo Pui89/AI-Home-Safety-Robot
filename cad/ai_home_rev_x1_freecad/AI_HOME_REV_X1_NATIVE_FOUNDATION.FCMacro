@@ -1,104 +1,90 @@
 # -*- coding: utf-8 -*-
-"""PUI89 AI HOME Rev X1 FreeCAD native-document foundation.
-Creates a reference-only native document. No physical component geometry is guessed.
-Execution requires FreeCAD GUI and is not verified in the authoring environment.
+"""PUI89 AI HOME Rev X1 evidence-gated native FreeCAD assembly importer.
+Run inside FreeCAD GUI. Empty manifest produces an envelope-only FCStd, never a
+claim of complete product assembly. Component solids are imported only from
+manufacturer STEP files whose identity, COO, hash and approval are documented.
 """
 import FreeCAD as App
-import Part
-import json
-import os
+import Import
+import json, hashlib, os
 from datetime import datetime
 
-WIDTH_MM, DEPTH_MM, HEIGHT_MM = 270.0, 320.0, 304.0
-STATUS = "PROVISIONAL_OWNER_TARGET_NOT_VALIDATED_NOT_FOR_MANUFACTURE"
-DOC_NAME = "AI_HOME_REV_X1_NATIVE_FOUNDATION"
-OUT_DIR = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.path.expanduser("~")
+MACRO_DIR=os.path.dirname(os.path.abspath(__file__))
+CAD_DIR=os.path.join(os.path.dirname(MACRO_DIR),"ai_home_rev_x1_cad_v0_2")
+OUT_DIR=os.path.join(CAD_DIR,"output")
+MANIFEST=os.path.join(CAD_DIR,"assembly_manifest.json")
+WIDTH,DEPTH,HEIGHT=270.0,320.0,304.0
+HOLD="HOLD_NOT_FOR_MANUFACTURE"
 
-doc = App.newDocument(DOC_NAME)
-doc.Label = "PUI89 AI HOME Rev X1 — Native CAD Foundation (HOLD)"
-for prop, value in [
-    ("EngineeringStatus", STATUS),
-    ("GeometryDecision", "GEO-DCN-001"),
-    ("Units", "mm"),
-    ("ScopeLimit", "Reference envelope and global datums only; no component packaging or assembly verification.")
-]:
-    doc.addProperty("App::PropertyString", prop, "PUI89 Control")
-    setattr(doc, prop, value)
+def sha256_file(path):
+    h=hashlib.sha256()
+    with open(path,"rb") as f:
+        for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
+    return h.hexdigest()
 
-envelope_group = doc.addObject("App::DocumentObjectGroup", "ReferenceGeometry")
-envelope_group.Label = "00 — Reference geometry (not approved CAD)"
-datums_group = doc.addObject("App::DocumentObjectGroup", "GlobalDatums")
-datums_group.Label = "01 — Global datums"
-unknown_group = doc.addObject("App::DocumentObjectGroup", "UnresolvedInterfaces")
-unknown_group.Label = "02 — Unresolved interfaces (no guessed placement)"
+def require(ok,message):
+    if not ok: raise RuntimeError(message)
 
-# Single reference envelope only; X/Y centred, floor datum Z=0.
-envelope = doc.addObject("Part::Box", "ProvisionalEnvelope")
-envelope.Label = "PROVISIONAL ONLY — 270 x 320 x 304 mm"
-envelope.Length, envelope.Width, envelope.Height = WIDTH_MM, DEPTH_MM, HEIGHT_MM
-envelope.Placement.Base = App.Vector(-WIDTH_MM/2.0, -DEPTH_MM/2.0, 0.0)
-envelope.addProperty("App::PropertyString", "EvidenceState", "PUI89")
-envelope.EvidenceState = STATUS
-envelope.addProperty("App::PropertyBool", "ManufacturingApproved", "PUI89")
-envelope.ManufacturingApproved = False
-envelope.ViewObject.Transparency = 82
-envelope_group.addObject(envelope)
+if not os.path.isdir(OUT_DIR): os.makedirs(OUT_DIR)
+if not os.path.isfile(MANIFEST):
+    with open(MANIFEST,"w") as f: json.dump({"schema_version":1,"units":"mm","components":[]},f,indent=2)
+with open(MANIFEST,"r") as f: manifest=json.load(f)
+require(manifest.get("schema_version")==1 and isinstance(manifest.get("components"),list),"Invalid assembly manifest")
 
-# Global reference planes are finite visual surfaces, not component mounting interfaces.
-plane_specs = [
-    ("FloorDatum_Z0", "Floor datum XY / Z=0", App.Vector(-500,-500,0), App.Vector(0,0,1)),
-    ("LongitudinalCenter_XZ", "Longitudinal centre plane / Y=0", App.Vector(-500,0,0), App.Vector(0,1,0)),
-    ("TransverseCenter_YZ", "Transverse centre plane / X=0", App.Vector(0,-500,0), App.Vector(1,0,0)),
-]
-for name, label, origin, normal in plane_specs:
-    obj = doc.addObject("Part::Feature", name)
-    obj.Label = label
-    obj.Shape = Part.makePlane(1000, 1000, origin, normal)
-    obj.addProperty("App::PropertyString", "DatumRole", "PUI89")
-    obj.DatumRole = "Global coordinate reference only; not a mounting interface."
-    obj.ViewObject.Transparency = 88
-    datums_group.addObject(obj)
+doc=App.newDocument("AI_HOME_REV_X1_NATIVE_ASSEMBLY")
+doc.Label="PUI89 AI HOME Rev X1 — Native Assembly (HOLD)"
+root=doc.addObject("App::DocumentObjectGroup","AIHomeAssembly")
+root.Label="AI HOME Rev X1 — evidence-gated assembly"
+root.addProperty("App::PropertyString","ReleaseState","PUI89")
+root.ReleaseState=HOLD
+root.addProperty("App::PropertyBool","ManufacturingApproved","PUI89")
+root.ManufacturingApproved=False
+reference=doc.addObject("App::DocumentObjectGroup","ReferenceGeometry")
+reference.Label="00 — owner target envelope (not chassis)"
+root.addObject(reference)
+envelope=doc.addObject("Part::Box","OwnerTargetEnvelope")
+envelope.Label="REFERENCE ONLY — 270 x 320 x 304 mm"
+envelope.Length=WIDTH; envelope.Width=DEPTH; envelope.Height=HEIGHT
+envelope.Placement.Base=App.Vector(-WIDTH/2.0,-DEPTH/2.0,0.0)
+envelope.ViewObject.Transparency=82
+reference.addObject(envelope)
+parts=doc.addObject("App::DocumentObjectGroup","VerifiedVendorComponents")
+parts.Label="01 — verified manufacturer STEP components"
+root.addObject(parts)
 
-# Symbolic unresolved interfaces; intentionally no invented placement or dimensions.
-interfaces = [
-    ("WheelContactAndAxis", "Wheel/drive MPN, outline drawing, wheel load and torque data"),
-    ("DriveMotorMounting", "Exact motor/gearbox MPN, mounting drawing and performance curves"),
-    ("BatteryPackEnvelope", "Cell/pack/BMS drawings, traceability, protection and service access"),
-    ("ComputeAndControl", "Exact board dimensions, connectors, thermal and power data"),
-    ("SensorMounting", "Exact sensor FOV/range, dimensions, calibration and privacy behavior"),
-    ("ServiceAccess", "Service task analysis, connector access and cable bend-radius data"),
-]
-for name, evidence in interfaces:
-    obj = doc.addObject("App::DocumentObjectGroup", name)
-    obj.Label = name + " — UNRESOLVED"
-    obj.addProperty("App::PropertyString", "InterfaceState", "PUI89")
-    obj.InterfaceState = "HOLD"
-    obj.addProperty("App::PropertyString", "RequiredEvidence", "PUI89")
-    obj.RequiredEvidence = evidence
-    unknown_group.addObject(obj)
-
-sheet = doc.addObject("Spreadsheet::Sheet", "EngineeringInputRegister")
-sheet.Label = "03 — Engineering input register (TBD until evidenced)"
-rows = [
- ["Parameter","Value","Unit","Evidence / release state"],
- ["Owner target width",str(WIDTH_MM),"mm","Provisional; not validated"],
- ["Owner target depth",str(DEPTH_MM),"mm","Provisional; not validated"],
- ["Owner target height",str(HEIGHT_MM),"mm","Provisional; not validated"],
- ["Wheel diameter","TBD","mm","Exact candidate datasheet required"],
- ["Wheel track","TBD","mm","Packaging study after wheel selection"],
- ["Wheelbase","TBD","mm","Packaging study after wheel selection"],
- ["Motor/gearbox envelope","TBD","mm","Exact manufacturer drawing required"],
- ["Battery pack envelope","TBD","mm","Exact pack drawing required"],
- ["Complete robot mass","TBD","kg","4–6 kg target; <=10 kg ceiling; weigh final build"],
- ["Centre of gravity X/Y/Z","TBD","mm","Component mass properties and assembly"],
- ["Payload","TBD","kg","No rating until structural/traction/braking/stability validation"],
- ["Clearances and tolerances","TBD","mm","Interface control drawing and tolerance stack"],
-]
-for row_index, values in enumerate(rows, start=1):
-    for col_index, value in enumerate(values):
-        sheet.set("%s%d" % (chr(65+col_index), row_index), value)
-for col, width in [("A",210),("B",180),("C",70),("D",430)]:
-    sheet.setColumnWidth(col, width)
+count=0
+records=[]
+for item in manifest["components"]:
+    required=["id","manufacturer","mpn","country_of_origin","step_file","step_sha256","datasheet","origin_evidence","release_status","transform_mm_deg"]
+    missing=[k for k in required if not item.get(k)]
+    require(not missing,str(item.get("id","unnamed"))+" missing "+", ".join(missing))
+    require(item["release_status"]=="APPROVED_FOR_CAD_ASSEMBLY",item["id"]+" is not approved")
+    require(str(item["country_of_origin"]).strip().lower() not in ("china","prc","cn","people's republic of china"),item["id"]+" has prohibited China COO")
+    require(isinstance(item["origin_evidence"],list) and len(item["origin_evidence"])>0,item["id"]+" COO evidence missing")
+    path=os.path.abspath(os.path.join(CAD_DIR,item["step_file"]))
+    require(os.path.isfile(path),item["id"]+" STEP file missing")
+    digest=sha256_file(path)
+    require(digest.lower()==str(item["step_sha256"]).lower(),item["id"]+" STEP hash mismatch")
+    tr=item["transform_mm_deg"]
+    require(set(tr.keys())==set(["x","y","z","rx","ry","rz"]),item["id"]+" invalid transform")
+    before=set(o.Name for o in doc.Objects)
+    Import.insert(path,doc.Name)
+    imported=[o for o in doc.Objects if o.Name not in before]
+    require(len(imported)>0,item["id"]+" imported no FreeCAD objects")
+    placement=App.Placement(App.Vector(float(tr["x"]),float(tr["y"]),float(tr["z"])),
+                            App.Rotation(float(tr["rx"]),float(tr["ry"]),float(tr["rz"]),"ZYX"))
+    for obj in imported:
+        if hasattr(obj,"Placement"): obj.Placement=placement
+        obj.Label=item["id"]+" | "+item["mpn"]+" | "+item["country_of_origin"]
+        for prop,value in [("Manufacturer",item["manufacturer"]),("MPN",item["mpn"]),
+                           ("CountryOfOrigin",item["country_of_origin"]),("STEP_SHA256",digest)]:
+            obj.addProperty("App::PropertyString",prop,"PUI89 Traceability")
+            setattr(obj,prop,value)
+        parts.addObject(obj)
+    count+=1
+    records.append({"id":item["id"],"manufacturer":item["manufacturer"],"mpn":item["mpn"],
+                    "country_of_origin":item["country_of_origin"],"step_sha256":digest,
+                    "imported_object_count":len(imported)})
 
 doc.recompute()
 try:
@@ -106,22 +92,13 @@ try:
     Gui.activeDocument().activeView().fitAll()
 except Exception:
     pass
-
-fcstd_path = os.path.join(OUT_DIR, DOC_NAME + ".FCStd")
+fcstd_path=os.path.join(OUT_DIR,"AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd")
 doc.saveAs(fcstd_path)
-report = {
- "document": DOC_NAME + ".FCStd",
- "created_utc": datetime.utcnow().isoformat() + "Z",
- "status": STATUS,
- "native_document_generated_by_macro": True,
- "execution_environment": "FreeCAD required; macro execution not performed by authoring environment",
- "reference_envelope_mm": {"width_x":WIDTH_MM,"depth_y":DEPTH_MM,"height_z":HEIGHT_MM},
- "global_datums":["Z=0 floor XY","Y=0 longitudinal centre XZ","X=0 transverse centre YZ"],
- "component_geometry_created":False,
- "manufacturing_approved":False,
- "release":"HOLD_NOT_FOR_MANUFACTURE"
-}
-with open(os.path.join(OUT_DIR, DOC_NAME + "_RUN_REPORT.json"), "w") as f:
-    json.dump(report, f, indent=2)
-print("Saved:", fcstd_path)
-print(json.dumps(report, indent=2))
+report={"document":os.path.basename(fcstd_path),"created_utc":datetime.utcnow().isoformat()+"Z",
+        "release":HOLD,"native_freecad_macro_executed":True,"manufacturing_approved":False,
+        "reference_envelope_mm":{"width":WIDTH,"depth":DEPTH,"height":HEIGHT},
+        "verified_component_count":count,"components":records,
+        "assembly_constraints":"NOT CREATED — vendor geometry is placed by evidence-backed transforms only"}
+with open(os.path.join(OUT_DIR,"AI_HOME_REV_X1_NATIVE_ASSEMBLY_RUN_REPORT.json"),"w") as f:
+    json.dump(report,f,indent=2)
+print(json.dumps(report,indent=2))
