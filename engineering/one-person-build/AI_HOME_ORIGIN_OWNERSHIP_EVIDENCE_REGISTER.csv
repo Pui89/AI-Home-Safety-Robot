@@ -1,23 +1,19 @@
-line_id,subsystem,part_class,manufacturer_legal_name,exact_mpn,revision,manufacturer_datasheet_url,manufacturer_step_url,material_grade,manufacturing_site_full_address,actual_country_of_origin,subassembly_origin_statement,critical_material_origin_statement,beneficial_owner_parent,ownership_control_evidence_url,subtier_declaration_url,commercial_use_rights_evidence,lot_serial_traceability,sha256,evidence_reviewer,evidence_review_date,decision,status,notes
-ORG-001,Chassis,Frame and plates,,,,,,,,,,,,,,,,,,,HOLD,No material grade or fabrication site approved
-ORG-002,Drive,Wheel and tyre assemblies,,,,,,,,,,,,,,,,,,,HOLD,Wheel material diameter load rating and origin unverified
-ORG-003,Drive,Motor,,,,,,,,,,,,,,,,,,,HOLD,Continuous peak torque speed current thermal data and origin unverified
-ORG-004,Drive,Gearbox/reducer,,,,,,,,,,,,,,,,,,,HOLD,Ratio efficiency backlash shaft load and origin unverified
-ORG-005,Drive,Brake or fail-safe holding mechanism,,,,,,,,,,,,,,,,,,,HOLD,Architecture and exact part not selected
-ORG-006,Power,Battery cells/pack,,,,,,,,,,,,,,,,,,,HOLD,Chemistry voltage capacity pack site and cell origin unverified
-ORG-007,Power,BMS,,,,,,,,,,,,,,,,,,,HOLD,Protection thresholds current ratings firmware and origin unverified
-ORG-008,Power,Charger,,,,,,,,,,,,,,,,,,,HOLD,Exact pack compatibility and origin unverified
-ORG-009,Power,Fuse/disconnect/contactors,,,,,,,,,,,,,,,,,,,HOLD,DC interrupt rating and coordination not selected
-ORG-010,Power,Wire/connectors,,,,,,,,,,,,,,,,,,,HOLD,Gauge insulation ratings and origin unverified
-ORG-011,Compute,Main compute module,,,,,,,,,,,,,,,,,,,HOLD,Exact MPN thermal power software and origin unverified
-ORG-012,Control,Safety controller/motor driver,,,,,,,,,,,,,,,,,,,HOLD,Independent motor inhibit architecture and MPN unverified
-ORG-013,Sensing,2D LiDAR,,,,,,,,,,,,,,,,,,,HOLD,Range scan rate FOV interface and origin unverified
-ORG-014,Sensing,RGB/depth camera,,,,,,,,,,,,,,,,,,,HOLD,Exact module and complete capture-inhibit compatibility unverified
-ORG-015,Sensing,mmWave radar,,,,,,,,,,,,,,,,,,,HOLD,Stationary-presence capability must be verified per exact model
-ORG-016,Sensing,PIR/ToF/ultrasonic,,,,,,,,,,,,,,,,,,,HOLD,Exact use case and MPN not selected
-ORG-017,Sensing,Cliff/edge sensors,,,,,,,,,,,,,,,,,,,HOLD,Floor reflectance coverage and fault detection unverified
-ORG-018,Sensing,Bumper switches,,,,,,,,,,,,,,,,,,,HOLD,Coverage actuation and electrical fault behaviour unverified
-ORG-019,Sensing,Wheel encoders and IMU,,,,,,,,,,,,,,,,,,,HOLD,Resolution drift calibration and origin unverified
-ORG-020,Privacy,Opaque shutter/interlock,,,,,,,,,,,,,,,,,,,HOLD,Mechanical obstruction and independent capture inhibit not built
-ORG-021,Safety,E-stop actuator and motor power inhibit,,,,,,,,,,,,,,,,,,,HOLD,Hardware circuit and response not verified
-ORG-022,Enclosure,Panels/guards/fasteners,,,,,,,,,,,,,,,,,,,HOLD,Material grade finish and manufacturing origin unverified
+item_id,description,exact_mpn,manufacturer,legal_manufacturer_entity,beneficial_owners_and_control,JV_or_strategic_partner_disclosure,actual_factory_name,actual_factory_address,delivered_unit_country_of_origin,material_grade_and_origin,subtier_supplier_list,critical_process_equipment_origin,authorized_distribution_chain,manufacturer_signed_declaration,evidence_file_sha256,reviewer,decision
+BOM-001,Drive motor/gearbox,,,,,,,,,,,,,,,HOLD
+BOM-002,Drive wheel/tire,,,,,,,,,,,,,,,HOLD
+BOM-003,Motor driver,,,,,,,,,,,,,,,HOLD
+BOM-004,Battery cells,,,,,,,,,,,,,,,HOLD
+BOM-005,Battery pack/BMS,,,,,,,,,,,,,,,HOLD
+BOM-006,Main fuse and holder,,,,,,,,,,,,,,,HOLD
+BOM-007,Service disconnect/contactor,,,,,,,,,,,,,,,HOLD
+BOM-008,E-stop and safety relay/controller,,,,,,,,,,,,,,,HOLD
+BOM-009,DC/DC converters,,,,,,,,,,,,,,,HOLD
+BOM-010,Charger and charge connector,,,,,,,,,,,,,,,HOLD
+BOM-011,Navigation LiDAR,,,,,,,,,,,,,,,HOLD
+BOM-012,Cliff/low-object sensors,,,,,,,,,,,,,,,HOLD
+BOM-013,Compute module and carrier,,,,,,,,,,,,,,,HOLD
+BOM-014,Wi-Fi/Bluetooth/radio and antenna,,,,,,,,,,,,,,,HOLD
+BOM-015,Camera/shutter/data isolator if fitted,,,,,,,,,,,,,,,HOLD
+BOM-016,Chassis and structural materials,,,,,,,,,,,,,,,HOLD
+BOM-017,Wiring/connectors/cable glands,,,,,,,,,,,,,,,HOLD
+BOM-018,Fasteners/bearings/casters,,,,,,,,,,,,,,,HOLD

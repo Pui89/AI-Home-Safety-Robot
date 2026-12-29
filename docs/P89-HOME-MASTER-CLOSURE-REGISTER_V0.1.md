@@ -92,3 +92,13 @@ Official references:
 - `docs/P89-HOME-RUN-20261229-05_VENDOR-CAD-AND-EVIDENCE-AUDIT.md`
 - `docs/P89-HOME-HARDWARE-SAFETY-ARCHITECTURE_V0.1.md`
 - `tests/test_vendor_proxies.py`
+
+
+## Run 06 implementation addendum — 29 Dec 2026
+- Added `docs/P89-HOME-REQUIREMENTS-TRACEABILITY-MATRIX_V0.1.csv`: 18 requirements linked to design artifacts, verification methods, evidence and release gates. Physical evidence remains HOLD / NOT RUN.
+- Added `tools/drive_topology_screen.py` and `tests/test_drive_topology_screen.py`: 2-drive vs 4-drive comparison over seven assumed ratios. Model is first-order only; it excludes turning scrub, wheel load distribution, motor thermal curves, battery sag, dynamic braking and lifetime.
+- Added `engineering/one-person-build/AI_HOME_ORIGIN_OWNERSHIP_EVIDENCE_REGISTER.csv`: 18 component groups and required non-China COO/ownership/sub-tier evidence. Every line remains HOLD until exact delivered-unit evidence is reviewed.
+- Corrected candidate shortlist to V0.2 to remove conflicting legacy DCX16S current/torque data. Use Run 05 audited family values only as provisional; exact configured MPN remains unknown.
+- No factory contact, RFQ, purchase, fabrication, physical testing, energisation or certification occurred.
+- Run 06 source and test files were committed to the existing GPT branch only. No merge to main.
+- New test execution status: see Run 06 report and repository test results; do not infer PASS from file creation alone.
