@@ -23,7 +23,9 @@ def floor_robot_count(area_m2, coverage_m2_per_robot=150.0):
 def traction_force_n(mass_kg, slope_deg=0.0, rolling_resistance=0.03):
     mass = _positive("mass_kg", mass_kg)
     rolling = _positive("rolling_resistance", rolling_resistance, allow_zero=True)
-    slope = _positive("slope_deg", slope_deg, allow_zero=True) if slope_deg >= 0 else -_positive("slope_deg", -slope_deg, allow_zero=True)
+    if isinstance(slope_deg, bool) or not isinstance(slope_deg, (int, float)) or not math.isfinite(slope_deg):
+        raise ValueError("slope_deg must be a finite number")
+    slope = float(slope_deg)
     if not -90 < slope < 90:
         raise ValueError("slope_deg must be between -90 and 90")
     angle = math.radians(slope)
