@@ -11,7 +11,7 @@
 
 PUI89 AI HOME is the first product to receive concentrated physical-product execution priority. The goal is to turn the current design and software foundations into a safe, serviceable, testable physical prototype as quickly as evidence and available resources allow.
 
-PUI89 will prioritise people who can **read CAD, make parts, wire systems, assemble mechanisms, diagnose faults and demonstrate a working machine**. Academic degrees are welcome but are not a substitute for practical build evidence. Ph.D. status is not a prerequisite.
+PUI89 will screen the physical prototype builder for people who can **read and measure against released drawings, fabricate parts, wire systems to supplied schematics, assemble mechanisms to supplied instructions, diagnose build faults and demonstrate a working machine**. Product CAD and engineering design are GPT/PUI89 responsibilities, not factory staffing requirements.
 
 All six PUI89 products remain active in the portfolio. This priority changes execution order; it does not cancel, rename or merge the other five products. Shared AI Core remains infrastructure, not an additional product.
 
@@ -78,18 +78,19 @@ Every stream starts immediately within its own evidence boundary. Each stream ha
 
 Run a short integration review at each major interface change. Record decisions, assumptions, blockers, owners, dates and evidence links in the repository. Do not create a parallel, conflicting source of truth.
 
-## 4. Thai hands-on team: hiring and partner priority
+## 4. Thai physical prototype builder: capability priority
 
-Recruit by demonstrated work, not academic title. Target practical Thai talent and Thai manufacturing capability in this order:
+The factory is screened for hands-on physical execution only. It does not need to supply a product architect, CAD designer, electrical/mechanical design engineer, AI engineer or sourcing engineer; GPT/PUI89 provides those engineering outputs.
 
-1. Mechanical/CAD technician who can interpret assemblies, produce drawings and control dimensions.
-2. Fabrication/machining technician who can make chassis, brackets and enclosures using documented processes.
-3. Electrical/electronics technician who can build and inspect harnesses, connectors, power distribution and control panels.
-4. Mechatronics/robotics technician who can integrate motors, encoders, sensors and embedded controllers.
-5. Assembly, test and quality technician who can follow work instructions, measure results and preserve traceability.
-6. Product/industrial designer or manufacturing engineer for ergonomics, serviceability and repeatable production.
+Prioritise these practical build capabilities:
+1. Fabrication/machining technician who can make parts to released drawings and material/process specifications.
+2. Electrical/electronics assembly technician who can build and inspect harnesses, connectors and power wiring to supplied schematics/instructions.
+3. Mechatronics/robotics assembly technician who can install motors, encoders, sensors and controllers at defined interfaces.
+4. Assembly technician who can follow controlled work instructions, fastening/torque schedules and ESD controls where applicable.
+5. Quality/inspection technician who can measure dimensions, use calibrated instruments, record defects and preserve lot/serial traceability.
+6. Build coordinator who can manage the one-prototype work order, physical subcontractors, schedule, nonconformance records and handover evidence.
 
-A small team may combine roles, but the evidence must show who is competent for each assigned task. A workshop is not qualified merely because it advertises CNC, welding or robotics; inspect relevant past builds, equipment, process control, measurement capability and traceability.
+A small team may combine physical roles, but evidence must show competence for each assigned operation. A workshop is not qualified merely because it advertises CNC, welding or robotics; inspect relevant past builds, equipment, process control, measurement capability and traceability. Ability to read released drawings is required; authority to change or redesign them is not.
 
 ## 5. Mandatory Non-China eligibility gate
 
