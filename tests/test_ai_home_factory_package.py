@@ -59,6 +59,20 @@ class FactoryPackageGateTests(unittest.TestCase):
                 writer.writerows(rows)
             self.assertEqual(audit(root)["status"], "STRUCTURE_FAIL")
 
+
+    def test_calculation_input_cannot_be_marked_pass_without_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.copy_fixture(root)
+            path = root / "engineering/one-person-build/AI_HOME_ENGINEERING_CALCULATION_INPUT_REGISTER.csv"
+            rows = list(csv.DictReader(path.open(encoding="utf-8", newline="")))
+            rows[0]["status"] = "PASS"
+            with path.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+                writer.writeheader()
+                writer.writerows(rows)
+            self.assertEqual(audit(root)["status"], "STRUCTURE_FAIL")
+
     def test_missing_cad_input_register_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
