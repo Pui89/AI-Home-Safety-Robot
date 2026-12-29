@@ -28,8 +28,8 @@ GPT cannot physically procure, fabricate, assemble or operate physical test equi
 
 | ID | Required deliverable | Owner | Current artifact / evidence | Status |
 |---|---|---|---|---|
-| DOC-001 | Product requirements, intended use, exclusions and operating design domain | GPT | Requirements are distributed across current baseline documents; one consolidated signed PRD not yet verified | WORKING BASELINE |
-| DOC-002 | System architecture and subsystem decomposition | GPT | Power/sensor and privacy architecture documents exist; consolidated system architecture and interface diagram remain open | WORKING BASELINE |
+| DOC-001 | Product requirements, intended use, exclusions and operating design domain | GPT | AI_HOME_REV_X1_PRODUCT_REQUIREMENTS_AND_ODD_V1.0.md | COMPLETE — DOCUMENT (owner baseline; approval/verification open) |
+| DOC-002 | System architecture and subsystem decomposition | GPT | AI_HOME_REV_X1_SYSTEM_ARCHITECTURE_AND_INTERFACE_CONTROL_V1.0.md | COMPLETE — DOCUMENT (logical architecture; physical interfaces HOLD) |
 | DOC-003 | Geometry baseline and design decision record | GPT | GEO-DCN-001; 270 × 320 × 304 mm provisional target | WORKING BASELINE |
 | DOC-004 | Engineering interface control register | GPT | AI_HOME_REV_X1_ENGINEERING_INTERFACE_REGISTER_V1.0.md | WORKING BASELINE |
 | DOC-005 | Mechanical architecture and detailed design specification | GPT | Layout/mass-budget study only; component-level mechanical design not complete | HOLD / TBD |
@@ -40,24 +40,24 @@ GPT cannot physically procure, fabricate, assemble or operate physical test equi
 | DOC-010 | Battery, BMS, charger and power budget engineering | GPT | Requirements/baseline only; no exact approved battery/BMS/charger MPN or measured power | HOLD / TBD |
 | DOC-011 | Drive, wheel, motor, gearbox, encoder and braking design | GPT | Interface questions and one research candidate; no selected verified drive train | HOLD / TBD |
 | DOC-012 | Sensor, compute, antenna/radio and signal-interface specification | GPT | Five-Sense and privacy architecture baselines; exact models and RF/interface layouts remain open | WORKING BASELINE |
-| DOC-013 | AI/software architecture, interfaces, runtime and deployment package | GPT | AI HOME code/test artifacts exist; complete integrated hardware/software release evidence not established | WORKING BASELINE |
+| DOC-013 | AI/software architecture, interfaces, runtime and deployment package | GPT | AI_HOME_REV_X1_AI_FIRMWARE_SOFTWARE_INTEGRATION_PLAN_V1.0.md | COMPLETE — DOCUMENT (hardware integration HOLD) |
 | DOC-014 | Model, dataset, software dependency and SBOM/provenance register | GPT | Shared AI Core model candidates remain pending/hold; no model inference approval | HOLD / TBD |
 | DOC-015 | Master BOM with exact MPN, quantities, datasheets, price and lifecycle | GPT | BOM research register contains research-only candidate(s); no approved component BOM | HOLD / TBD |
 | DOC-016 | Non-China origin, beneficial ownership, sub-tier and COO evidence matrix | GPT | Policy and evidence requirements documented; item-by-item evidence not complete | HOLD / TBD |
 | DOC-017 | Mass properties, centre of gravity, wheel loads and payload calculations | GPT | Owner target and preliminary budget only; component masses/coordinates not verified | HOLD / TBD |
 | DOC-018 | Structural, fastener, material and strength calculations | GPT | No complete component geometry/material/load inputs; analysis not closed | HOLD / TBD |
 | DOC-019 | Thermal, electrical, battery and charging safety analysis | GPT | Requirements documented; exact parts and measurements unavailable | HOLD / TBD |
-| DOC-020 | Hazard analysis, risk register and safety requirements traceability | GPT | Safety principles distributed across design documents; consolidated hazard log requires completion | WORKING BASELINE |
+| DOC-020 | Hazard analysis, risk register and safety requirements traceability | GPT | AI_HOME_REV_X1_HAZARD_RISK_AND_CYBERSECURITY_BASELINE_V1.0.md | COMPLETE — DOCUMENT (preliminary; residual risk open) |
 | DOC-021 | Privacy, camera shutter, capture inhibit and data-handling specification | GPT | Home/Away privacy and sensor architecture V1.0 | WORKING BASELINE |
-| DOC-022 | Cybersecurity threat model, security architecture and update/recovery plan | GPT | Requirements scattered; consolidated threat model and controls evidence not verified | NOT STARTED |
-| DOC-023 | Manufacturing engineering, fabrication process and material specifications | GPT | Responsibility/gate plan exists; detailed process package awaits completed design | HOLD / TBD |
+| DOC-022 | Cybersecurity threat model, security architecture and update/recovery plan | GPT | AI_HOME_REV_X1_HAZARD_RISK_AND_CYBERSECURITY_BASELINE_V1.0.md; software integration plan | COMPLETE — DOCUMENT (implementation/test evidence open) |
+| DOC-023 | Manufacturing engineering, fabrication process and material specifications | GPT | AI_HOME_REV_X1_MANUFACTURING_ASSEMBLY_AND_INSPECTION_FRAMEWORK_V1.0.md | COMPLETE — FRAMEWORK ONLY; part-specific process specs HOLD |
 | DOC-024 | Assembly tree, exploded views, assembly sequence and work instructions | GPT | CAD envelope only; complete assembly model/instructions not available | HOLD / TBD |
-| DOC-025 | Inspection plan, critical-to-quality features and build traveller | GPT | Gate and factory-boundary requirements exist; detailed inspection plan awaits released drawings | HOLD / TBD |
-| DOC-026 | Verification matrix, test procedures, acceptance limits and data templates | GPT | Automated software/CAD tests and high-level test plans exist; full requirement-linked verification package incomplete | WORKING BASELINE |
+| DOC-025 | Inspection plan, critical-to-quality features and build traveller | GPT | AI_HOME_REV_X1_MANUFACTURING_ASSEMBLY_AND_INSPECTION_FRAMEWORK_V1.0.md | COMPLETE — TEMPLATE ONLY; drawing-linked criteria HOLD |
+| DOC-026 | Verification matrix, test procedures, acceptance limits and data templates | GPT | AI_HOME_REV_X1_VERIFICATION_AND_TEST_MASTER_PLAN_V1.0.md | COMPLETE — TEST PLAN BASELINE; numeric/component-specific limits HOLD |
 | DOC-027 | Software, CAD and engineering validation reports | GPT | AI HOME automated test report and CAD 0.2 validation report exist with explicit limitations | COMPLETE — DOCUMENT (limited scope) |
 | DOC-028 | Prototype physical inspection, test raw data and failure reports | Factory executes; GPT authors/reviews | No physical prototype or physical test data | PHYSICAL EVIDENCE PENDING |
 | DOC-029 | Configuration management, revision manifest, SHA-256 and ECN/TQ/NCR forms | GPT | Partial revision/hash evidence; unified configuration/records pack not verified | WORKING BASELINE |
-| DOC-030 | Operating, charging, cleaning, maintenance, service and recovery manuals | GPT | Not complete; dependent on final design and physical validation | HOLD / TBD |
+| DOC-030 | Operating, charging, cleaning, maintenance, service and recovery manuals | GPT | AI_HOME_REV_X1_OPERATING_MAINTENANCE_SERVICE_MANUAL_SKELETON_V1.0.md | WORKING BASELINE — final instructions depend on released design and validation |
 | DOC-031 | Factory physical-build specification and one-prototype quotation scope | GPT | Factory Engineering Handoff V1.4 defines build-only scope and gates | WORKING BASELINE |
 | DOC-032 | As-built BOM, serial/lot/COO, deviations and calibration records | Factory supplies facts; GPT compiles/reviews | No physical build has occurred | PHYSICAL EVIDENCE PENDING |
 | DOC-033 | Final technical handover dossier and acceptance checklist | GPT | Handover structure defined; source artifacts and physical evidence incomplete | HOLD / TBD |
@@ -78,6 +78,15 @@ GPT cannot physically procure, fabricate, assemble or operate physical test equi
 12. [First Product Parallel Execution Plan V1.1](AI_HOME_FIRST_PRODUCT_PARALLEL_EXECUTION_PLAN_V1.0.md)
 13. [Physical Prototype Builder Screening Standard V1.1](AI_HOME_BUILD_TEAM_AND_MANUFACTURER_SCREENING_V1.0.md)
 
+
+14. [Product Requirements and ODD V1.0](AI_HOME_REV_X1_PRODUCT_REQUIREMENTS_AND_ODD_V1.0.md)
+15. [System Architecture and Interface Control V1.0](AI_HOME_REV_X1_SYSTEM_ARCHITECTURE_AND_INTERFACE_CONTROL_V1.0.md)
+16. [Hazard, Risk and Cybersecurity Baseline V1.0](AI_HOME_REV_X1_HAZARD_RISK_AND_CYBERSECURITY_BASELINE_V1.0.md)
+17. [Verification and Test Master Plan V1.0](AI_HOME_REV_X1_VERIFICATION_AND_TEST_MASTER_PLAN_V1.0.md)
+18. [AI/Firmware/Software Integration Plan V1.0](AI_HOME_REV_X1_AI_FIRMWARE_SOFTWARE_INTEGRATION_PLAN_V1.0.md)
+19. [Manufacturing, Assembly and Inspection Framework V1.0](AI_HOME_REV_X1_MANUFACTURING_ASSEMBLY_AND_INSPECTION_FRAMEWORK_V1.0.md)
+20. [Operating, Maintenance and Service Manual Skeleton V1.0](AI_HOME_REV_X1_OPERATING_MAINTENANCE_SERVICE_MANUAL_SKELETON_V1.0.md)
+
 ## 5. Documentation closure rules
 
 1. GPT/PUI89 must author and reconcile all digital deliverables in this register.
@@ -93,6 +102,6 @@ GPT cannot physically procure, fabricate, assemble or operate physical test equi
 
 ## 6. Current closeout decision
 
-**Documentation ownership is assigned to GPT/PUI89. Documentation is not yet fully closed.** Several foundation documents exist, but detailed CAD/ECAD, selected and provenance-verified BOM, complete calculations, risk/security analyses, manufacturing instructions, complete test procedures, operating/service manuals and final handover remain incomplete or depend on verified component inputs and physical evidence.
+**Documentation ownership is assigned to GPT/PUI89. Seven new controlled document baselines have been authored in this branch; documentation is not yet fully closed.** Several foundation documents exist, but detailed CAD/ECAD, selected and provenance-verified BOM, complete calculations, risk/security analyses, manufacturing instructions, complete test procedures, operating/service manuals and final handover remain incomplete or depend on verified component inputs and physical evidence.
 
 **Current release: HOLD / NOT FOR MANUFACTURE.** No supplier contact, purchase, procurement, fabrication, assembly or physical testing is authorised by this register. The register is the single master checklist for closing the remaining AI HOME documentation without creating duplicate handoff/RFQ documents.
