@@ -1158,4 +1158,9 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 **Current gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE. No validated BOM, approved non-China component origin evidence, physical prototype, field coverage result, safety test pass or conformity certification is claimed.
 
 - [AI HOME factory package release readiness](docs/AI_HOME_FACTORY_PACKAGE_RELEASE_READINESS_2026-12-29.md) — consolidated one-prime factory handoff index; internal only, not an RFQ and not build authorisation.
+
+- [Integrated AI HOME first-prototype factory handoff package Rev A](docs/factory/AI_HOME_FACTORY_HANDOFF_PACKAGE_REV_A.md) — full single-prime scope, deliverables, origin/ownership controls, DVP&R, TQs and gate-based acceptance; internal draft only.
+- [32-requirement traceability](docs/factory/AI_HOME_REQUIREMENT_TO_TEST_TRACEABILITY_REV_A.csv) · [58-test DVP&R](docs/factory/AI_HOME_DESIGN_VERIFICATION_PLAN_DVP_R_REV_A.csv) · [33-item TQ register](docs/factory/AI_HOME_TECHNICAL_QUERY_REGISTER_REV_A.csv).
+- [Factory package document manifest](docs/factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv) · [Structural validator](tools/validate_ai_home_factory_package.py) · [Validator regression tests](tests/test_ai_home_factory_package.py). All test cases remain NOT_RUN; package release remains HOLD.
+
 - [Single Prime Contractor / Turnkey Prototype Requirements](docs/engineering/PUI89_AI_HOME_SINGLE_PRIME_TURNKEY_REQUIREMENTS_V1.0.md) — current accountable prime scope and gate requirements.
