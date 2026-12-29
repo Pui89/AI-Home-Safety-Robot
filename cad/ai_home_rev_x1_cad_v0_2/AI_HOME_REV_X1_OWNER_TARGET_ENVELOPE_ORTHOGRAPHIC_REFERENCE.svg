@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#202a35"/></marker></defs>
+<rect width="1200" height="760" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#18212b">
+<text x="48" y="48" font-size="26" font-weight="bold">PUI89 AI HOME — REV X1 OWNER-TARGET ENVELOPE</text>
+<text x="48" y="78" font-size="16" fill="#a12a2a" font-weight="bold">REFERENCE ONLY • NOT VALIDATED • NOT FOR MANUFACTURE</text>
+<text x="48" y="112" font-size="14">Units: mm | X = width | Y = depth | Z = height | origin at plan centre, floor datum Z=0</text>
+<g stroke="#202a35" stroke-width="2" fill="#eef3f7">
+<rect x="95" y="190" width="202.5" height="240"/>
+<rect x="435" y="202" width="202.5" height="228"/>
+<rect x="780" y="202" width="240" height="228"/>
+</g>
+<g stroke="#657383" stroke-width="1" stroke-dasharray="7 5">
+<line x1="196.25" y1="178" x2="196.25" y2="442"/><line x1="83" y1="310" x2="310" y2="310"/>
+<line x1="536.25" y1="190" x2="536.25" y2="442"/><line x1="423" y1="316" x2="650" y2="316"/>
+<line x1="900" y1="190" x2="900" y2="442"/><line x1="768" y1="316" x2="1032" y2="316"/>
+</g>
+<g font-size="17" font-weight="bold"><text x="196" y="165" text-anchor="middle">TOP</text><text x="536" y="165" text-anchor="middle">FRONT</text><text x="900" y="165" text-anchor="middle">SIDE</text></g>
+<g stroke="#202a35" stroke-width="1.5" fill="none" marker-start="url(#arr)" marker-end="url(#arr)">
+<line x1="95" y1="465" x2="297.5" y2="465"/><line x1="65" y1="190" x2="65" y2="430"/>
+<line x1="435" y1="465" x2="637.5" y2="465"/><line x1="666" y1="202" x2="666" y2="430"/>
+<line x1="780" y1="465" x2="1020" y2="465"/><line x1="1048" y1="202" x2="1048" y2="430"/>
+</g>
+<g font-size="16"><text x="196" y="490" text-anchor="middle">W = 270</text><text x="45" y="314" text-anchor="middle" transform="rotate(-90 45 314)">D = 320</text>
+<text x="536" y="490" text-anchor="middle">W = 270</text><text x="690" y="316" text-anchor="middle" transform="rotate(-90 690 316)">H = 304</text>
+<text x="900" y="490" text-anchor="middle">D = 320</text><text x="1072" y="316" text-anchor="middle" transform="rotate(-90 1072 316)">H = 304</text></g>
+<line x1="48" y1="540" x2="1150" y2="540" stroke="#aab4bf"/>
+<text x="48" y="575" font-size="16" font-weight="bold">MODEL CONTENT</text>
+<text x="48" y="605" font-size="14">One solid bounding envelope only. No chassis, shell thickness, wheel, motor, gearbox, battery, compute,</text>
+<text x="48" y="630" font-size="14">sensor, cable, fastener, bumper, shutter or mounting geometry is represented or implied.</text>
+<text x="48" y="675" font-size="14" fill="#a12a2a" font-weight="bold">Dimensions are owner targets, not verified physical dimensions. Do not use for fabrication or procurement.</text>
+<text x="48" y="720" font-size="12" fill="#657383">PUI89 • AIH-X1-001 • CAD reference revision 0.2 • Generated from controlled dimensions only</text>
+</g></svg>

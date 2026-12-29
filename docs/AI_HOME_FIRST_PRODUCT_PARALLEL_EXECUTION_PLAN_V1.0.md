@@ -1,9 +1,9 @@
 # PUI89 AI HOME — First Physical Product Parallel Execution Plan
 
 **Document ID:** P89-HOME-EXEC-001  
-**Version:** 1.0  
+**Version:** 1.1  
 **Issued:** 26 December 2026  
-**Status:** ACTIVE EXECUTION BASELINE — planning and engineering coordination; not a manufacturing release  
+**Status:** ACTIVE GPT-OWNED ENGINEERING BASELINE — not a manufacturing release  
 **Priority:** First PUI89 product to reach a verified, working physical prototype  
 **Applies to:** AI HOME hardware, embedded control, local software, AI/perception, manufacturing, supply chain, safety, quality and pilot readiness
 
@@ -11,11 +11,20 @@
 
 PUI89 AI HOME is the first product to receive concentrated physical-product execution priority. The goal is to turn the current design and software foundations into a safe, serviceable, testable physical prototype as quickly as evidence and available resources allow.
 
-PUI89 will prioritise people who can **read CAD, make parts, wire systems, assemble mechanisms, diagnose faults and demonstrate a working machine**. Academic degrees are welcome but are not a substitute for practical build evidence. Ph.D. status is not a prerequisite.
+PUI89 will screen the physical prototype builder for people who can **read and measure against released drawings, fabricate parts, wire systems to supplied schematics, assemble mechanisms to supplied instructions, diagnose build faults and demonstrate a working machine**. Product CAD and engineering design are GPT/PUI89 responsibilities, not factory staffing requirements.
 
 All six PUI89 products remain active in the portfolio. This priority changes execution order; it does not cancel, rename or merge the other five products. Shared AI Core remains infrastructure, not an additional product.
 
 **Speed rule:** run independent engineering workstreams in parallel, resolve interfaces early, and protect the critical path. Do not skip safety, origin, fit, test or evidence gates to claim speed.
+
+
+## 1.1 Binding execution ownership — GPT engineers; factory builds
+
+GPT/PUI89 owns and performs all digitally executable product-development work: requirements, architecture, mechanical/electrical engineering, CAD/ECAD, embedded software, AI integration, component research and sourcing qualification, BOM, manufacturing engineering, fabrication drawings, assembly instructions, simulations, test plans, acceptance criteria, analysis and technical handover documentation.
+
+The factory is only the physical prototype builder. It purchases approved items after written authorisation, physically fabricates parts, assembles/wires one prototype, inspects it, executes GPT/PUI89-approved physical tests and returns raw evidence plus as-built records. It does not design the product, create CAD, engineer electrical/mechanical systems, integrate AI/software, select the BOM, decide suppliers or invent test criteria. Factory DFM feedback is a technical input for GPT/PUI89 to assess, not a transfer of design responsibility.
+
+GPT cannot physically purchase, fabricate, assemble or operate physical test equipment. Those actions require an authorised physical operator; GPT/PUI89 remains responsible for the complete engineering definition, instructions, criteria, evidence analysis and design control.
 
 ## 2. Product definition and controlled targets
 
@@ -43,44 +52,45 @@ Every stream starts immediately within its own evidence boundary. Each stream ha
 | ID | Workstream | Start in parallel | Primary outputs | Exit condition |
 |---|---|---|---|---|
 | WS-01 | Product requirements & use-case freeze | Day 0 | PRS, operating design domain, use-case priority, out-of-scope list | No ambiguous primary use case; measurable requirements and owner approvals recorded |
-| WS-02 | CAD, mechanical architecture & DFMA | Day 0 | Controlled native CAD, assembly tree, drawings, tolerances, service access, DFM review | CAD audit complete; interfaces and critical dimensions released for prototype engineering |
-| WS-03 | Mechanical fabrication & assembly process | Day 0 | Chassis/fabrication process options, fixtures, fastener strategy, assembly sequence, inspection points | Build plan and prototype quote can be compared without guessing |
+| WS-02 | GPT-owned CAD, mechanical engineering & DFMA analysis | Day 0 | GPT-authored native CAD, assembly tree, drawings, tolerances, service access and DFM review criteria | CAD audit complete; interfaces and critical dimensions released for prototype engineering |
+| WS-03 | GPT-owned manufacturing engineering & build instructions | Day 0 | Fabrication drawings, process/material specifications, fixture concepts, fastener strategy, assembly sequence and inspection points | Controlled physical-build package ready; factory only executes it |
 | WS-04 | Electrical, power & battery architecture | Day 0 | Power tree, wiring diagram, fuse/protection architecture, battery/BMS/charger requirements | Exact candidates supported by datasheets and origin evidence; electrical review passed |
 | WS-05 | Mobility, drive & stopping | Day 0 | Drive trade study, torque/current/load calculations, wheel selection, brake/stop strategy | Calculations reviewed; movement test safety case and acceptance limits defined |
 | WS-06 | Embedded control & deterministic safety | Day 0 | MCU/control boundary, E-stop chain, watchdog, fault states, motor inhibit, logs | Fault-state design reviewed; no AI/cloud path can override stop/inhibit |
 | WS-07 | Sensors, perception & local AI | Day 0 | Sensor-to-use-case matrix, compute budget, local inference plan, sensor health contract | Only justified sensors retained; model/data provenance and offline test plan documented |
 | WS-08 | Privacy, cybersecurity & user experience | Day 0 | Physical camera shutter design, privacy states, local console flows, threat model | Privacy and security requirements testable; no face recognition or remote shutter opening |
 | WS-09 | Non-China supply chain & procurement screening | Day 0 | Candidate part register, manufacturer/MPN, COO, manufacturing site, ownership/control evidence | Every proposed BOM line has traceable evidence or remains HOLD; no purchase on unknown origin |
-| WS-10 | Thai technician & manufacturer network | Day 0 | Skills matrix, candidate evidence register, factory capability screen, RFQ pack | Shortlist is evidence-based; no candidate or supplier labelled cleared without due diligence |
+| WS-10 | Physical prototype builder screening | Day 0 | Factory physical-process capability, inspection/calibration, traceability and Non-China evidence screen | Builder is capable of executing GPT/PUI89 drawings/instructions; no design scope transferred |
 | WS-11 | Verification, reliability & quality | Day 0 | Requirement verification matrix, test procedures, calibration/equipment list, NCR/TQ process | Every critical requirement has method, conditions, limits and record template |
 | WS-12 | Cost, serviceability & commercial readiness | Day 0 | Mass/cost ledger, make-buy analysis, repairability, spares and unit-cost model | Cost model distinguishes quotes, estimates and unknowns; no unsupported price claims |
 
 ### 3.1 Dependencies and integration cadence
 
 - WS-01 defines the first narrow use case and operating conditions; it does not block preliminary work in the other streams.
-- WS-02 and WS-03 exchange geometry, material/process and assembly feedback continuously.
+- GPT/PUI89 owns WS-02 and WS-03. Factory capability feedback is collected only as physical-build input and returned to GPT/PUI89 for engineering disposition.
 - WS-04, WS-05 and WS-06 jointly define safe power and mobility; no motor selection is final until torque, current, thermal and stopping requirements are checked.
 - WS-07 consumes the approved compute, power, sensor and privacy interfaces; AI is not permitted to command safety-critical actuation.
 - WS-08 reviews every imaging, audio, data-storage and remote-access path before physical capture is enabled.
 - WS-09 screens each exact part, supplier, manufacturing site, sub-tier and ownership/control chain before procurement.
-- WS-10 can prepare capability questionnaires and RFQ material in parallel; it does not imply outreach, engagement, quotation or acceptance.
+- WS-10 screens only physical prototype-build capability; it does not imply outreach, engagement, quotation or acceptance.
 - WS-11 prepares test methods and acceptance limits before prototype testing; failed results remain recorded.
 - WS-12 maintains cost and mass budgets as live engineering constraints, not as a reason to remove safety controls.
 
 Run a short integration review at each major interface change. Record decisions, assumptions, blockers, owners, dates and evidence links in the repository. Do not create a parallel, conflicting source of truth.
 
-## 4. Thai hands-on team: hiring and partner priority
+## 4. Thai physical prototype builder: capability priority
 
-Recruit by demonstrated work, not academic title. Target practical Thai talent and Thai manufacturing capability in this order:
+The factory is screened for hands-on physical execution only. It does not need to supply a product architect, CAD designer, electrical/mechanical design engineer, AI engineer or sourcing engineer; GPT/PUI89 provides those engineering outputs.
 
-1. Mechanical/CAD technician who can interpret assemblies, produce drawings and control dimensions.
-2. Fabrication/machining technician who can make chassis, brackets and enclosures using documented processes.
-3. Electrical/electronics technician who can build and inspect harnesses, connectors, power distribution and control panels.
-4. Mechatronics/robotics technician who can integrate motors, encoders, sensors and embedded controllers.
-5. Assembly, test and quality technician who can follow work instructions, measure results and preserve traceability.
-6. Product/industrial designer or manufacturing engineer for ergonomics, serviceability and repeatable production.
+Prioritise these practical build capabilities:
+1. Fabrication/machining technician who can make parts to released drawings and material/process specifications.
+2. Electrical/electronics assembly technician who can build and inspect harnesses, connectors and power wiring to supplied schematics/instructions.
+3. Mechatronics/robotics assembly technician who can install motors, encoders, sensors and controllers at defined interfaces.
+4. Assembly technician who can follow controlled work instructions, fastening/torque schedules and ESD controls where applicable.
+5. Quality/inspection technician who can measure dimensions, use calibrated instruments, record defects and preserve lot/serial traceability.
+6. Build coordinator who can manage the one-prototype work order, physical subcontractors, schedule, nonconformance records and handover evidence.
 
-A small team may combine roles, but the evidence must show who is competent for each assigned task. A workshop is not qualified merely because it advertises CNC, welding or robotics; inspect relevant past builds, equipment, process control, measurement capability and traceability.
+A small team may combine physical roles, but evidence must show competence for each assigned operation. A workshop is not qualified merely because it advertises CNC, welding or robotics; inspect relevant past builds, equipment, process control, measurement capability and traceability. Ability to read released drawings is required; authority to change or redesign them is not.
 
 ## 5. Mandatory Non-China eligibility gate
 
@@ -112,7 +122,9 @@ A public profile, Thai nationality or Thai company registration does not establi
 - Battery chemistry, cells, BMS, charger, fusing, wiring, thermal limits and enclosure must be engineered as a compatible system. No improvised battery abuse tests or unqualified mains work.
 - Offline operation is limited to implemented and tested local functions. Do not claim guaranteed runtime, navigation, emergency detection or safety performance without evidence.
 
-## 7. Engineering and manufacturing gates
+## 7. Engineering and physical-build gates
+
+GPT/PUI89 completes all digital engineering gates and issues the controlled build package. The factory executes only the physical build and physical test procedures after written G2 authorisation.
 
 | Gate | Required evidence | Permitted activity after pass |
 |---|---|---|

@@ -1,0 +1,9 @@
+model_id,subsystem,geometry_state,source_of_dimensions,part_number,mass,material,interface_status,release_state,notes
+AIH-000,Owner-target bounding envelope,MODELED_ONE_REFERENCE_SOLID,Founder-controlled provisional target 270x320x304 mm,TBD,TBD,TBD,GLOBAL_DATUM_ONLY,REFERENCE_ONLY_NOT_FOR_MANUFACTURE,Not a shell chassis or physical component
+AIH-100,Chassis and structural deck,NOT_MODELED,TBD,TBD,TBD,TBD,HOLD,HOLD,Do not infer thickness material mounts or load paths
+AIH-200,Four-wheel mobility modules,NOT_MODELED,TBD,TBD,TBD,TBD,HOLD,HOLD,Four-wheel indoor requirement fixed; wheel/drive/support topology and dimensions TBD
+AIH-300,Motor gearbox and braking,NOT_MODELED,TBD,TBD,TBD,TBD,HOLD,HOLD,No motor count gear ratio brake or mount dimensions assumed
+AIH-400,Battery BMS charging and power protection,NOT_MODELED,TBD,TBD,TBD,TBD,HOLD,HOLD,Exact pack cell provenance enclosure and protection data required
+AIH-500,Compute control and thermal,NOT_MODELED,TBD,TBD,TBD,TBD,HOLD,HOLD,Exact boards connectors power and heat load required
+AIH-600,Sensors and camera privacy,NOT_MODELED,TBD,TBD,TBD,TBD,HOLD,HOLD,No face ID; sensor inventory FOV and manual shutter interfaces TBD
+AIH-700,Harness bumpers covers and service access,NOT_MODELED,TBD,TBD,TBD,TBD,HOLD,HOLD,Cable bend radius fasteners guards materials and removal paths TBD
