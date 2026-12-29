@@ -45,16 +45,9 @@ The following files were fetched from this branch and parsed independently in a 
 
 ## 4. Public EN/TH page consistency check
 
-The current default-branch files `home.html` and `home-th.html` in `Pui89/Pui89.github.io` were fetched and inspected.
+The current default-branch source files `home.html` and `home-th.html` in `Pui89/Pui89.github.io` were fetched and inspected. Both source files contain the current nominal target 270 × 320 × 304 mm, 4–6 kg target / 10 kg ceiling, payload TBD and Rev X2 exported STL discrepancy of 270 × 320 × 262 mm (42 mm below target), plus the no-prototype / no-validated-safety boundary. The stale 40 cm / 8 kg / 28% claims were not found in those source files.
 
-Both pages currently state:
-- nominal target 270 × 320 × 304 mm;
-- complete mass target 4–6 kg and 10 kg design ceiling;
-- payload TBD;
-- the Rev X2 exported STL discrepancy of 270 × 320 × 262 mm, 42 mm below the 304 mm nominal height;
-- BOM and assembly placeholders, no verified Non-China COO, and no physical prototype/validated safety claim.
-
-The stale 40 cm / 8 kg / 28% claims were not found in the inspected current English/Thai page content. No website edit is required for those specific values based on this readback. Keep the current discrepancy and evidence-boundary wording until the geometry source is reconciled.
+**Live deployment caveat:** a separate live-page read returned an older English evidence block (R05 260 × 315 × 334 mm, last reviewed 7 November 2026) and did not expose the current Rev X2 discrepancy near the top of the page. The live Thai page could not be independently read in that check. Therefore source-file parity is confirmed, but live EN/TH deployment parity is **NOT VERIFIED**. No further website source edit was made because the current GitHub source files already contain the newer content. Check the GitHub Pages deployment/public cache before claiming the live pages are synchronized.
 
 ## 5. Geometry and branch control
 
