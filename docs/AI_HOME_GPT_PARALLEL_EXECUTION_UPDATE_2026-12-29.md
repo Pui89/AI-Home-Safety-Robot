@@ -127,3 +127,25 @@ New and reconciled artifacts:
 **Documentation authorship:** COMPLETE for the current internal Pre-EVT scope.  
 **Engineering evidence:** HOLD / NOT_RUN as recorded in the controlled registers.  
 **Factory/external release:** NOT AUTHORISED. No RFQ, supplier contact, CAD disclosure, purchase, fabrication, assembly or energisation is authorised by this documentation closure.
+
+## 11. Further GPT engineering execution — 29 December 2026
+
+GPT added an input-required preliminary engineering calculator and its regression tests:
+- `tools/ai_home_preliminary_engineering_calculator.py` calculates first-order grade/rolling/acceleration force, per-driven-wheel torque with a user-supplied margin, idealized latency-plus-braking stopping distance, and nominal/usable battery energy and idealized runtime.
+- `tests/test_ai_home_preliminary_engineering_calculator.py` covers nominal arithmetic, missing inputs, non-finite values, invalid driven-wheel count, invalid efficiency and the no-hidden-default rule.
+- GPT-side isolated execution: **6/6 tests passed**. This is not a native repository test run and no GitHub Actions result is claimed for these new commits.
+- The calculator requires all inputs explicitly. Test fixture values are test-only and are not AI HOME design values. No component, payload, speed, braking performance, battery, runtime, or manufacturing design is selected or approved.
+- Manifest now contains 29 entries; DOC-028 and DOC-029 index the calculator and tests.
+
+### Evidence status remains unchanged where evidence is missing
+
+| Work item | Current disposition | Why GPT cannot truthfully mark PASS yet |
+|---|---|---|
+| Master BOM — 10 subsystem lines | HOLD | No exact approved MPNs, datasheets, manufacturing sites, COO, material/sub-tier and beneficial-ownership evidence, lifecycle records or dated quotations |
+| CAD — 13 closure inputs | HOLD | Native master CAD and linked source parts are not present in the inspected repository tree; geometry discrepancy and interfaces remain unresolved |
+| Calculation inputs — 30 | HOLD | The calculator is ready, but verified input values and reviewed assumptions are not available |
+| Assembly — 10 placeholders | HOLD | No approved part-level CAD/BOM, instance quantities, datums, fastener groups or service paths |
+| DVP&R — 58 procedures | NOT RUN | Numerical acceptance limits, approved fixtures/instruments and controlled physical/software evidence are not available for the full plan |
+| Technical queries — 33 | OPEN / HOLD | Most require Founder decisions, native CAD, exact component evidence, supplier records, independent review or physical tests |
+
+**Next execution priority:** obtain/recover the authoritative native CAD and linked parts; freeze the measurable operating design domain and payload/use cases; then progress exact candidate component research against official manufacturer evidence and the Non-China ownership/origin gate. Do not contact factories, issue RFQs, procure, energise or fabricate without separate Founder approval.
