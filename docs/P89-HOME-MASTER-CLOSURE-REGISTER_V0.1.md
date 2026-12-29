@@ -105,3 +105,15 @@ Official references:
 
 - Run 06 screening result correction: at the 6 kg / 38 mm / 5% grade / Crr 0.02 / 0.20 m/s² / 1.5 factor reference point, required per-motor torque is 0.2021 N·m (2-drive) or 0.1011 N·m (4-drive). The 50:1 family-data estimate provides 0.2010 N·m, so 2-drive margin ratio is 0.9945 and fails the point; 4-drive has greater idealized margin but remains a trade-study candidate only.
 - Six Run 06 topology regression cases were executed in isolated Python validation: **6/6 PASS, 0 failures, 0 errors**. This is calculation software validation only; it does not validate the physical drivetrain or safety.
+
+
+## Run 07 engineering implementation addendum — 29 Dec 2026
+- Added electrical architecture and protection worksheet: power-domain separation, dual-channel NC E-stop concept, K1 contactor/EDM feedback, independent driver inhibit, conditional camera power/data isolation, protection-coordination input checklist and preliminary published load register.
+- Catalogue candidates identified for research only: Pilz PNOZ X2.8P 787301 (24 VAC/DC) / 777302 (24–240 VAC/DC), TRACO TSR 1-2450 (5V/1A non-isolated), Littelfuse 04980921GXM5 inline MIDI holder (32VDC max holder). These are not selected, not procurement-approved and not cleared for no-China origin/ownership. No exact DC contactor released.
+- Added drive load distribution/current-duty calculator and seven tests. **7/7 PASS** in local Python test run; arithmetic only.
+- **Run 06 discrepancy correction:** Run 06 stated 38mm wheel radius but quoted 0.2021 N·m per motor for the two-drive reference case. Recalculation with the stated 38mm radius gives **0.1516 N·m**; 0.2021 N·m corresponds to 50mm radius. Do not use the Run 06 quoted torque with 38mm wheel radius. Run 07 uses the 38mm value.
+- Added 14-row CAD/BOM/wiring/signal/requirements/test interface matrix. It is a traceability skeleton; exact MPN, dimensions, pinouts and evidence remain HOLD.
+- Thermal analysis remains HOLD: no exact configured motor winding resistance, thermal resistance/time constants, gearbox loss map or validated duty/ambient profile. The calculator explicitly does not claim thermal pass.
+- FreeCAD native assembly/drawing generation remains BLOCKED because FreeCAD runtime is unavailable in the GPT execution environment; the existing macro remains unexecuted. No FCStd or production drawing claimed.
+- Electrical architecture definition is GPT-CLOSED / design review HOLD. Protection coordination, fuse/wire/contactor sizing, pack/BMS/charger and all no-China origin/ownership evidence remain HOLD. Physical tests NOT RUN.
+- No factory contact, RFQ, purchase, fabrication, physical test, energisation, GitHub Actions, main update or merge occurred.
