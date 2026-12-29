@@ -1,58 +1,71 @@
-# AI HOME Rev X1 — CAD and Analysis Gate Plan V1.0
+# AI HOME Rev X1 — GPT CAD and Analysis Gate Plan V1.1
 
-**Status:** EXECUTION CONTROL / NOT A RELEASE APPROVAL  
-**Rule:** Unknown physical inputs remain TBD; no fabricated dimensions or performance claims.
+**Owner:** GPT/PUI89 Engineering & Design Authority  
+**Status:** ACTIVE ENGINEERING CONTROL / NOT A RELEASE APPROVAL  
+**Rule:** GPT/PUI89 produces all engineering, CAD, calculations, simulations, test methods and documentation. Factory performs physical prototype build and physical test execution only after written approval. Unknown physical inputs remain TBD; no fabricated dimensions or performance claims.
 
-## Gate 0 — Native document foundation
+## Gate 0 — Requirements and native document foundation (GPT)
 - [x] Author FreeCAD macro source for native reference document.
-- [ ] Execute macro in FreeCAD.
-- [ ] Reopen FCStd; inspect object tree and bounding box.
+- [ ] Execute macro in FreeCAD and verify native document.
+- [ ] Reopen FCStd; inspect object tree, datums and bounding box.
 - [ ] Record FreeCAD version, OS, run log and SHA-256.
-- **Exit:** native file independently reopens and passes datum checks.
+- [ ] Close product requirements, operating domain, hazards and design inputs.
+- **Exit:** requirements/design-input baseline approved; native file independently reopens and passes datum checks.
 
-## Gate 1 — Component evidence and provenance
-- [ ] Exact candidate MPN for each selected item.
+## Gate 1 — Component evidence and provenance (GPT)
+- [ ] Exact candidate MPN for every selected item.
 - [ ] Official datasheet and dimensioned drawing.
-- [ ] Actual manufacturing origin / lot traceability.
-- [ ] Ownership and China-dependency screen.
-- [ ] Licence, lifecycle, safety approvals and ongoing costs.
-- **Exit:** every installed BOM item is DATASHEET_VERIFIED and ORIGIN_VERIFIED; unknowns remain excluded.
+- [ ] Actual manufacturing origin / lot traceability evidence.
+- [ ] Ownership, beneficial-control and China-dependency screen.
+- [ ] Licence, lifecycle, safety approvals, price and ongoing-cost review.
+- **Exit:** every proposed installed BOM line is technically reviewed and origin-verified; unresolved lines remain HOLD and excluded.
 
-## Gate 2 — Packaging and detailed CAD
-- [ ] Wheel/drive architecture selected from evidenced candidates.
-- [ ] Component envelope solids imported from official drawings or controlled manufacturer models.
-- [ ] Wheel sweep, caster envelope, cable routing, guards and service access modelled.
-- [ ] Tolerance stack and assembly sequence checked.
-- [ ] STEP export/re-import and native document audit.
-- **Exit:** no unresolved interference; clearances tied to tolerance and service requirements.
+## Gate 2 — Complete engineering and detailed CAD (GPT)
+- [ ] Complete mechanical architecture and component interface definitions.
+- [ ] Parametric native CAD assembly and part models from evidenced inputs.
+- [ ] Electrical schematics, PCB/harness definitions, power tree and protection design.
+- [ ] Firmware/software/AI architecture and sensor/compute integration definitions.
+- [ ] Component envelope solids imported only from official drawings or controlled manufacturer models.
+- [ ] Wheel sweep, cable routing, guards, clearances, tolerances and service access modelled.
+- [ ] STEP export/re-import, native document audit and CAD-to-BOM reconciliation.
+- **Exit:** complete design package has no unresolved critical interface; every geometry and interface has traceable evidence.
 
-## Gate 3 — Mass properties and mechanical analysis
+## Gate 3 — Calculations, simulation and safety engineering (GPT)
 - [ ] BOM-derived mass ledger with verified values and uncertainty.
 - [ ] CoG from actual component placements.
-- [ ] Wheel reactions and support polygon.
-- [ ] Tip stability for static, turning, braking and slope cases.
-- [ ] Structural load paths and payload cases.
-- **Exit:** calculations independently reviewed; payload remains unrated until physical validation.
+- [ ] Wheel reactions, support polygon, stability and payload-case analysis.
+- [ ] Structural load paths, fastener/joint checks and strength analysis.
+- [ ] Torque/speed/duty/current/thermal calculations from exact drive components.
+- [ ] Stopping-distance, fault-response and deterministic E-stop architecture.
+- [ ] Battery/BMS/charging, wiring, thermal, privacy and cybersecurity reviews.
+- [ ] Simulation models and limitations documented; simulation not represented as physical validation.
+- **Exit:** engineering calculations and safety controls reviewed; no unresolved critical risk; payload remains unrated until physical validation.
 
-## Gate 4 — Drive, braking and safety
-- [ ] Torque/speed/duty calculations from exact motor/gearbox and wheel data.
-- [ ] Stopping distance and fault-response analysis.
-- [ ] Independent E-stop/safe-state architecture and verification plan.
-- [ ] Battery/BMS/charging protection and wiring review.
-- [ ] Thermal paths, ventilation and worst-case duty analysis.
-- **Exit:** qualified review and controlled bench-test plan accepted before powered mobility.
+## Gate 4 — Manufacturing and assembly definition (GPT)
+- [ ] Fabrication drawings, material specifications and process constraints.
+- [ ] Fixture/tooling concepts and process sequence.
+- [ ] Assembly tree, exploded views, work instructions and service procedures.
+- [ ] Inspection plan, critical-to-quality characteristics and build traveller.
+- [ ] Factory build package and revision/checksum manifest prepared.
+- **Exit:** complete controlled physical-build package is internally checked and ready for Founder review.
 
-## Gate 5 — Simulation and software
-- [ ] URDF/Xacro links/joints from verified CAD and mass/inertia properties.
-- [ ] ROS 2/Gazebo world, contact/friction, sensors and controller parameters traceable to evidence.
-- [ ] Synthetic/mock scenarios explicitly labelled; no hardware-fidelity claim.
-- [ ] CI-independent local tests, reproducible configs and logs.
-- **Exit:** model consistency checks pass; simulation remains simulation, not safety certification.
+## Gate 5 — Verification/test design and build readiness (GPT + Founder approval)
+- [ ] Requirement verification matrix and risk-linked test coverage.
+- [ ] Bench, electrical, battery, thermal, E-stop, fault-injection and software test procedures.
+- [ ] Supervised mobility, stability, stopping, obstacle/contact and recovery test procedures.
+- [ ] AI/sensor/privacy/offline/reliability/serviceability procedures.
+- [ ] Test equipment, calibration, data templates and justified acceptance limits defined before testing.
+- [ ] Exact BOM, approved supplier/site, Non-China evidence and material/process definitions complete.
+- [ ] Written Founder G2 build and purchase authorisation.
+- **Exit:** G2 authorisation explicitly issued; otherwise procurement/fabrication remain HOLD.
 
-## Gate 6 — Prototype and release
-- [ ] One prototype built under controlled work order by an accountable prime contractor.
-- [ ] As-built BOM, serial/lot traceability and deviations captured.
-- [ ] Physical mass, CoG, wheel load, braking, E-stop, electrical and thermal tests passed.
-- [ ] Applicable regulatory/compliance assessment complete.
-- [ ] Factory release pack signed and version-locked.
-- **Exit:** explicit Founder approval after evidence review. Until then manufacturing release = HOLD.
+## Gate 6 — Physical prototype and physical verification (factory executes; GPT controls/evaluates)
+- [ ] One prototype fabricated and assembled to the released GPT/PUI89 package.
+- [ ] As-built BOM, serial/lot/COO traceability and deviations captured.
+- [ ] Factory executes approved physical inspections and tests; raw data returned.
+- [ ] GPT/PUI89 analyses results, evaluates acceptance, records failures and controls corrective design changes.
+- [ ] Physical mass, CoG, wheel load, braking, E-stop, electrical and thermal evidence reviewed.
+- **Exit:** Founder accepts evidence and handover in writing. Until then manufacturing release = HOLD.
+
+## Non-negotiable boundary
+A drawing is not a manufactured part; a simulation is not a physical test; a software test is not a safety certification. Factory feedback does not transfer engineering ownership. No factory redesign or substitution without formal ECN and written Founder approval.
