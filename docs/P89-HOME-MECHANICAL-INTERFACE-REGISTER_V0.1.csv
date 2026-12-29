@@ -1,0 +1,11 @@
+Interface ID,Zone,Coordinates,Provisional geometry,Limitations,Closure evidence
+IF-001,Overall envelope,X width Y depth Z height,270x320x304 mm,Target envelope only,Owner approved design basis and tolerance
+IF-002,Floor datum,Z=0,Wheel bottom tangent at Z=0,No threshold/stair operation in proposed ODD,Fixture and CAD
+IF-003,Wheel keep-out,Centers X=+/-125 Y=+/-105 mm,38 mm radius 20 mm width,Wheel/tire/hub/bearing TBD,Vendor CAD and wheel loading
+IF-004,Chassis keep-out,Center X=0 Y=0,205x250x28 mm bottom Z=48 mm,Material and load path TBD,Structural CAD FEA and drawing
+IF-005,Corner module keep-outs,Four corners,48x62x42 mm,Not selected motors or casters,Vendor CAD and topology decision
+IF-006,Battery bay,Center X=0 Y=-65 Z=105 mm,118x150x48 mm,Placeholder no pack selected,Pack drawing and protection design
+IF-007,Compute bay,Center X=0 Y=82 Z=110 mm,95x72x32 mm,Carrier/cooling TBD,Exact compute and carrier CAD
+IF-008,Safety controller bay,Center X=0 Y=82 Z=139 mm,70x45x22 mm,Concept separation not hardware independence proof,Schematic and fault analysis
+IF-009,Upper enclosure,Center Z=205 mm,230x260x90 mm,Outer keep-out overlaps internal package by intent,Detailed enclosure CAD
+IF-010,Sensor pod,Center Z=294.5 mm,90x70x19 mm,FOV/cover/thermal/vibration TBD,Vendor model and FOV review
