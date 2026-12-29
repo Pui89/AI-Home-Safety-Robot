@@ -17,14 +17,25 @@
 
 | ID | Workstream | GPT deliverable / evidence | Current status | Remaining closure evidence |
 |---|---|---|---|---|
-| MCR-01 | CAD master, assembly and drawings | Parametric CadQuery packaging model; 14-solid STEP; envelope STEP; mechanical interface register | **PASS-LIMITED** | Native FreeCAD FCStd, vendor part CAD, clash/clearance review, mass/CoG, tolerance stack and production drawings. FreeCAD unavailable in current runtime. |
+| MCR-01 | CAD master, assembly and drawings | Parametric CadQuery packaging model; 14-solid STEP; envelope STEP; 5-solid published-dimension proxy STEP; FreeCAD macro; interface register | **PASS-LIMITED** | Native FreeCAD FCStd not generated (runtime absent); vendor CAD, clash/clearance, mass/CoG, tolerance stack and production drawings remain HOLD. |
 | MCR-02 | BOM and CAD-to-BOM | Candidate BOM with item IDs, published data, source links and explicit origin HOLD | **GPT-CLOSED / RELEASE HOLD** | Actual MPNs, quantities, approved materials/alternates, lifecycle, supplier/site, COO and ownership evidence. |
 | MCR-03 | Mechanical calculations | Input-validated calculator; 486-case sensitivity sweep; regression tests; 2-drive vs 4-drive trade study | **PASS-LIMITED** | Measured mass, wheel radius/friction, load distribution, CoG, turning scrub, duty/thermal map and stopping architecture. |
-| MCR-04 | Motor/gearbox/wheel/brake | maxon DCX16S + GPX16 candidate investigation and screening | **CANDIDATE ONLY / HOLD** | Exact configured order code, operating curve, torque/life/radial load, encoder, brake, mounting drawing and origin. |
-| MCR-05 | Electrical/battery/protection | Load schedule, architecture, sizing equations and candidate cell research | **GPT DEFINITION COMPLETE / HOLD** | Exact loads, pack topology, BMS, fuse, disconnect, charger, DC/DC, wire/connector ratings, fault current and thermal review. No energisation approval. |
+| MCR-04 | Motor/gearbox/wheel/brake | maxon DCX16S family catalogue audited; 6 V column 0.65 A nominal / 1.48 A stall; proxy envelope only | **CANDIDATE ONLY / HOLD** | Exact configured order code, GPX ratio/curve, torque/life/radial load, encoder, brake, mounting CAD and origin. Prior 1.28 A / 4.79 A values withdrawn. |
+| MCR-05 | Electrical/battery/protection | Load schedule and P45B cell research; one China-factory BMS example explicitly rejected | **GPT DEFINITION COMPLETE / HOLD** | Exact loads, pack topology, non-China BMS, fuse, disconnect, charger, DC/DC, wire/connector ratings, fault current and thermal review. No energisation approval. |
 | MCR-06 | Sensors/compute/radio | Hokuyo UST-10LX and SICK TiM571 comparison; Raspberry Pi CM5 application-compute candidate | **CANDIDATE ONLY / HOLD** | Exact SKU/carrier, safety-rated protective sensing, cliff/low-object coverage, bumper/ToF/IMU/encoder MPNs, antenna/radio and offline diagnostics. |
 | MCR-07 | Non-China traceability | Per-line origin/ownership evidence fields and HOLD disposition | **HOLD — NO ORIGIN CLEARANCE** | Signed delivered-unit COO, actual factory, materials/sub-tier/equipment inputs, beneficial ownership/control, JV/strategic-partner and distribution-chain evidence. |
 | MCR-08 | Privacy/E-stop/physical safety | Shutter/capture-inhibit and E-stop requirements; physical test protocol | **GPT PROTOCOL COMPLETE / NOT RUN** | Camera decision, actual hardware, calibrated test rig, physical robot, raw logs, witnessed E-stop/stopping/stability/mobility/recovery tests. |
+
+## Latest evidence audit (Run 05 — 29 Dec 2026)
+- Added five-solid vendor-dimension proxy STEP. All five solids passed validity and STEP re-import checks. This is **not vendor CAD**.
+- Added a FreeCAD macro to create an editable native dimension-proxy FCStd when run in FreeCAD 1.1.x. Macro not executed; GPT runtime lacks FreeCAD and network DNS.
+- Official FreeCAD 26.3 Windows installer/portable path identified; user-side runtime installation remains required.
+- Hokuyo UST-10LX official page exposes STEP/IGES download rows but requires member registration/login and has restrictive terms. Vendor CAD not downloaded.
+- SICK TiM571 official datasheet confirms 60×60×86 mm, 250 g, 9–28 V, typical 4 W, 270°, 15 Hz, typical one-scan response 67 ms. Vendor CAD not obtained.
+- maxon DCX16S family catalogue reviewed: 6 V variant 0.65 A nominal and 1.48 A stall; prior 1.28 A / 4.79 A values are withdrawn pending exact configured order code.
+- Molicel P45B official page confirms cell dimensions and ratings; full datasheet download requires contact details. No pack design.
+- BesTech HCX-D685/CW1233ALJS BMS example names Shenzhen factory and is REJECTED under the no-China rule. HP0180WL1 charger remains HOLD due unverified manufacturer/site/origin and pack compatibility.
+- Physical instrument plan added. No hardware or physical test was performed.
 
 ## CAD and software verification
 - CadQuery 2.8.0 generated a multi-solid STEP packaging concept.
@@ -68,3 +79,9 @@ Official references:
 5. Separately authorize any vendor contact, RFQ, purchase or fabrication.
 
 **NOT READY FOR MANUFACTURE. NOT APPROVED TO ENERGISE. NOT CERTIFIED.** Physical and supplier evidence gates remain HOLD.
+
+
+## Run 05 file references
+- `docs/P89-HOME-VENDOR-EVIDENCE-AND-FREECAD-BOOTSTRAP_V0.1.md`
+- `cad/P89_AI_HOME_BUILD_DIMENSION_PROXY.FCMacro`
+- `docs/P89-HOME-RUN-20261229-05_VENDOR-CAD-AND-EVIDENCE-AUDIT.md`
