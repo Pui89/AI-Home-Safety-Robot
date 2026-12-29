@@ -51,3 +51,13 @@ Official links:
 - maxon DCX 16 S family catalogue: https://www.maxongroup.us/medias/sys_master/root/9394601394206/Cataloge-Page-EN-105.pdf
 - BesTech 3S BMS datasheet (rejected due China factory): https://bestechpower.com/wp-content/uploads/2025/04/Same-port-D685-3S-Li-ion-BesTech-Power-datasheet.pdf
 - HP0180WL1 charger datasheet (origin unverified): https://www.master-instruments.com.au/file/67122/1/Enecharger-HP0180WL1%20%283S8A%29.pdf
+
+
+## Motor ratio screening — disposition remains HOLD
+Using 6 V DCX16S family nominal catalogue data (5.36 mNm, 3760 rpm) and an assumed 75% gearbox efficiency:
+- 50:1 yields approximately 0.201 N·m and 75.2 rpm; at a 38 mm wheel, approximately 0.299 m/s. The illustrative 2-drive-wheel target is approximately 0.202 N·m per wheel after the stated design factor/efficiency assumptions. This is effectively zero margin and is not an acceptable frozen selection.
+- 62:1 yields approximately 0.249 N·m and 60.6 rpm; approximately 0.241 m/s with a 38 mm wheel, below the proposed 0.30 m/s maximum.
+- Exact GPX16 ratio availability, efficiency map, motor thermal curve, radial load, life and exact configured MPN remain unverified. No motor/gearbox selection is approved.
+
+## Safety architecture
+See `docs/P89-HOME-HARDWARE-SAFETY-ARCHITECTURE_V0.1.md` for the proposed hardwired E-stop/drive-inhibit and camera shutter power/data isolation concept. It is not a released schematic or a substitute for qualified electrical safety review.
