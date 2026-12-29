@@ -59,6 +59,8 @@ All paths below are relative to the repository root. “Document complete” ref
 | DOC-025 | `engineering/one-person-build/ONE_PERSON_BUILD_STANDARD_V1.0.md` | One-person assembly package standard | COMPLETE AS STANDARD | Actual assembly/build not verified |
 | DOC-026 | `tools/validate_ai_home_factory_package.py` | Fail-closed package validator | IMPLEMENTED | Software checks passed in PR workflow |
 | DOC-027 | `tests/test_ai_home_factory_package.py` | Validator regression tests | IMPLEMENTED | Covered by successful AI HOME unit-test workflow |
+| DOC-028 | `tools/ai_home_preliminary_engineering_calculator.py` | Input-required first-order drive, stopping and battery-energy calculator | IMPLEMENTED | GPT-side tests pass; not a validated design or component approval |
+| DOC-029 | `tests/test_ai_home_preliminary_engineering_calculator.py` | Calculator input-validation and equation regression tests | IMPLEMENTED | 6/6 GPT-side tests pass; native repository workflow not yet verified |
 
 ## 4. Register and consistency audit
 
@@ -72,6 +74,7 @@ Read-back of the controlled feature-branch files confirms:
 - DVP&R: 58 procedures; all execution states remain NOT_RUN.
 - Technical query register: 33 open queries.
 - Manifest is updated to index the control and evidence registers, including physical privacy requirements.
+- Manifest now also indexes the preliminary engineering calculator and its test module (29 entries total).
 
 GitHub Actions for implementation commit `170691d6007adf7437b46dcdd42668cf80cecea1` completed successfully:
 - AI HOME Full Unit Test Suite — SUCCESS, including full unit-test and compile steps.
@@ -102,4 +105,4 @@ The following are not missing prose; they require source files, engineering evid
 
 **The technical package is not manufacturing-complete.** Do not convert HOLD, TBD or NOT_RUN into PASS to make the document set appear closed. Do not send this internal package to a factory, request quotations, disclose CAD, procure parts, energise the battery or fabricate until the relevant gates and explicit Founder approvals are complete.
 
-**Next GPT work is evidence closure and engineering implementation—not creation of more duplicate documents.** Update these controlled source files in place as real evidence becomes available.
+**Next GPT work is evidence closure and engineering implementation—not creation of more duplicate documents.** A first-order input-required calculator now supports drive-force/torque, idealized stopping-distance and battery-energy/runtime estimates once sourced values are supplied. It deliberately has no hidden defaults and cannot approve a design. Update these controlled source files in place as real evidence becomes available.
