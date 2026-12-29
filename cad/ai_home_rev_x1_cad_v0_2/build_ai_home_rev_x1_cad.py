@@ -1,48 +1,98 @@
-"""GPT-authored AI HOME Rev X1 envelope CAD; reference only, not for manufacture."""
+"""AI HOME Rev X1 reference CAD plus evidence-gated component assembly builder."""
 from pathlib import Path
-import hashlib, json, math, shutil
+import argparse, hashlib, json, math
 import cadquery as cq
 from cadquery import exporters, importers
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "output"
-OUT.mkdir(exist_ok=True)
-W, D, H = 270.0, 320.0, 304.0
-STATUS = "PROVISIONAL_OWNER_TARGET_REFERENCE_ONLY_NOT_VALIDATED_NOT_FOR_MANUFACTURE"
-model = cq.Workplane("XY").box(W, D, H, centered=(True, True, False))
-solid = model.val()
-solid.label = "AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY"
-if not solid.isValid():
-    raise RuntimeError("Generated solid is invalid")
-step = OUT / "AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step"
-exporters.export(model, str(step), exportType="STEP")
-reimported = importers.importStep(str(step)).solids().vals()
-if len(reimported) != 1 or not reimported[0].isValid():
-    raise RuntimeError("STEP round-trip did not return exactly one valid solid")
-bb = reimported[0].BoundingBox()
-measured = {"width_x_mm": round(bb.xlen, 6), "depth_y_mm": round(bb.ylen, 6), "height_z_mm": round(bb.zlen, 6),
-            "xmin_mm": round(bb.xmin, 6), "xmax_mm": round(bb.xmax, 6), "ymin_mm": round(bb.ymin, 6),
-            "ymax_mm": round(bb.ymax, 6), "zmin_mm": round(bb.zmin, 6), "zmax_mm": round(bb.zmax, 6)}
-expected = {"width_x_mm": W, "depth_y_mm": D, "height_z_mm": H, "xmin_mm": -W/2, "xmax_mm": W/2,
-            "ymin_mm": -D/2, "ymax_mm": D/2, "zmin_mm": 0.0, "zmax_mm": H}
-if measured != expected:
-    raise RuntimeError(f"STEP bounds mismatch: {measured} != {expected}")
-volume = reimported[0].Volume()
-if not math.isclose(volume, W*D*H, rel_tol=0, abs_tol=1e-4):
-    raise RuntimeError("STEP volume mismatch")
-svg_src = ROOT / "AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_ORTHOGRAPHIC_REFERENCE.svg"
-svg_out = OUT / svg_src.name
-shutil.copyfile(svg_src, svg_out)
-report = {
- "artifact": "AI HOME Rev X1 owner-target envelope CAD", "status": "CAD_GENERATED_AND_STEP_ROUNDTRIP_CHECKED_REFERENCE_ONLY",
- "design_status": STATUS, "generator": "CadQuery " + cq.__version__, "units": "mm",
- "coordinate_system": {"X": "width centred at 0", "Y": "depth centred at 0", "Z": "height from floor datum Z=0"},
- "owner_target_mm": {"width_x": W, "depth_y": D, "height_z": H}, "step_roundtrip_bbox": measured,
- "solid_count": len(reimported), "geometry_valid": reimported[0].isValid(), "volume_mm3": round(volume, 4),
- "datum_check": "PASS", "volume_check": "PASS", "step_sha256": hashlib.sha256(step.read_bytes()).hexdigest(),
- "svg_sha256": hashlib.sha256(svg_out.read_bytes()).hexdigest(),
- "native_freecad_fcstd": "NOT_GENERATED_IN_THIS_RUNTIME_FREECAD_NOT_INSTALLED",
- "not_represented": ["chassis", "shell thickness", "wheels", "motors", "gearboxes", "brakes", "battery", "BMS", "compute", "sensors", "camera shutter", "wiring", "connectors", "fasteners", "bumpers", "payload"],
- "not_verified": ["native FreeCAD assembly", "component fit", "interference", "clearance", "tolerances", "materials", "mass", "centre of gravity", "stability", "strength", "thermal", "electrical safety", "mobility", "manufacturability", "physical safety"],
- "release": "HOLD_NOT_FOR_MANUFACTURE"}
-(OUT / "AI_HOME_REV_X1_CAD_VALIDATION_REPORT.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
-print(json.dumps(report, indent=2))
+
+ROOT=Path(__file__).resolve().parent
+OUT=ROOT/"output"
+W,D,H=270.0,320.0,304.0
+HOLD="HOLD_NOT_FOR_MANUFACTURE"
+TEMPLATE={"schema_version":1,"units":"mm","coordinate_system":"X width, Y depth, Z up; floor datum Z=0","components":[]}
+
+class GateError(ValueError): pass
+
+def sha256(path):
+    h=hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
+    return h.hexdigest()
+
+def build_reference_envelope():
+    OUT.mkdir(exist_ok=True)
+    model=cq.Workplane("XY").box(W,D,H,centered=(True,True,False))
+    step=OUT/"AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step"
+    exporters.export(model,str(step),exportType="STEP")
+    solids=importers.importStep(str(step)).solids().vals()
+    if len(solids)!=1 or not solids[0].isValid(): raise RuntimeError("STEP round-trip failed")
+    bb=solids[0].BoundingBox()
+    expected=(W,D,H,-W/2,W/2,-D/2,D/2,0,H)
+    actual=(bb.xlen,bb.ylen,bb.zlen,bb.xmin,bb.xmax,bb.ymin,bb.ymax,bb.zmin,bb.zmax)
+    if actual!=expected: raise RuntimeError("Envelope bounds/datum mismatch")
+    if not math.isclose(solids[0].Volume(),W*D*H,rel_tol=0,abs_tol=1e-4): raise RuntimeError("Envelope volume mismatch")
+    report={"status":"REFERENCE_ENVELOPE_ONLY","units":"mm","bounds_mm":[W,D,H],"solid_count":1,
+            "volume_mm3":solids[0].Volume(),"step_sha256":sha256(step),"native_fcstd":"NOT_GENERATED"}
+    (OUT/"AI_HOME_REV_X1_CAD_VALIDATION_REPORT.json").write_text(json.dumps(report,indent=2)+"\n")
+    return report
+
+def validate_component(item,base):
+    required=("id","manufacturer","mpn","country_of_origin","step_file","step_sha256","datasheet","origin_evidence","release_status","transform_mm_deg")
+    missing=[k for k in required if not item.get(k)]
+    if missing: raise GateError(f"{item.get('id','unnamed')}: missing {', '.join(missing)}")
+    if item["release_status"]!="APPROVED_FOR_CAD_ASSEMBLY": raise GateError(f"{item['id']}: not approved for CAD assembly")
+    if str(item["country_of_origin"]).strip().lower() in {"china","prc","cn","people's republic of china"}: raise GateError(f"{item['id']}: China-origin component prohibited")
+    if not isinstance(item["origin_evidence"],list) or not item["origin_evidence"]: raise GateError(f"{item['id']}: COO evidence missing")
+    f=(base/item["step_file"]).resolve()
+    if not f.is_file(): raise GateError(f"{item['id']}: STEP file missing")
+    if sha256(f).lower()!=str(item["step_sha256"]).lower(): raise GateError(f"{item['id']}: STEP SHA-256 mismatch")
+    tr=item["transform_mm_deg"]
+    if set(tr)!={"x","y","z","rx","ry","rz"}: raise GateError(f"{item['id']}: invalid transform keys")
+    v=[float(tr[k]) for k in ("x","y","z","rx","ry","rz")]
+    if not all(math.isfinite(x) for x in v): raise GateError(f"{item['id']}: invalid transform value")
+    solids=importers.importStep(str(f)).solids().vals()
+    if not solids or any(not s.isValid() for s in solids): raise GateError(f"{item['id']}: invalid STEP solids")
+    loc=cq.Location(cq.Vector(v[0],v[1],v[2]),cq.Vector(1,0,0),v[3])
+    loc=loc*cq.Location(cq.Vector(0,0,0),cq.Vector(0,1,0),v[4])
+    loc=loc*cq.Location(cq.Vector(0,0,0),cq.Vector(0,0,1),v[5])
+    return f,cq.Compound.makeCompound(solids),loc
+
+def build_assembly(manifest_path):
+    if not manifest_path.exists(): manifest_path.write_text(json.dumps(TEMPLATE,indent=2)+"\n")
+    manifest=json.loads(manifest_path.read_text())
+    if manifest.get("schema_version")!=1 or not isinstance(manifest.get("components"),list): raise GateError("Invalid assembly manifest schema")
+    a=cq.Assembly(name="PUI89_AI_HOME_REV_X1_EVIDENCE_GATED_ASSEMBLY")
+    a.add(cq.Workplane("XY").box(W,D,H,centered=(True,True,False)).val(),name="OWNER_TARGET_ENVELOPE_REFERENCE_ONLY")
+    records=[]
+    for item in manifest["components"]:
+        f,shape,loc=validate_component(item,manifest_path.parent)
+        placed=shape.moved(loc); bb=placed.BoundingBox()
+        if bb.xmin < -W/2 or bb.xmax > W/2 or bb.ymin < -D/2 or bb.ymax > D/2 or bb.zmin < 0 or bb.zmax > H:
+            raise GateError(f"{item['id']}: component exceeds owner target envelope")
+        a.add(shape,name=item["id"],loc=loc)
+        records.append({"id":item["id"],"manufacturer":item["manufacturer"],"mpn":item["mpn"],
+                        "country_of_origin":item["country_of_origin"],"step_sha256":sha256(f),
+                        "bbox_mm":[bb.xmin,bb.ymin,bb.zmin,bb.xmax,bb.ymax,bb.zmax],
+                        "datasheet":item["datasheet"],"origin_evidence":item["origin_evidence"]})
+    path=OUT/"AI_HOME_REV_X1_EVIDENCE_GATED_ASSEMBLY.step"
+    a.save(str(path),exportType="STEP")
+    imported=importers.importStep(str(path)); solids=imported.solids().vals()
+    if not solids or any(not s.isValid() for s in solids): raise GateError("Assembly STEP round-trip invalid")
+    bb=imported.val().BoundingBox()
+    report={"status":"ASSEMBLY_STEP_GENERATED_WITH_VERIFIED_COMPONENTS" if records else "ENVELOPE_ONLY_NO_COMPONENTS",
+            "release":HOLD,"units":"mm","actual_component_count":len(records),"components":records,
+            "step":{"sha256":sha256(path),"solid_count":len(solids),"bbox_mm":[bb.xlen,bb.ylen,bb.zlen]},
+            "native_freecad_fcstd":"NOT_GENERATED_BY_CADQUERY",
+            "not_verified":["collision/interference","tolerance stack","mass/CoG","structural/thermal/electrical safety","physical validation","manufacturing release"]}
+    (OUT/"AI_HOME_REV_X1_ASSEMBLY_VALIDATION_REPORT.json").write_text(json.dumps(report,indent=2)+"\n")
+    return report
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--manifest",type=Path,default=ROOT/"assembly_manifest.json")
+    args=p.parse_args()
+    try:
+        env=build_reference_envelope(); assembly=build_assembly(args.manifest)
+    except (GateError,OSError,json.JSONDecodeError) as e:
+        print(json.dumps({"status":"BLOCKED","release":HOLD,"reason":str(e)},indent=2)); return 2
+    print(json.dumps({"envelope":env,"assembly":assembly},indent=2)); return 0
+if __name__=="__main__": raise SystemExit(main())
