@@ -137,7 +137,7 @@ A companion internal handoff package has now been drafted, with controlled machi
 - [Factory document manifest](factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv)
 - [Structural package validator](../tools/validate_ai_home_factory_package.py)
 - [Validator regression tests](../tests/test_ai_home_factory_package.py)
-- [Factory package structural audit report](factory/AI_HOME_FACTORY_PACKAGE_STRUCTURAL_AUDIT_2026-12-29.md) — GPT-side structural checks 5/5; Python validator/test file not run.
+- [Factory package structural audit report](factory/AI_HOME_FACTORY_PACKAGE_STRUCTURAL_AUDIT_2026-12-29.md) — initial GPT-side structural checks 5/5; later GitHub Actions AI HOME unit-test, security and repository quality workflows passed.
 
 The registers were read back from the feature branch and structurally checked in a GPT-side JavaScript audit: 32 unique requirement IDs; all linked test IDs resolve to the 58-test DVP&R; 33 TQs; 13 CAD inputs; 10 BOM placeholders; 10 assembly placeholders; all requirements/tests remain NOT_RUN and source CAD/BOM blockers remain HOLD. This is a content/structure audit, not execution of the committed Python validator or its unittest file.
 
@@ -153,9 +153,9 @@ Additional controlled artifacts now indexed:
 - [GPT pre-factory execution backlog](AI_HOME_GPT_PRE_FACTORY_EXECUTION_BACKLOG_2026-12-29.md).
 - [Non-China supplier evidence and prototype cost controls](AI_HOME_NON_CHINA_SUPPLIER_EVIDENCE_AND_PROTOTYPE_COST_CONTROL_2026-12-29.md).
 - [30-row engineering calculation input register](../engineering/one-person-build/AI_HOME_ENGINEERING_CALCULATION_INPUT_REGISTER.csv).
-- [Updated 26-entry controlled factory document manifest](factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv).
+- [Updated 27-entry controlled factory document manifest](factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv).
 
-The manifest is now the controlled index of 26 package artifacts. GitHub Actions for implementation commit `170691d6007adf7437b46dcdd42668cf80cecea1` completed successfully for the AI HOME Full Unit Test Suite, PUI89 Security Audit and PUI89 Automated Repository Quality Gate. These results are software/repository checks only.
+The manifest is now the controlled index of 27 package artifacts. GitHub Actions for implementation commit `170691d6007adf7437b46dcdd42668cf80cecea1` completed successfully for the AI HOME Full Unit Test Suite, PUI89 Security Audit and PUI89 Automated Repository Quality Gate. These results are software/repository checks only.
 
 **Documentation status:** COMPLETE for the currently defined internal Pre-EVT package.  
 **Engineering status:** HOLD. The CAD, BOM, calculation inputs, assembly, electrical, mobility, battery, privacy, safety, supplier-origin and physical-validation blockers remain open.  
