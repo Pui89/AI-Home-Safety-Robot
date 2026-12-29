@@ -1156,3 +1156,6 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - [Pre-EVT integrated engineering gate review](docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md)
 
 **Current gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE. No validated BOM, approved non-China component origin evidence, physical prototype, field coverage result, safety test pass or conformity certification is claimed.
+
+- [AI HOME factory package release readiness](docs/AI_HOME_FACTORY_PACKAGE_RELEASE_READINESS_2026-12-29.md) — consolidated one-prime factory handoff index; internal only, not an RFQ and not build authorisation.
+- [Single Prime Contractor / Turnkey Prototype Requirements](docs/engineering/PUI89_AI_HOME_SINGLE_PRIME_TURNKEY_REQUIREMENTS_V1.0.md) — current accountable prime scope and gate requirements.
