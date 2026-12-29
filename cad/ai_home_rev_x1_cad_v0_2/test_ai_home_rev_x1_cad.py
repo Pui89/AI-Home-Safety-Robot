@@ -90,12 +90,12 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
             with self.assertRaisesRegex(GateError,"exceeds owner target envelope"): build_assembly(p)
 
     def test_freecad_macro_has_origin_and_hash_gates(self):
-        s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_ASSEMBLY_IMPORT.FCMacro").read_text()
+        s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()
         self.assertIn("APPROVED_FOR_CAD_ASSEMBLY",s); self.assertIn("STEP hash mismatch",s)
         self.assertIn("CountryOfOrigin",s); self.assertIn("saveAs(fcstd_path)",s)
 
     def test_freecad_macro_keeps_hold(self):
-        s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_ASSEMBLY_IMPORT.FCMacro").read_text()
+        s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()
         self.assertIn("HOLD_NOT_FOR_MANUFACTURE",s); self.assertIn("manufacturing_approved",s)
 
     def test_report_does_not_claim_native_fcstd(self):
