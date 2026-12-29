@@ -1,0 +1,21 @@
+{
+  "artifact": "AI HOME Rev X1 owner-target envelope CAD",
+  "status": "CAD_GENERATED_AND_STEP_ROUNDTRIP_CHECKED_REFERENCE_ONLY",
+  "design_status": "PROVISIONAL_OWNER_TARGET_REFERENCE_ONLY_NOT_VALIDATED_NOT_FOR_MANUFACTURE",
+  "generator": "CadQuery 2.8.0",
+  "units": "mm",
+  "coordinate_system": {"X": "width centred at 0", "Y": "depth centred at 0", "Z": "height from floor datum Z=0"},
+  "owner_target_mm": {"width_x": 270.0, "depth_y": 320.0, "height_z": 304.0},
+  "step_roundtrip_bbox": {"width_x_mm": 270.0, "depth_y_mm": 320.0, "height_z_mm": 304.0, "xmin_mm": -135.0, "xmax_mm": 135.0, "ymin_mm": -160.0, "ymax_mm": 160.0, "zmin_mm": 0.0, "zmax_mm": 304.0},
+  "solid_count": 1,
+  "geometry_valid": true,
+  "volume_mm3": 26265600.0,
+  "datum_check": "PASS",
+  "volume_check": "PASS",
+  "step_sha256": "7a42f23228d014ebb850abff8645c551d37be9ca35212e696662898b74e0e97d",
+  "svg_sha256": "24f25d615f1737cd1af5cadcad5346aafe57854e555471505c4e9c4b4660c37a",
+  "native_freecad_fcstd": "NOT_GENERATED_IN_THIS_RUNTIME_FREECAD_NOT_INSTALLED",
+  "not_represented": ["chassis", "shell thickness", "wheels", "motors", "gearboxes", "brakes", "battery", "BMS", "compute", "sensors", "camera shutter", "wiring", "connectors", "fasteners", "bumpers", "payload"],
+  "not_verified": ["native FreeCAD assembly", "component fit", "interference", "clearance", "tolerances", "materials", "mass", "centre of gravity", "stability", "strength", "thermal", "electrical safety", "mobility", "manufacturability", "physical safety"],
+  "release": "HOLD_NOT_FOR_MANUFACTURE"
+}
