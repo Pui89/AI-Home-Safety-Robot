@@ -142,3 +142,21 @@ A companion internal handoff package has now been drafted, with controlled machi
 The registers were read back from the feature branch and structurally checked in a GPT-side JavaScript audit: 32 unique requirement IDs; all linked test IDs resolve to the 58-test DVP&R; 33 TQs; 13 CAD inputs; 10 BOM placeholders; 10 assembly placeholders; all requirements/tests remain NOT_RUN and source CAD/BOM blockers remain HOLD. This is a content/structure audit, not execution of the committed Python validator or its unittest file.
 
 **Current disposition remains NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE / NOT FOR EXTERNAL RELEASE.** The package is complete as a controlled draft and gap register, not as a technically closed factory build pack. No actual supplier/MPN/COO/ownership evidence, released manufacturing CAD, approved assembly, power/electrical design, drive/stopping calculation, physical safety test or prototype is available in the inspected repository snapshot. Founder approval and G0–G3 closure remain prerequisites; G4 requires separate written build authorisation.
+
+
+## 9. Documentation completion and controlled index — 2026-12-29
+
+GPT has completed the documentation and control artifacts that can be authored from currently available evidence. The canonical index is [AI HOME Documentation Completion & Controlled Document Register](AI_HOME_DOCUMENTATION_COMPLETION_AND_CONTROL_REGISTER_2026-12-29.md). It identifies authoritative source documents, machine-readable registers, revision/status boundaries and evidence-dependent work that cannot truthfully be marked closed.
+
+Additional controlled artifacts now indexed:
+- [Founder cost-minimisation and pre-factory strategy](AI_HOME_FOUNDER_COST_MINIMISATION_PRE_FACTORY_2026-12-29.md).
+- [GPT pre-factory execution backlog](AI_HOME_GPT_PRE_FACTORY_EXECUTION_BACKLOG_2026-12-29.md).
+- [Non-China supplier evidence and prototype cost controls](AI_HOME_NON_CHINA_SUPPLIER_EVIDENCE_AND_PROTOTYPE_COST_CONTROL_2026-12-29.md).
+- [30-row engineering calculation input register](../engineering/one-person-build/AI_HOME_ENGINEERING_CALCULATION_INPUT_REGISTER.csv).
+- [Updated 26-entry controlled factory document manifest](factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv).
+
+The manifest is now the controlled index of 26 package artifacts. GitHub Actions for implementation commit `170691d6007adf7437b46dcdd42668cf80cecea1` completed successfully for the AI HOME Full Unit Test Suite, PUI89 Security Audit and PUI89 Automated Repository Quality Gate. These results are software/repository checks only.
+
+**Documentation status:** COMPLETE for the currently defined internal Pre-EVT package.  
+**Engineering status:** HOLD. The CAD, BOM, calculation inputs, assembly, electrical, mobility, battery, privacy, safety, supplier-origin and physical-validation blockers remain open.  
+**External status:** NOT AUTHORISED. This index is not permission to contact a factory, issue an RFQ, disclose CAD, procure, fabricate, assemble or energise.
