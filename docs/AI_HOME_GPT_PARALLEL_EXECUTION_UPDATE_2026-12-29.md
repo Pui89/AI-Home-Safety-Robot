@@ -110,3 +110,20 @@ For head commit `170691d6007adf7437b46dcdd42668cf80cecea1`, GitHub Actions compl
 - PUI89 Automated Repository Quality Gate — **SUCCESS**.
 
 These are repository/software checks only. They do not establish a physical design pass, correct engineering input values, complete CAD, approved MPN/COO, electrical/battery safety, or prototype readiness. The calculation inputs remain HOLD and the manufacturing release remains blocked.
+
+
+## 10. GPT documentation closure pass — 2026-12-29
+
+GPT has completed the documentation/control work for the currently defined internal AI HOME Pre-EVT scope to the maximum extent supported by available evidence. This is document authorship/indexing closure, not engineering release.
+
+New and reconciled artifacts:
+- Created `docs/AI_HOME_DOCUMENTATION_COMPLETION_AND_CONTROL_REGISTER_2026-12-29.md` as the canonical index of 27 controlled documents, registers, tools and tests.
+- Expanded `docs/factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv` to 27 entries. Read-back audit confirmed all 27 manifest paths resolve in the current feature-branch tree and all rows have five columns.
+- Updated the existing factory handoff, release-readiness index, integrated Pre-EVT gate review and structural audit to point to the documentation completion register and state the latest successful software checks.
+- Updated the 12-workstream parallel tracker to distinguish completed documentation from remaining engineering/evidence blockers.
+- Corrected stale statements about the validator/test execution result. GitHub Actions for commit `170691d6007adf7437b46dcdd42668cf80cecea1` passed the AI HOME Full Unit Test Suite, PUI89 Security Audit and PUI89 Automated Repository Quality Gate.
+- Read-back audit confirmed 27 document-index IDs, no missing indexed paths, 27 manifest entries, and 12 tracker rows.
+
+**Documentation authorship:** COMPLETE for the current internal Pre-EVT scope.  
+**Engineering evidence:** HOLD / NOT_RUN as recorded in the controlled registers.  
+**Factory/external release:** NOT AUTHORISED. No RFQ, supplier contact, CAD disclosure, purchase, fabrication, assembly or energisation is authorised by this documentation closure.
