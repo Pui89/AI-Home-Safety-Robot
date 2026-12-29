@@ -283,6 +283,9 @@ Preference is for a capable Thailand-based prime contractor and practical hands-
 - [GPT-authored AI HOME Rev X1 CAD increment 0.2](../cad/ai_home_rev_x1_cad_v0_2/README.md)
 - [CAD model content register](../cad/ai_home_rev_x1_cad_v0_2/CAD_MODEL_CONTENT_REGISTER.csv)
 - [CAD ownership and factory boundary](../cad/ai_home_rev_x1_cad_v0_2/CAD_OWNERSHIP_AND_FACTORY_BOUNDARY.md)
+- [Compressed STEP envelope reference](../cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step.gz)
+- [CAD geometry validation report](../cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_CAD_VALIDATION_REPORT.json)
+- [GPT CAD generator and regression tests](../cad/ai_home_rev_x1_cad_v0_2/build_ai_home_rev_x1_cad.py)
 
 - [Geometry Baseline Decision GEO-DCN-001](AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md)
 - [Rev X1 Engineering Interface Register](AI_HOME_REV_X1_ENGINEERING_INTERFACE_REGISTER_V1.0.md)
