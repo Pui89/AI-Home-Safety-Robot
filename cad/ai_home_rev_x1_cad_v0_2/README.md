@@ -4,7 +4,7 @@
 **Status:** Reference-envelope CAD generated and STEP round-trip checked; full mechanical assembly NOT complete; HOLD / NOT FOR MANUFACTURE.
 
 ## Generated artifacts
-- `output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step` — one valid STEP B-rep solid representing only the provisional 270 × 320 × 304 mm owner-target envelope.
+- `output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step.gz` — gzip-compressed ASCII STEP B-rep; decompress to `.step` before opening. It contains one valid solid representing only the provisional 270 × 320 × 304 mm owner-target envelope.
 - `output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_ORTHOGRAPHIC_REFERENCE.svg` — dimensioned top/front/side orthographic reference drawing.
 - `output/AI_HOME_REV_X1_CAD_VALIDATION_REPORT.json` — bounding box, datums, solid count, volume, hashes and exclusions.
 - `build_ai_home_rev_x1_cad.py` — reproducible CadQuery 2.8.0 generator.
@@ -14,6 +14,7 @@
 Install CadQuery 2.8 or later in a local Python environment, then run:
 ```bash
 python build_ai_home_rev_x1_cad.py
+gzip -dc output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step.gz > output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step
 python -m unittest -v
 ```
 
