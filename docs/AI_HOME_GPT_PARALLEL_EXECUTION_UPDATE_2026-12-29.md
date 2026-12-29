@@ -74,3 +74,15 @@ These tasks may proceed in parallel, with dependent design outputs held until th
 - **Release decision:** PRE-EVT / ENGINEERING HOLD / NOT FOR MANUFACTURE.
 
 No status may be changed to PASS merely because a document, CAD preview, script, simulation plan or candidate list exists. Only exact, reproducible evidence accepted against a controlled requirement can close a gate.
+
+
+## 8. Additional GPT-authored cost-down implementation
+
+After the structural audit, GPT added two controlled internal work instructions to the same existing package branch (not a second RFQ or release package):
+
+1. `docs/AI_HOME_GPT_PRE_FACTORY_EXECUTION_BACKLOG_2026-12-29.md` — decomposes pre-factory engineering into 14 workstreams (W00–W13), defines dependencies and acceptance evidence, prioritises geometry/source authority and measurable ODD requirements, specifies traceable calculation models, and defines the evidence required before a production-intent prototype quotation.
+2. `docs/AI_HOME_NON_CHINA_SUPPLIER_EVIDENCE_AND_PROTOTYPE_COST_CONTROL_2026-12-29.md` — defines line-level manufacturer/site/COO/sub-tier/material/ownership evidence, supplier questions, quote itemisation, one-unit prototype cost model, tooling deferral, payment controls and native-file/IP handover requirements.
+
+These documents are planning/control artifacts. They do not close the existing CAD, BOM, COO, electrical, safety, simulation or physical-test HOLDs. No exact part, supplier, price, origin or manufacturing process has been approved. No factory RFQ, purchase, prototype build or release is authorised.
+
+**Cost-down principle:** spend Founder cash only on capabilities that require qualified physical facilities, calibrated equipment or hands-on fabrication/integration after GPT has completed the feasible engineering and evidence preparation. Do not lower safety, quality, traceability or Non-China requirements to reduce the quote.
