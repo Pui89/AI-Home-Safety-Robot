@@ -99,3 +99,12 @@ Plan one robot per accessible indoor floor for up to 150 m² per robot per floor
 ## การจัดสรรพื้นที่แยกตามชั้น — เป้าหมายวางแผน 150 m²
 
 วางแผน 1 เครื่องต่อพื้นที่ภายในอาคารที่เข้าถึงได้ 150 m² ต่อชั้น คำนวณแยกแต่ละชั้นด้วย `ceil(floor_area_m2 / 150)` ตัวอย่าง: 1 ชั้น 100 m² → 1 เครื่อง; 2 ชั้น ชั้นละ 100 m² → รวม 2 เครื่อง (ชั้นละ 1); 1 ชั้น 300 m² → 2 เครื่องในชั้นเดียวกัน เครื่องหนึ่งรับผิดชอบชั้นเดียว ชั้นใหญ่กว่าอาจต้องใช้หลายเครื่อง เป้าหมายนี้ยังไม่ได้ทดสอบยืนยัน ไม่ใช่ผลครอบคลุมหรือคำรับประกัน การทดสอบจริง 50/100/150 m² ยัง NOT RUN สื่อสาธารณะ/สื่อขายต้องระบุข้อจำกัดนี้ และห้ามกล่าวอ้างว่าพิสูจน์หรือรับประกันพื้นที่ 150 m² แล้ว
+
+
+## 7. Documentation completion status — 2026-12-29
+
+GPT has completed the current internal Pre-EVT documentation/control set to the maximum extent supported by repository evidence. The canonical document index is [P89-HOME-DOC-CTRL-001](AI_HOME_DOCUMENTATION_COMPLETION_AND_CONTROL_REGISTER_2026-12-29.md). It indexes the handoff package, single-prime scope, cost-minimisation controls, GPT backlog, Non-China supplier evidence requirements, geometry/dimension baselines, CAD source audit, engineering/signal architecture, safety/privacy requirements, Master BOM, CAD closure register, 30-row calculation-input register, assembly register, 32-requirement traceability, 58-procedure DVP&R, 33 technical queries, validator and tests.
+
+The controlled manifest now has 26 entries. Latest GitHub Actions for implementation commit `170691d6007adf7437b46dcdd42668cf80cecea1` passed the AI HOME Full Unit Test Suite, PUI89 Security Audit and PUI89 Automated Repository Quality Gate.
+
+**This closes documentation authorship and indexing only.** It does not close requirements freeze, source CAD, design calculations, component selection, supplier provenance, safety review, physical testing or manufacturing release. All relevant technical HOLD/NOT_RUN states remain binding. No external factory issue or build authorisation is granted.
