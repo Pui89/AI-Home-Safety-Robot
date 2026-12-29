@@ -54,6 +54,10 @@ A structurally complete package is not an engineering-complete design. Current u
 - Physical E-stop, camera shutter/capture inhibit, microphone mute and fault-recovery tests are not run.
 - Regulatory classification and market-specific conformity route are not approved.
 
+## 4A. Existing main-branch software suite (separate evidence)
+
+The current-main Pre-EVT review records 44/44 AI HOME unit tests passing on commit `b5d07e17f5a21f550f43fe1f485490cdd140fd40`. GitHub workflow run `52480936910` was independently read back: conclusion `success`; the dependency-free unit-test job and compileall step both completed successfully. This run occurred before the factory-package validator and regression-test files were added. It must not be represented as execution of the new factory-package tests or as mechanical/physical validation.
+
 ## 5. Committed validator and test files
 
 - `tools/validate_ai_home_factory_package.py` checks CSV structure, all 32 requirement IDs, DVP&R test references, expected counts and fail-closed status.
