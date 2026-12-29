@@ -126,3 +126,18 @@ Next internal work, in order:
 7. Obtain explicit Founder release approval before any external contact or build activity.
 
 **Release statement:** This document is a preparation and gap-control index only. It is not a quotation request, manufacturing specification, purchase order, contract, build instruction, certification or statement of physical readiness.
+
+## 8. Integrated handoff package and automated structure gate — 2026-12-29
+
+A companion internal handoff package has now been drafted, with controlled machine-readable registers:
+- [Integrated first prototype factory handoff package Rev A](factory/AI_HOME_FACTORY_HANDOFF_PACKAGE_REV_A.md)
+- [32-requirement traceability register](factory/AI_HOME_REQUIREMENT_TO_TEST_TRACEABILITY_REV_A.csv)
+- [58-procedure DVP&R](factory/AI_HOME_DESIGN_VERIFICATION_PLAN_DVP_R_REV_A.csv)
+- [33-item technical query register](factory/AI_HOME_TECHNICAL_QUERY_REGISTER_REV_A.csv)
+- [Factory document manifest](factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv)
+- [Structural package validator](../tools/validate_ai_home_factory_package.py)
+- [Validator regression tests](../tests/test_ai_home_factory_package.py)
+
+The registers were read back from the feature branch and structurally checked in a GPT-side JavaScript audit: 32 unique requirement IDs; all linked test IDs resolve to the 58-test DVP&R; 33 TQs; 13 CAD inputs; 10 BOM placeholders; 10 assembly placeholders; all requirements/tests remain NOT_RUN and source CAD/BOM blockers remain HOLD. This is a content/structure audit, not execution of the committed Python validator or its unittest file.
+
+**Current disposition remains NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE / NOT FOR EXTERNAL RELEASE.** The package is complete as a controlled draft and gap register, not as a technically closed factory build pack. No actual supplier/MPN/COO/ownership evidence, released manufacturing CAD, approved assembly, power/electrical design, drive/stopping calculation, physical safety test or prototype is available in the inspected repository snapshot. Founder approval and G0–G3 closure remain prerequisites; G4 requires separate written build authorisation.
