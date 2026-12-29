@@ -216,3 +216,11 @@ No hazardous gas, open flame, mains wiring, battery abuse or uncontrolled enviro
 This document's original 8 kg target was superseded by the controlled AI HOME product target. The single governing target is **4–6 kg complete robot mass**, including battery and all installed hardware, with a **10 kg maximum design ceiling** (not a target). Payload remains **TBD** until structural, traction, braking and stability calculations and controlled tests establish a defensible limit. Older 5 kg preferred / 6 kg maximum and 8 kg target statements are obsolete and must not be reused. The mass target is a design constraint, not a measured result.
 
 All TBD values remain TBD until backed by official documentation, engineering calculations or measured test evidence. Requirements are not implementation; a document or synthetic test does not prove physical performance.
+
+---
+
+## Document ownership and completion rule
+
+**Document owner and authoring responsibility: GPT/PUI89.** GPT/PUI89 is responsible for preparing, maintaining, reconciling and technically reviewing this document and its linked engineering evidence. The factory is not the author or design owner; its role is limited to executing the released physical prototype build and returning factual as-built, inspection and physical-test records. GPT/PUI89 will incorporate and evaluate those records in the controlled documentation set.
+
+A document is not considered technically closed merely because it has been drafted. Closure requires its stated inputs, evidence, calculations, reviews, traceability and acceptance criteria to be complete. Unknown values remain TBD/HOLD; no invented MPN, dimensions, origin, performance, test result or certification may be inserted to create an appearance of completion. This document does not authorise procurement, fabrication or physical testing.
