@@ -13,3 +13,8 @@
 "P89-HOME-VAL-001","tools/validate_ai_home_factory_package.py","A","Fail-closed structural package validator","Structure only; does not authorise release"
 "P89-HOME-TEST-001","tests/test_ai_home_factory_package.py","A","Validator regression tests","Not executed in native repo runtime"
 "P89-HOME-AUDIT-001","docs/factory/AI_HOME_FACTORY_PACKAGE_STRUCTURAL_AUDIT_2026-12-29.md","2026-12-29","GPT-side package structural audit report","5/5 JS structural scenarios; Python validator not run; engineering release HOLD"
+"P89-HOME-BUDGET-001","docs/factory/AI_HOME_MASS_POWER_BUDGET_TEMPLATE_REV_A.csv","A","Mass and power budget template","All values TBD until component evidence and measurement"
+"P89-HOME-HAZ-001","docs/factory/AI_HOME_PRELIMINARY_HAZARD_RISK_REGISTER_REV_A.csv","A","Preliminary hazard register","Risk ratings NOT ASSESSED; formal review required"
+"P89-HOME-SUP-001","docs/factory/AI_HOME_SUPPLIER_ORIGIN_SCREENING_REGISTER_REV_A.csv","A","Non-China supplier origin and ownership screening","All suppliers NOT SELECTED / HOLD"
+"P89-HOME-ACC-001","docs/factory/AI_HOME_DELIVERABLE_ACCEPTANCE_CHECKLIST_REV_A.csv","A","D-01 to D-12 deliverable acceptance checklist","All deliverables NOT ACCEPTED"
+"P89-HOME-QUOTE-001","docs/factory/AI_HOME_COSTED_QUOTATION_TEMPLATE_REV_A.csv","A","Itemised turnkey prime quotation template","All prices TBD; no quote received"
