@@ -86,3 +86,17 @@ After the structural audit, GPT added two controlled internal work instructions 
 These documents are planning/control artifacts. They do not close the existing CAD, BOM, COO, electrical, safety, simulation or physical-test HOLDs. No exact part, supplier, price, origin or manufacturing process has been approved. No factory RFQ, purchase, prototype build or release is authorised.
 
 **Cost-down principle:** spend Founder cash only on capabilities that require qualified physical facilities, calibrated equipment or hands-on fabrication/integration after GPT has completed the feasible engineering and evidence preparation. Do not lower safety, quality, traceability or Non-China requirements to reduce the quote.
+
+
+## 9. Additional implementation pass — controlled registers and fail-closed checks
+
+GPT updated the existing source-of-truth registers in place (no parallel BOM or CAD register):
+
+- `engineering/one-person-build/MASTER_BOM.csv`: retained 10 subsystem placeholder lines and added 16 evidence/commercial-control columns covering datasheet revision, factory site, sub-tier/raw-material provenance, beneficial ownership/control, lifecycle, dated quote, currency/price, MOQ, lead time, COO document, supplier change notification and approval. All 10 lines remain HOLD.
+- `cad/ai_home_v0_2/CAD_INPUT_CLOSURE_REGISTER.csv`: retained all 13 input IDs and added priority, GPT pre-factory work, factory-only physical work, minimum closure evidence, prohibited assumptions and Founder cost-avoidance rationale. All 13 remain HOLD.
+- `engineering/one-person-build/AI_HOME_ENGINEERING_CALCULATION_INPUT_REGISTER.csv`: created 30 evidence-controlled calculation inputs spanning mass, payload, wheel geometry, mobility, slope/obstacles, speed, stopping latency/distance, traction, motor/gearbox, current, battery, BMS, charging, duty-cycle power, thermal, E-stop, fault response, CG/stability, privacy and Non-China sourcing. Every row remains HOLD; no design value has been invented.
+- `tools/validate_ai_home_factory_package.py`: extended the structural validator to require the calculation register, its 30 rows and evidence fields, expanded BOM provenance fields, enriched CAD closure fields and fail-closed HOLD states.
+- `tests/test_ai_home_factory_package.py`: added a regression test to reject a calculation input row falsely marked PASS.
+- Updated the controlled factory handoff package and document manifest to identify these artifacts.
+
+**Verification boundary:** GitHub content API read/write confirmed the changed files and commits. The Python validator/test suite has not yet been independently executed in a local repository runtime in this work pass; wait for the PR workflow result before reporting execution. These checks cannot prove CAD geometry, calculations, supplier origin, safety or physical performance. All G0–G3 technical blockers remain open; no G4 authorisation is issued.
