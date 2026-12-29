@@ -177,6 +177,10 @@ For each test:
 6. Separate software-only, synthetic simulation, bench, HIL and physical evidence. One does not substitute for another.
 7. Do not conduct movement or energised battery tests before their safety gates and separate written approval.
 
+### Existing software baseline verification (main snapshot)
+
+The latest inspected AI HOME main snapshot records a successful full dependency-free unit-test workflow on commit `b5d07e17f5a21f550f43fe1f485490cdd140fd40` (workflow run ID `52480936910`). The run is completed/successful; its job completed both the full unit-test step and compileall step. The current Pre-EVT review records 44/44 unit tests passing, with repository quality and security checks also passing. This is software-source evidence only. It does not include the newly added factory-package validator/test files, which were added after that run, and does not close any mechanical, electrical, sourcing, safety-hardware or physical-test requirement.
+
 ## 8. Current known blockers and technical-query closure
 
 | Blocker | Current evidence | Required closure |
