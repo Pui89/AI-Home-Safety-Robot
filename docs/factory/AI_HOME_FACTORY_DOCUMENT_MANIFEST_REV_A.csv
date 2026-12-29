@@ -12,3 +12,4 @@
 "P89-HOME-REL-001","docs/factory/AI_HOME_FACTORY_HANDOFF_PACKAGE_REV_A.md","A","Controlled package cover and scope","Internal draft; not released"
 "P89-HOME-VAL-001","tools/validate_ai_home_factory_package.py","A","Fail-closed structural package validator","Structure only; does not authorise release"
 "P89-HOME-TEST-001","tests/test_ai_home_factory_package.py","A","Validator regression tests","Not executed in native repo runtime"
+"P89-HOME-AUDIT-001","docs/factory/AI_HOME_FACTORY_PACKAGE_STRUCTURAL_AUDIT_2026-12-29.md","2026-12-29","GPT-side package structural audit report","5/5 JS structural scenarios; Python validator not run; engineering release HOLD"
