@@ -102,3 +102,6 @@ Official references:
 - No factory contact, RFQ, purchase, fabrication, physical testing, energisation or certification occurred.
 - Run 06 source and test files were committed to the existing GPT branch only. No merge to main.
 - New test execution status: see Run 06 report and repository test results; do not infer PASS from file creation alone.
+
+- Run 06 screening result correction: at the 6 kg / 38 mm / 5% grade / Crr 0.02 / 0.20 m/s² / 1.5 factor reference point, required per-motor torque is 0.2021 N·m (2-drive) or 0.1011 N·m (4-drive). The 50:1 family-data estimate provides 0.2010 N·m, so 2-drive margin ratio is 0.9945 and fails the point; 4-drive has greater idealized margin but remains a trade-study candidate only.
+- Six Run 06 topology regression cases were executed in isolated Python validation: **6/6 PASS, 0 failures, 0 errors**. This is calculation software validation only; it does not validate the physical drivetrain or safety.
