@@ -80,6 +80,13 @@ The following are the source-of-truth documents available in the current AI HOME
 - [Technical Query register — 33 open queries](AI_HOME_TECHNICAL_QUERY_REGISTER_REV_A.csv)
 - [Factory document manifest](AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv)
 
+- [Mass and power budget template — 10 subsystems](AI_HOME_MASS_POWER_BUDGET_TEMPLATE_REV_A.csv) — all actual values remain TBD; no component loads or masses are invented.
+- [Preliminary hazard/risk register — 18 hazards](AI_HOME_PRELIMINARY_HAZARD_RISK_REGISTER_REV_A.csv) — risk ratings deliberately NOT ASSESSED pending formal ODD and hazard review.
+- [Supplier origin/ownership screening — 10 supply-chain groups](AI_HOME_SUPPLIER_ORIGIN_SCREENING_REGISTER_REV_A.csv) — all suppliers NOT SELECTED / HOLD.
+- [D-01…D-12 objective acceptance checklist](AI_HOME_DELIVERABLE_ACCEPTANCE_CHECKLIST_REV_A.csv) — all deliverables NOT ACCEPTED until evidence review.
+- [Itemised turnkey quotation template — 16 cost categories](AI_HOME_COSTED_QUOTATION_TEMPLATE_REV_A.csv) — prices, currency and delivery terms left blank for evidence-backed prime quotation.
+
+
 All test statuses are NOT_RUN. These registers are plans and controls, not test results.
 
 ## 4. Prime contractor scope and deliverables
