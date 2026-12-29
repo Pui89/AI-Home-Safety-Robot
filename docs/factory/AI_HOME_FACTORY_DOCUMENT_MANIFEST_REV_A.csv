@@ -1,0 +1,27 @@
+"document_id","repository_path","revision","purpose","release_status"
+"P89-HOME-PRIME-REQ-001","docs/engineering/PUI89_AI_HOME_SINGLE_PRIME_TURNKEY_REQUIREMENTS_V1.0.md","1.0","Existing baseline","Internal only; not RFQ"
+"P89-HOME-PREV-001","docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md","2026-12-29","Current gate review","Pre-EVT / build HOLD"
+"P89-HOME-PRS-001","docs/PRODUCT_REQUIREMENTS.md","Proposed","Product requirements","Proposed / not verified"
+"P89-HOME-SAF-001","docs/SAFETY_AND_CYBERSECURITY_REQUIREMENTS.md","Proposed","Safety and cybersecurity","Not verified"
+"P89-HOME-CAD-REG-001","cad/ai_home_v0_2/CAD_INPUT_CLOSURE_REGISTER.csv","v0.2","13 critical CAD inputs","All HOLD"
+"P89-HOME-BOM-001","engineering/one-person-build/MASTER_BOM.csv","A","10 subsystem placeholders","All HOLD"
+"P89-HOME-ASM-001","engineering/one-person-build/ASSEMBLY_INSTANCE_REGISTER.csv","A","10 assembly placeholders","All HOLD"
+"P89-HOME-TRACE-001","docs/factory/AI_HOME_REQUIREMENT_TO_TEST_TRACEABILITY_REV_A.csv","A","32 product/safety/cyber requirements","All NOT RUN"
+"P89-HOME-DVPR-001","docs/factory/AI_HOME_DESIGN_VERIFICATION_PLAN_DVP_R_REV_A.csv","A","58 test procedures","All NOT RUN"
+"P89-HOME-TQ-001","docs/factory/AI_HOME_TECHNICAL_QUERY_REGISTER_REV_A.csv","A","33 open technical queries","Open / HOLD"
+"P89-HOME-REL-001","docs/factory/AI_HOME_FACTORY_HANDOFF_PACKAGE_REV_A.md","A","Controlled package cover and scope","Internal draft; not released"
+"P89-HOME-VAL-001","tools/validate_ai_home_factory_package.py","A","Fail-closed structural package validator","Structure only; does not authorise release"
+"P89-HOME-TEST-001","tests/test_ai_home_factory_package.py","A","Validator regression tests","Not executed in native repo runtime"
+"P89-HOME-AUDIT-001","docs/factory/AI_HOME_FACTORY_PACKAGE_STRUCTURAL_AUDIT_2026-12-29.md","2026-12-29","GPT-side package structural audit report","5/5 JS structural scenarios; Python validator not run; engineering release HOLD"
+"P89-HOME-CAL-001","engineering/one-person-build/AI_HOME_ENGINEERING_CALCULATION_INPUT_REGISTER.csv","A","30 evidence-controlled engineering calculation inputs","All HOLD; no design values approved"
+P89-HOME-DOC-001,docs/AI_HOME_DOCUMENTATION_COMPLETION_AND_CONTROL_REGISTER_2026-12-29.md,A,Master documentation completion and controlled document index,GPT documentation complete for current Pre-EVT scope; internal only; technical gates open
+P89-HOME-COST-001,docs/AI_HOME_FOUNDER_COST_MINIMISATION_PRE_FACTORY_2026-12-29.md,2026-12-29,Founder cost-minimisation and pre-factory GPT work policy,Document complete; engineering gates open
+P89-HOME-BACKLOG-001,docs/AI_HOME_GPT_PRE_FACTORY_EXECUTION_BACKLOG_2026-12-29.md,2026-12-29,GPT pre-factory work breakdown and exit criteria,Document complete; workstream evidence closure open
+P89-HOME-SUP-001,docs/AI_HOME_NON_CHINA_SUPPLIER_EVIDENCE_AND_PROTOTYPE_COST_CONTROL_2026-12-29.md,2026-12-29,"Supplier provenance, Non-China evidence and quote controls",Document complete; no part or supplier approved
+P89-HOME-GEO-001,docs/AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md,GEO-DCN-001,Controlled provisional geometry decision,Design freeze HOLD; 42 mm STL height discrepancy open
+P89-HOME-DIM-001,docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md,1.0,"Dimensions, mass target and per-floor planning baseline",Targets only; physical validation NOT RUN
+P89-HOME-MASS-001,docs/AI_HOME_INTERNAL_LAYOUT_AND_MASS_BUDGET.md,Current,Internal packaging and mass-budget study,Preliminary only; no selected components or measured mass
+P89-HOME-R05-001,docs/AI_HOME_R05_CAD_SOURCE_CONTROL_AND_28_PART_AUDIT_V1.0.md,1.0,Native CAD intake and 28-part source audit,Audit framework complete; source CAD not found in inspected tree
+P89-HOME-INT-001,docs/AI_HOME_UNIFIED_ENGINEERING_CAD_SIGNAL_INTEGRATION_V1.0.md,1.0,"Unified engineering, CAD, signal and system integration architecture",Architecture documented; implementation not fully verified
+P89-HOME-PRIME-001A,docs/engineering/PUI89_AI_HOME_SINGLE_PRIME_TURNKEY_REQUIREMENTS_V1.0.md,1.0,Single accountable prime contractor scope and deliverables,Internal procurement-preparation only; no contractor selected
+P89-HOME-OPB-001,engineering/one-person-build/ONE_PERSON_BUILD_STANDARD_V1.0.md,1.0,One-person build package and assembly evidence standard,Standard complete; actual build not verified
