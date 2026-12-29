@@ -10,8 +10,8 @@
 4. Regression tests for topology arithmetic, ratio/speed relation, margin behaviour, invalid topology and sweep completeness.
 
 ## Screening interpretation
-- At 6 kg, 38 mm wheel radius, 5% grade, assumed Crr 0.02, 0.20 m/s² acceleration, 1.5 design factor and 75% drivetrain efficiency, the model calculates approximately 0.202 N·m required per motor for 2-drive and 0.101 N·m for 4-drive.
-- With the 5.36 mN·m family nominal motor torque and assumed 75% gearbox efficiency, 50:1 yields approximately 0.201 N·m before the gearbox continuous limit. The 2-drive case is marginal and is not accepted. The 4-drive case has greater per-motor torque margin in this simplified model.
+- At 6 kg, 38 mm wheel radius, 5% grade, assumed Crr 0.02, 0.20 m/s² acceleration, 1.5 design factor and 75% drivetrain efficiency, the model calculates approximately 0.2021 N·m required per motor for 2-drive and 0.1011 N·m for 4-drive.
+- With the 5.36 mN·m family nominal motor torque and assumed 75% gearbox efficiency, 50:1 yields approximately 0.2010 N·m before the gearbox continuous limit. The 2-drive case has a calculated torque margin ratio of 0.9945 (below 1.0) and fails this screening point; it is not accepted. The 4-drive case has greater per-motor torque margin in this simplified model.
 - 50:1 nominal speed is approximately 0.299 m/s for a 38 mm wheel, near the proposed 0.30 m/s cap. Higher ratios reduce nominal speed. These are idealized family-data calculations; no configured motor/gearbox MPN, loaded speed curve, thermal duty, turning scrub, wheel loading, brake or lifecycle evidence is available.
 - Four-drive architecture is therefore a trade-study candidate, not a decision. It may increase mass, current draw, wiring, control complexity and turning scrub; these effects are not modeled.
 
