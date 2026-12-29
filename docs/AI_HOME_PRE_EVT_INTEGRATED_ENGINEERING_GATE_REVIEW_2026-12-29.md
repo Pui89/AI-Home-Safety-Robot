@@ -99,3 +99,16 @@ Plan one robot per accessible indoor floor for up to 150 m² per robot per floor
 ## การจัดสรรพื้นที่แยกตามชั้น — เป้าหมายวางแผน 150 m²
 
 วางแผน 1 เครื่องต่อพื้นที่ภายในอาคารที่เข้าถึงได้ 150 m² ต่อชั้น คำนวณแยกแต่ละชั้นด้วย `ceil(floor_area_m2 / 150)` ตัวอย่าง: 1 ชั้น 100 m² → 1 เครื่อง; 2 ชั้น ชั้นละ 100 m² → รวม 2 เครื่อง (ชั้นละ 1); 1 ชั้น 300 m² → 2 เครื่องในชั้นเดียวกัน เครื่องหนึ่งรับผิดชอบชั้นเดียว ชั้นใหญ่กว่าอาจต้องใช้หลายเครื่อง เป้าหมายนี้ยังไม่ได้ทดสอบยืนยัน ไม่ใช่ผลครอบคลุมหรือคำรับประกัน การทดสอบจริง 50/100/150 m² ยัง NOT RUN สื่อสาธารณะ/สื่อขายต้องระบุข้อจำกัดนี้ และห้ามกล่าวอ้างว่าพิสูจน์หรือรับประกันพื้นที่ 150 m² แล้ว
+
+
+## Software verification update — 29 December 2026
+
+- AI HOME main commit after PR #192: `b5d07e17f5a21f550f43fe1f485490cdd140fd40`.
+- The complete checked-in AI HOME Python unit suite executed on GitHub Actions: **44/44 tests PASS**.
+- `python -m compileall -q src pui89_models tools tests`: **PASS**.
+- Repository quality audit and security baseline: **PASS**.
+- The full unit-test workflow is now retained in `.github/workflows/ai-home-full-unit-tests.yml` and runs on relevant pull requests and main pushes.
+
+**Interpretation:** These are software-source verification results only. They do not verify FreeCAD native geometry, component fit, BOM identity, non-China COO, ownership, mass/CoG, stability, drive/braking, battery, electrical, thermal, sensors, privacy shutter, ROS 2/Gazebo model fidelity, area coverage or any physical safety function.
+
+**Gate decision unchanged:** PRE-EVT / NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE. The 13 CAD inputs remain HOLD; the BOM and assembly instance registers still contain 10 subsystem placeholders each; no item is APPROVED/RELEASED; the Rev X2 42 mm height discrepancy remains open; physical EVT remains NOT STARTED.
