@@ -1,7 +1,7 @@
 # PUI89 AI HOME — Factory Engineering & First Prototype Build Handoff
 
 **Document ID:** PUI89-HOME-FACTORY-001  
-**Version:** 1.2  
+**Version:** 1.3  
 **Product baseline:** AI HOME Rev X1 / GEO-DCN-001  
 **Issue status:** CONTROLLED RFQ PACKAGE — ENGINEERING DEVELOPMENT + ONE-PROTOTYPE PROPOSAL  
 **Build authorization:** **NOT GRANTED**  
@@ -9,33 +9,40 @@
 
 ## 1. Purpose and request to the prime contractor
 
-PUI89 is preparing the first physical AI HOME prototype. The selected contractor is expected to take end-to-end responsibility for engineering completion and delivery of **one integrated, working prototype**, not merely fabricate isolated parts.
+PUI89 is preparing the first physical AI HOME prototype. **PUI89/GPT is the product-design authority and will author and control the product architecture and CAD package.** The selected contractor is the single accountable prototype-build prime: it reviews the PUI89 design for manufacturability, raises formal technical queries, proposes manufacturing processes and fixtures, then fabricates, assembles, inspects, tests and hands over **one integrated prototype** after written G2 approval.
 
 Request a non-binding proposal covering:
-- engineering discovery, requirements closure and design review;
-- mechanical, electrical, embedded-control, sensing, local-AI and safety architecture;
-- native CAD, drawings, calculations, BOM and traceability;
-- sourcing and verification of eligible non-China-origin components;
-- fabrication, machining, electronics assembly, wiring, integration and software bring-up;
-- verification, controlled prototype testing, troubleshooting and corrective action;
-- complete as-built documentation, source/configuration handover, training and service plan.
+- manufacturing feasibility / DFM review of PUI89-controlled CAD and drawings;
+- manufacturing process planning, tooling/fixtures, fabrication, machining, electronics assembly and wiring;
+- sourcing only of individually approved non-China-origin components and materials;
+- assembly, integration, inspection, controlled prototype testing, troubleshooting and corrective action;
+- as-built records, raw test evidence, traceability, source/configuration handover, training and service plan.
+
+The contractor is **not** the product CAD author or design authority. Factory-created CAD must not replace PUI89's controlled design package.
 
 This document is a controlled engineering-development/RFQ basis. It is **not** a build-to-print drawing set, purchase order, production release, or permission to start procurement or fabrication. The contractor must close the missing engineering inputs and submit the complete prototype design package for written Founder approval before any build activity.
 
 ## 2. Contract and accountability model — one prime contractor
 
-PUI89 intends to engage **one main factory / turnkey engineering contractor** as the single accountable prime contractor for the complete prototype.
+PUI89 intends to engage **one main factory / turnkey prototype contractor** as the single accountable prime for manufacturing and delivery of one prototype. **Product design authority and CAD ownership remain with PUI89/GPT.**
 
-The prime contractor shall remain responsible for:
-1. requirements clarification and systems engineering;
-2. mechanical design, CAD, drawings, materials and DFMA;
-3. electrical design, power distribution, battery/BMS/charging and wiring;
-4. embedded control, deterministic safety functions and fault handling;
-5. sensor integration, local AI/software integration and privacy controls;
-6. supplier selection, component verification and Non-China traceability;
-7. fabrication, machining, electronics assembly, mechanical assembly and integration;
-8. verification planning, test execution, defect correction and evidence;
-9. as-built records, software/source/configuration handover, service documentation and warranty.
+PUI89/GPT is responsible for:
+1. product requirements, architecture and controlled design decisions;
+2. mechanical product CAD, assembly definition, drawings, datums and interface control;
+3. product BOM structure and evidence-backed component/material selection;
+4. electrical/system architecture, AI/software architecture and safety requirements;
+5. design calculations, analysis plans, simulation models and verification criteria proposals;
+6. design revision control, Non-China eligibility rules and approval of every design/BOM change.
+
+The prime contractor is responsible for:
+1. formal DFM/DFMA review and written technical queries against the PUI89 design;
+2. manufacturing-process engineering, process capability, tooling/fixtures and work instructions;
+3. sourcing and incoming verification only for components/materials approved by PUI89;
+4. fabrication, machining, electronics assembly, wiring, integration and physical assembly;
+5. inspection, calibrated measurements, agreed physical testing, fault reporting and corrective action;
+6. manufacturing-site, supplier, lot/serial and COO traceability; as-built records and final handover.
+
+The contractor may recommend design changes but **must not silently redraw, redesign, scale, substitute or alter the controlled PUI89 CAD/BOM**. Each proposed change requires a documented ECN, impact assessment and written Founder approval before implementation.
 
 The prime may use subcontractors or specialist suppliers, but remains fully accountable for their work, competence, safety, quality, origin evidence, schedule, interface control, defects and final acceptance. PUI89 does not intend to manage several unrelated contractors for separate disciplines.
 
@@ -66,9 +73,11 @@ The owner target envelope is governed by [GEO-DCN-001](AI_HOME_GEOMETRY_BASELINE
 The current Rev X1 working branch contains:
 - a FreeCAD macro source for a native reference-document foundation, provisional envelope, datums and unresolved interface register;
 - an OpenSCAD provisional envelope reference and a validated envelope STL;
-- a three-view SVG reference drawing;
+- a GPT-authored CadQuery 2.8.0 envelope STEP B-rep and dimensioned orthographic SVG, with nine local geometry/artifact tests passing;
 - preliminary calculation utilities for mass/CoG, idealised drive torque, stopping distance and static support-polygon margin;
 - a component interface/provenance register and test report.
+
+The GPT-authored CAD increment contains **one envelope solid only** at 270 × 320 × 304 mm, centred on X/Y with floor datum Z=0. It is a provisional owner target, not a shell, chassis or component assembly. The STEP round-trip verifies one valid solid, exact bounding box/datums and exact envelope volume. It does not establish component fit, tolerances, material, mass/CoG or safety.
 
 These items are **engineering foundations only**. The FreeCAD macro has not been executed in FreeCAD and no native .FCStd assembly has been verified. The OpenSCAD/SVG artifacts are not component-level manufacturing drawings. No selected component geometry, mounting location, wheel layout, real BOM, fit/clearance, mass/CoG, wheel loads, structural strength, braking, E-stop, electrical, battery, thermal or physical performance has been verified.
 
@@ -115,14 +124,22 @@ The prime contractor shall provide the following controlled deliverables. Each f
 - Requirements traceability matrix linking requirement → design output → test method → result.
 - Assumptions, open questions, Technical Queries (TQ), hazard log and decision register.
 
-### WP-02 — Mechanical design, CAD and DFMA
-- Full native, editable CAD assembly with complete assembly tree and component identifiers.
+### WP-02 — PUI89/GPT product CAD; contractor DFM and manufacturing engineering
+
+**PUI89/GPT design-authority deliverables:**
+- Full native, editable FreeCAD master assembly and source-controlled parametric CAD, with complete assembly tree and unique part/instance IDs.
 - Controlled 2D drawings with datums, dimensions, tolerances, material/finish, critical characteristics and revision.
-- STEP exports reconciled to native CAD; PDF/DXF drawing package.
-- Wheel/drive layout, guards, bumper, chassis, enclosure, access panels, fasteners, lifting/handling points and service clearances.
-- Fit/interference, wheel sweep, floor clearance, cable bend radius, connector access, assembly sequence and tolerance-stack reports.
+- STEP AP242 exports reconciled to the native master; PDF/DXF drawing package.
+- Wheel/drive layout, guards, bumper, chassis, enclosure, access panels, fasteners, lifting/handling points and service clearances, once evidence-backed inputs are closed.
+- Fit/interference, wheel sweep, floor clearance, cable bend radius, connector access, assembly sequence and tolerance-stack analyses.
 - Structural load paths, fastening/joint design, impact/handling assumptions and serviceability review.
-- Material specifications and certificates/traceability for all structural and enclosure materials.
+- Material specifications and traceability requirements for structural and enclosure materials.
+
+**Prime contractor DFM/manufacturing deliverables:**
+- DFM/DFMA review, manufacturability findings and formal TQ/ECN proposals against the controlled PUI89 design.
+- Manufacturing process plan, fixture/tooling proposal, operation sequence, inspection plan and process capability evidence.
+- Fabrication and assembly against the approved revision only; measured as-built deviations and redlines.
+- No factory-originated CAD change becomes the product master without written Founder approval.
 
 ### WP-03 — Electrical, battery and power
 - Electrical architecture and power-tree diagram.
@@ -253,6 +270,8 @@ Preference is for a capable Thailand-based prime contractor and practical hands-
 - Any missing, conflicting or ambiguous dimension, interface, material, rating or acceptance limit must be raised as a TQ.
 - Do not scale, infer or reverse-engineer a manufacturing dimension from an illustrative image or envelope model.
 - Do not fabricate from historical R05 geometry.
+- PUI89/GPT retains product CAD authorship and design authority; the factory is not authorised to create a substitute product CAD master.
+- Factory DFM comments must be submitted as TQs/ECNs. No CAD, BOM, material, MPN, supplier or process change is effective without written Founder approval.
 - Do not buy, substitute, import or install a component before its exact MPN, datasheet, origin and ownership/dependency evidence is approved.
 - Do not start procurement or fabrication before written G2 build authorisation.
 - Any design, BOM, supplier, manufacturing-site, software, model, firmware or test-configuration change requires an ECN and impact review.
@@ -260,6 +279,10 @@ Preference is for a capable Thailand-based prime contractor and practical hands-
 - Preserve failed tests and negative results; do not delete or relabel them as passes.
 
 ## 10. Current controlled references
+
+- [GPT-authored AI HOME Rev X1 CAD increment 0.2](../cad/ai_home_rev_x1_cad_v0_2/README.md)
+- [CAD model content register](../cad/ai_home_rev_x1_cad_v0_2/CAD_MODEL_CONTENT_REGISTER.csv)
+- [CAD ownership and factory boundary](../cad/ai_home_rev_x1_cad_v0_2/CAD_OWNERSHIP_AND_FACTORY_BOUNDARY.md)
 
 - [Geometry Baseline Decision GEO-DCN-001](AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md)
 - [Rev X1 Engineering Interface Register](AI_HOME_REV_X1_ENGINEERING_INTERFACE_REGISTER_V1.0.md)
