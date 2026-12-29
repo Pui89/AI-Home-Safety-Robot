@@ -43,3 +43,17 @@ Official references:
 - https://www.freecad.org/download/
 
 **No procurement, vendor contact, fabrication, energisation or certification is authorized by this shortlist.**
+
+
+## Run 07 electrical catalogue candidates — not selected
+| Function | Candidate identifier | Published screening facts | Gate |
+|---|---|---|---|
+| E-stop safety relay | Pilz PNOZ X2.8P 787301 | 24 VAC/DC, dual-channel input options, 3 NO safety contacts + 1 NC auxiliary | HOLD: control voltage, DC inductive output duty, contactor interface, reset/EDM, actual factory/COO and ownership unverified |
+| E-stop safety relay alternative | Pilz PNOZ X2.8P 777302 | 24–240 VAC/DC, 3 NO + 1 NC | HOLD: same evidence and integration checks; wider input range not needed unless design requires it |
+| 5V low-current rail only | TRACO TSR 1-2450 | 6.5–36V input, 5V/1A, non-isolated, short-circuit protection | HOLD: not sized for compute peaks or safety rail; transient/thermal and COO/ownership unverified |
+| Main fuse holder only | Littelfuse 04980921GXM5 | Inline MIDI holder, 32VDC max, holder up to 200A; fuse sold separately | HOLD: holder rating is not a fuse rating; interrupt/I²t/coordination and COO/ownership unverified |
+
+No candidate is cleared by brand nationality, catalogue or distributor stock location. Delivered-unit COO, legal manufacturer, beneficial ownership/control, actual factory, sub-tier/material/equipment origin and authorised distribution evidence remain mandatory. No DC contactor or battery/BMS/charger has been selected.
+
+## Run 07 drive screening correction
+The Run 06 reference text mixed a 38mm wheel radius with a 0.2021 N·m per-motor result that corresponds to 50mm. At 38mm, 6kg, 5% grade, Crr 0.02, 0.20m/s² and 1.5 factor, the corrected first-order per-wheel demand is 0.1516 N·m for two driven wheels and 0.0758 N·m for four. This does not approve either topology; motor thermal and actual wheel-load/traction evidence remain HOLD.
