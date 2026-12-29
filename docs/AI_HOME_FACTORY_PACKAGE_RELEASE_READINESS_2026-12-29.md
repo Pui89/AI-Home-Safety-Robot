@@ -137,6 +137,7 @@ A companion internal handoff package has now been drafted, with controlled machi
 - [Factory document manifest](factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv)
 - [Structural package validator](../tools/validate_ai_home_factory_package.py)
 - [Validator regression tests](../tests/test_ai_home_factory_package.py)
+- [Factory package structural audit report](factory/AI_HOME_FACTORY_PACKAGE_STRUCTURAL_AUDIT_2026-12-29.md) — GPT-side structural checks 5/5; Python validator/test file not run.
 
 The registers were read back from the feature branch and structurally checked in a GPT-side JavaScript audit: 32 unique requirement IDs; all linked test IDs resolve to the 58-test DVP&R; 33 TQs; 13 CAD inputs; 10 BOM placeholders; 10 assembly placeholders; all requirements/tests remain NOT_RUN and source CAD/BOM blockers remain HOLD. This is a content/structure audit, not execution of the committed Python validator or its unittest file.
 
