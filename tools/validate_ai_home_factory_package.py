@@ -22,6 +22,11 @@ FILES = {
     "cad_inputs": ROOT / "cad" / "ai_home_v0_2" / "CAD_INPUT_CLOSURE_REGISTER.csv",
     "bom": ROOT / "engineering" / "one-person-build" / "MASTER_BOM.csv",
     "instances": ROOT / "engineering" / "one-person-build" / "ASSEMBLY_INSTANCE_REGISTER.csv",
+    "mass_power": FACTORY / "AI_HOME_MASS_POWER_BUDGET_TEMPLATE_REV_A.csv",
+    "hazards": FACTORY / "AI_HOME_PRELIMINARY_HAZARD_RISK_REGISTER_REV_A.csv",
+    "supplier": FACTORY / "AI_HOME_SUPPLIER_ORIGIN_SCREENING_REGISTER_REV_A.csv",
+    "acceptance": FACTORY / "AI_HOME_DELIVERABLE_ACCEPTANCE_CHECKLIST_REV_A.csv",
+    "quotation": FACTORY / "AI_HOME_COSTED_QUOTATION_TEMPLATE_REV_A.csv",
 }
 EXPECTED_REQUIREMENTS = {
     *(f"HOME-REQ-{i:03d}" for i in range(1, 14)),
@@ -70,6 +75,8 @@ def audit(root: Path = ROOT) -> dict:
         trace, dvp, tq = data["traceability"], data["dvp"], data["tq"]
         cad, bom, instances = data["cad_inputs"], data["bom"], data["instances"]
         manifest = data["manifest"]
+        mass_power, hazards, supplier = data["mass_power"], data["hazards"], data["supplier"]
+        acceptance, quotation = data["acceptance"], data["quotation"]
         errors += unique_ids(trace, "requirement_id", "traceability")
         errors += unique_ids(dvp, "test_id", "DVP&R")
         errors += unique_ids(tq, "query_id", "TQ")
@@ -99,6 +106,11 @@ def audit(root: Path = ROOT) -> dict:
             errors.append(f"expected 10 assembly placeholders; found {len(instances)}")
         if len(tq) != 33:
             errors.append(f"expected 33 TQs; found {len(tq)}")
+        for label, rows, expected in (("mass/power budget", mass_power, 10), ("hazard register", hazards, 18),
+                                      ("supplier screening", supplier, 10), ("acceptance checklist", acceptance, 12),
+                                      ("quotation template", quotation, 16), ("document manifest", manifest, 19)):
+            if len(rows) != expected:
+                errors.append(f"expected {expected} {label} rows; found {len(rows)}")
         if any(r.get("execution_status") != "NOT_RUN" for r in trace):
             errors.append("traceability execution status must remain NOT_RUN until evidenced")
         if any(r.get("status") != "NOT_RUN" for r in dvp):
@@ -109,13 +121,24 @@ def audit(root: Path = ROOT) -> dict:
             errors.append("BOM placeholders must remain HOLD until evidence is accepted")
         if any(r.get("status") != "HOLD" for r in instances):
             errors.append("assembly placeholders must remain HOLD until CAD/BOM closure")
+        if any(r.get("status") != "OPEN / HOLD" for r in mass_power):
+            errors.append("mass/power budget must remain OPEN / HOLD until measured evidence exists")
+        if any(r.get("risk_rating") != "NOT ASSESSED" or r.get("status") != "OPEN / HOLD" for r in hazards):
+            errors.append("hazard ratings must remain NOT ASSESSED and OPEN / HOLD until formal risk review")
+        if any(r.get("status") != "HOLD" for r in supplier):
+            errors.append("supplier origin register must remain HOLD until primary evidence is reviewed")
+        if any(r.get("current_status") != "NOT ACCEPTED" for r in acceptance):
+            errors.append("deliverable acceptance checklist must remain NOT ACCEPTED until evidence review")
         if not all(token in package for token in ("NOT ISSUED", "NOT BUILD AUTHORISATION", "G4", "Non-China", "one prime contractor")):
             errors.append("factory package missing mandatory release/sourcing/authority language")
         result = {
             "status": "STRUCTURE_PASS_RELEASE_HOLD" if not errors else "STRUCTURE_FAIL",
             "counts": {"requirements": len(trace), "dvp_tests": len(dvp), "technical_queries": len(tq),
                        "cad_inputs": len(cad), "bom_placeholders": len(bom),
-                       "assembly_placeholders": len(instances), "manifest_entries": len(manifest)},
+                       "assembly_placeholders": len(instances), "manifest_entries": len(manifest),
+                       "mass_power_rows": len(mass_power), "hazard_rows": len(hazards),
+                       "supplier_rows": len(supplier), "acceptance_rows": len(acceptance),
+                       "quotation_rows": len(quotation)},
             "requirements_complete": actual_requirements == EXPECTED_REQUIREMENTS,
             "test_references_resolve": not any("unknown test id" in e for e in errors),
             "release_authorized": False,
