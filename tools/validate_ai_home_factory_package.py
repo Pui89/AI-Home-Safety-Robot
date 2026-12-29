@@ -22,6 +22,7 @@ FILES = {
     "cad_inputs": ROOT / "cad" / "ai_home_v0_2" / "CAD_INPUT_CLOSURE_REGISTER.csv",
     "bom": ROOT / "engineering" / "one-person-build" / "MASTER_BOM.csv",
     "instances": ROOT / "engineering" / "one-person-build" / "ASSEMBLY_INSTANCE_REGISTER.csv",
+    "calculation_inputs": ROOT / "engineering" / "one-person-build" / "AI_HOME_ENGINEERING_CALCULATION_INPUT_REGISTER.csv",
 }
 EXPECTED_REQUIREMENTS = {
     *(f"HOME-REQ-{i:03d}" for i in range(1, 14)),
@@ -69,6 +70,7 @@ def audit(root: Path = ROOT) -> dict:
             package = package_path.read_text(encoding="utf-8")
         trace, dvp, tq = data["traceability"], data["dvp"], data["tq"]
         cad, bom, instances = data["cad_inputs"], data["bom"], data["instances"]
+        calc = data["calculation_inputs"]
         manifest = data["manifest"]
         errors += unique_ids(trace, "requirement_id", "traceability")
         errors += unique_ids(dvp, "test_id", "DVP&R")
@@ -97,6 +99,22 @@ def audit(root: Path = ROOT) -> dict:
             errors.append(f"expected 10 BOM lines; found {len(bom)}")
         if len(instances) != 10:
             errors.append(f"expected 10 assembly placeholders; found {len(instances)}")
+        if len(calc) != 30:
+            errors.append(f"expected 30 calculation input rows; found {len(calc)}")
+        required_bom_fields = {"manufacturer_datasheet_revision", "manufacturer_site_evidence_ref",
+                               "subtier_origin_evidence_ref", "raw_material_origin_evidence_ref",
+                               "beneficial_ownership_evidence_ref", "lifecycle_status_and_notice",
+                               "dated_quote_ref", "coo_document_ref", "non_china_screen_status"}
+        if not required_bom_fields.issubset(set(data["bom"][0].keys())):
+            errors.append("Master BOM missing mandatory supplier provenance/cost evidence fields")
+        required_cad_fields = {"priority", "gpt_pre_factory_work", "factory_physical_work_only",
+                               "minimum_closure_evidence", "prohibited_assumption", "founder_cost_avoidance"}
+        if not required_cad_fields.issubset(set(data["cad_inputs"][0].keys())):
+            errors.append("CAD input register missing GPT/factory work split and closure evidence fields")
+        if any(r.get("status") != "HOLD" for r in calc):
+            errors.append("calculation inputs must remain HOLD until sourced and reviewed")
+        if any(not r.get("minimum_evidence", "").strip() for r in calc):
+            errors.append("calculation input rows must specify minimum evidence")
         if len(tq) != 33:
             errors.append(f"expected 33 TQs; found {len(tq)}")
         if any(r.get("execution_status") != "NOT_RUN" for r in trace):
@@ -115,7 +133,7 @@ def audit(root: Path = ROOT) -> dict:
             "status": "STRUCTURE_PASS_RELEASE_HOLD" if not errors else "STRUCTURE_FAIL",
             "counts": {"requirements": len(trace), "dvp_tests": len(dvp), "technical_queries": len(tq),
                        "cad_inputs": len(cad), "bom_placeholders": len(bom),
-                       "assembly_placeholders": len(instances), "manifest_entries": len(manifest)},
+                       "assembly_placeholders": len(instances), "calculation_inputs": len(calc), "manifest_entries": len(manifest)},
             "requirements_complete": actual_requirements == EXPECTED_REQUIREMENTS,
             "test_references_resolve": not any("unknown test id" in e for e in errors),
             "release_authorized": False,
