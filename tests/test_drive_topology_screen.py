@@ -16,8 +16,8 @@ class TestDriveTopologyScreen(unittest.TestCase):
 
     def test_50_to_1_two_drive_is_not_accepted_with_zero_margin(self):
         r = screen(DriveCase(), 3760, 0.00536, 50)
-        self.assertLess(r["torque_margin_ratio"], 1.01)
-        self.assertFalse(r["meets_torque_screen"] is False and r["torque_margin_ratio"] >= 1)
+        self.assertAlmostEqual(r["torque_margin_ratio"], 0.9944876, places=6)
+        self.assertFalse(r["meets_torque_screen"])
 
     def test_four_drive_50_to_1_has_more_screening_margin(self):
         a = screen(DriveCase(driven_wheels=2), 3760, 0.00536, 50)
