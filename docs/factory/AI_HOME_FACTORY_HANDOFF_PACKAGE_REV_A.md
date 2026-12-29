@@ -293,6 +293,19 @@ All source files must open from a clean workspace. Deliver machine-readable CSV/
 
 ---
 
-## 14. Final disposition
+
+## 14. GPT pre-factory execution controls added — 2026-12-29
+
+The existing controlled registers have been made more actionable without creating a replacement BOM or RFQ:
+
+- `engineering/one-person-build/MASTER_BOM.csv` remains the sole Master BOM. It now includes mandatory fields for exact datasheet revision, manufacturing-site evidence, sub-tier and raw-material origin, beneficial ownership/control, lifecycle/PCN, dated quote, MOQ, lead time, COO document, supplier change-notification and approval. All ten subsystem rows remain placeholders and HOLD.
+- `cad/ai_home_v0_2/CAD_INPUT_CLOSURE_REGISTER.csv` remains the sole CAD input register. Each of its 13 inputs now identifies P0/P1 priority, GPT pre-factory work, factory-only physical work, minimum closure evidence, prohibited assumptions and Founder cost-avoidance rationale. All 13 remain HOLD.
+- `engineering/one-person-build/AI_HOME_ENGINEERING_CALCULATION_INPUT_REGISTER.csv` adds 30 evidence-controlled inputs for mass, geometry, mobility, drive, stopping, traction, battery, power, thermal, safety, stability, operating domain, privacy and sourcing. Every row is HOLD until its source evidence and review are complete.
+- `tools/validate_ai_home_factory_package.py` now checks the 30-row calculation register, the expanded BOM provenance fields, the CAD GPT/factory work split and the fail-closed HOLD state.
+- `tests/test_ai_home_factory_package.py` adds a regression test that rejects a calculation input falsely marked PASS.
+
+These are engineering controls and work-definition improvements, not evidence that any part, dimension, calculation, supplier, COO or safety requirement has passed. The Python validator and regression suite still require an actual execution result from the repository workflow. No purchase, external release, energisation or fabrication is authorised.
+
+## 15. Final disposition
 
 **The integrated first-prototype factory handoff package has been drafted and its traceability, DVP&R, TQ and document-manifest registers have been created. The package is NOT externally released and NOT approved for prototype manufacture.** Next engineering work is to close source CAD and geometry, all 13 CAD inputs, all 10 BOM placeholders, assembly instances, drive/stopping, battery/electrical, mass/CG/stability, sensors/privacy and safety gates. Only after review and explicit Founder authorisation may a named prime contractor receive the approved release revision.
