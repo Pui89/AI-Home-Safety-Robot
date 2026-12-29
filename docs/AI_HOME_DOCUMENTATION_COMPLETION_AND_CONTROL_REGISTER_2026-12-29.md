@@ -36,7 +36,7 @@ All paths below are relative to the repository root. “Document complete” ref
 | DOC-002 | `docs/AI_HOME_FACTORY_PACKAGE_RELEASE_READINESS_2026-12-29.md` | Release-readiness index | COMPLETE | PRE-EVT / external release HOLD |
 | DOC-003 | `docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md` | Integrated engineering gate review | COMPLETE | G0–G3 not approved |
 | DOC-004 | `docs/factory/AI_HOME_FACTORY_HANDOFF_PACKAGE_REV_A.md` | Existing integrated handoff package | COMPLETE AS CONTROLLED DRAFT | Not issued / not RFQ / not build authority |
-| DOC-005 | `docs/factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv` | Controlled document manifest | COMPLETE | 25+ controlled entries; internal |
+| DOC-005 | `docs/factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv` | Controlled document manifest | COMPLETE | 27 controlled entries; internal |
 | DOC-006 | `docs/factory/AI_HOME_REQUIREMENT_TO_TEST_TRACEABILITY_REV_A.csv` | Requirement-to-test traceability | COMPLETE AS TEMPLATE | 32 requirements; NOT RUN |
 | DOC-007 | `docs/factory/AI_HOME_DESIGN_VERIFICATION_PLAN_DVP_R_REV_A.csv` | Design verification plan | COMPLETE AS PROCEDURE SET | 58 procedures; NOT RUN |
 | DOC-008 | `docs/factory/AI_HOME_TECHNICAL_QUERY_REGISTER_REV_A.csv` | Open technical queries | COMPLETE AS OPEN-ISSUE REGISTER | 33 queries; OPEN/HOLD |
@@ -71,7 +71,7 @@ Read-back of the controlled feature-branch files confirms:
 - Requirement-to-test traceability: 32 unique requirement IDs; all execution states remain NOT_RUN.
 - DVP&R: 58 procedures; all execution states remain NOT_RUN.
 - Technical query register: 33 open queries.
-- Manifest is updated to index the new control and evidence registers.
+- Manifest is updated to index the control and evidence registers, including physical privacy requirements.
 
 GitHub Actions for implementation commit `170691d6007adf7437b46dcdd42668cf80cecea1` completed successfully:
 - AI HOME Full Unit Test Suite — SUCCESS, including full unit-test and compile steps.
