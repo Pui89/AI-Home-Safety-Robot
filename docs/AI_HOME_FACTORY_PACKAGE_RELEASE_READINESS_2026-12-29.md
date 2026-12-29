@@ -127,6 +127,10 @@ Next internal work, in order:
 
 **Release statement:** This document is a preparation and gap-control index only. It is not a quotation request, manufacturing specification, purchase order, contract, build instruction, certification or statement of physical readiness.
 
+## 9. Existing main-branch software verification
+
+The latest inspected main commit records a successful AI HOME full unit-test workflow on `b5d07e17f5a21f550f43fe1f485490cdd140fd40`, run ID `52480936910`. The job completed the complete unit-test step and compileall step; the current main Pre-EVT review reports 44/44 tests passed. This workflow predates the newly added factory-package validator and its tests; those new files are NOT RUN. The existing run is software-only and does not change the PRE-EVT / NOT FOR MANUFACTURE / EXTERNAL RELEASE HOLD decision.
+
 ## 8. Integrated handoff package and automated structure gate — 2026-12-29
 
 A companion internal handoff package has now been drafted, with controlled machine-readable registers:
