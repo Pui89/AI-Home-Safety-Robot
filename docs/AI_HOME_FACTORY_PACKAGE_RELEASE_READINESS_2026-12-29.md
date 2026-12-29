@@ -141,6 +141,11 @@ A companion internal handoff package has now been drafted, with controlled machi
 - [Factory document manifest](factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv)
 - [Structural package validator](../tools/validate_ai_home_factory_package.py)
 - [Validator regression tests](../tests/test_ai_home_factory_package.py)
+- [Mass/power budget template](factory/AI_HOME_MASS_POWER_BUDGET_TEMPLATE_REV_A.csv) — 10 subsystem rows, all unpopulated pending exact parts and measurements.
+- [Preliminary hazard/risk register](factory/AI_HOME_PRELIMINARY_HAZARD_RISK_REGISTER_REV_A.csv) — 18 hazards, risk ratings NOT ASSESSED.
+- [Supplier origin/ownership screening](factory/AI_HOME_SUPPLIER_ORIGIN_SCREENING_REGISTER_REV_A.csv) — 10 supply-chain groups, all HOLD.
+- [D-01…D-12 acceptance checklist](factory/AI_HOME_DELIVERABLE_ACCEPTANCE_CHECKLIST_REV_A.csv) and [costed quotation template](factory/AI_HOME_COSTED_QUOTATION_TEMPLATE_REV_A.csv).
+
 - [Factory package structural audit report](factory/AI_HOME_FACTORY_PACKAGE_STRUCTURAL_AUDIT_2026-12-29.md) — GPT-side structural checks 5/5; Python validator/test file not run.
 
 The registers were read back from the feature branch and structurally checked in a GPT-side JavaScript audit: 32 unique requirement IDs; all linked test IDs resolve to the 58-test DVP&R; 33 TQs; 13 CAD inputs; 10 BOM placeholders; 10 assembly placeholders; all requirements/tests remain NOT_RUN and source CAD/BOM blockers remain HOLD. This is a content/structure audit, not execution of the committed Python validator or its unittest file.
