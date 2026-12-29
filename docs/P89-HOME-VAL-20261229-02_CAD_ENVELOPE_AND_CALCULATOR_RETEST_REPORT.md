@@ -35,6 +35,7 @@ CadQuery generated a STEP export in the runtime and a geometry report. Geometry 
 - bounding box = 270 × 320 × 304 mm: PASS
 - floor datum minimum Z = 0 mm: PASS
 - X/Y centring: PASS
+- STEP export re-imported through CadQuery; valid one-solid B-rep and 270 × 320 × 304 mm bounds: PASS (17,586-byte STEP file in the execution workspace)
 
 **Critical limitation:** this is a single reference envelope solid only. It contains no chassis, wheels, motors, gearboxes, battery, compute, sensors, shutter, E-stop, fasteners, materials, joints or cable paths. It is not a real component assembly, not a FreeCAD FCStd master, and not a manufacturing drawing. Do not use it for fabrication.
 
@@ -52,7 +53,7 @@ Changes:
 
 Local test command: `python -m unittest -v`
 
-Result: **9 tests PASS** (8 sizing calculator tests + 1 CadQuery envelope geometry test). This is software arithmetic/input validation and envelope geometry verification only. It is not motor/gearbox sizing approval, brake validation, stability validation or robot performance evidence.
+Result: **9 tests PASS** (8 sizing calculator tests + 1 CadQuery envelope geometry test). An additional STEP export/re-import round-trip check also passed; this was a separate geometry check, not an additional unit test. This is software arithmetic/input validation and envelope geometry verification only. It is not motor/gearbox sizing approval, brake validation, stability validation or robot performance evidence.
 
 ## 5. GitHub branch write and read-back verification
 
