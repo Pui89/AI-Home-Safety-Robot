@@ -81,7 +81,14 @@ Official references:
 **NOT READY FOR MANUFACTURE. NOT APPROVED TO ENERGISE. NOT CERTIFIED.** Physical and supplier evidence gates remain HOLD.
 
 
+## Run 05 additional engineering findings
+- Motor screening: with maxon DCX16S 6 V family nominal values and 0.75 assumed gearbox efficiency, 50:1 gives about 0.201 N·m at 75.2 rpm (about 0.299 m/s with 38 mm wheel); the illustrative 2-drive-wheel target is about 0.202 N·m per wheel. This leaves effectively no margin and is not accepted. 62:1 gives about 0.249 N·m at 60.6 rpm (about 0.241 m/s), below the proposed 0.30 m/s cap. Exact gear ratio/configuration/efficiency remain unverified. 4-drive topology remains an alternative study only.
+- Hardware safety architecture draft added for monitored E-stop, drive contactor, independent driver inhibit, feedback/EDM, manual reset, and camera power/data isolation if camera is fitted.
+- Combined local test suite: 12/12 PASS (9 existing calculation/geometry tests + 3 proxy geometry tests). This remains software/geometry validation only.
+
 ## Run 05 file references
 - `docs/P89-HOME-VENDOR-EVIDENCE-AND-FREECAD-BOOTSTRAP_V0.1.md`
 - `cad/P89_AI_HOME_BUILD_DIMENSION_PROXY.FCMacro`
 - `docs/P89-HOME-RUN-20261229-05_VENDOR-CAD-AND-EVIDENCE-AUDIT.md`
+- `docs/P89-HOME-HARDWARE-SAFETY-ARCHITECTURE_V0.1.md`
+- `tests/test_vendor_proxies.py`
