@@ -1,0 +1,41 @@
+# PUI89 AI HOME — FreeCAD native proxy generator
+# Run with FreeCAD 1.1.x: freecad.exe P89_AI_HOME_BUILD_DIMENSION_PROXY.FCMacro
+# Creates an editable FCStd of published-dimension envelopes ONLY.
+# Does NOT create vendor CAD, selected components, production geometry or release assembly.
+import FreeCAD as App
+import Part
+import os
+OUT=os.path.dirname(os.path.abspath(__file__))
+DOC_NAME='P89_AI_HOME_VENDOR_DIMENSION_PROXY_NOT_VENDOR_CAD'
+try: App.closeDocument(DOC_NAME)
+except: pass
+doc=App.newDocument(DOC_NAME)
+def add_box(name,dims,center,source,status):
+ obj=doc.addObject('PartDesign::Feature',name)
+ obj.Shape=Part.makeBox(dims[0],dims[1],dims[2],App.Vector(center[0]-dims[0]/2,center[1]-dims[1]/2,center[2]-dims[2]/2))
+ obj.addProperty('App::PropertyString','EvidenceSource','Traceability');obj.EvidenceSource=source
+ obj.addProperty('App::PropertyString','GeometryStatus','Traceability');obj.GeometryStatus=status
+ obj.addProperty('App::PropertyString','Caution','Traceability');obj.Caution='Published-dimension envelope only; not vendor-supplied CAD.'
+ return obj
+def add_cylinder(name,d,h,center,source,status):
+ obj=doc.addObject('PartDesign::Feature',name)
+ obj.Shape=Part.makeCylinder(d/2,h,App.Vector(center[0],center[1],center[2]-h/2))
+ obj.addProperty('App::PropertyString','EvidenceSource','Traceability');obj.EvidenceSource=source
+ obj.addProperty('App::PropertyString','GeometryStatus','Traceability');obj.GeometryStatus=status
+ obj.addProperty('App::PropertyString','Caution','Traceability');obj.Caution='Simplified envelope; excludes connectors, mounting, tolerances and clearances.'
+ return obj
+objs=[
+ add_box('Hokuyo_UST10LX_DimensionProxy',(50,50,70),(-90,0,270),'Hokuyo official page: 50x50x70 mm','DIMENSION_PROXY_NOT_VENDOR_CAD'),
+ add_box('SICK_TiM571_DimensionProxy',(60,60,86),(0,0,278),'SICK official datasheet: 60x60x86 mm','DIMENSION_PROXY_NOT_VENDOR_CAD'),
+ add_cylinder('Molicel_P45B_Cell_DimensionProxy',21.6,70.2,(90,0,270),'Molicel official page: max diameter 21.6 mm, height 70.2 mm','CELL_ONLY_NOT_PACK'),
+ add_cylinder('maxon_DCX16S_Family_DimensionProxy',16,26.5,(145,0,270),'maxon DCX 16 S catalogue: diameter 16 mm; max envelope length 26.5 mm','FAMILY_ENVELOPE_NOT_CONFIGURED_ORDER_CODE'),
+ add_box('AIHOME_SensorBracket_KeepOut',(190,70,5),(0,0,220),'PUI89 provisional packaging interface','PLACEHOLDER_NOT_DESIGNED_PART')]
+group=doc.addObject('App::DocumentObjectGroup','DimensionProxyAssembly')
+group.Label='Published dimension proxies — not vendor CAD'
+for obj in objs: group.addObject(obj)
+doc.recompute()
+fcstd=os.path.join(OUT,'P89_AI_HOME_VENDOR_DIMENSION_PROXY_NOT_VENDOR_CAD.FCStd')
+doc.saveAs(fcstd)
+try: Part.export(objs,os.path.join(OUT,'P89_AI_HOME_VENDOR_DIMENSION_PROXY_FROM_FREECAD.step'))
+except Exception as e: App.Console.PrintError('STEP export warning: %s\n'%e)
+App.Console.PrintMessage('Saved FreeCAD proxy document: %s\n'%fcstd)
