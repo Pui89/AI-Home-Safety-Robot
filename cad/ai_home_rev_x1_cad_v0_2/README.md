@@ -1,34 +1,28 @@
-# PUI89 AI HOME Rev X1 — GPT-authored CAD increment
+# PUI89 AI HOME Rev X1 — CAD increment 0.3
 
-**CAD increment:** 0.2 (2026-12-29)  
-**Responsibility:** GPT/PUI89 owns all engineering and documentation; factory performs physical prototype build only.  
-**Status:** Reference-envelope CAD generated and STEP round-trip checked; full mechanical assembly NOT complete; HOLD / NOT FOR MANUFACTURE.
+**Status: assembly pipeline implemented and tested; current product model remains envelope-only / HOLD / NOT FOR MANUFACTURE.**
 
-## Generated artifacts
-- `output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step.gz` — gzip-compressed ASCII STEP B-rep; decompress to `.step` before opening. It contains one valid solid representing only the provisional 270 × 320 × 304 mm owner-target envelope.
-- `output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_ORTHOGRAPHIC_REFERENCE.svg` — dimensioned top/front/side orthographic reference drawing.
-- `output/AI_HOME_REV_X1_CAD_VALIDATION_REPORT.json` — bounding box, datums, solid count, volume, hashes and exclusions.
-- `build_ai_home_rev_x1_cad.py` — reproducible CadQuery 2.8.0 generator.
-- `test_ai_home_rev_x1_cad.py` — nine geometry/artifact/release-boundary tests.
-
-## Reproduce
-Install CadQuery 2.8 or later in a local Python environment, then run:
+## Run CadQuery 3D builder
 ```bash
+python -m pip install 'cadquery>=2.8,<3'
 python build_ai_home_rev_x1_cad.py
-gzip -dc output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step.gz > output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step
-python -m unittest -v
+python -m unittest -v test_ai_home_rev_x1_cad
 ```
 
-The generator exports STEP, re-imports it, verifies exactly one valid solid, checks exact bounding box/datums and volume, and writes a JSON report.
+The builder creates:
+- `output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step` — one 270 × 320 × 304 mm owner-target envelope solid.
+- `output/AI_HOME_REV_X1_EVIDENCE_GATED_ASSEMBLY.step` — assembly export; currently envelope-only because the controlled component manifest has no approved manufacturer STEP components.
+- `output/AI_HOME_REV_X1_CAD_VALIDATION_REPORT.json`
+- `output/AI_HOME_REV_X1_ASSEMBLY_VALIDATION_REPORT.json`
+- `assembly_manifest.json` — created automatically if absent.
 
-## Explicitly not included
-No chassis thickness, shell thickness, wheel size/location, drive/support topology, motor/gearbox, brake, battery/BMS, compute board, sensor, shutter, cable, connector, fastener, bumper, material, tolerance, payload or mounting interface is guessed or represented. These remain HOLD/TBD in the master BOM and CAD input closure register.
+## Native FreeCAD master
+Open FreeCAD and run `../ai_home_rev_x1_freecad/AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro`. The macro creates and saves `output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd`. It imports individually verified manufacturer STEP files from the manifest into a named FreeCAD document tree. The macro has **not** been executed in the current authoring runtime because FreeCAD is not installed here; no FCStd output is claimed as generated.
 
-## CAD ownership and factory boundary
-GPT/PUI89 authors and controls product architecture, parametric CAD source, assembly definition, drawings, interface register, BOM reconciliation and evidence-backed engineering analysis. GPT/PUI89 owns product engineering, manufacturing engineering, fabrication specifications, process/fixture concepts, assembly instructions, inspection plans and test procedures. The factory performs only the physical work: approved purchasing after G2, fabrication, assembly, inspection, execution of GPT/PUI89-approved physical tests, and delivery of as-built records. Factory DFM comments are technical inputs for GPT/PUI89 to assess; they do not transfer design ownership. No factory redesign or substitution is permitted without formal ECN and written Founder approval.
+## Evidence gates for real components
+Every part requires exact manufacturer, MPN, non-China COO, vendor STEP file and matching SHA-256, datasheet reference, item-level COO evidence, `APPROVED_FOR_CAD_ASSEMBLY`, and a measured placement transform in mm/degrees. China-origin, unknown, unapproved, hash-mismatched, invalid, or out-of-envelope parts are rejected. Corporate headquarters outside China alone is not proof of COO or sub-tier origin.
 
-## Native FreeCAD
-The existing `cad/ai_home_rev_x1_freecad/AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro` remains the native FreeCAD-document generator. FreeCAD is not installed in the current GPT authoring runtime, so no `.FCStd` file is claimed as generated or verified. The STEP is a neutral B-rep exchange model, not a substitute for the native FreeCAD master.
+The manifest is intentionally empty until actual manufacturer parts and provenance evidence pass review. A synthetic test fixture is used only to verify the importer; it is not an AI HOME component.
 
-## Release boundary
-This increment verifies only the provisional bounding envelope. It does not prove component fit, interference, clearances, tolerance stack, materials, mass, CoG, wheel loads, stability, strength, thermal/electrical safety, manufacturability or physical safety. Do not use it for procurement, fabrication or build-to-print. Design freeze, BOM, G2 and manufacturing release remain HOLD.
+## What this increment does not claim
+The current STEP is **not** a full robot assembly, chassis, wheel/drive system, battery, PCB, sensor installation or build-to-print model. Assembly constraints, collision/interference clearance, tolerance stack, mass/CoG, structural/thermal/electrical safety, physical validation and manufacturing release remain open. No component dimensions or placements are guessed. Release remains `HOLD_NOT_FOR_MANUFACTURE`.
