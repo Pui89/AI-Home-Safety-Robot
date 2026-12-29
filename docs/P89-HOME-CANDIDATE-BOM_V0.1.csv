@@ -1,0 +1,15 @@
+Item ID,Function,Candidate MPN / Family,Manufacturer,Published data,Official source,Origin / ownership status,Disposition,Open gate
+P89-HOME-001,Chassis frame,TBD,TBD,TBD,TBD,Unknown,HOLD,Material grade process mass and structural evidence
+P89-HOME-002,Wheel/tire,TBD,TBD,TBD,TBD,Unknown,HOLD,OD width tread hardness load rating hub bearing friction and origin
+P89-HOME-003,Drive motor,DCX 16 S configurable family exact configuration TBD,maxon,6 V candidate 5.45 mNm continuous 1.28 A nominal 4.79 A stall,https://www.maxongroup.com/maxon/view/product/motor/dcmotor/DCX/DCX16/DCX16S01GBSL512?download=show,Factory COO/site/sub-tier unverified,HOLD-CANDIDATE,Configure exact motor and verify operating curve duty and origin
+P89-HOME-004,Gearhead,GPX 16 3-stage ratio candidate 150:1 or 186:1,maxon,0.35 Nm max continuous torque 75% max efficiency,https://www.maxongroup.com/medias/sys_master/root/8882577244190/EN-21-341.pdf,Factory COO/site/sub-tier unverified,HOLD-CANDIDATE,Exact ratio/order code radial load life and torque map
+P89-HOME-005,2D LiDAR,UST-10LX,Hokuyo,10-30 VDC 150 mA max 450 mA startup 50x50x70 mm 130 g,https://www.hokuyo-aut.jp/search/single.php?serial=167,Factory COO/site/sub-tier unverified,HOLD-CANDIDATE,Navigation only not protective safety scanner
+P89-HOME-006,2D LiDAR comparator,TiM571-9950101S01,SICK,9-28 VDC typical 4 W 60x60x86 mm 250 g 270deg 15Hz,https://www.sick.com/media/pdf/9/49/849/dataSheet_TiM571-9950101S01_1079742_en.pdf,Factory COO/site/sub-tier unverified,HOLD-CANDIDATE,Comparator only not approved protective device
+P89-HOME-007,Application compute,Compute Module 5 SKU TBD,Raspberry Pi,40x55 mm module SKU variants,https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008180-DS-7-cm5-datasheet.pdf?disposition=inline,Factory COO/site/sub-tier unverified,HOLD-CANDIDATE,Carrier RAM storage cooling and power design
+P89-HOME-008,Battery cell,INR-21700-P45B,Molicel,3.6 V nominal 4.5 Ah typical 45 A max discharge 69 g max,https://www.molicel.com/product/inr-21700-p45b/,Factory COO/site/sub-tier unverified,HOLD-CANDIDATE,Cell only no pack topology BMS or charger
+P89-HOME-009,BMS/Thermal protection,TBD,TBD,TBD,TBD,Unknown,HOLD,Select after pack chemistry configuration and fault-current design
+P89-HOME-010,Charger,TBD,TBD,TBD,TBD,Unknown,HOLD,Must match exact cell pack and charge profile
+P89-HOME-011,Safety controller,TBD,TBD,TBD,TBD,Unknown,HOLD,Independent watchdog and hardware motor inhibit architecture
+P89-HOME-012,E-stop/contactor/fuse,TBD,TBD,TBD,TBD,Unknown,HOLD,Electrical risk review and ratings required
+P89-HOME-013,Privacy shutter/interlock,TBD,TBD,TBD,TBD,Unknown,HOLD,Camera inclusion unresolved; hardware shutter and capture inhibit if fitted
+P89-HOME-014,Wiring/DC-DC/connectors,TBD,TBD,TBD,TBD,Unknown,HOLD,Load schedule voltage fault current cable and thermal evidence
