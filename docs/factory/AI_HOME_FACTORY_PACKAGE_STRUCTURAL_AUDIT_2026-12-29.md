@@ -70,7 +70,7 @@ The package is a complete internal preparation draft with requirements traceabil
 
 ## 7. Documentation-control completion and latest repository verification — 2026-12-29
 
-The documentation set has since been indexed in [P89-HOME-DOC-CTRL-001](../AI_HOME_DOCUMENTATION_COMPLETION_AND_CONTROL_REGISTER_2026-12-29.md). The controlled factory manifest now contains 26 document/register/tool entries (not the 13 entries captured in the initial audit snapshot).
+The documentation set has since been indexed in [P89-HOME-DOC-CTRL-001](../AI_HOME_DOCUMENTATION_COMPLETION_AND_CONTROL_REGISTER_2026-12-29.md). The controlled factory manifest now contains 27 document/register/tool entries (not the 13 entries captured in the initial audit snapshot).
 
 Latest read-back checks confirm:
 - Master BOM: 10 rows × 47 columns; 10/10 HOLD.
@@ -80,7 +80,7 @@ Latest read-back checks confirm:
 - Requirement traceability: 32 unique requirement IDs; all NOT_RUN.
 - DVP&R: 58 procedures; all NOT_RUN.
 - Technical queries: 33; OPEN/HOLD.
-- Manifest: 26 controlled entries.
+- Manifest: 27 controlled entries.
 
 GitHub Actions for implementation commit `170691d6007adf7437b46dcdd42668cf80cecea1` completed successfully:
 1. AI HOME Full Unit Test Suite — SUCCESS (unit-test and compile steps).
