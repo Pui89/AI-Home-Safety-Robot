@@ -66,3 +66,27 @@ A structurally complete package is not an engineering-complete design. Current u
 **Package structure: PASS. Engineering readiness: HOLD. External release: NOT AUTHORISED. Prototype fabrication/assembly/energisation/mobility: NOT AUTHORISED.**
 
 The package is a complete internal preparation draft with requirements traceability, DVP&R, TQ and document controls. It is not yet a manufacturing-ready drawing/BOM set. Founder approval of an exact external-release revision and closure/approval of G0–G3 are required before any factory receives it. A separate written G4 approval is required before prototype procurement or fabrication.
+
+
+## 7. Documentation-control completion and latest repository verification — 2026-12-29
+
+The documentation set has since been indexed in [P89-HOME-DOC-CTRL-001](../AI_HOME_DOCUMENTATION_COMPLETION_AND_CONTROL_REGISTER_2026-12-29.md). The controlled factory manifest now contains 26 document/register/tool entries (not the 13 entries captured in the initial audit snapshot).
+
+Latest read-back checks confirm:
+- Master BOM: 10 rows × 47 columns; 10/10 HOLD.
+- CAD input closure register: 13 rows × 14 columns; 13/13 HOLD.
+- Engineering calculation input register: 30 rows × 11 columns; 30/30 HOLD.
+- Assembly instance register: 10 placeholders; not a released assembly.
+- Requirement traceability: 32 unique requirement IDs; all NOT_RUN.
+- DVP&R: 58 procedures; all NOT_RUN.
+- Technical queries: 33; OPEN/HOLD.
+- Manifest: 26 controlled entries.
+
+GitHub Actions for implementation commit `170691d6007adf7437b46dcdd42668cf80cecea1` completed successfully:
+1. AI HOME Full Unit Test Suite — SUCCESS (unit-test and compile steps).
+2. PUI89 Security Audit — SUCCESS.
+3. PUI89 Automated Repository Quality Gate — SUCCESS.
+
+The initial report's statement that the Python validator and tests had not run applies only to the earlier audit snapshot. The later AI HOME unit-test workflow executed successfully. The results do not establish engineering correctness, physical safety, CAD completeness, part selection, supplier origin or manufacturing readiness.
+
+**Final boundary:** Documentation/control artifacts are complete for the current internal Pre-EVT scope. Engineering readiness remains HOLD; external release, procurement and fabrication remain NOT AUTHORISED.
