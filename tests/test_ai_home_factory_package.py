@@ -67,5 +67,32 @@ class FactoryPackageGateTests(unittest.TestCase):
             self.assertEqual(audit(root)["status"], "STRUCTURE_FAIL")
 
 
+    def test_supplier_cannot_be_marked_approved_without_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.copy_fixture(root)
+            path = root / "docs/factory/AI_HOME_SUPPLIER_ORIGIN_SCREENING_REGISTER_REV_A.csv"
+            rows = list(csv.DictReader(path.open(encoding="utf-8", newline="")))
+            rows[0]["status"] = "APPROVED"
+            with path.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+                writer.writeheader()
+                writer.writerows(rows)
+            self.assertEqual(audit(root)["status"], "STRUCTURE_FAIL")
+
+    def test_hazard_rating_cannot_be_fabricated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.copy_fixture(root)
+            path = root / "docs/factory/AI_HOME_PRELIMINARY_HAZARD_RISK_REGISTER_REV_A.csv"
+            rows = list(csv.DictReader(path.open(encoding="utf-8", newline="")))
+            rows[0]["risk_rating"] = "LOW"
+            with path.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+                writer.writeheader()
+                writer.writerows(rows)
+            self.assertEqual(audit(root)["status"], "STRUCTURE_FAIL")
+
+
 if __name__ == "__main__":
     unittest.main()
