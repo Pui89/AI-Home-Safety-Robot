@@ -1,0 +1,2 @@
+component_id,subsystem,function,manufacturer,exact_model_mpn,datasheet_url,datasheet_revision,date_checked,unit_mass_g,dimensions_mm,nominal_voltage_v,continuous_current_a,peak_current_a,continuous_torque_nm,peak_torque_nm,rated_speed_rpm,gear_ratio,efficiency,thermal_limits,interface,manufacturer_country,manufacturing_site,country_of_origin_evidence,ownership_control_evidence,commercial_rights_or_license,sha256,review_status,reviewer,notes
+,,,,,,,,,,,,,,,,,,,,,,,,,,,NOT_VERIFIED,

@@ -1,0 +1,35 @@
+{
+  "_comment": "Template only. Replace nulls only with controlled CAD, manufacturer datasheet or measured values. No default product values are supplied.",
+  "evidence": {
+    "configuration_id": "TBD",
+    "source_refs": [],
+    "inputs_evidence_state": "TBD"
+  },
+  "robot_mass_kg": null,
+  "payload_mass_kg": null,
+  "geometry": {
+    "wheel_radius_m": null,
+    "wheelbase_m": null,
+    "track_width_m": null,
+    "cg_offset_x_m": null,
+    "cg_offset_y_m": null
+  },
+  "drive": {
+    "driven_wheels": null,
+    "gear_ratio": null,
+    "drivetrain_efficiency": null
+  },
+  "motion": {
+    "target_speed_m_s": null,
+    "acceleration_m_s2": null,
+    "grade_deg": null,
+    "rolling_resistance_coefficient": null,
+    "stop_latency_s": null,
+    "braking_deceleration_m_s2": null
+  },
+  "power": {
+    "battery_voltage_v": null,
+    "usable_energy_wh": null,
+    "average_system_power_w": null
+  }
+}
