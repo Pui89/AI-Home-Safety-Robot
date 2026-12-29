@@ -1156,3 +1156,12 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - [Pre-EVT integrated engineering gate review](docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md)
 
 **Current gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE. No validated BOM, approved non-China component origin evidence, physical prototype, field coverage result, safety test pass or conformity certification is claimed.
+ 
+## First prototype factory handoff — internal preparation only
+
+- [Integrated AI HOME first-prototype factory handoff package Rev A](docs/factory/AI_HOME_FACTORY_HANDOFF_PACKAGE_REV_A.md) — one accountable turnkey prime, scope, deliverables, safety, Non-China origin/ownership evidence, acceptance gates and handover.
+- [32-requirement traceability](docs/factory/AI_HOME_REQUIREMENT_TO_TEST_TRACEABILITY_REV_A.csv) · [58-procedure DVP&R](docs/factory/AI_HOME_DESIGN_VERIFICATION_PLAN_DVP_R_REV_A.csv) · [33-item TQ register](docs/factory/AI_HOME_TECHNICAL_QUERY_REGISTER_REV_A.csv).
+- [Controlled document manifest](docs/factory/AI_HOME_FACTORY_DOCUMENT_MANIFEST_REV_A.csv) · [Package structural audit](docs/factory/AI_HOME_FACTORY_PACKAGE_STRUCTURAL_AUDIT_2026-12-29.md) · [Structural validator](tools/validate_ai_home_factory_package.py) · [Validator tests](tests/test_ai_home_factory_package.py).
+- **Software baseline:** latest main records 44/44 AI HOME unit tests passing and compileall/quality/security gates passing. This does not validate mechanical CAD, BOM, origin, battery, mobility, safety hardware or physical performance.
+- **Release state:** internal draft only. Not externally issued, not a manufacturing release, and not build authorisation. New package-specific Python tests remain NOT RUN.
+
