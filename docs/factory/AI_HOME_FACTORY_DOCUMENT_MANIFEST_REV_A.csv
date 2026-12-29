@@ -10,3 +10,5 @@
 "P89-HOME-DVPR-001","docs/factory/AI_HOME_DESIGN_VERIFICATION_PLAN_DVP_R_REV_A.csv","A","58 test procedures","All NOT RUN"
 "P89-HOME-TQ-001","docs/factory/AI_HOME_TECHNICAL_QUERY_REGISTER_REV_A.csv","A","33 open technical queries","Open / HOLD"
 "P89-HOME-REL-001","docs/factory/AI_HOME_FACTORY_HANDOFF_PACKAGE_REV_A.md","A","Controlled package cover and scope","Internal draft; not released"
+"P89-HOME-VAL-001","tools/validate_ai_home_factory_package.py","A","Fail-closed structural package validator","Structure only; does not authorise release"
+"P89-HOME-TEST-001","tests/test_ai_home_factory_package.py","A","Validator regression tests","Not executed in native repo runtime"
