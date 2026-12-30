@@ -65,6 +65,18 @@ class RevX1PreliminaryCalculationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside"):
             four_wheel_support_reactions(6, 200, 160, 101, 0)
 
+    def test_four_wheel_support_boundary_has_zero_opposite_axle_reaction(self):
+        result = four_wheel_support_reactions(6, 200, 160, 100, 0)
+        weight = 6 * 9.80665
+        self.assertAlmostEqual(result["axle_normal_reactions_N"]["front_total_N"], weight)
+        self.assertAlmostEqual(result["axle_normal_reactions_N"]["rear_total_N"], 0.0)
+        self.assertAlmostEqual(result["side_normal_reactions_N"]["left_total_N"], weight / 2)
+        self.assertAlmostEqual(result["side_normal_reactions_N"]["right_total_N"], weight / 2)
+        self.assertEqual(
+            result["individual_corner_reactions"],
+            "INDETERMINATE_WITHOUT_COMPLIANCE_MODEL_OR_MEASUREMENTS",
+        )
+
     def test_traction_limit(self):
         result = traction_limit(0.5, 20)
         self.assertAlmostEqual(result["maximum_tractive_force_N"], 10.0)
