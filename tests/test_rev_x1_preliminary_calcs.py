@@ -50,8 +50,10 @@ class RevX1PreliminaryCalculationTests(unittest.TestCase):
     def test_rejects_invalid_inputs(self):
         with self.assertRaises(ValueError):
             mass_properties([])
-        with self.assertRaises(ValueError):
-            drive_torque_required(6, 0, 0, 0.02, 0.04, 0)
+        for invalid_wheels in (0, -1, 1.5, True, float("nan"), float("inf"), "two"):
+            with self.subTest(driven_wheels=invalid_wheels):
+                with self.assertRaises(ValueError):
+                    drive_torque_required(6, 0, 0, 0.02, 0.04, invalid_wheels)
 
     def test_mass_properties_rejects_non_finite_mass(self):
         for invalid_mass in (float("nan"), float("inf"), float("-inf")):
