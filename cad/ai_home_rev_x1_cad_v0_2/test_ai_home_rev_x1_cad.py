@@ -59,6 +59,34 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
               "transform_mm_deg":{"x":0,"y":0,"z":0,"rx":0,"ry":0,"rz":0}}
         with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"China-origin"): validate_component(item,Path(td))
 
+    def test_reject_china_origin_variants(self):
+        item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Made in China","step_file":"x.step","step_sha256":"0"*64,
+              "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
+              "transform_mm_deg":{"x":0,"y":0,"z":0,"rx":0,"ry":0,"rz":0}}
+        with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"China-origin"):
+            validate_component(item,Path(td))
+
+    def test_reject_step_path_traversal(self):
+        item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"../outside.step","step_sha256":"0"*64,
+              "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
+              "transform_mm_deg":{"x":0,"y":0,"z":0,"rx":0,"ry":0,"rz":0}}
+        with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"path must remain"):
+            validate_component(item,Path(td))
+
+    def test_reject_malformed_transform(self):
+        item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"x.step","step_sha256":"0"*64,
+              "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
+              "transform_mm_deg":None}
+        with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"transform keys"):
+            validate_component(item,Path(td))
+
+    def test_reject_duplicate_component_ids(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/"manifest.json"
+            p.write_text(json.dumps({"schema_version":1,"components":[{"id":"DUP"},{"id":"DUP"}]}))
+            with self.assertRaisesRegex(GateError,"Duplicate component id"):
+                build_assembly(p)
+
     def test_reject_unapproved_part(self):
         item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"x.step","step_sha256":"0"*64,
               "datasheet":"d","origin_evidence":["e"],"release_status":"HOLD",
