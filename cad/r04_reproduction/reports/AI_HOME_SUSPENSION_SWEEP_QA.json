@@ -1,13 +1,35 @@
 {
-  "revision": "R04-A suspension concept 0.1",
+  "revision": "R04-A suspension concept 0.2 — outboard pivot correction",
   "units": "mm",
-  "architecture": "Four independent short swing arms; lateral X-axis pivots; spring/damper not dimensioned",
+  "pivot_coordinates_mm": {
+    "x": [
+      -105,
+      105
+    ],
+    "y": [
+      -48,
+      48
+    ],
+    "z": 78
+  },
+  "neutral_wheel_centres_mm": {
+    "x": [
+      -120,
+      120
+    ],
+    "y": [
+      -100,
+      100
+    ],
+    "z": 40
+  },
   "wheel_diameter_mm": 80,
   "wheel_width_mm": 25,
-  "pivot_coordinates_mm": {"x": [-80, 80], "y": [-48, 48], "z": 78},
-  "neutral_wheel_centres_mm": {"x": [-120, 120], "y": [-100, 100], "z": 40},
   "arm_capsule_radius_mm": 5,
-  "travel_deg": [-12, 12],
+  "travel_deg": [
+    -12,
+    12
+  ],
   "sweep_step_deg": 1,
   "samples_per_wheel": 25,
   "total_kinematic_samples": 100,
@@ -19,20 +41,19 @@
     "all_angles_sampled": "PASS",
     "step_export_readback": "PASS",
     "python_compile_local": "PASS",
-    "full_cad_interference_audit": "NOT_RUN",
+    "swept_aabb_lower_bound_screen": "PASS_CONSERVATIVE_SCREEN",
+    "swept_pair_screen_count": 2600,
+    "minimum_aabb_gap_lower_bound_mm": 10,
+    "swept_candidates_below_3mm": 0,
+    "pivot_bracket_candidates_below_3mm": 0,
+    "continuous_swept_brep": "NOT_RUN",
     "spring_damper_sizing": "NOT_DESIGNED",
     "bearing_axle_fastener_design": "NOT_DESIGNED",
     "chassis_mount_load_analysis": "NOT_RUN",
+    "mass_cg": "NOT_VERIFIED",
     "fatigue_fea": "NOT_RUN",
     "floor_contact_and_traction": "NOT_TESTED",
     "physical_prototype": "NOT_BUILT"
   },
-  "limitations": [
-    "Independent arm rotation only; no coupled chassis pitch/roll or terrain model.",
-    "Wheel-centre sweep is relative to a fixed chassis datum; floor contact and chassis lift are not solved.",
-    "Spring/damper, bearings, axle, retainers, seals, cables and fasteners are not engineered or selected.",
-    "No obstacle, carpet, slippery-floor, durability or safety performance is proven.",
-    "STEP files are concept geometry, not a manufacturing package."
-  ],
   "decision": "CONCEPT_ONLY_HOLD_FOR_ENGINEERING_REVIEW"
 }
