@@ -19,12 +19,16 @@ SHA256_FRAGMENT = re.compile(r"(?:^|&)sha256=([0-9a-fA-F]{64})(?:&|$)")
 def valid_evidence_ref(value: str) -> bool:
     """Require an HTTPS evidence URL carrying a full SHA-256 digest fragment."""
     try:
-        parsed = urlparse(value.strip())
+        candidate = value.strip()
+        parsed = urlparse(candidate)
+        hostname = parsed.hostname
+        _ = parsed.port  # Reject malformed ports, including non-numeric/out-of-range values.
         return (
             parsed.scheme == "https"
-            and bool(parsed.hostname)
+            and bool(hostname)
             and parsed.username is None
             and parsed.password is None
+            and not any(char.isspace() for char in candidate)
             and SHA256_FRAGMENT.search(parsed.fragment) is not None
         )
     except ValueError:
@@ -36,9 +40,15 @@ def audit(path: Path):
         reader = csv.DictReader(f)
         headers = reader.fieldnames or []
         missing = sorted(REQUIRED - set(headers))
+        duplicates = sorted({name for name in headers if headers.count(name) > 1})
         if missing:
             raise ValueError("Missing columns: " + ", ".join(missing))
+        if duplicates:
+            raise ValueError("Duplicate columns: " + ", ".join(duplicates))
         rows = list(reader)
+        for line, row in enumerate(rows, 2):
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"Malformed CSV row {line}: column count mismatch")
 
     if not rows:
         raise ValueError("Gate matrix is empty")
