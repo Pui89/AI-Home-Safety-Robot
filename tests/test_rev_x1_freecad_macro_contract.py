@@ -50,6 +50,8 @@ class RevX1MacroContractTests(unittest.TestCase):
             'item["coo_verified"] is True',
             'item["ownership_control_verified"] is True',
             'item["manufacturer_control_country"]',
+            'coo not in unresolved_values',
+            'control_country not in unresolved_values',
             'evidence_file(evidence,item["id"]+" origin")',
             'evidence_file(datasheet_record,item["id"]+" datasheet")',
             'sha256_file(path).lower()==str(record["sha256"]).lower()',
