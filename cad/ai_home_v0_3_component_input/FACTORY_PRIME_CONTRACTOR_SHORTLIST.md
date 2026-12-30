@@ -45,10 +45,12 @@ Published Thailand location: Samrong Nuea, Samut Prakan.
 
 ## 4. Precision automation alternative — MMI Systems Technology (Thailand)
 
-Official website: https://www.mmisystems.com/  
+Official website: https://mmi-systems.com.sg/  
 Thailand facility listed in Hi-Tech Industrial Estate, Bang Pa-in, Ayutthaya.
 
 **Why relevant:** published capabilities include design/build automation equipment, build-to-print manufacturing, mechanical/electrical integration, control-panel wiring, precision assembly, testing and AMR/cobot integration. This may suit a mechanically/electrically complex product or selected subsystems.
+
+**Additional provenance risk:** public corporate filing material lists MMI Holdings Limited as 100% owner of China-based group subsidiaries. This does not by itself prove that the Thai subsidiary is China-controlled, but it makes full parent/beneficial-ownership review and strict segregation of all China-origin sites, parts and sub-tier inputs essential. Do not infer either approval or disqualification without current primary corporate records.
 
 **Not yet proven for AI HOME:** complete small mobile robot OEM delivery, domestic product design, PUI89-owned software/CAD, exact Non-China supplier chain, beneficial ownership/control and the specific engineering team/capacity available for this project.
 
