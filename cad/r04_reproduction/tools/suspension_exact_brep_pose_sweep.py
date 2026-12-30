@@ -6,6 +6,7 @@ import cadquery as cq
 from cadquery import Vector
 ROOT=Path(__file__).resolve().parents[1]
 PARTS=ROOT/"cad/parts"; REPORT=ROOT/"reports/AI_HOME_SUSPENSION_EXACT_BREP_POSE_SWEEP_QA.json"
+(ROOT/"ros2_description/urdf").mkdir(parents=True,exist_ok=True)
 subprocess.run([sys.executable,str(ROOT/"build_ai_home_r04.py")],cwd=ROOT,check=True)
 names=["01_structural_chassis.step","02_lower_tray.step","03_battery_envelope_REFERENCE.step","04_compute_envelope_REFERENCE.step","05_body_shell.step","06_top_cover.step","07_front_sensor_pod_REFERENCE.step","08_estop_reference.step"]+[f"{i:02d}_motor_{i-12:02d}_REFERENCE.step" for i in range(13,17)]+[f"{i:02d}_bumper_rail.step" for i in range(17,21)]
 missing=[n for n in names if not (PARTS/n).exists()]
