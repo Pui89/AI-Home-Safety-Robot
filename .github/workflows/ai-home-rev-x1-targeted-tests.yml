@@ -10,6 +10,8 @@ on:
     paths:
       - "engineering/calculators/**"
       - "cad/ai_home_rev_x1_freecad/**"
+      - "cad/ai_home_rev_x1_cad_v0_2/**"
+      - "cad/ai_home_rev_x1_reference/**"
       - "tests/test_rev_x1_*.py"
       - ".github/workflows/ai-home-rev-x1-targeted-tests.yml"
 permissions:
@@ -17,7 +19,7 @@ permissions:
 jobs:
   rev-x1-unit-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +31,10 @@ jobs:
         run: python -m unittest discover -s tests -p "test_rev_x1_freecad_macro_contract.py" -v
       - name: Run reference drawing test
         run: python -c "import runpy; runpy.run_path('tests/test_rev_x1_reference_drawing.py')['test_reference_drawing_is_well_formed_and_explicitly_non_release']()"
+      - name: Install CadQuery for full CAD regression tests
+        run: python -m pip install --disable-pip-version-check "cadquery==2.8.0"
+      - name: Run CadQuery envelope and evidence-gated assembly tests
+        run: python -m unittest -v cad/ai_home_rev_x1_cad_v0_2/test_ai_home_rev_x1_cad.py
       - name: Install OpenSCAD and mesh inspection dependency
         run: |
           sudo apt-get update
@@ -66,7 +72,6 @@ jobs:
           assert data["verified_component_count"] == 0
           print(json.dumps(data, indent=2))
           PY
-
       - name: Upload native FreeCAD evidence
         uses: actions/upload-artifact@v4
         with:
