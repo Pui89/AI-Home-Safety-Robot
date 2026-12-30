@@ -52,6 +52,7 @@ parts=doc.addObject("App::DocumentObjectGroup","VerifiedVendorComponents")
 parts.Label="01 — verified manufacturer STEP components"
 root.addObject(parts)
 
+# No dimensions, mating faces, axis positions or clearances are inferred here.
 # Physical interfaces intentionally remain unresolved until dimensioned,
 # manufacturer-backed and approved. These are records, not fabricated geometry.
 PhysicalInterfaceStatus = {
