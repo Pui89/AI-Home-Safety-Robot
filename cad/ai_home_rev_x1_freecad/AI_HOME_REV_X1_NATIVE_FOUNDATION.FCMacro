@@ -63,7 +63,7 @@ PhysicalInterfaceStatus = {
     "SensorMounting": {"status": "TBD", "release": "HOLD"},
     "ServiceAccess": {"status": "TBD", "release": "HOLD"},
 }
-component_geometry_created = False
+native_component_geometry_authored = False
 
 count=0
 records=[]
@@ -111,7 +111,8 @@ report={"document":os.path.basename(fcstd_path),"created_utc":datetime.utcnow().
         "release":HOLD,"native_freecad_macro_executed":True,"manufacturing_approved":False,
         "reference_envelope_mm":{"width":WIDTH,"depth":DEPTH,"height":HEIGHT},
         "verified_component_count":count,"components":records,
-        "component_geometry_created":False,
+        "native_component_geometry_authored":False,
+        "vendor_component_geometry_imported":bool(records),
         "physical_interface_status":PhysicalInterfaceStatus,
         "assembly_constraints":"NOT CREATED — vendor geometry is placed by evidence-backed transforms only"}
 with open(os.path.join(OUT_DIR,"AI_HOME_REV_X1_NATIVE_ASSEMBLY_RUN_REPORT.json"),"w") as f:
