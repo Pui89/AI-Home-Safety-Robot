@@ -90,5 +90,5 @@ report={
  "A geometric clearance PASS does not establish product safety or manufacturing readiness."],
  "decision":"CONCEPT_GEOMETRY_ONLY_HOLD_FOR_JOINTS_HARDWARE_LOADS_AND_PHYSICAL_VALIDATION"}
 REPORT.parent.mkdir(parents=True,exist_ok=True); REPORT.write_text(json.dumps(report,indent=2)+"\n")
-print(json.dumps({k:report[k] for k in ("moving_to_static_exact_swept_checks","static_bracket_to_reference_checks","bracket_to_bracket_checks","cross_corner_moving_swept_checks","minimum_clearance_mm","finding_count","status","decision")},indent=2))
+print(json.dumps({k:report[k] for k in ("moving_to_static_exact_swept_checks","static_bracket_to_reference_checks","moving_swept_to_bracket_checks","bracket_to_bracket_checks","cross_corner_moving_swept_checks","minimum_clearance_mm","finding_count","status","decision")},indent=2))
 if findings: sys.exit(2)
