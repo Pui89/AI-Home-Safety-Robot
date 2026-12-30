@@ -110,7 +110,9 @@ doc.saveAs(fcstd_path)
 report={"document":os.path.basename(fcstd_path),"created_utc":datetime.utcnow().isoformat()+"Z",
         "release":HOLD,"native_freecad_macro_executed":True,"manufacturing_approved":False,
         "reference_envelope_mm":{"width":WIDTH,"depth":DEPTH,"height":HEIGHT},
-        "verified_component_count":count,"components":records,\n        "component_geometry_created":False,\n        "physical_interface_status":PhysicalInterfaceStatus,
+        "verified_component_count":count,"components":records,
+        "component_geometry_created":False,
+        "physical_interface_status":PhysicalInterfaceStatus,
         "assembly_constraints":"NOT CREATED — vendor geometry is placed by evidence-backed transforms only"}
 with open(os.path.join(OUT_DIR,"AI_HOME_REV_X1_NATIVE_ASSEMBLY_RUN_REPORT.json"),"w") as f:
     json.dump(report,f,indent=2)
