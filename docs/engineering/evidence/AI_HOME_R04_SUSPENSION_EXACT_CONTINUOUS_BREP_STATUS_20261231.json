@@ -1,0 +1,16 @@
+{
+  "evidence": {
+    "workflow": "AI HOME R04 Suspension Geometry QA",
+    "workflow_run_id": 52828125460,
+    "source_commit": "b5f62fe4f2d2eb2c0372a3b2bbe4b9db313adc36",
+    "generated_by": "GitHub Actions"
+  },
+  "status": "NOT_PROVEN",
+  "method": "Experimental OpenCascade BRepPrimAPI_MakeRevol on imported generated STEP solid after individual-solid extraction and pivot-axis core handling",
+  "failure_type": "OCP.OCP.Standard.Standard_NoSuchObject",
+  "failure_message": "Solids are not Processed",
+  "failing_component": "swing_arm_L_F.step",
+  "disposition": "Non-blocking experimental step; do not claim exact continuous B-rep PASS. The primary conservative continuous-angle AABB screen passed independently.",
+  "next_action": "If exact swept-solid proof is still required, replace solid-revolution API with a supported swept-volume construction or independently reviewed alternative; preserve the conservative AABB and discrete exact B-rep evidence meanwhile.",
+  "decision": "HOLD_EXACT_CONTINUOUS_BREP_NOT_PROVEN"
+}
