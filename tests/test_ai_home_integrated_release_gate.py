@@ -90,6 +90,14 @@ class IntegratedReleaseGateAuditTests(unittest.TestCase):
         result = self.audit_rows([row])
         self.assertTrue(any("acceptance_rule missing" in item for item in result["blockers"]))
 
+    def test_current_repository_matrix_remains_fail_closed(self):
+        matrix = MODULE_PATH.with_name("AI_HOME_INTEGRATED_RELEASE_GATE_MATRIX.csv")
+        result = AUDIT.audit(matrix)
+        self.assertEqual("HOLD", result["status"])
+        self.assertEqual(13, result["gate_count"])
+        self.assertEqual(0, result["closed_gate_count"])
+        self.assertGreater(result["blocker_count"], 0)
+
     def test_empty_gate_matrix_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "empty.csv"
