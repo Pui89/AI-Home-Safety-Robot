@@ -53,6 +53,18 @@ class RevX1PreliminaryCalculationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             drive_torque_required(6, 0, 0, 0.02, 0.04, 0)
 
+    def test_mass_properties_rejects_non_finite_mass(self):
+        for invalid_mass in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(mass=invalid_mass):
+                with self.assertRaises(ValueError):
+                    mass_properties([{"mass_kg": invalid_mass, "position_mm": [0, 0, 0]}])
+
+    def test_drive_torque_rejects_invalid_slope_and_efficiency(self):
+        with self.assertRaises(ValueError):
+            drive_torque_required(6, 90, 0, 0.02, 0.04, 2, 0.8)
+        with self.assertRaises(ValueError):
+            drive_torque_required(6, 0, 0, 0.02, 0.04, 2, 1.01)
+
 
 if __name__ == "__main__":
     unittest.main()
