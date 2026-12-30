@@ -21,13 +21,17 @@ jobs:
       - name: Install CadQuery
         run: python -m pip install --disable-pip-version-check "cadquery>=2.4,<3"
       - name: Compile CAD scripts
-        run: python -m py_compile cad/r04_reproduction/build_ai_home_r04.py cad/r04_reproduction/tools/suspension_exact_brep_pose_sweep.py
-      - name: Run exact B-rep pose sweep
+        run: python -m py_compile cad/r04_reproduction/build_ai_home_r04.py cad/r04_reproduction/suspension_sweep.py cad/r04_reproduction/tools/suspension_exact_brep_pose_sweep.py cad/r04_reproduction/tools/suspension_aabb_swept_check.py
+      - name: Run generated suspension STEP exact B-rep pose checks
         run: python cad/r04_reproduction/tools/suspension_exact_brep_pose_sweep.py
-      - name: Upload exact sweep report
+      - name: Run continuous-angle interval AABB screen
+        run: python cad/r04_reproduction/tools/suspension_aabb_swept_check.py
+      - name: Upload suspension verification reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ai-home-r04-exact-brep-sweep-report
-          path: cad/r04_reproduction/reports/AI_HOME_SUSPENSION_EXACT_BREP_POSE_SWEEP_QA.json
+          name: ai-home-r04-suspension-verification
+          path: |
+            cad/r04_reproduction/reports/AI_HOME_SUSPENSION_EXACT_BREP_POSE_SWEEP_QA.json
+            cad/r04_reproduction/reports/AI_HOME_SUSPENSION_AABB_SWEPT_QA.json
           if-no-files-found: warn
