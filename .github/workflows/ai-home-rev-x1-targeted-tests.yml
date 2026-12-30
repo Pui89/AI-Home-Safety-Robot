@@ -38,3 +38,34 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: xvfb-run -a python -m unittest discover -s tests -p "test_rev_x1_openscad_mesh.py" -v
+
+  native-freecad-execution:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native FreeCAD runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y freecad xvfb
+      - name: Execute the native FreeCAD macro in a virtual display
+        run: |
+          set +e
+          timeout 150 xvfb-run -a freecad cad/ai_home_rev_x1_freecad/AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ] && [ "$status" -ne 124 ]; then
+            exit "$status"
+          fi
+          test -s cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = Path("cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_RUN_REPORT.json")
+          data = json.loads(report.read_text(encoding="utf-8"))
+          assert data["native_freecad_macro_executed"] is True
+          assert data["manufacturing_approved"] is False
+          assert data["release"] == "HOLD_NOT_FOR_MANUFACTURE"
+          assert data["verified_component_count"] == 0
+          print(json.dumps(data, indent=2))
+          PY
