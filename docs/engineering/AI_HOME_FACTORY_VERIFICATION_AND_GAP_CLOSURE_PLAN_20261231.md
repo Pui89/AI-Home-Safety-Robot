@@ -1,0 +1,314 @@
+# AI HOME — Factory Verification, Engineering Gap Closure & EVT Readiness Package
+
+**Document ID:** PUI89-AIH-FACTORY-GAP-001  
+**Revision:** 1.0  
+**Date:** 31 December 2026  
+**Baseline:** `main` at `dfe98e0c75b27c088ef44c90dec4dc1c408c368f`  
+**Product:** AI HOME / AIH-X1-001  
+**Status:** FACTORY-ENGAGEMENT PREPARATION ONLY — NOT AN RFQ AWARD, PURCHASE ORDER, EVT AUTHORIZATION OR MANUFACTURING RELEASE  
+**Decision:** PRE-EVT / HOLD_NOT_FOR_MANUFACTURE
+
+## 1. Purpose and decision
+
+This package converts unresolved engineering items into a controlled factory work scope. It is intended for evaluation of one capable Thai prime contractor with mechanical design, CAD, mechatronics integration, prototype fabrication and test coordination capability. The prime contractor may propose qualified specialist subcontractors or accredited laboratories for work outside its own capability.
+
+The factory is not authorized by this document to buy parts, fabricate hardware, energize a prototype, conduct powered-motion tests, commit PUI89 to a fee, or represent the product as certified. Any paid engagement requires a separate approved scope, quotation, schedule, risk allocation and written founder authorization. No deposit or production payment is implied.
+
+**Principle:** Close a gate only with objective evidence. If a test or specialist capability is unavailable, record the gap, propose a qualified independent provider and preserve HOLD. Do not convert a supplier statement, CAD preview, calculation or visual inspection into a PASS.
+
+## 2. Controlled product constraints
+
+| Parameter | Current controlled target / rule | Evidence status |
+|---|---|---|
+| Product | AI HOME / AIH-X1-001, indoor four-wheel mobile assistant | Product concept; integration not verified |
+| Envelope | W 270 × D 320 × H 304 mm | Target only; approved Rev X1 native CAD not established |
+| Complete mass | Target 4–6 kg; absolute design ceiling 10 kg including battery and installed parts | Not measured; payload TBD |
+| Mobility | Indoor only; four-wheel concept; drive/support topology and suspension not frozen | Not validated |
+| Privacy | No face recognition or identity inference; physical camera shutter and independent hardware capture inhibit required | Requirements documented; physical implementation not verified |
+| Safety role | Not a certified smoke/fire/CO/gas alarm; must not replace certified household protection | Product limitation |
+| Origin policy | No China-origin or China-controlled components; unknown/unverified COO or control = HOLD / exclude | Evidence required for every purchased line |
+| Manufacturing | One prototype EVT only after approved build gate | Not authorized |
+
+Do not use R03/R04/R05 reference geometry as approved Rev X1 manufacturing geometry. The R04 concept baseline has a 270 × 320 × 304 mm envelope and a 20-part / 190-pair static geometry audit (0 collisions, 0 non-contact clearance failures, minimum clearance 3.22 mm, four declared mating contacts). This is a **reference-geometry screening result only**. It does not prove Rev X1 production assembly, dynamic swept volumes, suspension travel, tolerance stack, material strength, mass/CoG, electrical safety or physical performance.
+
+The main-branch engineering review records the Rev X2 exported STL at 270 × 320 × 262 mm, 42 mm below the 304 mm target. That discrepancy remains OPEN/HOLD. The factory must not silently stretch, scale, substitute or redesign geometry to hide the discrepancy. Propose a controlled correction and obtain written approval before changing the baseline.
+
+## 3. Source package intake — first mandatory factory task
+
+Before quoting fabrication, the factory shall perform a source-intake audit and issue a written gap report. Required inputs from PUI89/source owner:
+
+1. Latest native FreeCAD master assembly and all linked source parts, if available.
+2. Native parametric source, STEP AP242 or equivalent solids, STL/3MF meshes for reference only, and current 2D drawings.
+3. Revision manifest, SHA-256 checksums, units, global coordinate system, datum scheme and change history.
+4. Current PRD, engineering gate review, Rev X1.1 correction addendum, R04 reference report and this package.
+5. Existing CAD input closure register and master BOM templates.
+6. Existing software/firmware interface and safety requirements.
+7. Known discrepancies, missing files, suppressed bodies, unresolved joints and assumptions.
+
+For each received file record filename, revision, source, hash, format, unit system, import result and disposition. Identify missing linked references. Do not reconstruct missing geometry from screenshots or renders without marking it as newly engineered and requesting approval.
+
+**Source intake acceptance:** a signed inventory, missing-file list, CAD authority statement, source revision map and discrepancy register. No fabrication at this stage.
+
+## 4. Work packages and acceptance evidence
+
+### WP-01 — Requirements and configuration control
+
+Factory shall create a requirements-to-evidence matrix covering product envelope, mass, mobility, user interaction, privacy, safety, serviceability, electrical, thermal, software interfaces and regulatory assumptions.
+
+Deliverables:
+- Controlled requirements register with unique IDs and measurable acceptance criteria.
+- Interface Control Document (ICD), datum/coordinate drawing and configuration tree.
+- Assumption/deviation register and design decision log.
+- Change-impact assessment linking each change to CAD, BOM, firmware, safety and test artifacts.
+
+Acceptance: every critical requirement has an owner, verification method, acceptance criterion, evidence artifact and disposition. Unknowns remain TBD/HOLD.
+
+### WP-02 — Native CAD reconstruction and assembly
+
+FreeCAD is the mechanical design authority unless PUI89 approves a documented alternative. The factory shall open/recompute the supplied native source, identify broken links, repair or reconstruct only under controlled change, and create a complete editable master assembly.
+
+Required deliverables:
+- Native `.FCStd` master assembly and all linked native part files.
+- STEP AP242 assembly and individual part exports from the same revision.
+- STL/3MF only as secondary mesh exports.
+- Exploded assembly view, assembly tree, unique part-definition list and separate instance/quantity list.
+- Controlled 2D drawings (PDF and editable DXF where appropriate) with units, datums, dimensions, tolerances, material, finish, revision and approval status.
+- Recompute log, geometry-validity report, STEP read-back report and SHA-256 manifest.
+- Native FreeCAD close/reopen evidence on the declared FreeCAD release.
+
+Acceptance:
+- No missing external links; all critical bodies recompute without errors.
+- Every exported STEP reads back; solid count, units, orientation and bounding dimensions reconcile to the native source.
+- No uncontrolled duplicate part IDs.
+- Drawing-to-model and BOM-to-assembly traceability is complete.
+- Envelope is checked against the controlled target; any deviation is a documented engineering change, not silently accepted.
+
+### WP-03 — Six physical interfaces
+
+Factory shall produce an ICD and controlled drawings for each interface below. Dimensions, datums, tolerances and loads must come from the reconciled native CAD, selected component datasheets and approved requirements; do not invent them.
+
+| Interface ID | Interface | Required definition and evidence |
+|---|---|---|
+| IF-01 | WheelContactAndAxis | Wheel axis datum, contact patch, wheel envelope, ground plane, wheel load, runout, traction surface, guard and swept envelope |
+| IF-02 | DriveMotorMounting | Exact motor/gearbox MPN, mounting face/pattern, shaft/coupling, torque reaction, retention, wiring exit, service path and thermal envelope |
+| IF-03 | BatteryPackEnvelope | Exact pack/cell/BMS/connector/charger identity, mechanical envelope, restraint, access, vent/thermal clearances, polarity and protected cable path |
+| IF-04 | ComputeAndControl | Exact compute/controller/PCB identity, mounting, connector/pinout, cooling, grounding, EMC separation, service access and firmware interface |
+| IF-05 | SensorMounting | Exact sensor MPN, coordinate frame, FOV/range, occlusion, vibration, calibration target, cable path and privacy boundary |
+| IF-06 | ServiceAccess | Tool approach, fastener access, removable panel sequence, cable bend radius, battery isolation, replaceable-unit removal and pinch/sharp-edge review |
+
+Acceptance: all six interface records are complete, dimensioned, cross-referenced to part IDs/BOM lines and reviewed. A screenshot or render alone is not an interface definition.
+
+### WP-04 — Supplier, material and non-China traceability
+
+For every bought-in component, material, subassembly and safety-critical process, provide:
+- Legal manufacturer name and exact MPN / revision.
+- Actual manufacturing site and country of origin for the supplied item (not distributor address).
+- Manufacturer ownership/control country and evidence basis.
+- Official manufacturer datasheet, STEP/2D model where available, lifecycle/status and declared mass.
+- COO/manufacturing-site evidence and SHA-256 of retained source documents.
+- Distributor chain, lot/batch traceability and commercial-use rights where relevant.
+- Written disclosure of sub-tier suppliers and country of manufacture for cells, motors, electronics, PCB, sensors, connectors and critical materials.
+
+PUI89 policy: China-origin or China-controlled parts are rejected. Unknown, contradictory or unverifiable origin/control is HOLD and is not eligible for purchase. A distributor declaration alone is insufficient when the manufacturer/site cannot be independently identified. Factory shall not substitute an item without a change request and renewed screening.
+
+Acceptance: 100% of proposed purchased BOM lines have complete evidence and pass PUI89 origin/control screening before founder approval. No placeholder or generic part may be represented as selected.
+
+### WP-05 — BOM, mass, centre of gravity and packaging
+
+Deliverables:
+- Complete hierarchical BOM with unique part IDs, parent/instance quantities, make/buy, manufacturer/MPN, material, process, drawing, source hash, COO, unit mass and inspection method.
+- Mass ledger separating datasheet mass, estimated design mass and measured physical mass.
+- Native CAD mass/CoG/inertia report with material density evidence.
+- Physical weighing record for each major assembly and complete prototype, including scale ID/resolution, calibration status, battery state, accessories and configuration.
+- CoG measurement or validated method and uncertainty statement.
+
+Acceptance:
+- Target complete mass 4–6 kg; absolute design ceiling 10 kg including all installed parts and battery.
+- Any design exceeding 6 kg requires explicit redesign/exception review; never exceed 10 kg.
+- Payload remains TBD until load, traction, braking and stability evidence supports a value.
+- CAD mass properties are not accepted when material/density is unknown; estimated mass is never labelled measured.
+
+### WP-06 — Mobility, dynamic clearance and mechanical verification
+
+Deliverables:
+- Approved drive/support topology and suspension concept, with exact wheel, motor, gearbox, bearing, shaft, axle, coupling and brake/stop components.
+- Torque, speed, wheel-load, current, thermal, traction, grade, floor-transition and stopping calculations with source inputs and assumptions.
+- Full wheel rotation and steering/suspension swept-volume checks across all allowed travel and tolerances.
+- Bearing/axle/fastener joint definitions, retention and service instructions.
+- Worst-case tolerance stack for all critical interfaces and moving clearances.
+- Stability/tipping analysis for turns, slopes, acceleration and emergency stop.
+- Material/process evidence and load-case definitions for structural analysis.
+
+Acceptance:
+- No interference throughout the approved motion envelope.
+- Clearance criteria include manufacturing tolerance, assembly variation, runout, bearing play, deflection, wear and thermal expansion; static 3.0 mm reference screen is not a substitute for this calculation.
+- No performance claim for rough floors, slopes, thresholds, wet/slippery surfaces or obstacle crossing until physically tested.
+- Factory records solver/model versions, assumptions, mesh/convergence or analytical method, loads, constraints and independent review.
+
+### WP-07 — Electrical, battery and thermal engineering
+
+Deliverables:
+- System power tree and wiring/harness drawings, connector/pinout schedule, wire gauge, length, current ratings, insulation, strain relief and fuse/protection coordination.
+- Exact battery/cell/pack/BMS/charger selection and cell/pack provenance.
+- Energy/runtime budget based on measured loads; no estimated runtime claim.
+- Schematics and PCB sources, ERC/DRC results where applicable, grounding/EMC plan and protective earth/isolation approach as applicable.
+- Fault analysis for overcurrent, short circuit, reverse polarity, overcharge, over-discharge, over-temperature, stalled motor, disconnected sensor and charger fault.
+- Thermal model and instrumented thermal test plan.
+
+Acceptance: reviewed schematics and protection calculations, supplier datasheets and verified ratings. No battery assembly, charging, energizing or powered motion until electrical and battery safety gates are approved.
+
+### WP-08 — Safety, privacy and cybersecurity
+
+Required architecture:
+- Physical emergency stop and independent motor power/inhibit path; AI/software must not override it.
+- Defined safe state, stop response, reset/restart interlock and fault recovery.
+- Independent watchdog and safe response to loss of compute, communication, localization or sensor health.
+- Physical camera shutter plus hardware capture inhibit; privacy state must fail closed. No face recognition or identity inference.
+- No AI output directly commands hazardous actuators or certified household protection devices.
+- Secure update/recovery, access control, signed artifacts where supported, minimal data collection, retention/deletion and audit logs.
+
+Deliverables: hazard analysis/FMEA, safety requirements, wiring/logic diagram, threat model, privacy/data-flow diagram, fault-injection protocols and test reports.
+
+Acceptance: every safety-critical requirement has an executed verification record. If the factory cannot validate a safety function, it must nominate an independent competent test provider; do not self-certify by declaration.
+
+### WP-09 — FEA, thermal, environmental and durability tests
+
+Factory shall propose appropriate structural and thermal analyses only after materials, geometry and load cases are controlled. Reports must include solver/version, mesh, convergence/sensitivity, boundary conditions, material provenance, loads, constraints, result interpretation and reviewer.
+
+Physical test plan shall address, as applicable:
+- Static structural load and deformation.
+- Wheel/axle/mount fatigue and fastener retention.
+- Impact/bumper/guard and tip stability.
+- Thermal steady-state and fault conditions.
+- Dust/ingress only against a separately approved target; no IP rating may be claimed without the applicable test.
+- Vibration/transport and connector retention.
+- Repeated service/removal cycles.
+
+Acceptance criteria must be proposed before testing and approved by PUI89. No numeric safety factor, IP rating, fatigue life or environmental rating may be invented after results are seen.
+
+### WP-10 — EVT build and supervised verification
+
+EVT is one controlled engineering prototype, not production. Before build:
+- All applicable design inputs, CAD, BOM, electrical and safety reviews are approved.
+- Known residual risks and deviations are explicitly accepted in writing.
+- A build traveler, inspection plan, calibrated measurement equipment list and abort criteria exist.
+- No unverified component substitutions are allowed.
+
+Test sequence:
+1. Incoming inspection and identity/origin verification.
+2. Mechanical assembly inspection without power.
+3. Electrical continuity, polarity and insulation checks as applicable.
+4. Battery/BMS and charging verification in a controlled setup.
+5. Static E-stop and independent motor-inhibit checks.
+6. Sensor calibration, coverage and privacy inhibit checks.
+7. Supervised low-energy mobility tests in a controlled test area.
+8. Fault injection and safe recovery.
+9. Thermal and endurance tests under approved conditions.
+10. Defect log, corrective action, retest and configuration freeze recommendation.
+
+Acceptance: signed test records, raw logs, instrument calibration records, photos/video where safe and privacy-approved, nonconformance reports, retest evidence and an as-built BOM. Passing EVT does not automatically authorize DVT, PVT or mass production.
+
+## 5. Factory capability matrix — declare honestly
+
+The prime contractor shall mark each capability **IN-HOUSE / SUBCONTRACTED / NOT AVAILABLE**, identify the responsible organization and provide evidence:
+
+| Capability | Minimum evidence |
+|---|---|
+| Native FreeCAD/parametric CAD | Sample native project, revision workflow, named engineer and software version |
+| STEP/2D drawing and GD&T | Sample drawing, inspection method and metrology capability |
+| CNC / sheet metal / additive / enclosure | Process list, materials, tolerances, equipment and sample inspection report |
+| Mechatronics assembly | Comparable assembly examples, ESD/workmanship controls and build traveler |
+| Electrical/PCB/harness | Schematic/PCB workflow, test fixtures and qualified reviewer |
+| Battery/BMS safety | Relevant competence, safe test area and traceable instruments |
+| FEA/thermal | Solver/version, analyst qualifications, sample report and independent review |
+| Safety testing | E-stop, braking, fault-injection protocols, safe test enclosure and calibrated equipment |
+| Environmental/durability | In-house or named independent laboratory, scope and accreditation where applicable |
+| Quality and traceability | QMS evidence, incoming inspection, calibration system, NCR/CAPA and lot traceability |
+| Non-China supply chain | Manufacturer/site/COO/control evidence process and sub-tier disclosure |
+| EVT project management | Named prime lead, schedule, risk register, change control and acceptance sign-off |
+
+A factory may be selected for a limited scope even if it cannot cover every item. Unavailable specialist tests must be explicitly subcontracted or remain NOT RUN. Do not claim a complete turnkey capability if the evidence does not support it.
+
+## 6. Factory engagement stages and stop gates
+
+| Stage | Work allowed | Exit evidence | Stop condition |
+|---|---|---|---|
+| F0 — Capability screening | NDA discussion if approved, capability questionnaire, sample evidence review | Capability matrix, conflicts/disclosure, preliminary gap report | No evidence of engineering competence or traceability |
+| F1 — Source audit / feasibility | Review files, CAD intake, risk review, non-binding estimate | Source inventory, discrepancy report, proposed work breakdown and quote | Missing source/unclear authority or unsafe assumptions |
+| F2 — Engineering closure proposal | CAD/ICD/BOM/safety/test planning; no physical build | Approved design correction plan, resource/schedule/cost proposal | Critical requirements remain undefined |
+| F3 — Prototype design review | Controlled design and supplier screening; still no procurement until authorized | Design review pack, signed BOM proposal, hazard review, test plan | Any unresolved critical interface, supplier origin or safety gate |
+| F4 — EVT authorization | Only after separate written PUI89 authorization | Approved EVT build release, capped BOM, build traveler, acceptance plan | No written authorization or failed pre-build gate |
+| F5 — EVT execution | One supervised prototype build and approved tests | As-built records, test data, NCR/CAPA, EVT report | Safety failure, undocumented substitution, failed critical test |
+| F6 — DVT/PVT decision | Planning only until EVT review accepted | Independent review and separate authorization | EVT evidence incomplete or residual risk unacceptable |
+
+## 7. Commercial and contractual protections
+
+Before any paid work, obtain:
+- Fixed-scope quotation with itemized engineering, materials, tooling, tests, subcontractors, taxes, shipping and exclusions.
+- Milestone-based payment tied to accepted deliverables, not calendar promises alone.
+- Written ownership/assignment of custom CAD, drawings, source files, test data and project-specific IP to PUI89, subject to pre-existing tools disclosed in advance.
+- Editable native files and neutral exports delivered at each accepted milestone.
+- No substitution, outsourcing, design change, data transfer or use of PUI89 materials without written approval.
+- Confidentiality, access control, data deletion/return, security incident notification and no use of project data for training/marketing.
+- Warranty/defect correction, rework responsibility, schedule delay, cancellation and dispute terms.
+- Clear statement that factory design review is not regulatory certification or independent safety approval.
+
+No paid engagement or borrowing is assumed. Apply PUI89 zero-cost policy until founder explicitly authorizes a defined expenditure from available funds. This document itself authorizes no spending.
+
+## 8. Required factory response package
+
+A prospective prime contractor must return:
+1. Completed capability matrix (in-house/subcontracted/not available).
+2. Named project lead and responsible discipline engineers.
+3. Source-intake findings and missing-input list.
+4. Proposed work breakdown and deliverable acceptance matrix.
+5. Non-China manufacturer/site/COO/ownership evidence method.
+6. Safety and independent-lab capability statement.
+7. Risk register, assumptions, exclusions and dependencies.
+8. Non-binding schedule with critical path and review milestones.
+9. Itemized non-binding quotation, including optional subcontracted tests.
+10. Sample native CAD, drawing, BOM, inspection and test-report artifacts with confidential details removed.
+
+PUI89 evaluates evidence, technical fit, ownership/control transparency, safety competence, editable deliverables, total cost, schedule realism and willingness to report limitations. Lowest price is not the selection criterion.
+
+## 9. Factory evidence record template
+
+Use one record per part, interface, test or deviation. Minimum fields:
+
+`record_id, requirement_id, work_package, part_or_interface_id, revision, manufacturer, exact_mpn, manufacturing_site, actual_coo, ownership_control_country, evidence_uri, evidence_sha256, test_method, instrument_id, calibration_due, environment, acceptance_criteria, raw_result_uri, raw_result_sha256, result_status, deviation_id, reviewer, review_date`
+
+Allowed result states: `PASS`, `FAIL`, `HOLD`, `NOT_RUN`, `NOT_APPLICABLE`. Do not use an unqualified “complete” state.
+
+## 10. Current gap disposition
+
+| Gap | Can GPT/software close now? | Factory / external evidence needed | Current disposition |
+|---|---|---|---|
+| Branch divergence of legacy PR #203 | Yes, by starting clean from current main; do not merge old divergent branch blindly | No | Legacy PR remains open/draft pending disposition |
+| Native FreeCAD master / FCStd reopen | Can prepare scripts/checklists and inspect source text | FreeCAD execution, source assembly and linked parts | HOLD / NOT RUN |
+| Actual supplier STEP/datasheet/COO | Can define schema and screen supplied documents | Manufacturer primary evidence and exact proposed parts | HOLD / NOT VERIFIED |
+| Six physical interfaces | Can define ICD structure and requirements | Exact part geometry/datasheets and reviewed drawings | HOLD / NOT VERIFIED |
+| Static R04 reference geometry | Existing 190-pair report is available | Reproduce from controlled source if used as baseline | PASS for reference audit only |
+| Rev X1 dynamic clearance/tolerance | Can design algorithms and calculations once inputs exist | Full source assembly, joints, tolerances and motion envelope | HOLD / NOT RUN |
+| Mass/CoG | Can validate calculations once masses/materials are known | Exact component masses and physical weighing | HOLD / NOT VERIFIED |
+| FEA/thermal | Can prepare analysis plan and review assumptions | Material properties, loads, solver runs and independent review | HOLD / NOT RUN |
+| E-stop/braking/sensor coverage | Can write protocols and software tests | Hardware circuit, selected sensors, calibrated instruments and physical tests | HOLD / NOT RUN |
+| Physical EVT | Cannot be performed in a text-only repository workflow | Approved factory build, controlled test site and test records | NOT STARTED |
+| Certification / market access | Can map questions after intended markets and final design are known | Competent conformity assessment / test laboratory | NOT APPROVED |
+
+## 11. Release and safety rules
+
+- Current decision remains **PRE-EVT / NOT READY FOR EVT BUILD / HOLD_NOT_FOR_MANUFACTURE**.
+- No purchase, fabrication, battery assembly, charging, energizing or powered movement until the applicable gates are reviewed and separately authorized.
+- A factory capability statement, quotation or visual prototype is not a passed test.
+- Factory tests are labelled by actual level: inspection, bench, supervised physical, independent laboratory or certification.
+- Any critical safety failure, unknown origin, uncontrolled substitution or missing traceability returns the affected gate to HOLD.
+- Certification and regulatory claims require the applicable independent conformity process; a prototype factory cannot self-declare market approval without authority.
+- No sales, coverage, runtime, reliability, ingress or safety claim may exceed the evidence obtained.
+
+## 12. Next controlled action
+
+Use the current main branch as the source of truth. Complete the software/source audit and this factory capability package first. Then screen one accountable Thai prime contractor and require a source-intake/feasibility response before requesting any paid engineering or prototype build. Keep specialist laboratory work separate where the prime contractor lacks capability. Do not fabricate until the founder has reviewed the complete proposed scope, costs, risks and evidence gates.
+
+---
+
+**End of controlled factory preparation package.**
