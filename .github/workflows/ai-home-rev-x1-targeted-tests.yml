@@ -1,0 +1,32 @@
+name: AI HOME Rev X1 Targeted Tests
+on:
+  push:
+    branches:
+      - feat/ai-home-rev-x1-freecad-native-foundation
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "engineering/calculators/**"
+      - "cad/ai_home_rev_x1_freecad/**"
+      - "tests/test_rev_x1_*.py"
+      - ".github/workflows/ai-home-rev-x1-targeted-tests.yml"
+permissions:
+  contents: read
+jobs:
+  rev-x1-unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Rev X1 preliminary calculation tests
+        run: python -m unittest discover -s tests -p "test_rev_x1_preliminary_calcs.py" -v
+      - name: Run FreeCAD macro contract tests
+        run: python -m unittest discover -s tests -p "test_rev_x1_freecad_macro_contract.py" -v
+      - name: Run reference drawing tests
+        run: python -m unittest discover -s tests -p "test_rev_x1_reference_drawing.py" -v
+      - name: Run optional OpenSCAD mesh test
+        run: python -m unittest discover -s tests -p "test_rev_x1_openscad_mesh.py" -v
