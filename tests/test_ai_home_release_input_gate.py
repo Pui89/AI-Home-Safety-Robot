@@ -63,13 +63,33 @@ class ReleaseInputGateTests(unittest.TestCase):
         blockers = GATE.audit([bom], [valid_instance_row()])
         self.assertTrue(any("NON_CHINA_VERIFIED" in item for item in blockers))
 
-    def test_non_positive_or_non_numeric_mass_is_blocked(self):
-        for mass in ("0", "-1", "unknown"):
+    def test_non_positive_non_numeric_or_non_finite_mass_is_blocked(self):
+        for mass in ("0", "-1", "unknown", "NaN", "Infinity", "-Infinity"):
             with self.subTest(mass=mass):
                 bom = valid_bom_row()
                 bom["mass_each_g"] = mass
                 blockers = GATE.audit([bom], [valid_instance_row()])
                 self.assertTrue(any("mass_each_g" in item for item in blockers))
+
+    def test_non_finite_quantities_are_blocked(self):
+        for quantity in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(quantity=quantity):
+                bom = valid_bom_row()
+                bom["quantity_per_parent"] = quantity
+                blockers = GATE.audit([bom], [valid_instance_row()])
+                self.assertTrue(any("quantity_per_parent" in item for item in blockers))
+
+    def test_empty_bom_or_instance_register_is_blocked(self):
+        self.assertTrue(any("BOM contains no data rows" in item
+                            for item in GATE.audit([], [valid_instance_row()])))
+        self.assertTrue(any("instance register contains no data rows" in item
+                            for item in GATE.audit([valid_bom_row()], [])))
+
+    def test_malformed_https_authority_is_rejected(self):
+        bom = valid_bom_row()
+        bom["source_evidence_url"] = "https://[malformed/datasheet"
+        blockers = GATE.audit([bom], [valid_instance_row()])
+        self.assertTrue(any("valid HTTPS URL" in item for item in blockers))
 
     def test_invalid_or_missing_sha256_is_blocked(self):
         for digest in ("not-a-hash", ""):
