@@ -26,6 +26,20 @@ def _safe_component_path(raw_path,base):
         raise GateError("component STEP path escapes the manifest directory")
     return resolved
 
+def _verify_evidence_record(record,base,label):
+    if not isinstance(record,dict) or set(record)!={"file","sha256"}:
+        raise GateError(f"{label}: evidence must contain exactly file and sha256")
+    expected=record["sha256"]
+    if not isinstance(expected,str) or not re.fullmatch(r"[0-9a-fA-F]{64}",expected):
+        raise GateError(f"{label}: evidence SHA-256 must be 64 hexadecimal characters")
+    path=_safe_component_path(record["file"],base)
+    if not path.is_file():
+        raise GateError(f"{label}: evidence file missing")
+    actual=sha256(path)
+    if actual.lower()!=expected.lower():
+        raise GateError(f"{label}: evidence SHA-256 mismatch")
+    return {"file":str(record["file"]),"sha256":actual}
+
 def sha256(path):
     h=hashlib.sha256()
     with path.open("rb") as f:
@@ -50,13 +64,15 @@ def build_reference_envelope():
     return report
 
 def validate_component(item,base):
-    required=("id","manufacturer","mpn","country_of_origin","step_file","step_sha256","datasheet","origin_evidence","release_status","transform_mm_deg")
+    required=("id","manufacturer","mpn","country_of_origin","step_file","step_sha256","datasheet_evidence","origin_evidence","ownership_evidence","release_status","transform_mm_deg")
     missing=[k for k in required if not item.get(k)]
     if missing: raise GateError(f"{item.get('id','unnamed')}: missing {', '.join(missing)}")
     if item["release_status"]!="APPROVED_FOR_CAD_ASSEMBLY": raise GateError(f"{item['id']}: not approved for CAD assembly")
     if _is_prohibited_origin(item["country_of_origin"]): raise GateError(f"{item['id']}: China-origin component prohibited")
-    if not isinstance(item["origin_evidence"],list) or not item["origin_evidence"] or any(not isinstance(x,str) or not x.strip() for x in item["origin_evidence"]): raise GateError(f"{item['id']}: COO evidence missing or malformed")
-    if not isinstance(item["datasheet"],str) or not item["datasheet"].strip(): raise GateError(f"{item['id']}: datasheet reference missing or malformed")
+    if not isinstance(item["origin_evidence"],list) or not item["origin_evidence"]: raise GateError(f"{item['id']}: COO evidence missing or malformed")
+    datasheet_evidence=_verify_evidence_record(item["datasheet_evidence"],base,f"{item['id']} datasheet")
+    origin_evidence=[_verify_evidence_record(x,base,f"{item['id']} COO") for x in item["origin_evidence"]]
+    ownership_evidence=_verify_evidence_record(item["ownership_evidence"],base,f"{item['id']} manufacturer ownership")
     tr=item["transform_mm_deg"]
     if not isinstance(tr,dict) or set(tr)!={"x","y","z","rx","ry","rz"}: raise GateError(f"{item['id']}: invalid transform keys")
     if any(isinstance(tr[k],bool) or not isinstance(tr[k],(int,float)) for k in ("x","y","z","rx","ry","rz")): raise GateError(f"{item['id']}: transform values must be numeric")
@@ -91,7 +107,7 @@ def build_assembly(manifest_path):
         records.append({"id":item["id"],"manufacturer":item["manufacturer"],"mpn":item["mpn"],
                         "country_of_origin":item["country_of_origin"],"step_sha256":sha256(f),
                         "bbox_mm":[bb.xmin,bb.ymin,bb.zmin,bb.xmax,bb.ymax,bb.zmax],
-                        "datasheet":item["datasheet"],"origin_evidence":item["origin_evidence"]})
+                        "datasheet_evidence":datasheet_evidence,"origin_evidence":origin_evidence,"ownership_evidence":ownership_evidence})
     path=OUT/"AI_HOME_REV_X1_EVIDENCE_GATED_ASSEMBLY.step"
     a.save(str(path),exportType="STEP")
     imported=importers.importStep(str(path)); solids=imported.solids().vals()
