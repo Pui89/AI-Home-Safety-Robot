@@ -6,6 +6,11 @@ from pathlib import Path
 from tools.validate_ai_home_factory_package import audit, FILES, ROOT
 
 
+def read_csv(path: Path, encoding: str = "utf-8"):
+    with path.open(encoding=encoding, newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
 class FactoryPackageGateTests(unittest.TestCase):
     def copy_fixture(self, target: Path):
         for key, source in FILES.items():
@@ -25,7 +30,7 @@ class FactoryPackageGateTests(unittest.TestCase):
             root = Path(tmp)
             self.copy_fixture(root)
             path = root / "docs/factory/AI_HOME_REQUIREMENT_TO_TEST_TRACEABILITY_REV_A.csv"
-            rows = list(csv.DictReader(path.open(encoding="utf-8", newline="")))
+            rows = read_csv(path)
             rows[-1]["requirement_id"] = rows[0]["requirement_id"]
             with path.open("w", encoding="utf-8", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
