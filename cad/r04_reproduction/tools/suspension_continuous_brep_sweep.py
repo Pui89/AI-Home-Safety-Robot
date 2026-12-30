@@ -59,6 +59,12 @@ for sx in (-1,1):
     for name,target in fixed.items():
       bracket_checks+=1
       check_pair(brackets[tag],target,{"corner":tag,"moving":"static_pivot_bracket_STEP","fixed":name},findings,distances)
+moving_to_bracket_checks=0
+for (kind,tag),moving_shape in swept.items():
+  for bracket_tag,bracket_shape in brackets.items():
+    if kind=="swing_arm" and tag==bracket_tag: continue
+    moving_to_bracket_checks+=1
+    check_pair(moving_shape,bracket_shape,{"moving":f"{kind}:{tag}","bracket":bracket_tag},findings,distances)
 bracket_pair_checks=0
 for i,(ta,ba) in enumerate(brackets.items()):
   for tb,bb in list(brackets.items())[i+1:]:
@@ -79,7 +85,7 @@ report={
  "units":"mm","travel_deg":list(TRAVEL),"rotation_axis":"X through each generated suspension pivot",
  "moving_solids":len(swept),"static_reference_components":len(fixed),
  "moving_to_static_exact_swept_checks":fixed_checks,"static_bracket_to_reference_checks":bracket_checks,
- "bracket_to_bracket_checks":bracket_pair_checks,"cross_corner_moving_swept_checks":moving_pair_checks,
+ "moving_swept_to_bracket_checks":moving_to_bracket_checks,"bracket_to_bracket_checks":bracket_pair_checks,"cross_corner_moving_swept_checks":moving_pair_checks,
  "minimum_clearance_mm":None if not distances else round(min(distances),6),
  "required_clearance_mm":MIN_CLEARANCE,"finding_count":len(findings),"findings":findings,
  "unvalidated_intentional_joint_interfaces":interfaces,"status":status,
