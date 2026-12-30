@@ -45,6 +45,9 @@ def read_csv(path: Path, required: set[str]):
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         headers = reader.fieldnames or []
+        malformed_headers = [name for name in headers if not name or name != name.strip()]
+        if malformed_headers:
+            raise ValueError(f"{path}: blank or whitespace-padded CSV header")
         missing = sorted(required - set(headers))
         duplicates = sorted({name for name in headers if headers.count(name) > 1})
         if missing:
