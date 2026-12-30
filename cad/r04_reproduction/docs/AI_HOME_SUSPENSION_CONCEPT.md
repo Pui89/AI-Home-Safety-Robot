@@ -1,42 +1,45 @@
 # AI HOME R04-A — Suspension Concept & Kinematic Sweep
 
-**Status: concept only; not approved for prototype manufacture.**
+**Status: concept only; engineering HOLD; not approved for prototype manufacture.**
 
-## Concept geometry
-- Four independent short swing arms, one per wheel.
-- Lateral pivot axis parallel to X.
-- Pivot reference coordinates: X = ±80 mm, Y = ±48 mm, Z = 78 mm.
+## Corrected concept geometry (0.2)
+- Four independent short swing arms, one per wheel; lateral pivot axis parallel to X.
+- **Outboard pivot coordinates:** X = ±105 mm, Y = ±48 mm, Z = 78 mm. This replaces the original ±80 mm pivot that intersected the lower-tray envelope.
 - Neutral wheel-centre coordinates: X = ±120 mm, Y = ±100 mm, Z = 40 mm.
 - 80 mm diameter × 25 mm wide wheel reference envelope.
-- Swing-arm envelope represented by a 5 mm radius capsule.
+- Swing-arm envelope represented by a 5 mm radius capsule; pivot cheek plates are 4 × 22 × 18 mm concept envelopes.
 - First-pass angular travel: ±12°, sampled every 1°.
 
-The geometry is derived from the R04 external envelope of 270 × 320 × 304 mm. The arm and bracket geometry is a packaging concept only. Bracket-to-chassis load transfer, bearings, axle retention, elastomer spring/damper and fasteners are not designed.
+The outboard pivot correction is a packaging change only. It does not establish load capacity, durability, suspension tuning or terrain performance.
 
 ## Reproducible build and checks
-From this directory:
 
 ```bash
 python suspension_sweep.py
-python -m py_compile suspension_sweep.py
+python tools/suspension_aabb_swept_check.py
+python -m py_compile suspension_sweep.py tools/suspension_aabb_swept_check.py
 ```
 
-The generator creates four swing arms, four wheel envelopes and four pivot brackets as individual STEP files, plus a master STEP assembly. It re-imports every STEP file and verifies that the master contains 16 solids. It evaluates 25 angular samples for each of four wheels (100 wheel-centre samples total).
+The generator creates four swing arms, four wheel envelopes and four pivot brackets as STEP files and re-imports all 13 STEP files. The master STEP contains 16 solids. The kinematic model evaluates 25 angular samples per wheel (100 wheel-centre samples total).
 
-## What passed
-- Four modules generated.
-- All four wheels sampled at 25 angles from −12° to +12°.
-- 100 kinematic wheel-centre samples generated.
-- 13 STEP files exported and read back; master assembly contains 16 solids.
-- Python compilation passed in the local build environment.
+## Local verification results
+- STEP export/read-back: 13/13 PASS; master: 16 solids.
+- Python compilation: PASS.
+- Conservative swept AABB screening: 2,600 moving-envelope/component checks; 0 candidates below 3 mm.
+- Minimum AABB lower-bound gap: 10.0 mm.
+- Pivot bracket cheek screening: 0 candidates below 3 mm.
+- The AABB result is a conservative broad-phase screen for the encoded idealized geometry, not continuous exact B-rep swept-volume proof.
 
-## What is not verified
-- Full CAD interference/clearance against the merged R04 chassis and body.
-- Moving swept-solid intersection of arm, tyre, bracket, body, cable and guards.
-- Spring/damper rate, preload, stroke, damping, fatigue life or thermal behaviour.
-- Bearing, axle, fastener and chassis mount strength; FEA and tolerance stack.
+## Remaining Engineering HOLD
+- Continuous swept-solid collision test against full detailed assembly, moving bracket/bearing hardware, cables and guards.
+- Spring/damper rate, preload, stroke, damping, fatigue life and thermal behaviour.
+- Bearing, axle, fastener, bracket-to-chassis load transfer, tolerance stack and FEA.
+- Measured mass/CG and dynamic stability.
 - Four-wheel coupled contact on uneven floors, carpet, slippery floors or obstacles.
-- Braking, slope, tip stability, impact, ingress, fatigue and environmental tests.
-- Exact hardware BOM, non-China COO, physical prototype and manufacturing release.
+- Braking, slope, tip stability, impact, ingress, fatigue, thermal and environmental tests.
+- Verified hardware BOM, non-China COO, physical prototype and manufacturing release.
 
-**Decision: HOLD.** The kinematic generator and STEP exports are reproducible concept artifacts, not proof of terrain capability or safety. Do not approve a physical prototype from this package alone.
+## Other requested domains
+Recovery/tow points, bumper impact load path, replaceable field-service modules and dust/water protection are not yet engineered or physically tested. No IP rating, impact rating, obstacle capability or service-life claim is made.
+
+**Decision: HOLD.** The corrected geometry passes only the first-pass kinematic and conservative AABB packaging screen. Do not approve a physical prototype from this package alone.
