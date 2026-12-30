@@ -38,7 +38,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y openscad xvfb
-          python -m pip install --disable-pip-version-check trimesh
+          python -m pip install --disable-pip-version-check trimesh networkx
       - name: Run OpenSCAD mesh validation
         env:
           QT_QPA_PLATFORM: offscreen
