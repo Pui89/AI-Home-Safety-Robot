@@ -46,7 +46,9 @@ class RevX1MacroContractTests(unittest.TestCase):
 
 
     def test_unresolved_interfaces_and_component_geometry_remain_held(self):
-        self.assertIn("component_geometry_created = False", self.source)
+        self.assertIn("native_component_geometry_authored = False", self.source)
+        self.assertIn('"native_component_geometry_authored":False', self.compact)
+        self.assertIn('"vendor_component_geometry_imported":bool(records)', self.compact)
         self.assertIn('"physical_interface_status":PhysicalInterfaceStatus', self.compact)
         for interface in (
             "WheelContactAndAxis", "DriveMotorMounting", "BatteryPackEnvelope",
