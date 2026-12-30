@@ -32,7 +32,7 @@ Each component record must include:
 
 Every evidence file and STEP file must be inside the CAD manifest directory; absolute paths, traversal, symlink escapes, missing files and hash mismatches are rejected. The builder and native macro independently check the same evidence-file path/hash conditions. China/PRC/CN origin declarations are rejected.
 
-**Important evidence limitation:** SHA-256 verifies file identity/integrity against the supplied manifest value; it does not prove that a document is authentic, that its claims are true, or that the supplier/sub-tier origin is genuinely non-China. A human evidence review against issuer/manufacturer sources remains mandatory. Test evidence files are explicitly labelled synthetic and are not accepted as real supplier proof.
+**Important evidence limitation:** SHA-256 verifies file identity/integrity against the supplied manifest value; it does not prove that a document is authentic, that its claims are true, or that the supplier/sub-tier origin is genuinely non-China. A human evidence review against issuer/manufacturer sources remains mandatory. Synthetic evidence files are created only inside isolated temporary test fixtures; they are not present in the committed manifest and do not constitute real supplier proof.
 
 ## What remains open / not passed
 
