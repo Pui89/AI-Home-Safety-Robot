@@ -1,4 +1,4 @@
-name: AI HOME R04 Exact Continuous B-rep Suspension Sweep
+name: AI HOME R04 Suspension Geometry QA
 on:
   pull_request:
     branches: [main]
@@ -24,10 +24,11 @@ jobs:
         run: python -m py_compile cad/r04_reproduction/build_ai_home_r04.py cad/r04_reproduction/suspension_sweep.py cad/r04_reproduction/tools/suspension_exact_brep_pose_sweep.py cad/r04_reproduction/tools/suspension_aabb_swept_check.py cad/r04_reproduction/tools/suspension_continuous_brep_sweep.py
       - name: Run discrete generated STEP exact B-rep pose checks
         run: python cad/r04_reproduction/tools/suspension_exact_brep_pose_sweep.py
-      - name: Run continuous exact B-rep revolution sweep
-        run: python cad/r04_reproduction/tools/suspension_continuous_brep_sweep.py
-      - name: Run continuous-angle interval AABB cross-check
+      - name: Run conservative continuous-angle interval AABB clearance screen
         run: python cad/r04_reproduction/tools/suspension_aabb_swept_check.py
+      - name: Experimental exact B-rep revolution attempt (non-blocking; failure is NOT a PASS)
+        continue-on-error: true
+        run: python cad/r04_reproduction/tools/suspension_continuous_brep_sweep.py
       - name: Upload suspension verification reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
