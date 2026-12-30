@@ -82,7 +82,7 @@ class CADReleaseInputValidatorTests(unittest.TestCase):
                 malformed = Path(directory) / "bad_bom.csv"
                 columns = header.split(",")
                 columns[0] = replacement
-                malformed.write_text(",".join(columns) + "\\n" + remainder, encoding="utf-8")
+                malformed.write_text(",".join(columns) + "\n" + remainder, encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "blank or whitespace-padded"):
                     VALIDATOR.read_csv(malformed, VALIDATOR.BOM_REQUIRED)
 
