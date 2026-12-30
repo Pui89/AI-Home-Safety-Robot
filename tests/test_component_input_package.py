@@ -121,7 +121,7 @@ class ComponentInputPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.make_package(root)
-            rows = list(csv.DictReader((root / "component_register.csv").open(encoding="utf-8")))
+            rows = read_component_rows(root)
             rows[0]["step_sha256"] = "0" * 64
             write_csv(root / "component_register.csv", rows)
             report = VALIDATOR.audit(root)
@@ -131,7 +131,7 @@ class ComponentInputPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.make_package(root)
-            rows = list(csv.DictReader((root / "component_register.csv").open(encoding="utf-8")))
+            rows = read_component_rows(root)
             rows[0]["native_cad_path"] = "../outside.FCStd"
             write_csv(root / "component_register.csv", rows)
             report = VALIDATOR.audit(root)
@@ -141,7 +141,7 @@ class ComponentInputPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.make_package(root)
-            rows = list(csv.DictReader((root / "component_register.csv").open(encoding="utf-8")))
+            rows = read_component_rows(root)
             rows[0]["actual_country_of_origin"] = "PRC"
             write_csv(root / "component_register.csv", rows)
             report = VALIDATOR.audit(root)
