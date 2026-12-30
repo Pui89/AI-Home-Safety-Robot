@@ -93,7 +93,7 @@ class IntegratedReleaseGateAuditTests(unittest.TestCase):
     def test_empty_gate_matrix_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "empty.csv"
-            path.write_text(",".join(FIELDS) + "\\n", encoding="utf-8")
+            path.write_text(",".join(FIELDS) + "\n", encoding="utf-8")
             with self.assertRaises(ValueError):
                 AUDIT.audit(path)
 
