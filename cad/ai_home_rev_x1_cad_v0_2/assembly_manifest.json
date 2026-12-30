@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "units": "mm",
+  "coordinate_system": "X width, Y depth, Z up; floor datum Z=0",
+  "components": []
+}
