@@ -223,11 +223,19 @@ report={
 }
 (ROOT/"reports").mkdir(exist_ok=True)
 (ROOT/"reports/AI_HOME_SUSPENSION_AABB_SWEPT_QA.json").write_text(json.dumps(report,indent=2)+"\n")
-print(json.dumps({k:report[k] for k in (
- "continuous_angle_intervals","moving_interval_envelopes","moving_to_static_screen_count",
- "bracket_to_static_screen_count","moving_to_bracket_screen_count",
- "bracket_to_bracket_screen_count","cross_corner_moving_interval_pair_screen_count",
- "minimum_aabb_gap_lower_bound_mm","finding_count","status"
-)},indent=2))
+print(json.dumps({
+ "summary":{k:report[k] for k in (
+  "continuous_angle_intervals","moving_interval_envelopes","moving_to_static_screen_count",
+  "bracket_to_static_screen_count","moving_to_bracket_screen_count",
+  "bracket_to_bracket_screen_count","cross_corner_moving_interval_pair_screen_count",
+  "minimum_aabb_gap_lower_bound_mm","finding_count","status"
+ )},
+ "findings_by_check":{
+  key:sum(1 for item in findings+bracket_findings if item.get("check")==key)
+  for key in sorted({item.get("check","unknown") for item in findings+bracket_findings})
+ },
+ "findings":findings,
+ "bracket_findings":bracket_findings
+},indent=2))
 if all_findings:
     raise SystemExit(2)
