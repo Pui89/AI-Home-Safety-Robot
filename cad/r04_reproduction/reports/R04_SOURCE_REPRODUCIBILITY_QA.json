@@ -1,0 +1,37 @@
+{
+  "package": "PUI89 AI HOME R04 source reproducibility intake",
+  "revision_identity": "Historical R04 reproduction; NOT Rev X1 design freeze",
+  "units": "mm",
+  "cad_engine": "CadQuery 2.8.0 / OpenCascade",
+  "source_file": "build_ai_home_r04.py",
+  "source_sha256": "843eb4c7e8df93c72fcc5646c5e2abb50ee71a4e22a9db6732fc90ac230a9c89",
+  "source_execution": "PASS",
+  "individual_part_step_exports": 20,
+  "individual_part_readbacks": "20/20 PASS; each one solid; 0 invalid solids",
+  "master_compound_step": {
+    "file": "cad/step/PUI89_AI_HOME_MASTER_COMPOUND_R04.step",
+    "bytes": 619298,
+    "sha256": "008f5317ec6820dc84bba5a5c6054750fe2847aa576779899d85d0fc51c1ffb1",
+    "readback": "PASS",
+    "solid_count": 20,
+    "invalid_solids": 0,
+    "bbox_mm": [260.0, 315.0, 330.0],
+    "validity": "PASS"
+  },
+  "source_bbox_mm": [260.0, 315.0, 330.0],
+  "rev_x1_owner_target_mm": [270.0, 320.0, 304.0],
+  "source_minus_target_mm": [-10.0, -5.0, 26.0],
+  "envelope_reconciliation": "FAIL_HOLD",
+  "historical_3_13mm_discrepancy": {
+    "status": "UNRESOLVED",
+    "reason": "No source QA artifact identifies its axis, datum, source file or measurement method."
+  },
+  "freecad_native": {
+    "status": "NOT_GENERATED",
+    "reason": "FreeCAD runtime unavailable; macro supplied but not executed."
+  },
+  "mass_cg": "NOT_VERIFIED",
+  "fea": "NOT_RUN",
+  "interference": "NOT_RUN",
+  "manufacturing_release": "NOT_APPROVED"
+}
