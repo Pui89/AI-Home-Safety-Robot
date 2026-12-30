@@ -19,7 +19,7 @@ BOM_REQUIRED = {
     "line_id", "part_id", "description", "part_class", "quantity_per_parent",
     "manufacturer", "manufacturer_part_number", "material_grade",
     "manufacturing_process", "mass_each_g", "actual_country_of_origin",
-    "manufacturing_site", "ownership_screen", "source_evidence_url", "status",
+    "manufacturing_site", "ownership_screen", "source_evidence_url", "sha256", "status",
 }
 INSTANCE_REQUIRED = {
     "instance_id", "assembly_id", "part_id", "instance_quantity",
@@ -65,14 +65,20 @@ def is_unknown(item: str) -> bool:
 
 def is_https_url(item: str) -> bool:
     parsed = urlparse(item.strip())
-    return parsed.scheme == "https" and bool(parsed.netloc)
+    return (parsed.scheme == "https" and bool(parsed.hostname)
+            and parsed.username is None and parsed.password is None)
 
 
 def audit(bom_rows, instance_rows):
     blockers = []
     part_ids = set()
+    line_ids = set()
     for line, row in enumerate(bom_rows, start=2):
-        tag = f"BOM row {line} ({value(row, 'line_id') or '?'})"
+        line_id = value(row, "line_id")
+        tag = f"BOM row {line} ({line_id or '?'})"
+        if is_unknown(line_id) or line_id in line_ids:
+            blockers.append(f"{tag}: line_id missing/TBD or duplicated")
+        line_ids.add(line_id)
         pid = value(row, "part_id")
         if is_unknown(pid) or pid in part_ids:
             blockers.append(f"{tag}: part_id missing/TBD or duplicated")
@@ -101,10 +107,10 @@ def audit(bom_rows, instance_rows):
 
         try:
             qty = float(value(row, "quantity_per_parent"))
-            if qty <= 0:
+            if qty <= 0 or not qty.is_integer():
                 raise ValueError
         except ValueError:
-            blockers.append(f"{tag}: quantity_per_parent is not a positive verified number")
+            blockers.append(f"{tag}: quantity_per_parent is not a positive integer")
 
         try:
             mass = float(value(row, "mass_each_g"))
@@ -114,8 +120,8 @@ def audit(bom_rows, instance_rows):
             blockers.append(f"{tag}: mass_each_g is not a positive verified number")
 
         digest = value(row, "sha256")
-        if digest and not SHA256_RE.fullmatch(digest):
-            blockers.append(f"{tag}: sha256 must contain exactly 64 hexadecimal characters")
+        if not SHA256_RE.fullmatch(digest):
+            blockers.append(f"{tag}: sha256 is missing or is not exactly 64 hexadecimal characters")
 
     instance_ids = set()
     for line, row in enumerate(instance_rows, start=2):
@@ -135,10 +141,10 @@ def audit(bom_rows, instance_rows):
                 blockers.append(f"{tag}: {field} is unresolved")
         try:
             qty = float(value(row, "instance_quantity"))
-            if qty <= 0:
+            if qty <= 0 or not qty.is_integer():
                 raise ValueError
         except ValueError:
-            blockers.append(f"{tag}: instance_quantity is not a positive verified number")
+            blockers.append(f"{tag}: instance_quantity is not a positive integer")
 
     return blockers
 
