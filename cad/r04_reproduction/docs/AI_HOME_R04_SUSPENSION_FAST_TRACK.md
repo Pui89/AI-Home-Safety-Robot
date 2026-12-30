@@ -8,9 +8,9 @@ Run independent workstreams in parallel where inputs exist. Close a task only wi
 ## A — Geometry and kinematics (GPT + GitHub Actions)
 1. Rebuild static STEP and four suspension modules.
 2. STEP read-back and discrete exact B-rep pose checks.
-3. Exact OpenCascade revolution of imported generated STEP wheel solids through the full angular interval; for arms, remove the singular 8 mm radial pivot-axis joint zone before revolving the remaining body. Full untrimmed arms are checked separately only at discrete 1-degree poses.
+3. Exact OpenCascade revolution of imported generated STEP wheel solids through the full angular interval; for arms, remove the singular 0.5 mm coaxial numerical pivot-axis joint zone before revolving the remaining body. Full untrimmed arms are checked separately only at discrete 1-degree poses.
 4. Check swept solids against static reference parts, non-own pivot brackets, bracket pairs and cross-corner moving solids.
-5. Keep the 8 mm pivot-axis exclusion, same-corner pivot and axle regions as explicit unvalidated joint interfaces.
+5. Keep the 0.5 mm pivot-axis exclusion, same-corner pivot and axle regions as explicit unvalidated joint interfaces.
 6. Run independent interval AABB cross-check.
 Closure: source commit, CI logs, generated JSON reports, zero unreviewed findings, geometry review.
 
