@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).parents[1]))
 
 from engineering.calculators.rev_x1_preliminary_calcs import (
     RESULT_CLASS, mass_properties, drive_torque_required, braking_distance,
-    rectangular_support_tip_threshold, four_wheel_static_loads, traction_limit,
+    rectangular_support_tip_threshold, four_wheel_support_reactions, traction_limit,
     electrical_current, battery_runtime_estimate, thermal_rise,
 )
 
@@ -43,22 +43,27 @@ class RevX1PreliminaryCalculationTests(unittest.TestCase):
         self.assertAlmostEqual(result["minimum_edge_margin_mm"], 80.0, places=6)
         self.assertAlmostEqual(result["ideal_horizontal_acceleration_threshold_m_s2"], 5.2302133, places=6)
 
-    def test_four_wheel_static_loads_sum_to_weight(self):
-        result = four_wheel_static_loads(6, 200, 180, 0, 0)
-        loads = result["wheel_normal_loads_N"]
-        self.assertEqual(set(loads), {"front_left_N", "front_right_N", "rear_left_N", "rear_right_N"})
-        self.assertAlmostEqual(result["total_normal_load_N"], 6 * 9.80665, places=6)
-        for load in loads.values():
-            self.assertAlmostEqual(load, 6 * 9.80665 / 4, places=6)
+    def test_four_wheel_support_reaction_totals_sum_to_weight(self):
+        result = four_wheel_support_reactions(6, 200, 180, 0, 0)
+        self.assertAlmostEqual(result["total_normal_reaction_N"], 6 * 9.80665, places=6)
+        self.assertAlmostEqual(result["axle_normal_reactions_N"]["front_total_N"], 6 * 9.80665 / 2)
+        self.assertAlmostEqual(result["axle_normal_reactions_N"]["rear_total_N"], 6 * 9.80665 / 2)
+        self.assertAlmostEqual(result["side_normal_reactions_N"]["left_total_N"], 6 * 9.80665 / 2)
+        self.assertAlmostEqual(result["side_normal_reactions_N"]["right_total_N"], 6 * 9.80665 / 2)
 
-    def test_four_wheel_load_transfer_from_cog_offset(self):
-        loads = four_wheel_static_loads(8, 200, 160, 50, 40)["wheel_normal_loads_N"]
-        self.assertGreater(loads["front_left_N"], loads["rear_right_N"])
-        self.assertAlmostEqual(sum(loads.values()), 8 * 9.80665, places=6)
+    def test_four_wheel_support_reactions_transfer_with_cog_offset(self):
+        result = four_wheel_support_reactions(8, 200, 160, 50, 40)
+        self.assertGreater(result["axle_normal_reactions_N"]["front_total_N"],
+                           result["axle_normal_reactions_N"]["rear_total_N"])
+        self.assertGreater(result["side_normal_reactions_N"]["left_total_N"],
+                           result["side_normal_reactions_N"]["right_total_N"])
+        self.assertEqual(result["individual_corner_reactions"],
+                         "INDETERMINATE_WITHOUT_COMPLIANCE_MODEL_OR_MEASUREMENTS")
+        self.assertNotIn("wheel_normal_loads_N", result)
 
     def test_four_wheel_rejects_cog_outside_support(self):
         with self.assertRaisesRegex(ValueError, "outside"):
-            four_wheel_static_loads(6, 200, 160, 101, 0)
+            four_wheel_support_reactions(6, 200, 160, 101, 0)
 
     def test_traction_limit(self):
         result = traction_limit(0.5, 20)
@@ -87,6 +92,11 @@ class RevX1PreliminaryCalculationTests(unittest.TestCase):
     def test_rejects_invalid_inputs(self):
         with self.assertRaises(ValueError):
             mass_properties([])
+        with self.assertRaisesRegex(ValueError, "overflowed"):
+            mass_properties([
+                {"mass_kg": 1e308, "position_mm": [1e308, 0, 0]},
+                {"mass_kg": 1e308, "position_mm": [1e308, 0, 0]},
+            ])
         with self.assertRaises(ValueError):
             drive_torque_required(6, 0, 0, 0.02, 0.04, 0)
         with self.assertRaises(ValueError):

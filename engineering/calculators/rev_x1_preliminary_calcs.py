@@ -53,6 +53,8 @@ def mass_properties(items: Iterable[Mapping]):
         total += mass
         for i, value in enumerate(coords):
             moments[i] += mass * value
+        if not isfinite(total) or any(not isfinite(v) for v in moments):
+            raise ValueError("mass-property accumulation overflowed finite numeric range")
     return {"status": RESULT_CLASS, "total_mass_kg": total,
             "cog_mm": [m / total for m in moments], "item_count": len(rows)}
 
@@ -109,13 +111,14 @@ def rectangular_support_tip_threshold(half_width_mm, half_depth_mm,
             "assumptions": "Static rectangular support polygon; ignores compliance, dynamics and wheel unloading."}
 
 
-def four_wheel_static_loads(total_mass_kg, wheelbase_mm, track_mm,
-                            cog_x_mm, cog_y_mm):
-    """Ideal four-corner normal loads for a rigid rectangular four-wheel support.
+def four_wheel_support_reactions(total_mass_kg, wheelbase_mm, track_mm,
+                                 cog_x_mm, cog_y_mm):
+    """Return statically determinable axle and side totals for a rectangular support.
 
     X is front/rear and Y is left/right. Wheelbase and track are centre-to-centre.
-    Returned loads assume a level floor, equal wheel height and no suspension
-    preload/compliance. They are not measured wheel loads.
+    For a four-point support, individual corner reactions are statically
+    indeterminate without a compliance/preload model or measured wheel loads.
+    This function deliberately does NOT allocate force to individual wheels.
     """
     mass = _positive("total_mass_kg", total_mass_kg)
     wb = _positive("wheelbase_mm", wheelbase_mm)
@@ -124,20 +127,24 @@ def four_wheel_static_loads(total_mass_kg, wheelbase_mm, track_mm,
     y = _number("cog_y_mm", cog_y_mm)
     if abs(x) > wb / 2 or abs(y) > track / 2:
         raise ValueError("CoG lies outside the rectangular wheel support polygon")
-    front = (0.5 + x / wb)
-    rear = (0.5 - x / wb)
-    left = (0.5 + y / track)
-    right = (0.5 - y / track)
     weight = mass * G_M_S2
-    loads = {
-        "front_left_N": weight * front * left,
-        "front_right_N": weight * front * right,
-        "rear_left_N": weight * rear * left,
-        "rear_right_N": weight * rear * right,
+    front = weight * (0.5 + x / wb)
+    rear = weight * (0.5 - x / wb)
+    left = weight * (0.5 + y / track)
+    right = weight * (0.5 - y / track)
+    return {
+        "status": RESULT_CLASS,
+        "axle_normal_reactions_N": {"front_total_N": front, "rear_total_N": rear},
+        "side_normal_reactions_N": {"left_total_N": left, "right_total_N": right},
+        "total_normal_reaction_N": front + rear,
+        "individual_corner_reactions": "INDETERMINATE_WITHOUT_COMPLIANCE_MODEL_OR_MEASUREMENTS",
+        "assumptions": (
+            "Level rigid-body static equilibrium with rectangular support geometry. "
+            "Axle and side totals are equilibrium results; individual four-wheel "
+            "loads require suspension/frame/tire compliance and preload data or "
+            "instrumented measurements."
+        ),
     }
-    return {"status": RESULT_CLASS, "wheel_normal_loads_N": loads,
-            "total_normal_load_N": sum(loads.values()),
-            "assumptions": "Rigid level four-point support; no dynamic, suspension or floor unevenness effects."}
 
 
 def traction_limit(mu, normal_load_N):

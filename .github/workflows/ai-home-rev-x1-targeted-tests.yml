@@ -21,8 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Run Rev X1 preliminary calculation tests
@@ -73,7 +73,7 @@ jobs:
           print(json.dumps(data, indent=2))
           PY
       - name: Upload native FreeCAD evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ai-home-rev-x1-native-freecad-hold-evidence
           path: |
