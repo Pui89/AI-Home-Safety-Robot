@@ -96,7 +96,7 @@ class IntegratedReleaseGateAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "duplicate_headers.csv"
             path.write_text(
-                ",".join(FIELDS + ["gate_id"]) + "\\n",
+                ",".join(FIELDS + ["gate_id"]) + "\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "Duplicate columns"):
@@ -106,8 +106,8 @@ class IntegratedReleaseGateAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "malformed.csv"
             path.write_text(
-                ",".join(FIELDS) + "\\n" +
-                "G01,CAD,evidence,verify,acceptance,HOLD,,block,EXTRA\\n",
+                ",".join(FIELDS) + "\n" +
+                "G01,CAD,evidence,verify,acceptance,HOLD,,block,EXTRA\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "column count mismatch"):
