@@ -2,10 +2,11 @@
 
 **Purpose:** receive traceable, reviewable source inputs for a future native product assembly. This is an input contract and blank template set, not a component selection, CAD assembly, supplier approval, or manufacturing release.
 
-## Related research records
+## Related research and supplier-engagement records
 
 - `COMPONENT_SELECTION_SCREENING.md` — initial sourced candidate screening and mass-based rejection.
 - `COMPONENT_CANDIDATE_RESEARCH_ADDENDUM.md` — additional manufacturer-source candidates; all are research-only/HOLD.
+- `FACTORY_PRIME_CONTRACTOR_EVIDENCE_REQUEST.md` — draft no-cost information request for a single accountable prime contractor, real MPN/CAD intake, Non-China provenance and engineering evidence. It is not an RFQ or authorization to purchase/fabricate.
 
 ## Required package structure
 
