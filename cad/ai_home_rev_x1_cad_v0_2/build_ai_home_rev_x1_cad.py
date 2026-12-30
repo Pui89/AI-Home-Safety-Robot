@@ -57,14 +57,14 @@ def validate_component(item,base):
     if _is_prohibited_origin(item["country_of_origin"]): raise GateError(f"{item['id']}: China-origin component prohibited")
     if not isinstance(item["origin_evidence"],list) or not item["origin_evidence"] or any(not isinstance(x,str) or not x.strip() for x in item["origin_evidence"]): raise GateError(f"{item['id']}: COO evidence missing or malformed")
     if not isinstance(item["datasheet"],str) or not item["datasheet"].strip(): raise GateError(f"{item['id']}: datasheet reference missing or malformed")
-    f=_safe_component_path(item["step_file"],base)
-    if not f.is_file(): raise GateError(f"{item['id']}: STEP file missing")
-    if sha256(f).lower()!=str(item["step_sha256"]).lower(): raise GateError(f"{item['id']}: STEP SHA-256 mismatch")
     tr=item["transform_mm_deg"]
     if not isinstance(tr,dict) or set(tr)!={"x","y","z","rx","ry","rz"}: raise GateError(f"{item['id']}: invalid transform keys")
     if any(isinstance(tr[k],bool) or not isinstance(tr[k],(int,float)) for k in ("x","y","z","rx","ry","rz")): raise GateError(f"{item['id']}: transform values must be numeric")
     v=[float(tr[k]) for k in ("x","y","z","rx","ry","rz")]
     if not all(math.isfinite(x) for x in v): raise GateError(f"{item['id']}: invalid transform value")
+    f=_safe_component_path(item["step_file"],base)
+    if not f.is_file(): raise GateError(f"{item['id']}: STEP file missing")
+    if sha256(f).lower()!=str(item["step_sha256"]).lower(): raise GateError(f"{item['id']}: STEP SHA-256 mismatch")
     solids=importers.importStep(str(f)).solids().vals()
     if not solids or any(not s.isValid() for s in solids): raise GateError(f"{item['id']}: invalid STEP solids")
     loc=cq.Location(cq.Vector(v[0],v[1],v[2]),cq.Vector(1,0,0),v[3])
