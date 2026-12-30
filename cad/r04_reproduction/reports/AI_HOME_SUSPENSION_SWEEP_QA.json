@@ -17,22 +17,23 @@
     "all_four_wheels_swept": "PASS",
     "all_angles_sampled": "PASS",
     "step_export_readback": "PASS",
-    "python_compile_local": "PASS",
-    "swept_aabb_lower_bound_screen": "PASS_CONSERVATIVE_SCREEN",
-    "swept_pair_screen_count": 3400,
-    "minimum_aabb_gap_lower_bound_mm": 10,
-    "swept_candidates_below_3mm": 0,
-    "pivot_bracket_candidates_below_3mm": 0,
-    "continuous_swept_brep": "NOT_RUN",
-    "actual_arm_exact_brep_collision_check": "NOT_RUN",
-    "capsule_proxy_exact_brep_pose_check": "SEPARATE_WORKFLOW_ONLY",
+    "generated_step_exact_brep_pose_check": "PASS",
+    "continuous_interval_aabb_screen": "PASS",
+    "continuous_exact_brep_swept_volume": "NOT_PROVEN",
+    "selected_hardware_collision_check": "NOT_RUN",
     "spring_damper_sizing": "NOT_DESIGNED",
     "bearing_axle_fastener_design": "NOT_DESIGNED",
     "chassis_mount_load_analysis": "NOT_RUN",
-    "mass_cg": "NOT_VERIFIED",
     "fatigue_fea": "NOT_RUN",
+    "mass_cg": "NOT_VERIFIED",
     "floor_contact_and_traction": "NOT_TESTED",
     "physical_prototype": "NOT_BUILT"
+  },
+  "verification_evidence": {
+    "github_actions_run_id": 52820279454,
+    "commit": "aa4e57ca1e425f846fd63d28a1756577fc27e276",
+    "exact_brep_report": "AI_HOME_SUSPENSION_EXACT_BREP_POSE_SWEEP_QA.json",
+    "continuous_interval_aabb_report": "AI_HOME_SUSPENSION_AABB_SWEPT_QA.json"
   },
   "decision": "CONCEPT_ONLY_HOLD_FOR_ENGINEERING_REVIEW"
 }
