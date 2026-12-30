@@ -59,6 +59,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
                   "datasheet":"TEST FIXTURE — NOT A REAL DATASHEET","origin_evidence":["TEST FIXTURE — NOT COO EVIDENCE"],
                   "release_status":"APPROVED_FOR_CAD_ASSEMBLY",
                   "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
+            item.update(self.evidence_records(root))
             p=root/"manifest.json"; p.write_text(json.dumps({"schema_version":1,"components":[item]}))
             r=build_assembly(p)
             self.assertEqual(r["actual_component_count"],1)
@@ -120,6 +121,18 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
             item.update(self.evidence_records(root))
             with self.assertRaisesRegex(GateError,"STEP SHA-256 mismatch"): validate_component(item,root)
 
+    def test_reject_tampered_supplier_evidence(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); f=root/"part.step"
+            cq.exporters.export(cq.Workplane("XY").box(10,10,10),str(f))
+            item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"part.step",
+                  "step_sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
+                  "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
+            item.update(self.evidence_records(root))
+            (root/"fixture-coo.txt").write_text("ALTERED AFTER HASHING",encoding="utf-8")
+            with self.assertRaisesRegex(GateError,"COO evidence SHA-256 mismatch"):
+                validate_component(item,root)
+
     def test_reject_out_of_envelope(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); f=root/"part.step"; cq.exporters.export(cq.Workplane("XY").box(20,20,20),str(f))
@@ -127,6 +140,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
                   "step_sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"datasheet":"d","origin_evidence":["e"],
                   "release_status":"APPROVED_FOR_CAD_ASSEMBLY",
                   "transform_mm_deg":{"x":140,"y":0,"z":10,"rx":0,"ry":0,"rz":0}}
+            item.update(self.evidence_records(root))
             p=root/"manifest.json"; p.write_text(json.dumps({"schema_version":1,"components":[item]}))
             with self.assertRaisesRegex(GateError,"exceeds owner target envelope"): build_assembly(p)
 
