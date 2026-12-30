@@ -76,7 +76,7 @@ class CADReleaseInputValidatorTests(unittest.TestCase):
         root = Path(__file__).parents[1]
         source = root / "engineering/one-person-build/MASTER_BOM.csv"
         original = source.read_text(encoding="utf-8-sig")
-        header, remainder = original.split("\\n", 1)
+        header, remainder = original.split("\n", 1)
         for replacement in ("", " line_id"):
             with self.subTest(replacement=replacement), tempfile.TemporaryDirectory() as directory:
                 malformed = Path(directory) / "bad_bom.csv"
