@@ -1,0 +1,39 @@
+{
+  "evidence": {
+    "workflow": "AI HOME R04 Suspension Geometry QA",
+    "workflow_run_id": 52828125460,
+    "source_commit": "b5f62fe4f2d2eb2c0372a3b2bbe4b9db313adc36",
+    "generated_by": "GitHub Actions",
+    "scope": "Generated R04 concept STEP geometry only"
+  },
+  "method": "OpenCascade exact B-rep intersection and distance on STEP files exported by suspension_sweep.py, rotated at discrete poses",
+  "moving_geometry": "Imported generated swing-arm and wheel STEP solids; pivot-bracket STEP checked in its static installed concept position",
+  "static_geometry_source": "Rebuilt R04 reference STEP components from build_ai_home_r04.py",
+  "units": "mm",
+  "travel_deg": [
+    -12,
+    12
+  ],
+  "step_deg": 1,
+  "poses_per_corner": 25,
+  "corners": 4,
+  "fixed_components_checked": 16,
+  "exact_brep_component_checks": 3264,
+  "minimum_measured_clearance_mm": 6.324555,
+  "required_clearance_mm": 3,
+  "finding_count": 0,
+  "findings": [],
+  "status": "PASS_DISCRETE_EXACT_BREP_GENERATED_STEP_POSES",
+  "excluded_interfaces": [
+    "swing-arm to wheel axle interface",
+    "swing-arm pivot to bracket bearing/fastener interface",
+    "wheel-to-floor contact"
+  ],
+  "limitations": [
+    "Discrete 1-degree poses only; not continuous mathematical swept-volume proof.",
+    "Generated concept STEP solids only; no selected hardware, detailed bearings, axle, fasteners, spring/damper, cables, guards or tolerance stack.",
+    "Intentional axle and pivot interfaces are excluded from collision checks and require detailed joint design.",
+    "Reference envelopes only; no deflection, load, FEA, fatigue, traction, braking, stability or physical test."
+  ],
+  "decision": "HOLD_PENDING_CONTINUOUS_SWEEP_DETAILED_JOINTS_AND_HARDWARE_INTEGRATION"
+}
