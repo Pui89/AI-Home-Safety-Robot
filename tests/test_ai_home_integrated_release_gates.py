@@ -8,7 +8,7 @@ class IntegratedGateAuditTests(unittest.TestCase):
         f=tempfile.NamedTemporaryFile("w",newline="",encoding="utf-8",delete=False)
         w=csv.DictWriter(f,fieldnames=FIELDS); w.writeheader(); w.writerows(rows); f.close(); self.addCleanup(Path(f.name).unlink,missing_ok=True); return Path(f.name)
     def row(self,**kw):
-        r={k:"valid" for k in FIELDS}; r.update(gate_id="G1",status="HOLD",evidence_ref="",**kw); return r
+        r={k:"valid" for k in FIELDS}; r.update({"gate_id":"G1","status":"HOLD","evidence_ref":""}); r.update(kw); return r
     def test_current_all_hold_matrix_fails_closed(self):
         result=mod.audit(Path(__file__).parents[1]/"engineering/one-person-build/AI_HOME_INTEGRATED_RELEASE_GATE_MATRIX.csv")
         self.assertEqual(result["status"],"HOLD"); self.assertEqual(result["gate_count"],13); self.assertGreater(result["blocker_count"],0)
