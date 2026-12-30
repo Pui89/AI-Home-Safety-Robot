@@ -15,7 +15,6 @@ OUT = ROOT / "cad" / "suspension_concept"
 REPORT = ROOT / "reports" / "AI_HOME_SUSPENSION_SWEEP_QA.json"
 OUT.mkdir(parents=True, exist_ok=True)
 
-# mm; aligned with current merged R04 dimensions and outboard pivot correction.
 WHEEL_X = (-120.0, 120.0)
 WHEEL_Y = (-100.0, 100.0)
 WHEEL_Z = 40.0
@@ -109,11 +108,15 @@ report = {
  "sweep_tracks": tracks,
  "checks": {"four_modules_generated":"PASS","all_four_wheels_swept":"PASS",
  "all_angles_sampled":"PASS","step_export_readback":"PASS",
- "full_swept_clearance":"PASS_CONSERVATIVE_AABB_SCREEN",
+ "actual_generated_step_exact_brep_pose_check":"RUN_SEPARATELY",
+ "continuous_interval_aabb_screen":"RUN_SEPARATELY",
+ "continuous_exact_brep_swept_volume":"NOT_PROVEN",
+ "selected_hardware_collision_check":"NOT_RUN",
  "spring_damper_sizing":"NOT_DESIGNED","bearing_axle_fastener_design":"NOT_DESIGNED",
  "chassis_mount_load_analysis":"NOT_RUN","fatigue_fea":"NOT_RUN",
  "floor_contact_and_traction":"NOT_TESTED","physical_prototype":"NOT_BUILT"},
- "limitations": ["A separate conservative AABB lower-bound screen is used; this is not continuous swept-solid proof.",
+ "limitations": ["Exact generated STEP pose checks and continuous interval AABB screen are separate QA workflows.",
+ "The continuous interval AABB screen is not exact B-rep swept-volume proof.",
  "No coupled chassis pitch/roll, tyre deformation, spring/damper forces or floor contact.",
  "Spring/damper, bearings, axle, retainers, seals, cable routing and fasteners are not engineered or selected.",
  "No obstacle, carpet, slippery-floor, braking, durability or safety performance is proven.",
