@@ -44,6 +44,17 @@ class RevX1MacroContractTests(unittest.TestCase):
         self.assertIn("digest.lower()==str(item[\"step_sha256\"]).lower()", self.compact)
         self.assertIn("len(item[\"origin_evidence\"])>0", self.compact)
 
+    def test_vendor_path_and_transform_are_hardened(self):
+        self.assertIn("os.path.commonpath", self.source)
+        self.assertIn("STEP path must remain inside CAD directory", self.source)
+        self.assertIn("math.isfinite(v)", self.source)
+        self.assertIn("Duplicate component id", self.source)
+
+    def test_country_of_origin_variants_are_rejected(self):
+        self.assertIn("def prohibited_origin(value):", self.source)
+        self.assertIn('"china" in normalized', self.source)
+        self.assertIn('"prc" in normalized', self.source)
+
 
 if __name__ == "__main__":
     unittest.main()
