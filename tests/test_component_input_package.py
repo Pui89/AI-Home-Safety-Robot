@@ -107,7 +107,8 @@ class ComponentInputPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.make_package(root)
-            write_csv(root / "interface_register.csv", [])
+            with (root / "interface_register.csv").open("w", newline="", encoding="utf-8") as stream:
+                csv.DictWriter(stream, fieldnames=sorted(VALIDATOR.INTERFACE_COLUMNS)).writeheader()
             report = VALIDATOR.audit(root)
             self.assertTrue(any("No component mating-interface" in item for item in report["blockers"]))
 
