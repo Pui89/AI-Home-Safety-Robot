@@ -1,35 +1,12 @@
 {
   "revision": "R04-A suspension concept 0.2 — outboard pivot correction",
   "units": "mm",
-  "pivot_coordinates_mm": {
-    "x": [
-      -105,
-      105
-    ],
-    "y": [
-      -48,
-      48
-    ],
-    "z": 78
-  },
-  "neutral_wheel_centres_mm": {
-    "x": [
-      -120,
-      120
-    ],
-    "y": [
-      -100,
-      100
-    ],
-    "z": 40
-  },
+  "pivot_coordinates_mm": {"x": [-105, 105], "y": [-48, 48], "z": 78},
+  "neutral_wheel_centres_mm": {"x": [-120, 120], "y": [-100, 100], "z": 40},
   "wheel_diameter_mm": 80,
   "wheel_width_mm": 25,
   "arm_capsule_radius_mm": 5,
-  "travel_deg": [
-    -12,
-    12
-  ],
+  "travel_deg": [-12, 12],
   "sweep_step_deg": 1,
   "samples_per_wheel": 25,
   "total_kinematic_samples": 100,
@@ -47,6 +24,8 @@
     "swept_candidates_below_3mm": 0,
     "pivot_bracket_candidates_below_3mm": 0,
     "continuous_swept_brep": "NOT_RUN",
+    "actual_arm_exact_brep_collision_check": "NOT_RUN",
+    "capsule_proxy_exact_brep_pose_check": "SEPARATE_WORKFLOW_ONLY",
     "spring_damper_sizing": "NOT_DESIGNED",
     "bearing_axle_fastener_design": "NOT_DESIGNED",
     "chassis_mount_load_analysis": "NOT_RUN",
