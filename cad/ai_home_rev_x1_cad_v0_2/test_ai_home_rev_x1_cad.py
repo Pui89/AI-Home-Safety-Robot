@@ -107,6 +107,41 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
             p=root/"manifest.json"; p.write_text(json.dumps({"schema_version":1,"components":[item]}))
             with self.assertRaisesRegex(GateError,"exceeds owner target envelope"): build_assembly(p)
 
+    def _verified_component_record(self,root,control="Japan"):
+        step=root/"verified.step"; cq.exporters.export(cq.Workplane("XY").box(10,10,10),str(step))
+        item={"id":"FIXTURE_ONLY","manufacturer":"TEST","mpn":"TEST-ONLY","country_of_origin":"Japan",
+              "manufacturer_control_country":control,"coo_verified":True,"ownership_control_verified":True,
+              "step_file":step.name,"step_sha256":hashlib.sha256(step.read_bytes()).hexdigest(),
+              "datasheet":"datasheet.pdf","datasheet_sha256":"","origin_evidence":[],
+              "release_status":"APPROVED_FOR_CAD_ASSEMBLY",
+              "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
+        attach_verified_test_evidence(item,root)
+        return item
+
+    def test_reject_china_controlled_manufacturer(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); item=self._verified_component_record(root,control="China")
+            with self.assertRaisesRegex(GateError,"China-controlled"): validate_component(item,root)
+
+    def test_reject_datasheet_hash_mismatch(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); item=self._verified_component_record(root)
+            item["datasheet_sha256"]="0"*64
+            with self.assertRaisesRegex(GateError,"datasheet: SHA-256 mismatch"): validate_component(item,root)
+
+    def test_reject_origin_evidence_path_traversal(self):
+        with tempfile.TemporaryDirectory() as td, tempfile.TemporaryDirectory() as outside:
+            root=Path(td); item=self._verified_component_record(root)
+            proof=Path(outside)/"external.pdf"; proof.write_bytes(b"external")
+            item["origin_evidence"]=[{"file":str(proof),"sha256":hashlib.sha256(proof.read_bytes()).hexdigest()}]
+            with self.assertRaisesRegex(GateError,"escapes manifest directory"): validate_component(item,root)
+
+    def test_reject_boolean_transform_value(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); item=self._verified_component_record(root)
+            item["transform_mm_deg"]["x"]=True
+            with self.assertRaisesRegex(GateError,"finite numbers"): validate_component(item,root)
+
     def test_freecad_macro_has_origin_and_hash_gates(self):
         s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()
         self.assertIn("APPROVED_FOR_CAD_ASSEMBLY",s); self.assertIn("STEP hash mismatch",s)
