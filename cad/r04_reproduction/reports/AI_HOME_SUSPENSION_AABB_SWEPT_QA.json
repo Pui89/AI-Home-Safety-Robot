@@ -1,0 +1,37 @@
+{
+  "scope": "Conservative AABB lower-bound screen of swing-arm and wheel envelopes over discrete travel, plus static pivot-bracket cheeks",
+  "units": "mm",
+  "pivot_x_mm": [
+    -105,
+    105
+  ],
+  "pivot_y_mm": [
+    -48,
+    48
+  ],
+  "pivot_z_mm": 78,
+  "travel_deg": [
+    -12,
+    12
+  ],
+  "step_deg": 1,
+  "corners": 4,
+  "samples_per_corner": 25,
+  "moving_envelopes_per_sample": 2,
+  "fixed_component_envelopes": 13,
+  "swept_pair_screen_count": 2600,
+  "minimum_aabb_gap_lower_bound_mm": 10,
+  "required_clearance_mm": 3,
+  "swept_candidates_below_clearance": 0,
+  "bracket_candidates_below_clearance": 0,
+  "swept_findings": [],
+  "bracket_findings": [],
+  "limitations": [
+    "AABB lower-bound method: any flagged overlap is a candidate, not proof of solid intersection.",
+    "A passing 3 mm AABB gap is conservative for the encoded idealized envelopes, but excludes tolerances, deflection, fasteners, cable routing, seals and detailed CAD features.",
+    "Discrete 1-degree sampling; no continuous swept-solid proof.",
+    "No spring/damper, coupled chassis motion, tyre deformation, floor contact, terrain, traction, braking, impact or durability physics.",
+    "Fixed component bounds are transcribed from current R04 source geometry; the suspension remains a concept envelope."
+  ],
+  "status": "PASS_CONSERVATIVE_SCREEN"
+}
