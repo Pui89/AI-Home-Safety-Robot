@@ -1,0 +1,8 @@
+{
+  "status":"NOT_VERIFIED_INPUTS_MISSING","units":"kg, mm","parts_mass_ledger":[],
+  "required_fields":["part_id","revision","material_grade","cad_volume_mm3","verified_density_kg_per_mm3","calculated_mass_kg","supplier_part_number","supplier_declared_mass_kg","source_evidence","coo","confidence"],
+  "calculation_contract":{"part_mass_kg":"CAD volume (mm3) * verified density (kg/mm3)","total_mass_kg":"sum of verified part masses","cg_x_mm":"sum(m_i*x_i)/sum(m_i)","cg_y_mm":"sum(m_i*y_i)/sum(m_i)","cg_z_mm":"sum(m_i*z_i)/sum(m_i)"},
+  "uncertainty":"Include supplier mass tolerance, material/density variation, cable/fastener omissions, battery state and payload configuration.",
+  "physical_validation":"Calibrated scale and CG fixture required; no prototype measurement exists.",
+  "decision":"HOLD_NO_UNVERIFIED_MASS_OR_CG_CLAIMS"
+}
