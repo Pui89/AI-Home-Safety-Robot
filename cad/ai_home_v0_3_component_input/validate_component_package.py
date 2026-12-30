@@ -125,6 +125,8 @@ def audit(package: Path) -> dict:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise PackageInputError(f"Invalid manifest.json: {exc}") from exc
+    if not isinstance(manifest, dict):
+        raise PackageInputError("manifest.json: top-level value must be a JSON object")
     if manifest.get("package_id") != "PUI89-AIHOME-COMPONENT-INPUT":
         raise PackageInputError("manifest.json: unexpected package_id")
     if manifest.get("units") != {"length": "mm", "mass": "g", "angle": "deg"}:
@@ -213,11 +215,13 @@ def audit(package: Path) -> dict:
                 blockers.append(f"{tag}: {label} file extension is not accepted")
             check_hash(path, text(row, hash_field), tag + " " + label, blockers)
 
+    interface_ids: set[str] = set()
     for row_num, row in enumerate(interfaces, 2):
         iid = text(row, "interface_id")
         tag = f"Interface row {row_num} ({iid or '?'})"
-        if iid.upper() in UNKNOWN:
-            blockers.append(f"{tag}: interface_id unresolved")
+        if iid.upper() in UNKNOWN or iid in interface_ids:
+            blockers.append(f"{tag}: interface_id missing or duplicated")
+        interface_ids.add(iid)
         for field in ("component_a_id", "component_b_id", "interface_type",
                       "datum_definition", "evidence_ids"):
             if text(row, field).upper() in UNKNOWN:
@@ -226,8 +230,22 @@ def audit(package: Path) -> dict:
         if a not in component_ids or b not in component_ids or a == b:
             blockers.append(f"{tag}: both component IDs must resolve to two different registered components")
         spec = parse_json_object(text(row, "dimensions_tolerance_json"), tag + " dimensions_tolerance_json", blockers)
-        if spec is not None and not spec:
-            blockers.append(f"{tag}: dimensions/tolerances object cannot be empty")
+        if spec is not None:
+            dimension_keys = [key for key in spec if key.lower().endswith("_mm") and "tol" not in key.lower()]
+            tolerance_keys = [key for key in spec if key.lower().endswith("_mm") and "tol" in key.lower()]
+            if not dimension_keys or not tolerance_keys:
+                blockers.append(f"{tag}: interface specification needs at least one *_mm dimension and one *tol*_mm tolerance")
+            for key, raw_value in spec.items():
+                if not key.lower().endswith("_mm"):
+                    blockers.append(f"{tag}: interface field {key!r} must state millimetre units with an _mm suffix")
+                    continue
+                try:
+                    number = float(raw_value)
+                    is_tolerance = "tol" in key.lower()
+                    if not math.isfinite(number) or (number < 0 if is_tolerance else number <= 0):
+                        raise ValueError
+                except (TypeError, ValueError):
+                    blockers.append(f"{tag}: interface field {key!r} must be a finite numeric millimetre value")
         refs = {x.strip() for x in text(row, "evidence_ids").split(";") if x.strip()}
         if not refs or not refs.issubset(evidence_ids):
             blockers.append(f"{tag}: evidence_ids must resolve to evidence_register entries")
