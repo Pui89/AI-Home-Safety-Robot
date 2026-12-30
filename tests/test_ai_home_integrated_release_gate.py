@@ -121,6 +121,16 @@ class IntegratedReleaseGateAuditTests(unittest.TestCase):
         self.assertEqual(0, result["closed_gate_count"])
         self.assertGreater(result["blocker_count"], 0)
 
+    def test_blank_or_whitespace_padded_headers_are_rejected(self):
+        for header in ("", " gate_id"):
+            with self.subTest(header=header), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "bad_headers.csv"
+                headers = list(FIELDS)
+                headers[0] = header
+                path.write_text(",".join(headers) + "\\n", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Blank or whitespace-padded"):
+                    AUDIT.audit(path)
+
     def test_empty_gate_matrix_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "empty.csv"
