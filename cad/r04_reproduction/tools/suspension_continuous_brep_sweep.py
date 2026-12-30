@@ -24,16 +24,31 @@ missing=[n for n in STATIC_NAMES if not (PARTS/n).exists()]
 if missing: raise RuntimeError(f"Missing static R04 STEP parts: {missing}")
 fixed={n:cq.importers.importStep(str(PARTS/n)).val() for n in STATIC_NAMES}
 def exact_swept_shape(step_path,pivot):
-    source=cq.importers.importStep(str(step_path)).val()
+    # STEP import commonly wraps even a single closed solid in a TopoDS_Compound.
+    # BRepPrimAPI_MakeRevol accepts a supported topological primitive/solid, not
+    # an arbitrary compound; revolve each imported solid separately, then group.
+    imported=cq.importers.importStep(str(step_path)).val()
+    source_solids=imported.Solids()
+    if not source_solids:
+        raise RuntimeError(f"No closed solids in imported STEP: {step_path.name}")
     start=(pivot[0],pivot[1],pivot[2]); end=(pivot[0]+1.0,pivot[1],pivot[2])
-    start_shape=source.rotate(start,end,TRAVEL[0])
     axis=gp_Ax1(gp_Pnt(*pivot),gp_Dir(1.0,0.0,0.0))
-    maker=BRepPrimAPI_MakeRevol(start_shape.wrapped,axis,math.radians(TRAVEL[1]-TRAVEL[0]),True)
-    if not maker.IsDone(): raise RuntimeError(f"OpenCascade revolution failed for {step_path.name}")
-    swept=cq.Shape.cast(maker.Shape())
-    if not BRepCheck_Analyzer(swept.wrapped).IsValid(): raise RuntimeError(f"Invalid exact swept B-rep: {step_path.name}")
-    if not swept.Solids(): raise RuntimeError(f"Revolution produced no solid: {step_path.name}")
-    return swept
+    swept_solids=[]
+    for index,source_solid in enumerate(source_solids):
+        start_shape=source_solid.rotate(start,end,TRAVEL[0])
+        maker=BRepPrimAPI_MakeRevol(start_shape.wrapped,axis,math.radians(TRAVEL[1]-TRAVEL[0]),True)
+        if not maker.IsDone():
+            raise RuntimeError(f"OpenCascade revolution failed for {step_path.name} solid {index+1}/{len(source_solids)}")
+        swept=cq.Shape.cast(maker.Shape())
+        if not BRepCheck_Analyzer(swept.wrapped).IsValid():
+            raise RuntimeError(f"Invalid exact swept B-rep: {step_path.name} solid {index+1}")
+        if not swept.Solids():
+            raise RuntimeError(f"Revolution produced no solid: {step_path.name} solid {index+1}")
+        swept_solids.extend(swept.Solids())
+    result=cq.Compound.makeCompound(swept_solids)
+    if not BRepCheck_Analyzer(result.wrapped).IsValid():
+        raise RuntimeError(f"Invalid grouped exact swept B-rep: {step_path.name}")
+    return result
 def check_pair(a,b,meta,findings,distances):
     common=a.intersect(b); volume=common.Volume() if not common.isNull() else 0.0
     if volume>VOLUME_EPS:
