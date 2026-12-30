@@ -58,6 +58,38 @@ def gap(a,b):
     )
     return math.sqrt(sum(v*v for v in ds))
 
+def wheel_sweep_to_bracket_lower_bound(wheel_box,bracket_box,corner):
+    # The wheel centre follows a circular arc about its X-axis pivot. Its
+    # full-rotation swept yz envelope is an annulus; using the full annulus
+    # (rather than the 1-degree sector) is a conservative superset.
+    sx=-1 if corner.startswith("L") else 1
+    sy=-1 if corner.endswith("F") else 1
+    pivot_y,pivot_z=sy*PY,PZ
+    axle_y,axle_z=sy*WY,WZ
+    orbit_radius=math.hypot(axle_y-pivot_y,axle_z-pivot_z)
+    inner=max(0.0,orbit_radius-WHEEL_R)
+    outer=orbit_radius+WHEEL_R
+    ylo,yhi,zlo,zhi=bracket_box[2],bracket_box[3],bracket_box[4],bracket_box[5]
+    dy_min=0.0 if ylo<=pivot_y<=yhi else min(abs(ylo-pivot_y),abs(yhi-pivot_y))
+    dz_min=0.0 if zlo<=pivot_z<=zhi else min(abs(zlo-pivot_z),abs(zhi-pivot_z))
+    r_min=math.hypot(dy_min,dz_min)
+    r_max=math.hypot(max(abs(ylo-pivot_y),abs(yhi-pivot_y)),
+                     max(abs(zlo-pivot_z),abs(zhi-pivot_z)))
+    if r_min>outer:
+        radial_gap=r_min-outer
+    elif r_max<inner:
+        radial_gap=inner-r_max
+    else:
+        radial_gap=0.0
+    dx=max(0.0,wheel_box[0]-bracket_box[1],bracket_box[0]-wheel_box[1])
+    return math.hypot(dx,radial_gap),{
+      "wheel_orbit_radius_mm":round(orbit_radius,6),
+      "wheel_sweep_inner_radius_mm":round(inner,6),
+      "bracket_radial_max_mm":round(r_max,6),
+      "radial_clearance_lower_bound_mm":round(radial_gap,6),
+      "axial_clearance_lower_bound_mm":round(dx,6)
+    }
+
 missing=[n for n in STATIC_NAMES if not (PARTS/n).exists()]
 if missing:
     raise RuntimeError(f"Missing generated static STEP parts: {missing}; run discrete B-rep workflow first")
@@ -141,7 +173,12 @@ for moving in moving_boxes:
             continue
         for plate_index,plate_bounds in enumerate(plates,1):
             moving_bracket_checks+=1
-            d=gap(moving["bounds"],plate_bounds)
+            radial_evidence=None
+            if moving["kind"]=="wheel_interval_AABB" and moving["corner"]==bracket_tag:
+                d,radial_evidence=wheel_sweep_to_bracket_lower_bound(
+                    moving["bounds"],plate_bounds,moving["corner"])
+            else:
+                d=gap(moving["bounds"],plate_bounds)
             distances.append(d)
             if d<MIN_CLEARANCE:
                 findings.append({
@@ -150,7 +187,8 @@ for moving in moving_boxes:
                   "angle_interval_deg":moving["angle_interval_deg"],
                   "moving":moving["kind"],
                   "bracket_corner":bracket_tag,"plate_index":plate_index,
-                  "aabb_gap_lower_bound_mm":round(d,6),
+                  "aabb_or_radial_gap_lower_bound_mm":round(d,6),
+                  "radial_annulus_evidence":radial_evidence,
                   "status":"AABB_OVERLAP_OR_BELOW_3MM"
                 })
 
@@ -202,7 +240,7 @@ report={
  "moving_to_static_screen_count":interval_count*2*len(FIXED),
  "bracket_to_static_screen_count":bracket_static_checks,
  "moving_to_bracket_screen_count":moving_bracket_checks,
- "bracket_to_bracket_screen_count":bracket_pair_checks,
+ "bracket_to_bracket_screen_count":bracket_pair_checks,\n "same_corner_wheel_to_bracket_method":"Conservative full-annulus radial lower bound combined with X-interval separation; full 360-degree annulus is a superset of the actual +/-12 degree wheel sweep.",
  "cross_corner_moving_interval_pair_screen_count":moving_pair_checks,
  "minimum_aabb_gap_lower_bound_mm":None if not distances else round(min(distances),6),
  "required_clearance_mm":MIN_CLEARANCE,
