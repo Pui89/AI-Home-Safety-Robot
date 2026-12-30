@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
 from pathlib import Path
 from urllib.parse import urlparse
@@ -64,13 +65,28 @@ def is_unknown(item: str) -> bool:
 
 
 def is_https_url(item: str) -> bool:
-    parsed = urlparse(item.strip())
-    return (parsed.scheme == "https" and bool(parsed.hostname)
-            and parsed.username is None and parsed.password is None)
+    try:
+        parsed = urlparse(item.strip())
+        # Accessing hostname/port can raise ValueError for malformed authorities.
+        hostname = parsed.hostname
+        _ = parsed.port
+        return (
+            parsed.scheme == "https"
+            and bool(hostname)
+            and parsed.username is None
+            and parsed.password is None
+            and not any(char.isspace() for char in item)
+        )
+    except ValueError:
+        return False
 
 
 def audit(bom_rows, instance_rows):
     blockers = []
+    if not bom_rows:
+        blockers.append("BOM contains no data rows")
+    if not instance_rows:
+        blockers.append("Assembly instance register contains no data rows")
     part_ids = set()
     line_ids = set()
     for line, row in enumerate(bom_rows, start=2):
@@ -107,14 +123,14 @@ def audit(bom_rows, instance_rows):
 
         try:
             qty = float(value(row, "quantity_per_parent"))
-            if qty <= 0 or not qty.is_integer():
+            if not math.isfinite(qty) or qty <= 0 or not qty.is_integer():
                 raise ValueError
         except ValueError:
             blockers.append(f"{tag}: quantity_per_parent is not a positive integer")
 
         try:
             mass = float(value(row, "mass_each_g"))
-            if mass <= 0:
+            if not math.isfinite(mass) or mass <= 0:
                 raise ValueError
         except ValueError:
             blockers.append(f"{tag}: mass_each_g is not a positive verified number")
