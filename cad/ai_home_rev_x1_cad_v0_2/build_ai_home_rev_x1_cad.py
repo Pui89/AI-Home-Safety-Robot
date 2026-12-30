@@ -35,26 +35,56 @@ def build_reference_envelope():
     (OUT/"AI_HOME_REV_X1_CAD_VALIDATION_REPORT.json").write_text(json.dumps(report,indent=2)+"\n")
     return report
 
+def _verified_file(record,base,label):
+    if not isinstance(record,dict) or not record.get("file") or not record.get("sha256"):
+        raise GateError(f"{label}: evidence requires file and sha256")
+    root=base.resolve()
+    path=(base/record["file"]).resolve()
+    if not path.is_relative_to(root): raise GateError(f"{label}: evidence path escapes manifest directory")
+    if not path.is_file(): raise GateError(f"{label}: evidence file missing")
+    if sha256(path).lower()!=str(record["sha256"]).lower(): raise GateError(f"{label}: SHA-256 mismatch")
+    return path
+
 def validate_component(item,base):
-    required=("id","manufacturer","mpn","country_of_origin","step_file","step_sha256","datasheet","origin_evidence","release_status","transform_mm_deg")
-    missing=[k for k in required if not item.get(k)]
+    if not isinstance(item,dict): raise GateError("component record must be an object")
+    if item.get("release_status")!="APPROVED_FOR_CAD_ASSEMBLY":
+        raise GateError(f"{item.get('id','unnamed')}: not approved for CAD assembly")
+    coo=str(item.get("country_of_origin","")).strip().lower()
+    control=str(item.get("manufacturer_control_country","")).strip().lower()
+    prohibited={"china","prc","cn","people's republic of china"}
+    unresolved={"","unknown","unverified","tbd","n/a","na","not available","not verified"}
+    if coo in prohibited: raise GateError(f"{item.get('id','unnamed')}: China-origin component prohibited")
+    if control in prohibited: raise GateError(f"{item.get('id','unnamed')}: China-controlled manufacturer prohibited")
+    if coo in unresolved: raise GateError(f"{item.get('id','unnamed')}: COO unresolved")
+    if control in unresolved: raise GateError(f"{item.get('id','unnamed')}: manufacturer control country unresolved")
+    required=("id","manufacturer","mpn","country_of_origin","manufacturer_control_country",
+              "coo_verified","ownership_control_verified","step_file","step_sha256",
+              "datasheet","datasheet_sha256","origin_evidence","release_status","transform_mm_deg")
+    missing=[k for k in required if k not in item or item[k] is None or item[k]==""]
     if missing: raise GateError(f"{item.get('id','unnamed')}: missing {', '.join(missing)}")
-    if item["release_status"]!="APPROVED_FOR_CAD_ASSEMBLY": raise GateError(f"{item['id']}: not approved for CAD assembly")
-    if str(item["country_of_origin"]).strip().lower() in {"china","prc","cn","people's republic of china"}: raise GateError(f"{item['id']}: China-origin component prohibited")
-    if not isinstance(item["origin_evidence"],list) or not item["origin_evidence"]: raise GateError(f"{item['id']}: COO evidence missing")
-    f=(base/item["step_file"]).resolve()
-    if not f.is_file(): raise GateError(f"{item['id']}: STEP file missing")
-    if sha256(f).lower()!=str(item["step_sha256"]).lower(): raise GateError(f"{item['id']}: STEP SHA-256 mismatch")
+    if item["coo_verified"] is not True: raise GateError(f"{item['id']}: COO not verified")
+    if item["ownership_control_verified"] is not True: raise GateError(f"{item['id']}: ownership/control not verified")
+    if not isinstance(item["origin_evidence"],list) or not item["origin_evidence"]:
+        raise GateError(f"{item['id']}: COO origin evidence missing")
+    for evidence in item["origin_evidence"]: _verified_file(evidence,base,f"{item['id']} origin evidence")
+    _verified_file({"file":item["datasheet"],"sha256":item["datasheet_sha256"]},base,f"{item['id']} datasheet")
+    step_path=(base/item["step_file"]).resolve()
+    if not step_path.is_relative_to(base.resolve()): raise GateError(f"{item['id']}: STEP path escapes manifest directory")
+    if not step_path.is_file(): raise GateError(f"{item['id']}: STEP file missing")
+    if sha256(step_path).lower()!=str(item["step_sha256"]).lower(): raise GateError(f"{item['id']}: STEP SHA-256 mismatch")
     tr=item["transform_mm_deg"]
-    if set(tr)!={"x","y","z","rx","ry","rz"}: raise GateError(f"{item['id']}: invalid transform keys")
-    v=[float(tr[k]) for k in ("x","y","z","rx","ry","rz")]
-    if not all(math.isfinite(x) for x in v): raise GateError(f"{item['id']}: invalid transform value")
-    solids=importers.importStep(str(f)).solids().vals()
+    if not isinstance(tr,dict) or set(tr)!={"x","y","z","rx","ry","rz"}:
+        raise GateError(f"{item['id']}: invalid transform keys")
+    raw=[tr[k] for k in ("x","y","z","rx","ry","rz")]
+    if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in raw):
+        raise GateError(f"{item['id']}: transform values must be finite numbers")
+    v=[float(x) for x in raw]
+    solids=importers.importStep(str(step_path)).solids().vals()
     if not solids or any(not s.isValid() for s in solids): raise GateError(f"{item['id']}: invalid STEP solids")
     loc=cq.Location(cq.Vector(v[0],v[1],v[2]),cq.Vector(1,0,0),v[3])
     loc=loc*cq.Location(cq.Vector(0,0,0),cq.Vector(0,1,0),v[4])
     loc=loc*cq.Location(cq.Vector(0,0,0),cq.Vector(0,0,1),v[5])
-    return f,cq.Compound.makeCompound(solids),loc
+    return step_path,cq.Compound.makeCompound(solids),loc
 
 def build_assembly(manifest_path):
     if not manifest_path.exists(): manifest_path.write_text(json.dumps(TEMPLATE,indent=2)+"\n")
