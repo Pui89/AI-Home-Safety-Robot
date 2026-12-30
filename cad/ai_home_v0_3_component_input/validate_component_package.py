@@ -15,7 +15,6 @@ import json
 import math
 import re
 from pathlib import Path, PurePosixPath
-from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 COMPONENT_COLUMNS = {
@@ -141,6 +140,8 @@ def audit(package: Path) -> dict:
         blockers.append("No physical components submitted")
     if not evidence:
         blockers.append("No primary-source evidence records submitted")
+    if not interfaces:
+        blockers.append("No component mating-interface records submitted")
     component_ids: set[str] = set()
     evidence_ids: set[str] = set()
 
