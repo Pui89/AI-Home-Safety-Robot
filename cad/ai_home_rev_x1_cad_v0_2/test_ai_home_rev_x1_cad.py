@@ -7,6 +7,17 @@ from build_ai_home_rev_x1_cad import OUT, build_reference_envelope, build_assemb
 ROOT=Path(__file__).resolve().parent
 
 class AIHomeRevX1AssemblyTests(unittest.TestCase):
+    def evidence_records(self,root):
+        def make(name,content):
+            p=root/name
+            p.write_text(content,encoding="utf-8")
+            return {"file":name,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+        return {
+            "datasheet_evidence":make("fixture-datasheet.txt","TEST FIXTURE ONLY — NOT A REAL DATASHEET"),
+            "origin_evidence":[make("fixture-coo.txt","TEST FIXTURE ONLY — NOT COO EVIDENCE")],
+            "ownership_evidence":make("fixture-ownership.txt","TEST FIXTURE ONLY — NOT OWNERSHIP EVIDENCE"),
+        }
+
     @classmethod
     def setUpClass(cls):
         build_reference_envelope()
@@ -70,7 +81,8 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
         item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"../outside.step","step_sha256":"0"*64,
               "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
               "transform_mm_deg":{"x":0,"y":0,"z":0,"rx":0,"ry":0,"rz":0}}
-        with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"path must remain"):
+        with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"path must remain") as ctx:
+            item.update(self.evidence_records(Path(td)))
             validate_component(item,Path(td))
 
     def test_reject_malformed_transform(self):
@@ -105,7 +117,8 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
             item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"part.step","step_sha256":"0"*64,
                   "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
                   "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
-            with self.assertRaisesRegex(GateError,"SHA-256 mismatch"): validate_component(item,root)
+            item.update(self.evidence_records(root))
+            with self.assertRaisesRegex(GateError,"STEP SHA-256 mismatch"): validate_component(item,root)
 
     def test_reject_out_of_envelope(self):
         with tempfile.TemporaryDirectory() as td:
@@ -121,6 +134,8 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
         s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()
         self.assertIn("APPROVED_FOR_CAD_ASSEMBLY",s); self.assertIn("STEP hash mismatch",s)
         self.assertIn("CountryOfOrigin",s); self.assertIn("saveAs(fcstd_path)",s)
+        self.assertIn("verify_evidence",s)
+        self.assertIn("manufacturer ownership",s)
 
     def test_freecad_macro_keeps_hold(self):
         s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()
