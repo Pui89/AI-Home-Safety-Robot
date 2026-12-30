@@ -75,5 +75,58 @@ class RevX1MacroContractTests(unittest.TestCase):
         self.assertEqual(self.source.count('"release": "HOLD"'), 6)
 
 
+
+class RevX1EvidenceHelperTests(unittest.TestCase):
+    """Execute the macro's real evidence helper without importing FreeCAD."""
+    @classmethod
+    def setUpClass(cls):
+        import ast, hashlib, os
+        tree = ast.parse(MACRO.read_text(encoding="utf-8"), filename=str(MACRO))
+        wanted = {"sha256_file", "require", "evidence_file"}
+        nodes = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in wanted]
+        if {node.name for node in nodes} != wanted:
+            raise AssertionError("Could not extract all evidence helper functions")
+        module = ast.Module(body=nodes, type_ignores=[])
+        ast.fix_missing_locations(module)
+        cls.namespace = {"os": os, "hashlib": hashlib}
+        exec(compile(module, str(MACRO), "exec"), cls.namespace)
+
+    def test_valid_evidence_file_and_sha256(self):
+        import hashlib, tempfile
+        with tempfile.TemporaryDirectory() as td:
+            self.namespace["CAD_DIR"] = td
+            item = Path(td) / "supplier.pdf"
+            item.write_bytes(b"supplier evidence")
+            digest = hashlib.sha256(item.read_bytes()).hexdigest()
+            self.assertEqual(self.namespace["evidence_file"]({"file": item.name, "sha256": digest}, "COO"), str(item.resolve()))
+
+    def test_rejects_wrong_hash(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            self.namespace["CAD_DIR"] = td
+            item = Path(td) / "supplier.pdf"
+            item.write_bytes(b"supplier evidence")
+            with self.assertRaisesRegex(RuntimeError, "hash mismatch"):
+                self.namespace["evidence_file"]({"file": item.name, "sha256": "0" * 64}, "COO")
+
+    def test_rejects_path_traversal(self):
+        import hashlib, os, tempfile
+        with tempfile.TemporaryDirectory() as td, tempfile.TemporaryDirectory() as outside:
+            self.namespace["CAD_DIR"] = td
+            external = Path(outside) / "outside.pdf"
+            external.write_bytes(b"external")
+            relative = os.path.relpath(external, td)
+            with self.assertRaisesRegex(RuntimeError, "escapes CAD directory"):
+                self.namespace["evidence_file"]({"file": relative, "sha256": hashlib.sha256(b"external").hexdigest()}, "COO")
+
+    def test_rejects_missing_file_and_malformed_record(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            self.namespace["CAD_DIR"] = td
+            with self.assertRaisesRegex(RuntimeError, "needs file and sha256"):
+                self.namespace["evidence_file"]({"file": "missing.pdf"}, "COO")
+            with self.assertRaisesRegex(RuntimeError, "file missing"):
+                self.namespace["evidence_file"]({"file": "missing.pdf", "sha256": "0" * 64}, "COO")
+
 if __name__ == "__main__":
     unittest.main()
