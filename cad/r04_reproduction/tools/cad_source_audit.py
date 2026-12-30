@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PART_DIR = ROOT / 'cad' / 'parts'
 ASSEMBLY = ROOT / 'cad' / 'step' / 'PUI89_AI_HOME_MASTER_COMPOUND_R04.step'
 SOURCE = ROOT / 'build_ai_home_r04.py'
+TARGET = [270.0, 320.0, 304.0]
 
 def sha256(path):
     h = hashlib.sha256()
@@ -33,27 +34,32 @@ part_results = [inspect_step(path) for path in parts]
 assembly = inspect_step(ASSEMBLY)
 if assembly['solid_count'] != 20 or assembly['invalid_solids'] != 0:
     raise SystemExit('Master STEP failed solid validity/count gate')
+actual = assembly['bbox_mm']
+delta = [round(actual[i] - TARGET[i], 3) for i in range(3)]
+exact_match = actual == TARGET
 report = {
-    'package': 'PUI89 AI HOME R04 source reproducibility intake',
-    'revision_identity': 'Historical R04 reproduction; NOT Rev X1 design freeze',
+    'package': 'PUI89 AI HOME dimension-reconciled CAD source',
+    'revision_identity': 'R04-derived geometry updated to provisional Rev X1 outer envelope; not design freeze',
     'units': 'mm', 'cad_engine': 'CadQuery %s / OpenCascade' % cq.__version__,
     'source_file': SOURCE.name, 'source_sha256': sha256(SOURCE),
     'source_execution': 'PASS', 'individual_part_step_exports': len(parts),
     'individual_part_readbacks': part_results, 'master_compound_step': assembly,
-    'source_bbox_mm': [260.0, 315.0, 330.0],
-    'rev_x1_owner_target_mm': [270.0, 320.0, 304.0],
-    'source_minus_target_mm': [-10.0, -5.0, 26.0],
-    'envelope_reconciliation': 'FAIL_HOLD',
+    'actual_bbox_mm': actual, 'rev_x1_target_mm': TARGET,
+    'source_minus_target_mm': delta,
+    'envelope_reconciliation': 'PASS' if exact_match else 'FAIL_HOLD',
+    'dimension_changes': {'outer_bumper_envelope': '270 x 320 mm',
+        'body_shell_height': '190 -> 164 mm', 'top_cover_z_range': '284..292 mm',
+        'estop_z_range': '292..304 mm',
+        'note': 'Envelope correction only; internal fit, clearances, collision, strength and ergonomics remain unverified.'},
     'historical_3_13mm_discrepancy': {'status': 'UNRESOLVED',
-      'reason': 'No source QA artifact identifies its axis, datum, source file or measurement method.'},
+        'reason': 'Original comparison artifact and measurement datum/axis are unavailable; this geometry change does not explain that historical value.'},
     'freecad_native': {'status': 'NOT_GENERATED',
-      'reason': 'FreeCAD runtime unavailable; run tools/freecad_step_to_native.FCMacro in FreeCAD.'},
+        'reason': 'FreeCAD runtime unavailable; STEP-derived FCStd macro has not been executed.'},
     'mass_cg': 'NOT_VERIFIED', 'fea': 'NOT_RUN', 'interference': 'NOT_RUN',
-    'manufacturing_release': 'NOT_APPROVED'
+    'hardware_selection': 'NOT_VERIFIED', 'manufacturing_release': 'NOT_APPROVED'
 }
-out = ROOT / 'reports' / 'R04_SOURCE_REPRODUCIBILITY_QA.json'
-out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps(report, indent=2) + '\n')
-print('PASS: 20 part STEP readbacks; master STEP 20 solids / 0 invalid; bbox 260 x 315 x 330 mm')
-print('FAIL_HOLD: Rev X1 target is 270 x 320 x 304 mm; delta -10 / -5 / +26 mm')
-print('UNRESOLVED: 3.13 mm discrepancy; FreeCAD native not generated')
+(ROOT / 'reports').mkdir(exist_ok=True)
+(ROOT / 'reports' / 'R04_SOURCE_REPRODUCIBILITY_QA.json').write_text(json.dumps(report, indent=2) + '\n')
+print(json.dumps({k: report[k] for k in ['source_execution','individual_part_step_exports','master_compound_step','actual_bbox_mm','rev_x1_target_mm','source_minus_target_mm','envelope_reconciliation']}, indent=2))
+if not exact_match:
+    raise SystemExit('FAIL_HOLD: exact target envelope mismatch')
