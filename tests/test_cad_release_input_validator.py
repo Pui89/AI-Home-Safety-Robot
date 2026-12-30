@@ -4,6 +4,9 @@ from __future__ import annotations
 import importlib.util
 import math
 from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 MODULE = (
@@ -111,6 +114,28 @@ class CADReleaseInputValidatorTests(unittest.TestCase):
             [bom_row()], [instance_row(instance_quantity="NaN")]
         )
         self.assertTrue(any("instance_quantity" in item for item in blockers))
+
+    def test_cli_returns_hold_exit_code_for_placeholder_registers(self):
+        root = Path(__file__).parents[1]
+        run = subprocess.run(
+            [sys.executable, str(MODULE),
+             "--bom", str(root / "engineering/one-person-build/MASTER_BOM.csv"),
+             "--instances", str(root / "engineering/one-person-build/ASSEMBLY_INSTANCE_REGISTER.csv")],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+        self.assertIn('"status": "HOLD"', run.stdout)
+
+    def test_cli_returns_input_error_for_missing_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = Path(tmp) / "missing.csv"
+            run = subprocess.run(
+                [sys.executable, str(MODULE), "--bom", str(missing),
+                 "--instances", str(missing)],
+                capture_output=True, text=True, check=False,
+            )
+        self.assertEqual(run.returncode, 3, run.stdout + run.stderr)
+        self.assertIn('"status": "INPUT_ERROR"', run.stdout)
 
 
 if __name__ == "__main__":
