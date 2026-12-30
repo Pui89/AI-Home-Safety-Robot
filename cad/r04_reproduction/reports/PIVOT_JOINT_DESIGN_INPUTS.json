@@ -1,0 +1,17 @@
+{
+  "status":"BLOCKED_LOADS_AND_HARDWARE_NOT_SUPPLIED",
+  "units":"SI",
+  "required_inputs":{
+    "radial_load_per_corner_N":null,"axial_load_per_corner_N":null,"peak_shock_load_N":null,
+    "lateral_wheel_load_N":null,"braking_torque_Nm":null,"target_service_life_hours":null,
+    "duty_cycle_definition":null,"operating_temperature_C":null,"water_dust_corrosion_environment":null,
+    "shaft_material_grade":null,"bearing_manufacturer":null,"bearing_MPN":null,
+    "bearing_static_rating_C0_N":null,"bearing_dynamic_rating_C_N":null,
+    "shaft_diameter_mm":null,"bearing_fit_tolerance":null,"housing_material_grade":null,
+    "fastener_grade":null,"fastener_size":null,"fastener_preload_N":null,
+    "lubrication_and_seal_spec":null,"COO":null,"manufacturer_ownership_control_evidence":null
+  },
+  "required_checks":["shaft bending and shear","bearing static safety factor","bearing L10 life","housing bearing stress","fastener tension and shear","joint slip and preload retention","fit/tolerance stack","corrosion and sealing","service access"],
+  "outputs":{"shaft_design":null,"bearing_selection":null,"fastener_selection":null,"joint_drawings":null,"supplier_datasheets":null},
+  "decision":"HOLD_NO_GUESSED_LOADS_OR_MPN"
+}

@@ -1,0 +1,8 @@
+{
+  "status":"NOT_SIZED_INPUTS_MISSING",
+  "units":"SI",
+  "required_inputs":{"total_sprung_mass_kg":null,"unsprung_mass_per_corner_kg":null,"supported_corner_count":4,"target_ride_frequency_hz":null,"static_sag_mm":null,"wheel_travel_mm":null,"spring_travel_mm":null,"motion_ratio_definition":"spring travel / wheel travel","target_damping_ratio":null,"damper_stroke_mm":null,"damper_installation_angle_deg":null,"duty_cycle_and_temperature_range":null},
+  "calculation_contract":{"wheel_rate_N_per_m":"k_w=(2*pi*f_n)^2*m_s","spring_rate_N_per_m":"k_s=k_w/MR^2 for locally constant MR","critical_wheel_damping_Ns_per_m":"c_crit=2*sqrt(k_w*m_s)","target_wheel_damping_Ns_per_m":"c_w=zeta*c_crit","note":"Convert to damper coefficient using verified motion ratio and damper geometry; evaluate nonlinear MR over full travel."},
+  "outputs":{"wheel_rate_N_per_m":null,"spring_rate_N_per_m":null,"critical_damping_Ns_per_m":null,"target_damping_Ns_per_m":null,"spring_part_number":null,"damper_part_number":null},
+  "decision":"HOLD_NO_GUESSED_MASS_FREQUENCY_OR_MOTION_RATIO"
+}

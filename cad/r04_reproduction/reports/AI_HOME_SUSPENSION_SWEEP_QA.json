@@ -1,0 +1,39 @@
+{
+  "revision": "R04-A suspension concept 0.2 — outboard pivot correction",
+  "units": "mm",
+  "pivot_coordinates_mm": {"x": [-105, 105], "y": [-48, 48], "z": 78},
+  "neutral_wheel_centres_mm": {"x": [-120, 120], "y": [-100, 100], "z": 40},
+  "wheel_diameter_mm": 80,
+  "wheel_width_mm": 25,
+  "arm_capsule_radius_mm": 5,
+  "travel_deg": [-12, 12],
+  "sweep_step_deg": 1,
+  "samples_per_wheel": 25,
+  "total_kinematic_samples": 100,
+  "step_files_read_back": 13,
+  "step_master_solid_count": 16,
+  "checks": {
+    "four_modules_generated": "PASS",
+    "all_four_wheels_swept": "PASS",
+    "all_angles_sampled": "PASS",
+    "step_export_readback": "PASS",
+    "generated_step_exact_brep_pose_check": "PASS",
+    "continuous_interval_aabb_screen": "PASS",
+    "continuous_exact_brep_swept_volume": "NOT_PROVEN",
+    "selected_hardware_collision_check": "NOT_RUN",
+    "spring_damper_sizing": "NOT_DESIGNED",
+    "bearing_axle_fastener_design": "NOT_DESIGNED",
+    "chassis_mount_load_analysis": "NOT_RUN",
+    "fatigue_fea": "NOT_RUN",
+    "mass_cg": "NOT_VERIFIED",
+    "floor_contact_and_traction": "NOT_TESTED",
+    "physical_prototype": "NOT_BUILT"
+  },
+  "verification_evidence": {
+    "github_actions_run_id": 52820279454,
+    "commit": "aa4e57ca1e425f846fd63d28a1756577fc27e276",
+    "exact_brep_report": "AI_HOME_SUSPENSION_EXACT_BREP_POSE_SWEEP_QA.json",
+    "continuous_interval_aabb_report": "AI_HOME_SUSPENSION_AABB_SWEPT_QA.json"
+  },
+  "decision": "CONCEPT_ONLY_HOLD_FOR_ENGINEERING_REVIEW"
+}

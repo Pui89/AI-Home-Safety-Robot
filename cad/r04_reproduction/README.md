@@ -2,29 +2,34 @@
 
 **Single external envelope:** **270 × 320 × 304 mm (W × D × H)**.
 
-This iteration develops the R04-derived concept toward a global home/office/facility robot. It updates the wheel and chassis envelopes, preserves the common external dimensions, and adds an all-pairs static B-rep collision/clearance audit.
-
 ## Reproduce and verify
 ```bash
 python build_ai_home_r04.py
 python tools/pairwise_clearance_audit.py
-python -m py_compile build_ai_home_r04.py tools/pairwise_clearance_audit.py
+python suspension_sweep.py
+python tools/suspension_exact_brep_pose_sweep.py
+python tools/suspension_continuous_brep_sweep.py
+python tools/suspension_aabb_swept_check.py
+python -m py_compile build_ai_home_r04.py tools/pairwise_clearance_audit.py suspension_sweep.py tools/suspension_exact_brep_pose_sweep.py tools/suspension_continuous_brep_sweep.py tools/suspension_aabb_swept_check.py
 ```
 
-The pairwise audit checks all 190 unique pairs across 20 STEP parts. It fails on any volumetric intersection, any non-contact clearance below 3.0 mm, or any envelope mismatch.
+## Static CAD baseline
+- 20 STEP parts; 190 unique pairs.
+- 0 volumetric intersections; 0 non-contact clearance failures.
+- Minimum non-contact clearance 3.22 mm; 4 declared mating interfaces.
+- Exact envelope 270 × 320 × 304 mm.
 
-## Current verified result
-- Outer bounding box: 270 × 320 × 304 mm; delta 0/0/0.
-- Four 80 mm wheel reference envelopes; 240 mm wheelbase; 200 mm track.
-- Static chassis ground clearance: 58 mm (simplified geometry only).
-- Static pairwise CAD run: 190 pairs, 0 collisions, 0 non-contact clearance failures, minimum non-contact clearance 3.22 mm, 4 declared mating interfaces.
-- 20 individual STEP files read back successfully; URDF XML parses.
+## Suspension concept 0.2
+- Four generated swing-arm capsule solids, four wheel solids and four static pivot-bracket concepts.
+- Pivot X = ±105 mm, Y = ±48 mm, Z = 78 mm; wheel centres X = ±120 mm, Y = ±100 mm, Z = 40 mm.
+- ±12° angular travel; 25 discrete poses per corner.
+- 13 STEP files read back; master concept assembly contains 16 solids.
+- Discrete exact B-rep pose checks are sampled at 1-degree poses.
+- New continuous B-rep workflow uses OpenCascade revolution of imported STEP solids through the full angular interval; checks against 16 static R04 STEP components, pivot brackets, bracket pairs and cross-corner moving geometry. Same-corner pivot/axle interfaces remain unvalidated.
+- Analytic interval AABB is a separate conservative broad-phase cross-check, not exact B-rep proof.
 
-## Engineering limits / HOLD
-- Suspension is not modelled; no claim of reliable rough-floor or slippery-floor mobility.
-- Traction, slip, braking, slopes, obstacle crossing, tip stability, impact, ingress, fatigue and environmental performance are NOT TESTED.
-- Mass/CG, FEA, swept volumes, exact hardware/BOM and non-China COO are NOT VERIFIED.
-- Reference motor/battery/compute/sensor envelopes are not approved parts.
-- FreeCAD FCStd is not generated in this runtime.
-- Manufacturing release is NOT APPROVED.
-See `docs/AI_HOME_GLOBAL_DESIGN_BASELINE.md` and `reports/AI_HOME_GLOBAL_DESIGN_QA.json`.
+## Fast-track closure
+See docs/AI_HOME_R04_SUSPENSION_FAST_TRACK.md and docs/AI_HOME_R04_SUSPENSION_CLOSURE_MATRIX.md. Spring/damper and mass/CG worksheets are under reports/. All missing supplier, load, physical and tolerance evidence remains HOLD.
+
+## Release HOLD
+Reference hardware geometry, detailed joints, spring/damper, tolerances, deflection, FEA, fatigue, mass/CG, verified BOM/MPN/COO, non-China ownership/control evidence, physical prototype, and performance/safety testing remain open. Manufacturing release is not approved.

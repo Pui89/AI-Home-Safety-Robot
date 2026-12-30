@@ -1,0 +1,18 @@
+{
+  "status":"NOT_RUN_LOADS_AND_MATERIALS_UNVERIFIED",
+  "units":"SI",
+  "load_cases":[
+    {"id":"LC-01","name":"Static mass and rated payload","inputs":null,"status":"NOT_DEFINED"},
+    {"id":"LC-02","name":"Single-wheel bump / obstacle","inputs":null,"status":"NOT_DEFINED"},
+    {"id":"LC-03","name":"Diagonal articulation","inputs":null,"status":"NOT_DEFINED"},
+    {"id":"LC-04","name":"Braking and emergency stop","inputs":null,"status":"NOT_DEFINED"},
+    {"id":"LC-05","name":"Acceleration and drive torque","inputs":null,"status":"NOT_DEFINED"},
+    {"id":"LC-06","name":"Turning and lateral wheel load","inputs":null,"status":"NOT_DEFINED"},
+    {"id":"LC-07","name":"Threshold / curb impact","inputs":null,"status":"NOT_DEFINED"},
+    {"id":"LC-08","name":"Wheel stall / obstruction","inputs":null,"status":"NOT_DEFINED"},
+    {"id":"LC-09","name":"Transport / handling / drop","inputs":null,"status":"NOT_DEFINED"}
+  ],
+  "required_model_inputs":["verified geometry","material grade and allowables","measured or requirement-derived loads","boundary conditions","contact/friction","bolt preload","mesh convergence target","fatigue duty spectrum"],
+  "required_outputs":["free-body calculations","stress and displacement","factor of safety","mesh convergence","contact results","fatigue damage/life","solver version and logs","independent review"],
+  "decision":"HOLD_NO_ASSUMED_LOADS_OR_MATERIAL_ALLOWABLES"
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "Analytic continuous-angle interval AABB lower-bound enclosure for idealized generated arm/wheel geometry; fixed component and pivot-bracket bounds extracted from generated STEP files",
+  "units": "mm",
+  "pivot_x_mm": [-105, 105],
+  "pivot_y_mm": [-48, 48],
+  "pivot_z_mm": 78,
+  "wheel_center_x_mm": [-120, 120],
+  "wheel_center_y_mm": [-100, 100],
+  "wheel_center_z_mm": 40,
+  "travel_deg": [-12, 12],
+  "interval_width_deg": 1,
+  "corners": 4,
+  "intervals_per_corner": 24,
+  "continuous_angle_intervals": 96,
+  "fixed_component_envelopes": 16,
+  "static_bounds_source": "Bounding boxes extracted from 16 generated static STEP files by CadQuery",
+  "bracket_bounds_source": "Two individual cheek-solid bounding boxes extracted from each generated pivot_bracket STEP",
+  "interval_pair_screen_count": 3072,
+  "bracket_pair_screen_count": 128,
+  "minimum_interval_aabb_gap_lower_bound_mm": 14.85569,
+  "required_clearance_mm": 3,
+  "interval_candidates_below_clearance": 0,
+  "bracket_candidates_below_clearance": 0,
+  "interval_findings": [],
+  "bracket_findings": [],
+  "limitations": [
+    "Analytic interval AABBs conservatively enclose idealized generated capsule-arm and wheel envelopes over every angular interval; this is not exact B-rep swept-volume proof.",
+    "Moving arm and wheel interval envelopes use parametric design dimensions; static and bracket bounds are extracted directly from STEP.",
+    "Excludes tolerances, deflection, detailed joints, bearing/axle/fasteners, spring/damper, cables, guards, tyre deformation and coupled chassis motion.",
+    "No load, FEA, fatigue, floor contact, traction, braking, stability or physical tests."
+  ],
+  "status": "PASS_CONSERVATIVE_CONTINUOUS_INTERVAL_AABB_SCREEN",
+  "verification_evidence": {
+    "github_actions_run_id": 52820279454,
+    "commit": "aa4e57ca1e425f846fd63d28a1756577fc27e276",
+    "workflow_url": "https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52820279454"
+  }
+}
