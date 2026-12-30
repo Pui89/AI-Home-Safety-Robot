@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """Evidence gate for AI HOME CAD/BOM release inputs.
+
 Exit codes: 0 = input gate clear; 2 = engineering HOLD; 3 = input/schema error.
-This tool does not validate geometry, safety, origin claims or a physical product.
+This tool does not validate CAD geometry, safety, origin claims, ownership evidence,
+or a physical product. It only checks whether the supplied records are complete
+and internally consistent enough for independent review.
 """
 from __future__ import annotations
+
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 BOM_REQUIRED = {
     "line_id", "part_id", "description", "part_class", "quantity_per_parent",
@@ -19,10 +25,18 @@ INSTANCE_REQUIRED = {
     "instance_id", "assembly_id", "part_id", "instance_quantity",
     "installation_location", "orientation_or_datum", "source_cad_ref", "status",
 }
-UNKNOWN = {"", "TBD", "UNKNOWN", "N/A", "NOT VERIFIED", "HOLD"}
+UNKNOWN = {"", "TBD", "UNKNOWN", "N/A", "NOT VERIFIED", "HOLD", "NONE"}
+CHINA_ORIGIN = {
+    "CN", "CHN", "CHINA", "PRC", "P.R.C.", "MAINLAND CHINA",
+    "PEOPLES REPUBLIC OF CHINA", "PEOPLE'S REPUBLIC OF CHINA",
+}
+APPROVED = {"APPROVED", "RELEASED"}
+SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+
 
 def value(row, key):
     return (row.get(key) or "").strip()
+
 
 def read_csv(path: Path, required: set[str]):
     if not path.is_file():
@@ -44,8 +58,15 @@ def read_csv(path: Path, required: set[str]):
             raise ValueError(f"{path}: malformed CSV row {line}: column count mismatch")
     return rows
 
+
 def is_unknown(item: str) -> bool:
     return item.strip().upper() in UNKNOWN
+
+
+def is_https_url(item: str) -> bool:
+    parsed = urlparse(item.strip())
+    return parsed.scheme == "https" and bool(parsed.netloc)
+
 
 def audit(bom_rows, instance_rows):
     blockers = []
@@ -58,19 +79,43 @@ def audit(bom_rows, instance_rows):
         part_ids.add(pid)
         if value(row, "part_class").upper() == "SUBSYSTEM_PLACEHOLDER":
             blockers.append(f"{tag}: subsystem placeholder is not a physical part")
-        if value(row, "status").upper() not in {"APPROVED", "RELEASED"}:
+        if value(row, "status").upper() not in APPROVED:
             blockers.append(f"{tag}: status is not APPROVED/RELEASED")
         for field in ("manufacturer", "manufacturer_part_number", "material_grade",
                       "manufacturing_process", "mass_each_g", "actual_country_of_origin",
                       "manufacturing_site", "ownership_screen", "source_evidence_url"):
             if is_unknown(value(row, field)):
                 blockers.append(f"{tag}: {field} is unresolved")
+
+        country = " ".join(value(row, "actual_country_of_origin").upper().split())
+        if country in CHINA_ORIGIN:
+            blockers.append(f"{tag}: China-origin part is prohibited by the project sourcing rule")
+
+        ownership = value(row, "ownership_screen").upper()
+        if ownership != "NON_CHINA_VERIFIED":
+            blockers.append(f"{tag}: ownership_screen must be NON_CHINA_VERIFIED")
+
+        evidence_url = value(row, "source_evidence_url")
+        if not is_unknown(evidence_url) and not is_https_url(evidence_url):
+            blockers.append(f"{tag}: source_evidence_url must be a valid HTTPS URL")
+
         try:
             qty = float(value(row, "quantity_per_parent"))
             if qty <= 0:
                 raise ValueError
         except ValueError:
             blockers.append(f"{tag}: quantity_per_parent is not a positive verified number")
+
+        try:
+            mass = float(value(row, "mass_each_g"))
+            if mass <= 0:
+                raise ValueError
+        except ValueError:
+            blockers.append(f"{tag}: mass_each_g is not a positive verified number")
+
+        digest = value(row, "sha256")
+        if digest and not SHA256_RE.fullmatch(digest):
+            blockers.append(f"{tag}: sha256 must contain exactly 64 hexadecimal characters")
 
     instance_ids = set()
     for line, row in enumerate(instance_rows, start=2):
@@ -82,7 +127,7 @@ def audit(bom_rows, instance_rows):
         part_id = value(row, "part_id")
         if part_id not in part_ids or is_unknown(part_id):
             blockers.append(f"{tag}: part_id does not resolve to a BOM part")
-        if value(row, "status").upper() not in {"APPROVED", "RELEASED"}:
+        if value(row, "status").upper() not in APPROVED:
             blockers.append(f"{tag}: status is not APPROVED/RELEASED")
         for field in ("assembly_id", "instance_quantity", "installation_location",
                       "orientation_or_datum", "source_cad_ref"):
@@ -94,7 +139,9 @@ def audit(bom_rows, instance_rows):
                 raise ValueError
         except ValueError:
             blockers.append(f"{tag}: instance_quantity is not a positive verified number")
+
     return blockers
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -107,6 +154,7 @@ def main():
     except (OSError, UnicodeError, csv.Error, ValueError) as exc:
         print(json.dumps({"status": "INPUT_ERROR", "error": str(exc)}, indent=2))
         return 3
+
     blockers = audit(bom, instances)
     report = {
         "status": "HOLD" if blockers else "PASS_INPUT_GATE_ONLY",
@@ -115,13 +163,15 @@ def main():
         "blocker_count": len(blockers),
         "blockers": blockers,
         "limitations": [
-            "No CAD geometry or interface fit is validated.",
-            "Origin, ownership and source evidence require human review.",
+            "No CAD geometry, interface fit, or mass-property result is validated.",
+            "Origin, ownership and source evidence require independent documentary review.",
+            "NON_CHINA_VERIFIED is a required assertion field, not proof that the assertion is true.",
             "A PASS is only an input-record gate, not manufacturing release or product validation."
         ]
     }
     print(json.dumps(report, indent=2))
     return 2 if blockers else 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
