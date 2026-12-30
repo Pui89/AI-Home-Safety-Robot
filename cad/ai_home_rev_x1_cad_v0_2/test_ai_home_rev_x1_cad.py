@@ -6,6 +6,19 @@ from build_ai_home_rev_x1_cad import OUT, build_reference_envelope, build_assemb
 
 ROOT=Path(__file__).resolve().parent
 
+def attach_verified_test_evidence(item,root):
+    datasheet=root/"test-datasheet.pdf"; datasheet.write_bytes(b"synthetic datasheet fixture")
+    origin=root/"test-origin.pdf"; origin.write_bytes(b"synthetic COO evidence fixture")
+    item.update({
+        "manufacturer_control_country":"Japan",
+        "coo_verified":True,
+        "ownership_control_verified":True,
+        "datasheet":datasheet.name,
+        "datasheet_sha256":hashlib.sha256(datasheet.read_bytes()).hexdigest(),
+        "origin_evidence":[{"file":origin.name,"sha256":hashlib.sha256(origin.read_bytes()).hexdigest()}],
+    })
+    return item
+
 class AIHomeRevX1AssemblyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -45,9 +58,10 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
             cq.exporters.export(cq.Workplane("XY").box(10,10,10),str(f))
             item={"id":"TEST_FIXTURE_ONLY","manufacturer":"TEST_FIXTURE","mpn":"TEST-ONLY","country_of_origin":"Japan",
                   "step_file":"fixture.step","step_sha256":hashlib.sha256(f.read_bytes()).hexdigest(),
-                  "datasheet":"TEST FIXTURE — NOT A REAL DATASHEET","origin_evidence":["TEST FIXTURE — NOT COO EVIDENCE"],
+                  "datasheet":"placeholder","datasheet_sha256":"placeholder","origin_evidence":[],"manufacturer_control_country":"Japan","coo_verified":True,"ownership_control_verified":True,
                   "release_status":"APPROVED_FOR_CAD_ASSEMBLY",
                   "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
+            attach_verified_test_evidence(item,root)
             p=root/"manifest.json"; p.write_text(json.dumps({"schema_version":1,"components":[item]}))
             r=build_assembly(p)
             self.assertEqual(r["actual_component_count"],1)
@@ -55,9 +69,11 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
 
     def test_reject_china_origin(self):
         item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"China","step_file":"x.step","step_sha256":"0"*64,
-              "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
+              "datasheet":"d","origin_evidence":["e"],"manufacturer_control_country":"Japan","coo_verified":True,"ownership_control_verified":True,"datasheet_sha256":"0"*64,"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
               "transform_mm_deg":{"x":0,"y":0,"z":0,"rx":0,"ry":0,"rz":0}}
-        with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"China-origin"): validate_component(item,Path(td))
+        with tempfile.TemporaryDirectory() as td:
+            item["manufacturer_control_country"]="Japan"
+            with self.assertRaisesRegex(GateError,"China-origin"): validate_component(item,Path(td))
 
     def test_reject_unapproved_part(self):
         item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"x.step","step_sha256":"0"*64,
@@ -66,7 +82,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"not approved"): validate_component(item,Path(td))
 
     def test_reject_missing_mpn(self):
-        item={"id":"x","manufacturer":"M","country_of_origin":"Japan","step_file":"x.step","step_sha256":"0"*64,
+        item={"id":"x","manufacturer":"M","country_of_origin":"Japan","manufacturer_control_country":"Japan","step_file":"x.step","step_sha256":"0"*64,
               "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
               "transform_mm_deg":{"x":0,"y":0,"z":0,"rx":0,"ry":0,"rz":0}}
         with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"mpn"): validate_component(item,Path(td))
@@ -77,7 +93,8 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
             item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"part.step","step_sha256":"0"*64,
                   "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
                   "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
-            with self.assertRaisesRegex(GateError,"SHA-256 mismatch"): validate_component(item,root)
+            attach_verified_test_evidence(item,root)
+            with self.assertRaisesRegex(GateError,"STEP SHA-256 mismatch"): validate_component(item,root)
 
     def test_reject_out_of_envelope(self):
         with tempfile.TemporaryDirectory() as td:
@@ -86,6 +103,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
                   "step_sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"datasheet":"d","origin_evidence":["e"],
                   "release_status":"APPROVED_FOR_CAD_ASSEMBLY",
                   "transform_mm_deg":{"x":140,"y":0,"z":10,"rx":0,"ry":0,"rz":0}}
+            attach_verified_test_evidence(item,root)
             p=root/"manifest.json"; p.write_text(json.dumps({"schema_version":1,"components":[item]}))
             with self.assertRaisesRegex(GateError,"exceeds owner target envelope"): build_assembly(p)
 
