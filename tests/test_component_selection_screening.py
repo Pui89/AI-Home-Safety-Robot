@@ -17,7 +17,7 @@ class ComponentSelectionScreeningTests(unittest.TestCase):
         text = SCREENING.read_text(encoding="utf-8")
         self.assertIn("3.7 kg per unit", text)
         self.assertIn("Two units alone weigh 7.4 kg", text)
-        self.assertIn("**REJECT against the current ~6 kg robot mass target.**", text)
+        self.assertIn("**Disposition: REJECT against the current ~6 kg robot mass target.**", text)
 
     def test_research_candidates_are_not_promoted_to_approved_parts(self):
         text = ADDENDUM.read_text(encoding="utf-8")
