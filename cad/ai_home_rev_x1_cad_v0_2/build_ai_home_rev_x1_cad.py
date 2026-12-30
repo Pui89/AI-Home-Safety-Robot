@@ -1,6 +1,6 @@
 """AI HOME Rev X1 reference CAD plus evidence-gated component assembly builder."""
 from pathlib import Path
-import argparse, hashlib, json, math
+import argparse, hashlib, json, math, re
 import cadquery as cq
 from cadquery import exporters, importers
 
@@ -11,6 +11,20 @@ HOLD="HOLD_NOT_FOR_MANUFACTURE"
 TEMPLATE={"schema_version":1,"units":"mm","coordinate_system":"X width, Y depth, Z up; floor datum Z=0","components":[]}
 
 class GateError(ValueError): pass
+
+def _is_prohibited_origin(value):
+    normalized=re.sub(r"[^a-z0-9]+"," ",str(value).strip().lower()).split()
+    return "china" in normalized or "prc" in normalized or normalized==["cn"] or normalized==["people","s","republic","of","china"]
+
+def _safe_component_path(raw_path,base):
+    raw=Path(str(raw_path))
+    root=Path(base).resolve()
+    if raw.is_absolute() or ".." in raw.parts:
+        raise GateError("component STEP path must remain inside the manifest directory")
+    resolved=(root/raw).resolve()
+    if not resolved.is_relative_to(root):
+        raise GateError("component STEP path escapes the manifest directory")
+    return resolved
 
 def sha256(path):
     h=hashlib.sha256()
@@ -40,13 +54,15 @@ def validate_component(item,base):
     missing=[k for k in required if not item.get(k)]
     if missing: raise GateError(f"{item.get('id','unnamed')}: missing {', '.join(missing)}")
     if item["release_status"]!="APPROVED_FOR_CAD_ASSEMBLY": raise GateError(f"{item['id']}: not approved for CAD assembly")
-    if str(item["country_of_origin"]).strip().lower() in {"china","prc","cn","people's republic of china"}: raise GateError(f"{item['id']}: China-origin component prohibited")
-    if not isinstance(item["origin_evidence"],list) or not item["origin_evidence"]: raise GateError(f"{item['id']}: COO evidence missing")
-    f=(base/item["step_file"]).resolve()
+    if _is_prohibited_origin(item["country_of_origin"]): raise GateError(f"{item['id']}: China-origin component prohibited")
+    if not isinstance(item["origin_evidence"],list) or not item["origin_evidence"] or any(not isinstance(x,str) or not x.strip() for x in item["origin_evidence"]): raise GateError(f"{item['id']}: COO evidence missing or malformed")
+    if not isinstance(item["datasheet"],str) or not item["datasheet"].strip(): raise GateError(f"{item['id']}: datasheet reference missing or malformed")
+    f=_safe_component_path(item["step_file"],base)
     if not f.is_file(): raise GateError(f"{item['id']}: STEP file missing")
     if sha256(f).lower()!=str(item["step_sha256"]).lower(): raise GateError(f"{item['id']}: STEP SHA-256 mismatch")
     tr=item["transform_mm_deg"]
-    if set(tr)!={"x","y","z","rx","ry","rz"}: raise GateError(f"{item['id']}: invalid transform keys")
+    if not isinstance(tr,dict) or set(tr)!={"x","y","z","rx","ry","rz"}: raise GateError(f"{item['id']}: invalid transform keys")
+    if any(isinstance(tr[k],bool) or not isinstance(tr[k],(int,float)) for k in ("x","y","z","rx","ry","rz")): raise GateError(f"{item['id']}: transform values must be numeric")
     v=[float(tr[k]) for k in ("x","y","z","rx","ry","rz")]
     if not all(math.isfinite(x) for x in v): raise GateError(f"{item['id']}: invalid transform value")
     solids=importers.importStep(str(f)).solids().vals()
@@ -63,6 +79,9 @@ def build_assembly(manifest_path):
     a=cq.Assembly(name="PUI89_AI_HOME_REV_X1_EVIDENCE_GATED_ASSEMBLY")
     a.add(cq.Workplane("XY").box(W,D,H,centered=(True,True,False)).val(),name="OWNER_TARGET_ENVELOPE_REFERENCE_ONLY")
     records=[]
+    component_ids=[item.get("id") for item in manifest["components"]]
+    if any(not isinstance(x,str) or not x.strip() for x in component_ids): raise GateError("Every component requires a non-empty string id")
+    if len(component_ids)!=len(set(component_ids)): raise GateError("Duplicate component id in assembly manifest")
     for item in manifest["components"]:
         f,shape,loc=validate_component(item,manifest_path.parent)
         placed=shape.moved(loc); bb=placed.BoundingBox()
