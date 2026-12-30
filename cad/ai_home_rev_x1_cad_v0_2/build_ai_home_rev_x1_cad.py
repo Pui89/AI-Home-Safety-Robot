@@ -64,20 +64,23 @@ def build_reference_envelope():
     return report
 
 def validate_component(item,base):
-    required=("id","manufacturer","mpn","country_of_origin","step_file","step_sha256","datasheet_evidence","origin_evidence","ownership_evidence","release_status","transform_mm_deg")
+    required=("id","manufacturer","mpn","country_of_origin","step_file","step_sha256","release_status","transform_mm_deg")
     missing=[k for k in required if not item.get(k)]
     if missing: raise GateError(f"{item.get('id','unnamed')}: missing {', '.join(missing)}")
     if item["release_status"]!="APPROVED_FOR_CAD_ASSEMBLY": raise GateError(f"{item['id']}: not approved for CAD assembly")
     if _is_prohibited_origin(item["country_of_origin"]): raise GateError(f"{item['id']}: China-origin component prohibited")
-    if not isinstance(item["origin_evidence"],list) or not item["origin_evidence"]: raise GateError(f"{item['id']}: COO evidence missing or malformed")
-    datasheet_evidence=_verify_evidence_record(item["datasheet_evidence"],base,f"{item['id']} datasheet")
-    origin_evidence=[_verify_evidence_record(x,base,f"{item['id']} COO") for x in item["origin_evidence"]]
-    ownership_evidence=_verify_evidence_record(item["ownership_evidence"],base,f"{item['id']} manufacturer ownership")
     tr=item["transform_mm_deg"]
     if not isinstance(tr,dict) or set(tr)!={"x","y","z","rx","ry","rz"}: raise GateError(f"{item['id']}: invalid transform keys")
     if any(isinstance(tr[k],bool) or not isinstance(tr[k],(int,float)) for k in ("x","y","z","rx","ry","rz")): raise GateError(f"{item['id']}: transform values must be numeric")
     v=[float(tr[k]) for k in ("x","y","z","rx","ry","rz")]
     if not all(math.isfinite(x) for x in v): raise GateError(f"{item['id']}: invalid transform value")
+    evidence_required=("datasheet_evidence","origin_evidence","ownership_evidence")
+    missing_evidence=[k for k in evidence_required if not item.get(k)]
+    if missing_evidence: raise GateError(f"{item['id']}: missing {', '.join(missing_evidence)}")
+    if not isinstance(item["origin_evidence"],list) or not item["origin_evidence"]: raise GateError(f"{item['id']}: COO evidence missing or malformed")
+    datasheet_evidence=_verify_evidence_record(item["datasheet_evidence"],base,f"{item['id']} datasheet")
+    origin_evidence=[_verify_evidence_record(x,base,f"{item['id']} COO") for x in item["origin_evidence"]]
+    ownership_evidence=_verify_evidence_record(item["ownership_evidence"],base,f"{item['id']} manufacturer ownership")
     f=_safe_component_path(item["step_file"],base)
     if not f.is_file(): raise GateError(f"{item['id']}: STEP file missing")
     if sha256(f).lower()!=str(item["step_sha256"]).lower(): raise GateError(f"{item['id']}: STEP SHA-256 mismatch")
@@ -86,7 +89,7 @@ def validate_component(item,base):
     loc=cq.Location(cq.Vector(v[0],v[1],v[2]),cq.Vector(1,0,0),v[3])
     loc=loc*cq.Location(cq.Vector(0,0,0),cq.Vector(0,1,0),v[4])
     loc=loc*cq.Location(cq.Vector(0,0,0),cq.Vector(0,0,1),v[5])
-    return f,cq.Compound.makeCompound(solids),loc
+    return f,cq.Compound.makeCompound(solids),loc,datasheet_evidence,origin_evidence,ownership_evidence
 
 def build_assembly(manifest_path):
     if not manifest_path.exists(): manifest_path.write_text(json.dumps(TEMPLATE,indent=2)+"\n")
@@ -99,7 +102,7 @@ def build_assembly(manifest_path):
     if any(not isinstance(x,str) or not x.strip() for x in component_ids): raise GateError("Every component requires a non-empty string id")
     if len(component_ids)!=len(set(component_ids)): raise GateError("Duplicate component id in assembly manifest")
     for item in manifest["components"]:
-        f,shape,loc=validate_component(item,manifest_path.parent)
+        f,shape,loc,datasheet_evidence,origin_evidence,ownership_evidence=validate_component(item,manifest_path.parent)
         placed=shape.moved(loc); bb=placed.BoundingBox()
         if bb.xmin < -W/2 or bb.xmax > W/2 or bb.ymin < -D/2 or bb.ymax > D/2 or bb.zmin < 0 or bb.zmax > H:
             raise GateError(f"{item['id']}: component exceeds owner target envelope")
