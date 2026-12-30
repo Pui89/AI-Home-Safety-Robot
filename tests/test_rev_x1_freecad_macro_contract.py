@@ -33,6 +33,10 @@ class RevX1MacroContractTests(unittest.TestCase):
         self.assertIn('"assembly_constraints":"NOT CREATED', self.source)
         self.assertIn('reference.addObject(envelope)', self.source)
 
+    def test_vendor_transform_preserves_imported_local_placement(self):
+        self.assertIn('obj.Placement=placement.multiply(obj.Placement)', self.compact)
+        self.assertNotIn('obj.Placement=placement;', self.compact)
+
     def test_vendor_import_requires_traceability_and_origin_evidence(self):
         for token in (
             '"manufacturer"', '"mpn"', '"country_of_origin"', '"manufacturer_control_country"',
