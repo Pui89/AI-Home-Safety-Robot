@@ -156,6 +156,38 @@ class ComponentInputPackageTests(unittest.TestCase):
             with self.assertRaisesRegex(VALIDATOR.PackageInputError, "duplicate header"):
                 VALIDATOR.read_csv(path, VALIDATOR.COMPONENT_COLUMNS)
 
+    def test_manifest_must_be_a_json_object(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            (root / "manifest.json").write_text("[]", encoding="utf-8")
+            with self.assertRaisesRegex(VALIDATOR.PackageInputError, "top-level value must be a JSON object"):
+                VALIDATOR.audit(root)
+
+    def test_interface_dimensions_and_tolerances_must_be_numeric_mm(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            path = root / "interface_register.csv"
+            with path.open(newline="", encoding="utf-8") as stream:
+                rows = list(csv.DictReader(stream))
+            rows[0]["dimensions_tolerance_json"] = json.dumps({"pitch_mm": "ten", "tolerance_mm": 0.1})
+            write_csv(path, rows)
+            report = VALIDATOR.audit(root)
+            self.assertTrue(any("finite numeric millimetre value" in item for item in report["blockers"]))
+
+    def test_duplicate_interface_ids_are_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            path = root / "interface_register.csv"
+            with path.open(newline="", encoding="utf-8") as stream:
+                rows = list(csv.DictReader(stream))
+            rows.append(dict(rows[0]))
+            write_csv(path, rows)
+            report = VALIDATOR.audit(root)
+            self.assertTrue(any("interface_id missing or duplicated" in item for item in report["blockers"]))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
