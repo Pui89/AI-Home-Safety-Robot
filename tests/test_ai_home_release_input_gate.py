@@ -71,11 +71,30 @@ class ReleaseInputGateTests(unittest.TestCase):
                 blockers = GATE.audit([bom], [valid_instance_row()])
                 self.assertTrue(any("mass_each_g" in item for item in blockers))
 
-    def test_invalid_sha256_is_blocked(self):
+    def test_invalid_or_missing_sha256_is_blocked(self):
+        for digest in ("not-a-hash", ""):
+            with self.subTest(digest=digest):
+                bom = valid_bom_row()
+                bom["sha256"] = digest
+                blockers = GATE.audit([bom], [valid_instance_row()])
+                self.assertTrue(any("sha256" in item for item in blockers))
+
+    def test_duplicate_bom_line_id_is_blocked(self):
+        first = valid_bom_row()
+        second = valid_bom_row()
+        second["line_id"] = first["line_id"]
+        second["part_id"] = "PART-002"
+        blockers = GATE.audit([first, second], [valid_instance_row()])
+        self.assertTrue(any("line_id" in item for item in blockers))
+
+    def test_fractional_quantities_are_blocked(self):
         bom = valid_bom_row()
-        bom["sha256"] = "not-a-hash"
-        blockers = GATE.audit([bom], [valid_instance_row()])
-        self.assertTrue(any("sha256" in item for item in blockers))
+        bom["quantity_per_parent"] = "1.5"
+        instance = valid_instance_row()
+        instance["instance_quantity"] = "0.5"
+        blockers = GATE.audit([bom], [instance])
+        self.assertTrue(any("quantity_per_parent" in item for item in blockers))
+        self.assertTrue(any("instance_quantity" in item for item in blockers))
 
     def test_placeholder_and_unapproved_rows_are_blocked(self):
         bom = valid_bom_row()
