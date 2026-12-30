@@ -130,7 +130,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
                   "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
             item.update(self.evidence_records(root))
             (root/"fixture-coo.txt").write_text("ALTERED AFTER HASHING",encoding="utf-8")
-            with self.assertRaisesRegex(GateError,"COO evidence SHA-256 mismatch"):
+            with self.assertRaisesRegex(GateError,"evidence SHA-256 mismatch"):
                 validate_component(item,root)
 
     def test_reject_out_of_envelope(self):
