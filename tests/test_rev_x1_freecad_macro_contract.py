@@ -45,5 +45,16 @@ class RevX1MacroContractTests(unittest.TestCase):
         self.assertIn("len(item[\"origin_evidence\"])>0", self.compact)
 
 
+    def test_unresolved_interfaces_and_component_geometry_remain_held(self):
+        self.assertIn("component_geometry_created = False", self.source)
+        self.assertIn('"physical_interface_status":PhysicalInterfaceStatus', self.compact)
+        for interface in (
+            "WheelContactAndAxis", "DriveMotorMounting", "BatteryPackEnvelope",
+            "ComputeAndControl", "SensorMounting", "ServiceAccess",
+        ):
+            self.assertIn(interface, self.source)
+        self.assertEqual(self.source.count('"release": "HOLD"'), 6)
+
+
 if __name__ == "__main__":
     unittest.main()
