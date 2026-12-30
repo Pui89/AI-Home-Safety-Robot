@@ -53,7 +53,7 @@ jobs:
           mkdir -p cad/ai_home_rev_x1_cad_v0_2/output
           rm -f cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd
           rm -f cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_RUN_REPORT.json
-          timeout 150 xvfb-run -a freecad cad/ai_home_rev_x1_freecad/AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro
+          timeout --kill-after=10s 150s xvfb-run -a freecad cad/ai_home_rev_x1_freecad/AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro
           test -s cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd
           python3 - <<'PY'
           import json
