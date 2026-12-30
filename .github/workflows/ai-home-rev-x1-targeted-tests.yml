@@ -26,7 +26,7 @@ jobs:
         run: python -m unittest discover -s tests -p "test_rev_x1_preliminary_calcs.py" -v
       - name: Run FreeCAD macro contract tests
         run: python -m unittest discover -s tests -p "test_rev_x1_freecad_macro_contract.py" -v
-      - name: Run reference drawing tests
-        run: python -m unittest discover -s tests -p "test_rev_x1_reference_drawing.py" -v
+      - name: Run reference drawing test
+        run: python -c "import runpy; runpy.run_path('tests/test_rev_x1_reference_drawing.py')['test_reference_drawing_is_well_formed_and_explicitly_non_release']()"
       - name: Run optional OpenSCAD mesh test
         run: python -m unittest discover -s tests -p "test_rev_x1_openscad_mesh.py" -v
