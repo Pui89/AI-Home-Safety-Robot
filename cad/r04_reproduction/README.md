@@ -2,30 +2,30 @@
 
 **Single external envelope:** **270 × 320 × 304 mm (W × D × H)**.
 
-This R04 iteration develops the global home/office/facility robot concept and includes static B-rep collision/clearance screening plus a separate first-pass suspension concept.
-
 ## Reproduce and verify
 
 ```bash
 python build_ai_home_r04.py
 python tools/pairwise_clearance_audit.py
 python suspension_sweep.py
-python -m py_compile build_ai_home_r04.py tools/pairwise_clearance_audit.py suspension_sweep.py
+python tools/suspension_aabb_swept_check.py
+python -m py_compile build_ai_home_r04.py tools/pairwise_clearance_audit.py suspension_sweep.py tools/suspension_aabb_swept_check.py
 ```
 
-## Existing static CAD gate
+## Static CAD baseline
 - 20 STEP parts; 190 unique pairs.
 - 0 volumetric intersections; 0 non-contact clearance failures.
 - Minimum non-contact clearance 3.22 mm; 4 declared mating interfaces.
 - Exact envelope 270 × 320 × 304 mm.
 
-## New suspension concept gate
-- Four short swing arms with lateral pivots; ±12° concept angular travel.
-- 25 samples per wheel; 100 wheel-centre kinematic samples.
-- 13 STEP exports re-imported successfully; master assembly contains 16 solids.
-- Python compile and local generator checks passed.
+## Suspension concept 0.2
+- Four short swing arms, pivot X = ±105 mm (outboard correction), Y = ±48 mm, Z = 78 mm.
+- 80 mm wheel envelopes; ±12° concept angular travel.
+- 25 samples per wheel; 100 wheel-centre samples.
+- 13 STEP exports re-imported; master contains 16 solids.
+- Conservative AABB screen: 2,600 moving-envelope/component checks; minimum lower-bound gap 10.0 mm; zero candidates below 3 mm. This is not continuous exact B-rep swept-volume proof.
 
 ## Release HOLD
-The suspension concept is not yet integrated into the R04 master assembly. Full swept-solid interference against chassis/body/cables/guards, spring/damper sizing, axle/bearing/fastener design, mount strength, FEA, mass/CG, exact BOM and non-China COO remain unverified. Physical traction, slip, braking, slope, obstacle, tip, impact, ingress, fatigue and environmental tests have not been run. Manufacturing release is not approved.
+Suspension remains a concept and is not fully integrated into the R04 master assembly. Spring/damper sizing, axle/bearing/fastener design, bracket load transfer, FEA, mass/CG, verified BOM and non-China COO remain open. Slippery/rough-floor traction, braking, slope, obstacle, recovery, impact, ingress, fatigue, thermal and environmental performance have not been physically tested. Tow/recovery points, replaceable service modules, bumper energy absorption and environmental seals are not yet engineered. Manufacturing release is not approved.
 
-See `docs/AI_HOME_GLOBAL_DESIGN_BASELINE.md`, `docs/AI_HOME_SUSPENSION_CONCEPT.md` and `reports/AI_HOME_SUSPENSION_SWEEP_QA.json`.
+See `docs/AI_HOME_GLOBAL_DESIGN_BASELINE.md`, `docs/AI_HOME_SUSPENSION_CONCEPT.md`, `reports/AI_HOME_SUSPENSION_SWEEP_QA.json` and `reports/AI_HOME_SUSPENSION_AABB_SWEPT_QA.json`.
