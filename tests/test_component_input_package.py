@@ -103,6 +103,14 @@ class ComponentInputPackageTests(unittest.TestCase):
             self.assertEqual(report["blocker_count"], 0)
             self.assertIn("not an engineering PASS", report["limitations"][0])
 
+    def test_missing_interface_register_rows_are_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            write_csv(root / "interface_register.csv", [])
+            report = VALIDATOR.audit(root)
+            self.assertTrue(any("No component mating-interface" in item for item in report["blockers"]))
+
     def test_hash_mismatch_is_blocked(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
