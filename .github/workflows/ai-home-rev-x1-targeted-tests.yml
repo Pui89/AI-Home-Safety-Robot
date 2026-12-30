@@ -34,7 +34,7 @@ jobs:
       - name: Install CadQuery for full CAD regression tests
         run: python -m pip install --disable-pip-version-check "cadquery==2.8.0"
       - name: Run CadQuery envelope and evidence-gated assembly tests
-        run: python -m unittest -v cad/ai_home_rev_x1_cad_v0_2/test_ai_home_rev_x1_cad.py
+        run: cd cad/ai_home_rev_x1_cad_v0_2 && python -m unittest -v test_ai_home_rev_x1_cad.py
       - name: Install OpenSCAD and mesh inspection dependency
         run: |
           sudo apt-get update
