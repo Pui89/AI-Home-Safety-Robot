@@ -7,7 +7,7 @@
 - **Outboard pivot coordinates:** X = ±105 mm, Y = ±48 mm, Z = 78 mm. This replaces the original ±80 mm pivot that intersected the lower-tray envelope.
 - Neutral wheel-centre coordinates: X = ±120 mm, Y = ±100 mm, Z = 40 mm.
 - 80 mm diameter × 25 mm wide wheel reference envelope.
-- Swing-arm envelope represented by a 5 mm radius capsule; pivot cheek plates are 4 × 22 × 18 mm concept envelopes.
+- Swing-arm envelope represented in the concept generator by a 5 mm radius capsule; pivot cheek plates are 4 × 22 × 18 mm concept envelopes.
 - First-pass angular travel: ±12°, sampled every 1°.
 
 The outboard pivot correction is a packaging change only. It does not establish load capacity, durability, suspension tuning or terrain performance.
@@ -20,18 +20,19 @@ python tools/suspension_aabb_swept_check.py
 python -m py_compile suspension_sweep.py tools/suspension_aabb_swept_check.py
 ```
 
-The generator creates four swing arms, four wheel envelopes and four pivot brackets as STEP files and re-imports all 13 STEP files. The master STEP contains 16 solids. The kinematic model evaluates 25 angular samples per wheel (100 wheel-centre samples total).
+The generator creates four swing-arm concept envelopes, four wheel envelopes and four pivot brackets as STEP files and re-imports all 13 STEP files. The master STEP contains 16 solids. The kinematic model evaluates 25 angular samples per wheel (100 wheel-centre samples total).
 
-## Local verification results
-- STEP export/read-back: 13/13 PASS; master: 16 solids.
-- Python compilation: PASS.
-- Conservative swept AABB screening: **3,400** moving-envelope/component checks, including four motor reference envelopes; 0 candidates below 3 mm.
-- Minimum AABB lower-bound gap: **10.0 mm**.
-- Pivot bracket cheek screening: 0 candidates below 3 mm.
-- The AABB result is a conservative broad-phase screen for the encoded idealized geometry, not continuous exact B-rep swept-volume proof.
+## Verification scope — important distinction
+- Generator STEP export/read-back: 13/13; master: 16 solids (reported by the generator's QA).
+- Python compilation and the conservative AABB screen are separate checks.
+- The exact-pose workflow performs OpenCascade B-rep intersection/distance operations on a **5 mm-radius capsule proxy** between pivot and axle centre, against 16 rebuilt static reference components.
+- It does **not** test the actual generated swing-arm solid, wheels, brackets, axle, bearings, fasteners, springs, cables or guards. Therefore its result is a proxy-clearance check only, not proof that the real suspension arm clears the chassis.
+- The 1-degree sampling is discrete; it is not continuous swept-volume proof.
+- Any passing proxy result must not be represented as actual-arm clearance or hardware validation.
 
 ## Remaining Engineering HOLD
-- Continuous swept-solid collision test against full detailed assembly, moving bracket/bearing hardware, cables and guards.
+- Replace the capsule proxy with the actual CAD swing-arm solid and include moving bracket/bearing hardware, wheels, cables and guards in a documented collision matrix.
+- Prove clearance between samples using a conservative continuous swept-volume method or a validated interval bound.
 - Spring/damper rate, preload, stroke, damping, fatigue life and thermal behaviour.
 - Bearing, axle, fastener, bracket-to-chassis load transfer, tolerance stack and FEA.
 - Measured mass/CG and dynamic stability.
@@ -42,4 +43,4 @@ The generator creates four swing arms, four wheel envelopes and four pivot brack
 ## Other requested domains
 Recovery/tow points, bumper impact load path, replaceable field-service modules and dust/water protection are not yet engineered or physically tested. No IP rating, impact rating, obstacle capability or service-life claim is made.
 
-**Decision: HOLD.** The corrected geometry passes only the first-pass kinematic and conservative AABB packaging screen. Do not approve a physical prototype from this package alone.
+**Decision: HOLD.** The corrected geometry passes only the stated first-pass concept and proxy screens. Do not approve a physical prototype from this package alone.
