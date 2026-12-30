@@ -50,13 +50,10 @@ jobs:
           sudo apt-get install -y freecad xvfb
       - name: Execute the native FreeCAD macro in a virtual display
         run: |
-          set +e
+          mkdir -p cad/ai_home_rev_x1_cad_v0_2/output
+          rm -f cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd
+          rm -f cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_RUN_REPORT.json
           timeout 150 xvfb-run -a freecad cad/ai_home_rev_x1_freecad/AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro
-          status=$?
-          set -e
-          if [ "$status" -ne 0 ] && [ "$status" -ne 124 ]; then
-            exit "$status"
-          fi
           test -s cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd
           python3 - <<'PY'
           import json
@@ -69,3 +66,13 @@ jobs:
           assert data["verified_component_count"] == 0
           print(json.dumps(data, indent=2))
           PY
+
+      - name: Upload native FreeCAD evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-home-rev-x1-native-freecad-hold-evidence
+          path: |
+            cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd
+            cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_RUN_REPORT.json
+          if-no-files-found: error
+          retention-days: 14
