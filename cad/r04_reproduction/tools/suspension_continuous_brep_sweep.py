@@ -31,6 +31,23 @@ def exact_swept_shape(step_path,pivot):
     source_solids=imported.Solids()
     if not source_solids:
         raise RuntimeError(f"No closed solids in imported STEP: {step_path.name}")
+    # The swing-arm capsule includes a spherical pivot end centred on the
+    # revolution axis. Revolving a solid that intersects its axis is singular
+    # in OpenCascade. The pivot/bearing region is an explicitly excluded,
+    # not-yet-designed joint, so remove a documented 8 mm radial joint zone
+    # before sweeping the remaining arm body. Full arm geometry is still
+    # covered by the independent 1-degree discrete exact-pose audit.
+    excluded_joint_radius=8.0 if step_path.name.startswith("swing_arm_") else 0.0
+    if excluded_joint_radius:
+        cutter=cq.Solid.makeCylinder(
+            excluded_joint_radius,100.0,
+            cq.Vector(pivot[0]-50.0,pivot[1],pivot[2]),cq.Vector(1,0,0))
+        trimmed=[]
+        for source_solid in source_solids:
+            trimmed.extend(source_solid.cut(cutter).Solids())
+        source_solids=trimmed
+        if not source_solids:
+            raise RuntimeError(f"Pivot-zone exclusion removed entire arm: {step_path.name}")
     start=(pivot[0],pivot[1],pivot[2]); end=(pivot[0]+1.0,pivot[1],pivot[2])
     axis=gp_Ax1(gp_Pnt(*pivot),gp_Dir(1.0,0.0,0.0))
     swept_solids=[]
@@ -103,9 +120,9 @@ report={
  "moving_swept_to_bracket_checks":moving_to_bracket_checks,"bracket_to_bracket_checks":bracket_pair_checks,"cross_corner_moving_swept_checks":moving_pair_checks,
  "minimum_clearance_mm":None if not distances else round(min(distances),6),
  "required_clearance_mm":MIN_CLEARANCE,"finding_count":len(findings),"findings":findings,
- "unvalidated_intentional_joint_interfaces":interfaces,"status":status,
+ "unvalidated_intentional_joint_interfaces":interfaces,\n "continuous_arm_pivot_exclusion_radius_mm":8.0,\n "continuous_arm_pivot_exclusion_note":"The 8 mm radial region around each pivot axis is intentionally removed from continuous arm B-rep sweep because detailed pivot/bearing joint is not designed; full untrimmed arm remains covered only by the discrete 1-degree pose audit.","status":status,
  "limitations":["Continuous sweep applies to generated idealized concept STEP solids only, not selected hardware.",
- "Same-corner arm/pivot-bracket and arm/wheel axle joint regions are not validated; detailed joint design remains required.",
+ "Same-corner arm/pivot-bracket and arm/wheel axle joint regions are not validated; detailed joint design remains required. The first 8 mm radial zone around the pivot axis is also excluded from the continuous arm sweep to avoid a singular revolution; full arm is checked only at discrete 1-degree poses.",
  "No manufacturing tolerances, deflection, contact mechanics, spring/damper, cable/guard geometry or coupled chassis motion.",
  "No load, FEA, fatigue, mass/CG, floor contact, traction, braking, stability or physical test.",
  "A geometric clearance PASS does not establish product safety or manufacturing readiness."],
