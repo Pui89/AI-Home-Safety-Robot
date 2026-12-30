@@ -1,5 +1,8 @@
 import csv
 import importlib.util
+import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -70,6 +73,19 @@ class IntegratedGateAuditTests(unittest.TestCase):
         result = mod.audit(self.write([self.row(status="PASS", evidence_ref=VALID_REF)]))
         self.assertEqual(result["status"], "PASS_MATRIX_ONLY")
         self.assertIn("does not fetch evidence", result["limitation"])
+
+    def test_cli_returns_hold_exit_code_for_open_release_matrix(self):
+        matrix = Path(__file__).parents[1] / (
+            "engineering/one-person-build/AI_HOME_INTEGRATED_RELEASE_GATE_MATRIX.csv"
+        )
+        completed = subprocess.run(
+            [sys.executable, str(MODULE), "--matrix", str(matrix)],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(completed.returncode, 2)
+        report = json.loads(completed.stdout)
+        self.assertEqual(report["status"], "HOLD")
+        self.assertEqual(report["gate_count"], 13)
 
 
 if __name__ == "__main__":
