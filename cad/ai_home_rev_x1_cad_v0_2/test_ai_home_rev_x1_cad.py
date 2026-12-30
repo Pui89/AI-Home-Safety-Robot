@@ -76,7 +76,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
     def test_reject_malformed_transform(self):
         item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"x.step","step_sha256":"0"*64,
               "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
-              "transform_mm_deg":None}
+              "transform_mm_deg":"not-a-map"}
         with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"transform keys"):
             validate_component(item,Path(td))
 
