@@ -27,6 +27,11 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def read_component_rows(root: Path) -> list[dict]:
+    with (root / "component_register.csv").open(newline="", encoding="utf-8") as stream:
+        return list(csv.DictReader(stream))
+
+
 class ComponentInputPackageTests(unittest.TestCase):
     def make_package(self, root: Path) -> None:
         (root / "cad/native").mkdir(parents=True)
@@ -92,7 +97,7 @@ class ComponentInputPackageTests(unittest.TestCase):
             # Add the second interface component only in the same fixture package.
             # The component register has one real row; add a second test-only row
             # by cloning it with distinct IDs and files to satisfy interface references.
-            rows = list(csv.DictReader((root / "component_register.csv").open(encoding="utf-8")))
+            rows = read_component_rows(root)
             second = dict(rows[0])
             second.update({"component_id": "CMP-002", "part_id": "PART-002",
                            "native_cad_path": "cad/native/part.FCStd",
