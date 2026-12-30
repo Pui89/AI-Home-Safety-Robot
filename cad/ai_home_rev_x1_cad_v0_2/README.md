@@ -1,28 +1,44 @@
 # PUI89 AI HOME Rev X1 — CAD increment 0.3
 
-**Status: assembly pipeline implemented and tested; current product model remains envelope-only / HOLD / NOT FOR MANUFACTURE.**
+**Engineering status: development only / envelope reference / HOLD / NOT FOR MANUFACTURE.**
 
-## Run CadQuery 3D builder
+## Executed CAD pipeline
+
+Run CadQuery locally with Python 3.11 and the pinned CI dependency:
+
 ```bash
-python -m pip install 'cadquery>=2.8,<3'
+python -m pip install "cadquery==2.8.0"
 python build_ai_home_rev_x1_cad.py
-python -m unittest -v test_ai_home_rev_x1_cad
+python -m unittest -v test_ai_home_rev_x1_cad.py
 ```
 
 The builder creates:
-- `output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step` — one 270 × 320 × 304 mm owner-target envelope solid.
-- `output/AI_HOME_REV_X1_EVIDENCE_GATED_ASSEMBLY.step` — assembly export; currently envelope-only because the controlled component manifest has no approved manufacturer STEP components.
+- `output/AI_HOME_REV_X1_OWNER_TARGET_ENVELOPE_REFERENCE_ONLY.step` — one 270 × 320 × 304 mm owner-target envelope solid; not a chassis.
+- `output/AI_HOME_REV_X1_EVIDENCE_GATED_ASSEMBLY.step` — envelope-only until real approved component records are supplied.
 - `output/AI_HOME_REV_X1_CAD_VALIDATION_REPORT.json`
 - `output/AI_HOME_REV_X1_ASSEMBLY_VALIDATION_REPORT.json`
-- `assembly_manifest.json` — created automatically if absent.
+- `assembly_manifest.json` — intentionally empty; no actual vendor component has been approved.
 
-## Native FreeCAD master
-Open FreeCAD and run `../ai_home_rev_x1_freecad/AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro`. The macro creates and saves `output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd`. It imports individually verified manufacturer STEP files from the manifest into a named FreeCAD document tree. The macro has **not** been executed in the current authoring runtime because FreeCAD is not installed here; no FCStd output is claimed as generated.
+The native FreeCAD macro is also executed by the GitHub Actions native-FreeCAD job. It creates a HOLD-state `.FCStd` and run report, which are uploaded as a temporary CI artifact. The native document currently contains only the reference envelope and an empty verified-components group. Successful macro execution is not evidence of a complete product assembly.
 
-## Evidence gates for real components
-Every part requires exact manufacturer, MPN, non-China COO, vendor STEP file and matching SHA-256, datasheet reference, item-level COO evidence, `APPROVED_FOR_CAD_ASSEMBLY`, and a measured placement transform in mm/degrees. China-origin, unknown, unapproved, hash-mismatched, invalid, or out-of-envelope parts are rejected. Corporate headquarters outside China alone is not proof of COO or sub-tier origin.
+## Required manifest evidence schema
 
-The manifest is intentionally empty until actual manufacturer parts and provenance evidence pass review. A synthetic test fixture is used only to verify the importer; it is not an AI HOME component.
+Each component record must include:
+- Exact `manufacturer`, `mpn`, declared `country_of_origin`, vendor `step_file`, and matching `step_sha256`.
+- `datasheet_evidence`: object with exactly `file` and `sha256`.
+- `origin_evidence`: non-empty list of evidence objects, each with exactly `file` and `sha256`.
+- `ownership_evidence`: evidence object with exactly `file` and `sha256`, supporting manufacturer/ownership traceability.
+- `release_status: "APPROVED_FOR_CAD_ASSEMBLY"` and `transform_mm_deg` with exactly `x,y,z,rx,ry,rz`.
 
-## What this increment does not claim
-The current STEP is **not** a full robot assembly, chassis, wheel/drive system, battery, PCB, sensor installation or build-to-print model. Assembly constraints, collision/interference clearance, tolerance stack, mass/CoG, structural/thermal/electrical safety, physical validation and manufacturing release remain open. No component dimensions or placements are guessed. Release remains `HOLD_NOT_FOR_MANUFACTURE`.
+Every evidence file and STEP file must be inside the CAD manifest directory; absolute paths, traversal, symlink escapes, missing files and hash mismatches are rejected. The builder and native macro independently check the same evidence-file path/hash conditions. China/PRC/CN origin declarations are rejected.
+
+**Important evidence limitation:** SHA-256 verifies file identity/integrity against the supplied manifest value; it does not prove that a document is authentic, that its claims are true, or that the supplier/sub-tier origin is genuinely non-China. A human evidence review against issuer/manufacturer sources remains mandatory. Test evidence files are explicitly labelled synthetic and are not accepted as real supplier proof.
+
+## What remains open / not passed
+
+- No actual component MPN, vendor STEP, manufacturer datasheet, COO proof, ownership evidence or approved component record is present.
+- No native product master assembly with real components or assembly constraints.
+- No collision/interference and clearance closure, tolerance stack, validated mass/CoG, wheel loads, structural/thermal/electrical analysis, E-stop or physical safety validation.
+- No physical EVT, certification, manufacturing drawings/BOM, or G2 manufacturing release.
+
+The target envelope is not a chassis or proof of manufacturability. No dimensions, component placements, supplier provenance or physical test results are inferred. Keep release at `HOLD_NOT_FOR_MANUFACTURE`; no procurement, fabrication or powered physical test is authorised by this CAD increment.
