@@ -102,8 +102,7 @@ report={"document":os.path.basename(fcstd_path),"created_utc":datetime.utcnow().
 with open(os.path.join(OUT_DIR,"AI_HOME_REV_X1_NATIVE_ASSEMBLY_RUN_REPORT.json"),"w") as f:
     json.dump(report,f,indent=2)
 print(json.dumps(report,indent=2))
-# Close the GUI cleanly so CI can distinguish a completed macro from a timeout.
-try:
-    Gui.getMainWindow().close()
-except Exception:
-    App.closeDocument(doc.Name)
+# All evidence files are closed and saved above. Exit the GUI process explicitly for deterministic CI.
+import sys
+sys.stdout.flush()
+os._exit(0)
