@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.1",
+  "product": "AI HOME",
+  "revision": "Rev0.6",
+  "date": "2026-12-30",
+  "audited_base_commit": "c4336f4d20f96721e4edab14d14556912cf9cc9c",
+  "cad": {
+    "source": "AI_HOME_CAD_Rev0.4_Parametric.py",
+    "source_sha256": "a7aac202101aa5bdff3bdb29d9121a6dbbe66d1be43c2f6ea262754a723a6e20",
+    "cadquery": "2.8.0",
+    "components": 35,
+    "syntax_compile": "PASS",
+    "execution": "PASS",
+    "assembly_step": {
+      "readback": "PASS",
+      "solids": 35,
+      "invalid_solids": 0,
+      "bounds_mm": [
+        270,
+        314,
+        300.8
+      ],
+      "sha256": "6790d759ebf2bf488213f6fbce45299a05c0c9775e98c218e2ea98ca19a70b35"
+    },
+    "exploded_step": {
+      "readback": "PASS",
+      "solids": 35,
+      "invalid_solids": 0,
+      "bounds_mm": [
+        326,
+        358,
+        552.8
+      ],
+      "sha256": "ed5314369941742c0c32b74703d6bb0a27e89ee3837ddda3b3521f74eea2a7f8"
+    },
+    "assembly_stl": {
+      "export": "GENERATED",
+      "triangles": 40460,
+      "winding_consistent": true,
+      "watertight": false,
+      "sha256": "4654e2bd9fa974b284aaef9f173ac585b5fa3fa6502de41ffa1fa108454317af",
+      "note": "Combined multi-solid mesh; validate individual part meshes before classifying defect"
+    }
+  },
+  "geometry": {
+    "historical_qa_height_mm": 303.93,
+    "regenerated_height_mm": 300.8,
+    "historical_discrepancy_mm": 3.13,
+    "owner_target_mm": [
+      270,
+      320,
+      304
+    ],
+    "shortfall_vs_target_mm": {
+      "depth": 6,
+      "height": 3.2
+    },
+    "status": "HOLD"
+  },
+  "spatial_screen": {
+    "aabb_pairs": 595,
+    "overlap_candidates": 67,
+    "confirmed_collisions": 0,
+    "status": "OPEN"
+  },
+  "github_actions": {
+    "unit_tests": {
+      "run": 43,
+      "result": "success",
+      "tests_run": 53
+    },
+    "repo_quality": {
+      "run": 302,
+      "result": "success",
+      "files_scanned": 133,
+      "errors": 0,
+      "warnings": 2
+    },
+    "security_baseline": {
+      "run": 487,
+      "result": "success",
+      "tracked_text_files_scanned": 147,
+      "high_confidence_secret_patterns": 0,
+      "workflow_hardening_warnings": 2
+    }
+  },
+  "bom_gate": {
+    "master_bom_rows": 10,
+    "placeholder_rows": 10,
+    "assembly_instance_rows": 10,
+    "instance_placeholder_rows": 10,
+    "status": "HOLD"
+  },
+  "release_decision": "HOLD_NOT_MANUFACTURING_RELEASE",
+  "limitations": [
+    "CI results are latest recorded on audited commit; no new Actions run triggered in this session.",
+    "No physical EVT, FEA, supplier COO verification, or certification performed.",
+    "AABB candidates are not confirmed collisions.",
+    "Combined assembly STL is not watertight; per-part mesh verification is required."
+  ]
+}
