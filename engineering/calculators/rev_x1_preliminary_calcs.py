@@ -43,9 +43,15 @@ def drive_torque_required(mass_kg, slope_deg, acceleration_m_s2,
     """Idealized steady force/torque estimate; excludes transients and detailed losses."""
     mass = _positive("mass_kg", mass_kg)
     radius = _positive("wheel_radius_m", wheel_radius_m)
-    n = int(driven_wheels)
-    if n <= 0:
+    if isinstance(driven_wheels, bool):
         raise ValueError("driven_wheels must be a positive integer")
+    try:
+        n_value = float(driven_wheels)
+    except (TypeError, ValueError):
+        raise ValueError("driven_wheels must be a positive integer")
+    if not isfinite(n_value) or not n_value.is_integer() or n_value <= 0:
+        raise ValueError("driven_wheels must be a positive integer")
+    n = int(n_value)
     slope = float(slope_deg)
     accel = float(acceleration_m_s2)
     crr = _positive("rolling_resistance_coefficient", rolling_resistance_coefficient, True)
