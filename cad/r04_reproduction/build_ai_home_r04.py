@@ -43,25 +43,25 @@ def compute():
     return rounded_box(100,80,30,30,5,(0,0,145)).val()
 
 def body_shell():
-    outer=rounded_box(250,285,164,164,18,(0,0,120)) # z 120..284; shortened to fit 304 mm total height
-    inner=rounded_box(238,273,158,158,14,(0,0,120)) # cavity open through top/bottom; thin walls
+    outer=rounded_box(244,285,164,164,18,(0,0,120)) # z 120..284; shortened to fit 304 mm total height
+    inner=rounded_box(232,273,158,158,14,(0,0,120)) # cavity open through top/bottom; thin walls
     return outer.cut(inner).val()
 
 def top_cover():
-    return rounded_box(250,285,8,8,18,(0,0,284)).val() # z 284..292
+    return rounded_box(244,285,8,8,18,(0,0,284)).val() # z 284..292
 
 def bumper_rails():
     # four perimeter rails define exact outer width=270 and depth=320 mm.
     parts=[]
-    parts.append(rounded_box(270,8,18,18,3,(0,-156,275)).val())
-    parts.append(rounded_box(270,8,18,18,3,(0,156,275)).val())
-    parts.append(rounded_box(8,312,18,18,3,(-131,0,275)).val())
-    parts.append(rounded_box(8,312,18,18,3,(131,0,275)).val())
+    parts.append(rounded_box(262,8,18,18,3,(0,-156,275)).val())
+    parts.append(rounded_box(262,8,18,18,3,(0,156,275)).val())
+    parts.append(rounded_box(8,298,18,18,3,(-131,0,275)).val())
+    parts.append(rounded_box(8,298,18,18,3,(131,0,275)).val())
     return parts
 
 def sensor_bar():
     # front-facing sensor pod inside envelope
-    pod=rounded_box(92,24,32,32,5,(0,-126,245))
+    pod=rounded_box(92,11,30,30,5,(0,-154.5,240))
     # camera apertures facing -Y: bores along Y
     for x in (-24,24):
         bore=(cq.Workplane('XZ').workplane(offset=149).center(x,240).circle(7).extrude(11))
