@@ -1,61 +1,28 @@
 {
-  "package": "PUI89 AI HOME dimension-reconciled CAD source",
-  "revision_identity": "R04-derived geometry updated to provisional Rev X1 outer envelope; not design freeze",
-  "units": "mm",
-  "cad_engine": "CadQuery 2.8.0 / OpenCascade",
-  "source_file": "build_ai_home_r04.py",
-  "source_sha256": "2145a0a0efbf9b65ec59c3673496fc976bc79844b9ed4365c6af91851e13a0f3",
-  "source_execution": "PASS",
-  "individual_part_step_exports": 20,
-  "individual_part_readbacks": "20/20 PASS; each one valid solid; 0 invalid",
-  "master_compound_step": {
-    "file": "cad/step/PUI89_AI_HOME_MASTER_COMPOUND_R04.step",
-    "bytes": 619098,
-    "sha256": "c14211934b8f37d60ead8fa54f39d40b488196e61407b9f075a1d65f95008d1c",
-    "readback": "PASS",
-    "solid_count": 20,
-    "invalid_solids": 0,
-    "bbox_mm": [
-      270,
-      320,
-      304
-    ],
-    "validity": "PASS"
+  "revision": "Global Design Baseline concept iteration",
+  "target_envelope_mm": [270, 320, 304],
+  "actual_envelope_mm": [270.0, 320.0, 304.0],
+  "envelope_delta_mm": [0.0, 0.0, 0.0],
+  "wheel_diameter_mm": 80,
+  "wheelbase_mm": 240,
+  "track_mm": 200,
+  "static_chassis_ground_clearance_mm": 58,
+  "drive_architecture": "4 independent geared drives; differential/skid-steer concept; not validated",
+  "suspension": "NOT MODELED — independent compliant suspension required before rough-floor performance claims",
+  "pairwise_static_audit": {
+    "parts": 20,
+    "unique_pairs": 190,
+    "volumetric_collision_pairs": 0,
+    "noncontact_clearance_fail_pairs": 0,
+    "minimum_noncontact_clearance_mm": 3.22,
+    "required_preliminary_clearance_mm": 3.0,
+    "intended_mating_contacts": 4,
+    "status": "PASS"
   },
-  "actual_bbox_mm": [
-    270,
-    320,
-    304
-  ],
-  "rev_x1_target_mm": [
-    270,
-    320,
-    304
-  ],
-  "source_minus_target_mm": [
-    0,
-    0,
-    0
-  ],
-  "envelope_reconciliation": "PASS",
-  "dimension_changes": {
-    "outer_bumper_envelope": "270 x 320 mm",
-    "body_shell_height": "190 -> 164 mm",
-    "top_cover_z_range": "284..292 mm",
-    "estop_z_range": "292..304 mm",
-    "note": "Envelope correction only; internal fit, clearances, collision, strength and ergonomics remain unverified."
-  },
-  "historical_3_13mm_discrepancy": {
-    "status": "UNRESOLVED",
-    "reason": "Original comparison artifact and measurement datum/axis are unavailable; this geometry change does not explain that historical value."
-  },
-  "freecad_native": {
-    "status": "NOT_GENERATED",
-    "reason": "FreeCAD runtime unavailable; STEP-derived FCStd macro has not been executed."
-  },
-  "mass_cg": "NOT_VERIFIED",
-  "fea": "NOT_RUN",
-  "interference": "NOT_RUN",
-  "hardware_selection": "NOT_VERIFIED",
-  "manufacturing_release": "NOT_APPROVED"
+  "physical_surface_tests": "NOT RUN",
+  "mass_cg": "NOT VERIFIED",
+  "FEA": "NOT RUN",
+  "hardware_BOM_and_non_China_COO": "NOT VERIFIED",
+  "swept_volume_and_suspension_travel": "NOT RUN",
+  "manufacturing_release": "NOT APPROVED"
 }

@@ -1,27 +1,30 @@
-# AI HOME — Dimension Reconciliation
+# AI HOME — Global Design Baseline
 
-**Target outer envelope:** **270 × 320 × 304 mm (W × D × H)**.
+**Single external envelope:** **270 × 320 × 304 mm (W × D × H)**.
 
-This revision updates the historical R04-derived concept geometry to match the provisional Rev X1 envelope. It is an envelope reconciliation, not a validated design freeze or manufacturing release.
+This iteration develops the R04-derived concept toward a global home/office/facility robot. It updates the wheel and chassis envelopes, preserves the common external dimensions, and adds an all-pairs static B-rep collision/clearance audit.
 
-## Geometry changes
-- Perimeter bumper rails now define 270 mm width and 320 mm depth.
-- Body shell height reduced from 190 mm to 164 mm.
-- Top cover occupies Z=284..292 mm.
-- E-stop reference geometry occupies Z=292..304 mm.
-- CAD source regenerates 20 individual STEP parts and a 20-solid master compound STEP.
-
-## Reproduce and audit
+## Reproduce and verify
 ```bash
 python build_ai_home_r04.py
-python tools/cad_source_audit.py
+python tools/pairwise_clearance_audit.py
+python -m py_compile build_ai_home_r04.py tools/pairwise_clearance_audit.py
 ```
 
-The audit checks all 20 individual STEP readbacks, master STEP solid validity, and exact outer bounding box against 270 × 320 × 304 mm.
+The pairwise audit checks all 190 unique pairs across 20 STEP parts. It fails on any volumetric intersection, any non-contact clearance below 3.0 mm, or any envelope mismatch.
 
-## Verification limits
-- Envelope geometry reconciliation: PASS in the local CadQuery 2.8.0 run (270 × 320 × 304 mm; delta 0/0/0).
-- Internal fit, inter-part interference, clearances, mass/CG, FEA, traction/braking/stability, physical EVT and hardware/COO: NOT VERIFIED.
-- FreeCAD FCStd: NOT GENERATED; FreeCAD runtime is unavailable. The supplied macro creates STEP-derived BRep documents and links, not recovered parametric history.
-- Historical 3.13 mm discrepancy: UNRESOLVED. The original comparison file, axis, datum and measurement method are not present; this envelope correction does not establish its cause.
-- Manufacturing release: NOT APPROVED.
+## Current verified result
+- Outer bounding box: 270 × 320 × 304 mm; delta 0/0/0.
+- Four 80 mm wheel reference envelopes; 240 mm wheelbase; 200 mm track.
+- Static chassis ground clearance: 58 mm (simplified geometry only).
+- Static pairwise CAD run: 190 pairs, 0 collisions, 0 non-contact clearance failures, minimum non-contact clearance 3.22 mm, 4 declared mating interfaces.
+- 20 individual STEP files read back successfully; URDF XML parses.
+
+## Engineering limits / HOLD
+- Suspension is not modelled; no claim of reliable rough-floor or slippery-floor mobility.
+- Traction, slip, braking, slopes, obstacle crossing, tip stability, impact, ingress, fatigue and environmental performance are NOT TESTED.
+- Mass/CG, FEA, swept volumes, exact hardware/BOM and non-China COO are NOT VERIFIED.
+- Reference motor/battery/compute/sensor envelopes are not approved parts.
+- FreeCAD FCStd is not generated in this runtime.
+- Manufacturing release is NOT APPROVED.
+See `docs/AI_HOME_GLOBAL_DESIGN_BASELINE.md` and `reports/AI_HOME_GLOBAL_DESIGN_QA.json`.
