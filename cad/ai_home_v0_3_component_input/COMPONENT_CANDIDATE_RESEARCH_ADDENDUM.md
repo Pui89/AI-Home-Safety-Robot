@@ -46,3 +46,51 @@ COO, manufacturing site, ownership/control and sub-tier provenance remain unveri
 Finding an official manufacturer page or datasheet is only the first evidence step. It does not prove the origin of the particular shipped item, the current production site, beneficial ownership/control, sub-tier supplier chain, or origin of materials. Do not change any component row to NON_CHINA_VERIFIED from these web findings alone.
 
 No purchase, sample order, CAD assembly placement, powered test or gate closure is authorized by this research.
+
+
+## 6. Additional wheel-drive research — no selection
+
+The following official manufacturer pages identify further integrated AGV/AMR wheel-drive candidates. These are catalogue-level screening leads only; none is approved for AI HOME.
+
+### 6.1 Nanotec WD42 — integrated wheel-drive candidate
+
+Manufacturer page: https://www.nanotec.com/eu/en/products/11091-wd42-compact-wheel-drives-with-motor
+
+The manufacturer describes a wheel, gearbox, brushless DC motor and encoder integrated into a 103 mm overall-length unit, with wheel diameters from 75 to 140 mm, four reductions (12/15/21/26), rated motor power 183 W and rated speed up to 2.2 m/s.
+
+**Disposition: HOLD / priority for exact-variant enquiry, not selected.** The public page reviewed does not expose a fixed exact MPN configuration, unit mass, complete torque/current curves or exact variant CAD in the extracted information. Request a configured article number, dimensional drawing/native CAD/STEP, mass, continuous/peak torque-speed-duty curves, wheel load/life data, brake options, encoder/controller pairing, and exact manufacturing-site/ownership/sub-tier evidence. Do not infer Non-China origin from the German company address.
+
+### 6.2 Mabuchi MS-94BZC — integrated 24 V wheel drive
+
+Manufacturer page: https://solution.mabuchi-motor.com/en/products/ms_series/ms94bzc
+
+The manufacturer lists 24 V nominal, 202 W rated power, 8.6 Nm rated torque, 225 rpm rated speed, 17.2 Nm peak torque for up to 10 seconds, 150 × 187.5 × 200 mm overall dimensions, 150 mm wheel diameter and 4.5 kg mass. It includes a planetary gearbox, static holding brake, wheel and bracket. The manufacturer explicitly states the brake is for holding only, not braking. A controller and 3D CAD download are linked on the product page.
+
+**Disposition: REJECT for a two-drive arrangement against the current ~6 kg robot target.** Two units would total 9.0 kg before chassis, battery, compute, sensors, wiring and other parts. One unit alone is 45% of the 10 kg ceiling. This is a mass-screening rejection, not a statement that the product is defective. Its holding brake cannot be counted as a dynamic service brake. Exact production-site COO, ownership/control and sub-tier/material provenance are not established by the product page; the current unit remains ineligible under the sourcing gate.
+
+### 6.3 Nidec SU Series — modular AGV drive package
+
+Manufacturer datasheet: https://moen.nidec.com/automation/-/media/Project/Nidec/MotionControl/PDFs/PDS_SU-Series-AGV-subassembly.pdf
+
+The manufacturer describes an in-hub planetary AGV/mobile-service-robot drive, 12–60 VDC family range, standard 200 W or 400 W, 21:1 or 28:1 ratios, optional encoder and brake, and package options including gear motor, integral wheel, BLDC motor and controller.
+
+**Disposition: HOLD / request exact configured package.** The reviewed datasheet does not identify an AI HOME-suitable exact MPN, unit mass, complete dimensions, torque-speed-duty data, or a complete native CAD/STEP package. The option code table includes a 48 V configuration; do not assume a 24 V variant from the broad family voltage statement. Request exact order code and configuration-specific manufacturer evidence. COO, manufacturing site, ownership/control and sub-tier provenance remain HOLD.
+
+### 6.4 Sumitomo smartris — packaged AGV/AMR drive
+
+Manufacturer page: https://us.sumitomodrive.com/en-us/product/agv-smartris
+
+The manufacturer describes an integrated gear, servo motor and drive package, ECO/PRO families, reduction ratios, spring/PM brake options, resolver/absolute/safety encoder options, CANopen or RS-485 Modbus RTU, and STO options.
+
+**Disposition: HOLD / likely industrial architecture reference, not selected.** Public product information reviewed does not provide an exact configured part number, unit mass, dimensions, rated voltage/current, or a configuration-specific CAD model. The page references catalog and CAD resources, but a product-specific engineering package and exact order code are required. Do not infer COO or control status from the brand. Manufacturing site, ownership/control and sub-tier provenance remain unverified.
+
+### 6.5 Comparative screening outcome
+
+| Candidate | Publicly identified data | Mass result against current target | Disposition |
+|---|---|---|---|
+| Nanotec WD42 | Integrated wheel/motor/gearbox/encoder; 103 mm length; 183 W | Unit mass not established | HOLD; request exact configuration and mass |
+| Mabuchi MS-94BZC | 24 V; 202 W; 4.5 kg each; integrated wheel/gearbox/holding brake | Two drives = 9.0 kg before all other subsystems | REJECT for two-drive architecture against ~6 kg target |
+| Nidec SU Series | 12–60 V family; 200/400 W; 21:1/28:1; options | Unit mass not established | HOLD; exact order code and evidence needed |
+| Sumitomo smartris | Integrated gear/servo/drive; brakes, feedback and STO options | Unit mass not established | HOLD; exact order code and evidence needed |
+
+**Decision:** Nanotec WD42 is the most useful next exact-configuration enquiry from the public data reviewed because it is explicitly a compact integrated wheel drive and has a short stated overall length. This is only a research-priority ranking, not an engineering recommendation or approval. No candidate can enter the product assembly until the AI HOME drive requirements are frozen and the exact variant passes technical and Non-China provenance review.
