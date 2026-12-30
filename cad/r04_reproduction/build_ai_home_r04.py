@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent
 PARTS=ROOT/'cad/parts'; STEPS=ROOT/'cad/step'; REPORTS=ROOT/'reports'
 for p in (PARTS,STEPS,REPORTS): p.mkdir(parents=True,exist_ok=True)
 
-# R04 compact indoor baseline, mm. Overall target envelope 260 x 315 x 330.
+# R04 dimension-reconciled concept baseline, mm. Exact outer envelope target 270 x 320 x 304.
 def rounded_box(x,y,z,h,r=8,center=(0,0,0)):
     # centered in XY; bottom at center z
     w=cq.Workplane('XY').box(x,y,h,centered=(True,True,False)).translate((center[0],center[1],center[2]))
@@ -43,20 +43,20 @@ def compute():
     return rounded_box(112,92,34,34,5,(0,30,135)).val()
 
 def body_shell():
-    outer=rounded_box(250,285,190,190,18,(0,0,120)) # z 120..310
-    inner=rounded_box(238,273,184,184,14,(0,0,120)) # cavity open through top/bottom; thin walls
+    outer=rounded_box(250,285,164,164,18,(0,0,120)) # z 120..284; shortened to fit 304 mm total height
+    inner=rounded_box(238,273,158,158,14,(0,0,120)) # cavity open through top/bottom; thin walls
     return outer.cut(inner).val()
 
 def top_cover():
-    return rounded_box(250,285,8,8,18,(0,0,310)).val()
+    return rounded_box(250,285,8,8,18,(0,0,284)).val() # z 284..292
 
 def bumper_rails():
-    # four perimeter rails, outside shell; overall W=260, D=315
+    # four perimeter rails define exact outer width=270 and depth=320 mm.
     parts=[]
-    parts.append(rounded_box(260,8,18,18,3,(0,-153.5,285)).val())
-    parts.append(rounded_box(260,8,18,18,3,(0,153.5,285)).val())
-    parts.append(rounded_box(8,299,18,18,3,(-126,0,285)).val())
-    parts.append(rounded_box(8,299,18,18,3,(126,0,285)).val())
+    parts.append(rounded_box(270,8,18,18,3,(0,-156,275)).val())
+    parts.append(rounded_box(270,8,18,18,3,(0,156,275)).val())
+    parts.append(rounded_box(8,312,18,18,3,(-131,0,275)).val())
+    parts.append(rounded_box(8,312,18,18,3,(131,0,275)).val())
     return parts
 
 def sensor_bar():
@@ -70,8 +70,8 @@ def sensor_bar():
 
 def estop():
     # low-profile E-stop reference cap at rear top, within envelope
-    collar=cq.Workplane('XY').workplane(offset=318).center(0,120).circle(13).extrude(6)
-    cap=cq.Workplane('XY').workplane(offset=324).center(0,120).circle(16).extrude(6)
+    collar=cq.Workplane('XY').workplane(offset=292).center(0,120).circle(13).extrude(6)
+    cap=cq.Workplane('XY').workplane(offset=298).center(0,120).circle(16).extrude(6)
     return collar.union(cap).val()
 
 parts={
@@ -117,12 +117,12 @@ allbox=compound.BoundingBox()
 report={
  'release':'R04 preliminary compact four-wheel indoor CAD',
  'units':'mm',
- 'target_envelope_mm':{'width':[250,280],'depth':[300,330],'height':[300,350]},
+ 'target_envelope_mm':{'width':270,'depth':320,'height':304},
  'actual_geometry_bbox_mm':{'width':round(allbox.xlen,2),'depth':round(allbox.ylen,2),'height':round(allbox.zlen,2),
                             'xmin':round(allbox.xmin,2),'xmax':round(allbox.xmax,2),'ymin':round(allbox.ymin,2),'ymax':round(allbox.ymax,2),'zmin':round(allbox.zmin,2),'zmax':round(allbox.zmax,2)},
  'part_count':len(parts), 'individual_step_exports':len(parts),
  'geometry_scope':'Concept geometry and reference envelopes only',
- 'checks':{'STEP_export':'PASS','compound_bbox_within_target':'PASS' if 250<=allbox.xlen<=280 and 300<=allbox.ylen<=330 and 300<=allbox.zlen<=350 else 'FAIL',
+ 'checks':{'STEP_export':'PASS','exact_envelope_match':'PASS' if all(round(v,2)==t for v,t in [(allbox.xlen,270),(allbox.ylen,320),(allbox.zlen,304)]) else 'FAIL',
            'collision_clearance':'NOT TESTED','mass_properties':'NOT VERIFIED','structural_analysis':'NOT TESTED','traction_braking_stability':'NOT TESTED','COO':'NOT VERIFIED','manufacturing_release':'NOT APPROVED'},
  'mass_target_kg':[4,6], 'maximum_design_ceiling_kg':10, 'payload':'TBD after structural, traction, braking and stability calculations',
  'mobility':'four-wheel indoor concept; drive/steering architecture requires confirmation and engineering validation'

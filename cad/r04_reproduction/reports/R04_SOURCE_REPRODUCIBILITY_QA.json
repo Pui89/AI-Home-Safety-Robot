@@ -1,37 +1,61 @@
 {
-  "package": "PUI89 AI HOME R04 source reproducibility intake",
-  "revision_identity": "Historical R04 reproduction; NOT Rev X1 design freeze",
+  "package": "PUI89 AI HOME dimension-reconciled CAD source",
+  "revision_identity": "R04-derived geometry updated to provisional Rev X1 outer envelope; not design freeze",
   "units": "mm",
   "cad_engine": "CadQuery 2.8.0 / OpenCascade",
   "source_file": "build_ai_home_r04.py",
-  "source_sha256": "843eb4c7e8df93c72fcc5646c5e2abb50ee71a4e22a9db6732fc90ac230a9c89",
+  "source_sha256": "2145a0a0efbf9b65ec59c3673496fc976bc79844b9ed4365c6af91851e13a0f3",
   "source_execution": "PASS",
   "individual_part_step_exports": 20,
-  "individual_part_readbacks": "20/20 PASS; each one solid; 0 invalid solids",
+  "individual_part_readbacks": "20/20 PASS; each one valid solid; 0 invalid",
   "master_compound_step": {
     "file": "cad/step/PUI89_AI_HOME_MASTER_COMPOUND_R04.step",
-    "bytes": 619298,
-    "sha256": "008f5317ec6820dc84bba5a5c6054750fe2847aa576779899d85d0fc51c1ffb1",
+    "bytes": 619098,
+    "sha256": "c14211934b8f37d60ead8fa54f39d40b488196e61407b9f075a1d65f95008d1c",
     "readback": "PASS",
     "solid_count": 20,
     "invalid_solids": 0,
-    "bbox_mm": [260.0, 315.0, 330.0],
+    "bbox_mm": [
+      270,
+      320,
+      304
+    ],
     "validity": "PASS"
   },
-  "source_bbox_mm": [260.0, 315.0, 330.0],
-  "rev_x1_owner_target_mm": [270.0, 320.0, 304.0],
-  "source_minus_target_mm": [-10.0, -5.0, 26.0],
-  "envelope_reconciliation": "FAIL_HOLD",
+  "actual_bbox_mm": [
+    270,
+    320,
+    304
+  ],
+  "rev_x1_target_mm": [
+    270,
+    320,
+    304
+  ],
+  "source_minus_target_mm": [
+    0,
+    0,
+    0
+  ],
+  "envelope_reconciliation": "PASS",
+  "dimension_changes": {
+    "outer_bumper_envelope": "270 x 320 mm",
+    "body_shell_height": "190 -> 164 mm",
+    "top_cover_z_range": "284..292 mm",
+    "estop_z_range": "292..304 mm",
+    "note": "Envelope correction only; internal fit, clearances, collision, strength and ergonomics remain unverified."
+  },
   "historical_3_13mm_discrepancy": {
     "status": "UNRESOLVED",
-    "reason": "No source QA artifact identifies its axis, datum, source file or measurement method."
+    "reason": "Original comparison artifact and measurement datum/axis are unavailable; this geometry change does not explain that historical value."
   },
   "freecad_native": {
     "status": "NOT_GENERATED",
-    "reason": "FreeCAD runtime unavailable; macro supplied but not executed."
+    "reason": "FreeCAD runtime unavailable; STEP-derived FCStd macro has not been executed."
   },
   "mass_cg": "NOT_VERIFIED",
   "fea": "NOT_RUN",
   "interference": "NOT_RUN",
+  "hardware_selection": "NOT_VERIFIED",
   "manufacturing_release": "NOT_APPROVED"
 }
