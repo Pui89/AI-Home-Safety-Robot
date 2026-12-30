@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Fail-closed validator for the AI HOME controlled component-input package.
+
+Exit codes: 0 = structurally complete and ready for independent engineering review;
+2 = incomplete package / HOLD; 3 = malformed input/schema error.
+
+This tool does not authenticate documents or validate engineering performance.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import re
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+COMPONENT_COLUMNS = {
+    "component_id", "part_id", "description", "manufacturer",
+    "manufacturer_part_number", "manufacturer_revision", "quantity_per_robot",
+    "mass_each_g", "dimensions_xyz_mm_json", "datum_reference",
+    "actual_country_of_origin", "manufacturing_site", "ownership_control_result",
+    "subtier_provenance_result", "native_cad_path", "native_cad_sha256",
+    "step_path", "step_sha256", "datasheet_path", "datasheet_sha256",
+    "evidence_ids", "status",
+}
+INTERFACE_COLUMNS = {
+    "interface_id", "component_a_id", "component_b_id", "interface_type",
+    "datum_definition", "dimensions_tolerance_json", "evidence_ids", "status",
+}
+EVIDENCE_COLUMNS = {
+    "evidence_id", "subject_id", "evidence_type", "issuer", "document_number",
+    "document_revision", "document_date", "document_path", "sha256",
+    "review_status", "reviewer", "review_date", "claim_scope",
+}
+UNKNOWN = {"", "TBD", "UNKNOWN", "N/A", "NOT VERIFIED", "HOLD", "NONE"}
+CHINA = {
+    "CN", "CHN", "CHINA", "PRC", "P.R.C.", "MAINLAND CHINA",
+    "PEOPLES REPUBLIC OF CHINA", "PEOPLE'S REPUBLIC OF CHINA",
+}
+SHA256 = re.compile(r"^[0-9a-fA-F]{64}$")
+NATIVE_EXTENSIONS = {".fcstd", ".sldprt", ".sldasm", ".ipt", ".iam", ".prt", ".par", ".x_t"}
+STEP_EXTENSIONS = {".step", ".stp"}
+
+
+class PackageInputError(ValueError):
+    pass
+
+
+def text(row: dict, key: str) -> str:
+    return (row.get(key) or "").strip()
+
+
+def read_csv(path: Path, required: set[str]) -> list[dict]:
+    if not path.is_file():
+        raise PackageInputError(f"Missing required CSV: {path.name}")
+    with path.open(newline="", encoding="utf-8-sig") as stream:
+        reader = csv.DictReader(stream)
+        headers = reader.fieldnames or []
+        if any(not h or h != h.strip() for h in headers):
+            raise PackageInputError(f"{path.name}: blank or whitespace-padded header")
+        if len(headers) != len(set(headers)):
+            raise PackageInputError(f"{path.name}: duplicate header")
+        missing = sorted(required - set(headers))
+        if missing:
+            raise PackageInputError(f"{path.name}: missing columns: {', '.join(missing)}")
+        rows = list(reader)
+    for line, row in enumerate(rows, 2):
+        if None in row or any(v is None for v in row.values()):
+            raise PackageInputError(f"{path.name}: malformed CSV row {line}")
+    return rows
+
+
+def safe_file(package: Path, raw: str, label: str, blockers: list[str]) -> Path | None:
+    if raw.strip().upper() in UNKNOWN:
+        blockers.append(f"{label}: file path is unresolved")
+        return None
+    p = PurePosixPath(raw)
+    if p.is_absolute() or ".." in p.parts or "\\" in raw:
+        blockers.append(f"{label}: path must be a safe package-relative POSIX path")
+        return None
+    target = (package / Path(*p.parts)).resolve()
+    try:
+        target.relative_to(package.resolve())
+    except ValueError:
+        blockers.append(f"{label}: path escapes package root")
+        return None
+    if not target.is_file():
+        blockers.append(f"{label}: referenced file does not exist")
+        return None
+    return target
+
+
+def check_hash(path: Path | None, declared: str, label: str, blockers: list[str]) -> None:
+    if path is None:
+        return
+    if not SHA256.fullmatch(declared):
+        blockers.append(f"{label}: SHA-256 must be exactly 64 hexadecimal characters")
+        return
+    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    if actual.lower() != declared.lower():
+        blockers.append(f"{label}: SHA-256 does not match submitted file bytes")
+
+
+def parse_json_object(raw: str, label: str, blockers: list[str]) -> dict | None:
+    try:
+        value = json.loads(raw)
+    except (TypeError, json.JSONDecodeError):
+        blockers.append(f"{label}: must be valid JSON")
+        return None
+    if not isinstance(value, dict):
+        blockers.append(f"{label}: must be a JSON object")
+        return None
+    return value
+
+
+def audit(package: Path) -> dict:
+    blockers: list[str] = []
+    manifest_path = package / "manifest.json"
+    if not manifest_path.is_file():
+        raise PackageInputError("Missing manifest.json")
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise PackageInputError(f"Invalid manifest.json: {exc}") from exc
+    if manifest.get("package_id") != "PUI89-AIHOME-COMPONENT-INPUT":
+        raise PackageInputError("manifest.json: unexpected package_id")
+    if manifest.get("units") != {"length": "mm", "mass": "g", "angle": "deg"}:
+        raise PackageInputError("manifest.json: units must be mm, g, deg")
+    if manifest.get("release_authorization") is not False:
+        blockers.append("Manifest must keep release_authorization=false")
+
+    components = read_csv(package / "component_register.csv", COMPONENT_COLUMNS)
+    interfaces = read_csv(package / "interface_register.csv", INTERFACE_COLUMNS)
+    evidence = read_csv(package / "evidence_register.csv", EVIDENCE_COLUMNS)
+
+    if not components:
+        blockers.append("No physical components submitted")
+    if not evidence:
+        blockers.append("No primary-source evidence records submitted")
+    component_ids: set[str] = set()
+    evidence_ids: set[str] = set()
+
+    for row_num, row in enumerate(evidence, 2):
+        eid = text(row, "evidence_id")
+        tag = f"Evidence row {row_num} ({eid or '?'})"
+        if eid.upper() in UNKNOWN or eid in evidence_ids:
+            blockers.append(f"{tag}: evidence_id missing or duplicated")
+        evidence_ids.add(eid)
+        for field in ("subject_id", "evidence_type", "issuer", "document_number",
+                      "document_revision", "document_date", "review_status",
+                      "reviewer", "review_date", "claim_scope"):
+            if text(row, field).upper() in UNKNOWN:
+                blockers.append(f"{tag}: {field} unresolved")
+        if text(row, "review_status").upper() != "PRIMARY_SOURCE_REVIEWED":
+            blockers.append(f"{tag}: review_status must be PRIMARY_SOURCE_REVIEWED")
+        path = safe_file(package, text(row, "document_path"), tag + " document", blockers)
+        check_hash(path, text(row, "sha256"), tag, blockers)
+
+    for row_num, row in enumerate(components, 2):
+        cid = text(row, "component_id")
+        tag = f"Component row {row_num} ({cid or '?'})"
+        if cid.upper() in UNKNOWN or cid in component_ids:
+            blockers.append(f"{tag}: component_id missing or duplicated")
+        component_ids.add(cid)
+        for field in ("part_id", "description", "manufacturer", "manufacturer_part_number",
+                      "manufacturer_revision", "datum_reference", "actual_country_of_origin",
+                      "manufacturing_site", "ownership_control_result",
+                      "subtier_provenance_result", "evidence_ids"):
+            if text(row, field).upper() in UNKNOWN:
+                blockers.append(f"{tag}: {field} unresolved")
+        if text(row, "status").upper() != "SUBMITTED_FOR_REVIEW":
+            blockers.append(f"{tag}: status must be SUBMITTED_FOR_REVIEW")
+        country = " ".join(text(row, "actual_country_of_origin").upper().split())
+        if country in CHINA:
+            blockers.append(f"{tag}: China-origin component prohibited")
+        if text(row, "ownership_control_result").upper() != "NON_CHINA_VERIFIED":
+            blockers.append(f"{tag}: non-China ownership/control not verified")
+        if text(row, "subtier_provenance_result").upper() != "NON_CHINA_VERIFIED":
+            blockers.append(f"{tag}: sub-tier provenance not verified")
+        for field in ("quantity_per_robot", "mass_each_g"):
+            try:
+                number = float(text(row, field))
+                if not math.isfinite(number) or number <= 0 or (field == "quantity_per_robot" and not number.is_integer()):
+                    raise ValueError
+            except ValueError:
+                blockers.append(f"{tag}: {field} must be a positive finite {'integer' if field == 'quantity_per_robot' else 'number'}")
+        dimensions = parse_json_object(text(row, "dimensions_xyz_mm_json"), tag + " dimensions_xyz_mm_json", blockers)
+        if dimensions is not None:
+            if set(dimensions) != {"x", "y", "z"}:
+                blockers.append(f"{tag}: dimensions must contain exactly x, y, z in mm")
+            for axis in ("x", "y", "z"):
+                try:
+                    v = float(dimensions[axis])
+                    if not math.isfinite(v) or v <= 0:
+                        raise ValueError
+                except (KeyError, TypeError, ValueError):
+                    blockers.append(f"{tag}: dimension {axis} must be a positive finite number in mm")
+        refs = {x.strip() for x in text(row, "evidence_ids").split(";") if x.strip()}
+        if not refs or not refs.issubset(evidence_ids):
+            blockers.append(f"{tag}: evidence_ids must resolve to evidence_register entries")
+        for path_field, hash_field, allowed, label in (
+            ("native_cad_path", "native_cad_sha256", NATIVE_EXTENSIONS, "native CAD"),
+            ("step_path", "step_sha256", STEP_EXTENSIONS, "STEP"),
+            ("datasheet_path", "datasheet_sha256", None, "datasheet"),
+        ):
+            path = safe_file(package, text(row, path_field), tag + " " + label, blockers)
+            if path is not None and allowed is not None and path.suffix.lower() not in allowed:
+                blockers.append(f"{tag}: {label} file extension is not accepted")
+            check_hash(path, text(row, hash_field), tag + " " + label, blockers)
+
+    for row_num, row in enumerate(interfaces, 2):
+        iid = text(row, "interface_id")
+        tag = f"Interface row {row_num} ({iid or '?'})"
+        if iid.upper() in UNKNOWN:
+            blockers.append(f"{tag}: interface_id unresolved")
+        for field in ("component_a_id", "component_b_id", "interface_type",
+                      "datum_definition", "evidence_ids"):
+            if text(row, field).upper() in UNKNOWN:
+                blockers.append(f"{tag}: {field} unresolved")
+        a, b = text(row, "component_a_id"), text(row, "component_b_id")
+        if a not in component_ids or b not in component_ids or a == b:
+            blockers.append(f"{tag}: both component IDs must resolve to two different registered components")
+        spec = parse_json_object(text(row, "dimensions_tolerance_json"), tag + " dimensions_tolerance_json", blockers)
+        if spec is not None and not spec:
+            blockers.append(f"{tag}: dimensions/tolerances object cannot be empty")
+        refs = {x.strip() for x in text(row, "evidence_ids").split(";") if x.strip()}
+        if not refs or not refs.issubset(evidence_ids):
+            blockers.append(f"{tag}: evidence_ids must resolve to evidence_register entries")
+        if text(row, "status").upper() != "SUBMITTED_FOR_REVIEW":
+            blockers.append(f"{tag}: status must be SUBMITTED_FOR_REVIEW")
+
+    return {
+        "status": "HOLD" if blockers else "READY_FOR_INDEPENDENT_ENGINEERING_REVIEW",
+        "component_rows": len(components),
+        "interface_rows": len(interfaces),
+        "evidence_rows": len(evidence),
+        "blocker_count": len(blockers),
+        "blockers": blockers,
+        "limitations": [
+            "A structurally complete package is not an engineering PASS or manufacturing release.",
+            "File hashes prove byte integrity only; they do not authenticate issuers or document claims.",
+            "COO, ownership/control and sub-tier provenance require independent primary-source review.",
+            "CAD geometry, dimensions, exact-solid interference, FEA, electrical, safety and physical EVT are not validated.",
+            "This validator never authorizes procurement, fabrication, energization, charging or powered motion."
+        ]
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--package", type=Path, default=ROOT)
+    args = parser.parse_args()
+    try:
+        report = audit(args.package.resolve())
+    except (OSError, UnicodeError, csv.Error, PackageInputError) as exc:
+        print(json.dumps({"status": "INPUT_ERROR", "error": str(exc)}, indent=2))
+        return 3
+    print(json.dumps(report, indent=2))
+    return 2 if report["blockers"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
