@@ -113,7 +113,7 @@ for item in manifest["components"]:
     placement=App.Placement(App.Vector(float(tr["x"]),float(tr["y"]),float(tr["z"])),
                             App.Rotation(float(tr["rx"]),float(tr["ry"]),float(tr["rz"]),"ZYX"))
     for obj in imported:
-        if hasattr(obj,"Placement"): obj.Placement=placement
+        if hasattr(obj,"Placement"): obj.Placement=placement.multiply(obj.Placement)
         obj.Label=item["id"]+" | "+item["mpn"]+" | "+item["country_of_origin"]
         for prop,value in [("Manufacturer",item["manufacturer"]),("MPN",item["mpn"]),
                            ("CountryOfOrigin",item["country_of_origin"]),("STEP_SHA256",digest)]:
