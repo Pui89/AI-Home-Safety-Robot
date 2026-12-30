@@ -72,6 +72,20 @@ class CADReleaseInputValidatorTests(unittest.TestCase):
         self.assertTrue(blockers)
         self.assertTrue(any("placeholder" in item.lower() for item in blockers))
 
+    def test_blank_or_whitespace_padded_csv_headers_are_rejected(self):
+        root = Path(__file__).parents[1]
+        source = root / "engineering/one-person-build/MASTER_BOM.csv"
+        original = source.read_text(encoding="utf-8-sig")
+        header, remainder = original.split("\\n", 1)
+        for replacement in ("", " line_id"):
+            with self.subTest(replacement=replacement), tempfile.TemporaryDirectory() as directory:
+                malformed = Path(directory) / "bad_bom.csv"
+                columns = header.split(",")
+                columns[0] = replacement
+                malformed.write_text(",".join(columns) + "\\n" + remainder, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "blank or whitespace-padded"):
+                    VALIDATOR.read_csv(malformed, VALIDATOR.BOM_REQUIRED)
+
     def test_empty_bom_and_instance_lists_are_blocked(self):
         blockers = VALIDATOR.audit([], [])
         self.assertTrue(any("BOM contains no data rows" in item for item in blockers))
