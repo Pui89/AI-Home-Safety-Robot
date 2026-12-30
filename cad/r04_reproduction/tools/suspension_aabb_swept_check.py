@@ -13,6 +13,10 @@ FIXED={
  'lower_tray_walls':(-80,80,-50,50,70,105),
  'battery_reference':(-65,65,-37.5,37.5,70,115),
  'compute_reference':(-50,50,-40,40,145,175),
+ 'motor_LF_reference':(-101,-59,-126,-74,105,139),
+ 'motor_RF_reference':(59,101,-126,-74,105,139),
+ 'motor_LR_reference':(-101,-59,74,126,105,139),
+ 'motor_RR_reference':(59,101,74,126,105,139),
  'body_shell':(-122,122,-142.5,142.5,120,284),
  'top_cover':(-122,122,-142.5,142.5,284,292),
  'front_sensor_pod':(-46,46,-160,-149,225,255),
@@ -44,7 +48,6 @@ for sx,sy in itertools.product((-1,1),repeat=2):
     if d<MIN_CLEARANCE:
      rows.append({"corner":f"{sx}:{sy}","angle_deg":deg,"moving":moving_name,"fixed":fixed_name,
                   "aabb_gap_lower_bound_mm":round(d,3),"status":"AABB_OVERLAP" if d==0 else "AABB_GAP_BELOW_3MM"})
-# Two 4x22x18 mm pivot cheek plates per corner.
 for sx,sy in itertools.product((-1,1),repeat=2):
  for dx in (-7,7):
   bb=(sx*PIVOT_X+dx-2,sx*PIVOT_X+dx+2,sy*PIVOT_Y-11,sy*PIVOT_Y+11,PIVOT_Z-10,PIVOT_Z+8)
