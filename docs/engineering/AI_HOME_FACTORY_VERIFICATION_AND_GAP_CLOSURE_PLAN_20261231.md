@@ -312,3 +312,63 @@ Use the current main branch as the source of truth. Complete the software/source
 ---
 
 **End of controlled factory preparation package.**
+
+
+## 13. Preliminary Thailand factory / engineering partner screening — research only
+
+**Screening date:** 31 December 2026  
+**Status:** Candidate leads only; no audit, site visit, quotation, capability confirmation, ownership clearance or supplier approval has occurred. Do not describe any candidate as selected or approved.
+
+### 13.1 First candidate to invite for capability screening: GPV Thailand
+
+**Why it is the strongest publicly evidenced integrated manufacturing lead:** GPV publicly describes two nearby Thailand facilities: GPV Electronics TH (PCBA, cable/wire harness, box-build, NPI and functional testing) and GPV Mechanics TH (metal/sheet-metal fabrication, machining, welding, painting and assembly). GPV states its Thailand operation includes specialized mechatronic solutions and box-build. Official site details:
+- Electronics: 834 Moo 4, Bangpoo Industrial Estate, Soi 11–12, Sukhumvit Road, Preaksa, Mueang Samut Prakan 10280; +66 2 709 2550; gpv@gpv-group.com.
+- Mechanics: 854 Moo 2, North Bangpoo Industrial Estate, Soi 9A, Preaksa Mai, Mueang Samut Prakan 10280; shared main contact +66 2 709 2550.
+- Official capability/location page: https://gpv-group.com/locations/gpv-thailand/
+- GPV describes its broader engineering offer as design, mechanics, cable harness, mechatronics, box-build, test development and prototyping: https://gpv-group.com/faq/
+
+**Critical PUI89 condition:** GPV is headquartered in Denmark and is majority owned by Danish Schouw & Co. (80%), but its group manufacturing footprint includes China as well as Thailand. This is not evidence that a proposed AI HOME build would be China-origin; it is a supply-chain risk that must be explicitly controlled. GPV may proceed to capability screening only if it provides a written project-specific commitment that all AI HOME manufacturing operations, parts, materials, sub-tier suppliers and data handling will comply with PUI89's non-China origin/control requirements, with manufacturing-site and COO evidence per BOM line. Any China-origin or China-controlled input, undisclosed sub-tier or unverifiable COO means reject/HOLD. No assumption of approval from Danish parent ownership alone.
+
+### 13.2 Prototype engineering alternative: DMIC Lab / DMIC Solution Engineering
+
+DMIC publicly offers single-piece to repeat-run 3D printing, 3D CAD/scan, electronic-device prototypes spanning enclosure/electronics/software, PCB/firmware, custom machinery and prototype testing. It says it serves Thailand-wide and offers NDA / customer design ownership terms on its service pages. This appears better aligned with early single-prototype engineering and iterative feasibility than a high-volume EMS plant, but its full mechanical, electrical safety, FreeCAD, metrology and manufacturing quality capabilities must be demonstrated.
+
+- Address: 438 Tiwanon Road, Tha Sai, Mueang Nonthaburi, Nonthaburi 11000, Thailand.
+- Phone: +66 62 404 0898; email: contact@dmiclab.com.
+- Prototype services: https://dmiclab.com/en/services/3d-printing-prototype/
+- Custom machinery: https://dmiclab.com/en/services/custom-machinery/
+
+### 13.3 Robotics specialist candidate: Fullstack Robotics
+
+Fullstack Robotics publicly designs/builds industrial AMR/AGV systems, controllers, navigation and turnkey factory material-handling projects. This is relevant for mobility architecture, controls and integration expertise, but its industrial logistics platform is not evidence of suitability for a small home-awareness robot, nor evidence that it will provide a source-owned, vendor-neutral design. Request a technical capability interview only; require editable CAD/source handover and no forced proprietary controller lock-in.
+
+- Address: 14 m.2 Soi Bearing 48/1, Sukhumvit 107, Samrong Nuea, Samut Prakan 10270, Thailand.
+- Phone: +66 85 810 9572; email: rachot@fullstackrobotic.com.
+- Official site: https://www.fullstackrobotic.com/
+
+### 13.4 Regional Korat manufacturing candidate: Benchmark Electronics — Korat
+
+Benchmark Korat is a local EMS / contract-manufacturing site in Nakhon Ratchasima. Public sources indicate electronics manufacturing and an automation engineering team with experience in robotics/custom automation equipment across Benchmark's Thailand operations. This makes it useful to screen for local electronics integration, test fixtures and automation support; public evidence does not establish that it is a complete mechanical product-design prime contractor for AI HOME.
+
+- Address: 109 Moo 4, Chaimongkol, Mueang Nakhon Ratchasima 30000, Thailand.
+- Phone: +66 44 233 800.
+- Ask whether the Korat team accepts one-off prototype engineering and whether mechanical/mechatronic work is performed at Korat or subcontracted.
+- Company site: https://www.bench.com/
+
+### 13.5 Electronics / NPI alternative: Forth EMS
+
+Forth publicly offers R&D product design, prototype delivery, PCBA, box-build, NPI and product testing, including system assembly. Its published capability is electronics-heavy; verify whether it can own mechanical CAD, four-wheel mobility, battery integration and complete safety verification, or whether it would need a mechanical prime/subcontractor.
+
+- Main manufacturing contact shown on service page: 77 Moo 11, Phutthamonthon 5 Road, Rai Khing, Sam Phran, Nakhon Pathom 73210; +66 2 420 2888.
+- Official service page: https://en.forth.co.th/service/
+
+### 13.6 Recommended evaluation order — not a final award
+
+1. **GPV Thailand:** first integrated prime-contractor capability screen, conditional on written Thailand-only project execution and complete no-China supply-chain traceability.
+2. **DMIC Lab:** parallel prototype-engineering feasibility screen for one-off device development, CAD, electronics/software and rapid iteration.
+3. **Benchmark Korat:** regional option for electronics/automation/test engineering close to PUI89's Korat region; verify one-off product prototype support.
+4. **Forth EMS:** alternative electronics/NPI/box-build and test partner; verify mechanical prime capability.
+5. **Fullstack Robotics:** specialist review for mobility/robotics architecture only; avoid adopting a closed proprietary stack without a documented export/ownership agreement.
+
+Do not choose by online rating, location, company size or marketing claims. Ask each candidate the same capability matrix, request anonymized sample deliverables, verify legal entity/site and sub-tier provenance, and compare written scope, cost, ownership, schedule, evidence quality and exclusions. No contact, disclosure of confidential CAD, paid work or purchase is implied by this research.
+
