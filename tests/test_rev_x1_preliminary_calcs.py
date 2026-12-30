@@ -102,7 +102,7 @@ class RevX1PreliminaryCalculationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             drive_torque_required(6, 0, 0, 0.02, 0.04, 2.5)
         with self.assertRaises(ValueError):
-            four_wheel_static_loads(6, 0, 180, 0, 0)
+            four_wheel_support_reactions(6, 0, 180, 0, 0)
         with self.assertRaises(ValueError):
             electrical_current(24, 0)
         with self.assertRaises(ValueError):
