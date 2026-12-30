@@ -74,6 +74,8 @@ class IntegratedReleaseGateAuditTests(unittest.TestCase):
             "https://example.com/file",
             "https://user:password@example.com/file#sha256=" + DIGEST,
             "https://[malformed/file#sha256=" + DIGEST,
+            "https://example.com:badport/file#sha256=" + DIGEST,
+            "https://example .com/file#sha256=" + DIGEST,
         ):
             with self.subTest(reference=reference):
                 row = gate_row(status="PASS", evidence_ref=reference)
@@ -89,6 +91,27 @@ class IntegratedReleaseGateAuditTests(unittest.TestCase):
         row = gate_row(acceptance_rule="")
         result = self.audit_rows([row])
         self.assertTrue(any("acceptance_rule missing" in item for item in result["blockers"]))
+
+    def test_duplicate_csv_headers_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "duplicate_headers.csv"
+            path.write_text(
+                ",".join(FIELDS + ["gate_id"]) + "\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "Duplicate columns"):
+                AUDIT.audit(path)
+
+    def test_malformed_csv_column_counts_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "malformed.csv"
+            path.write_text(
+                ",".join(FIELDS) + "\\n" +
+                "G01,CAD,evidence,verify,acceptance,HOLD,,block,EXTRA\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "column count mismatch"):
+                AUDIT.audit(path)
 
     def test_current_repository_matrix_remains_fail_closed(self):
         matrix = MODULE_PATH.with_name("AI_HOME_INTEGRATED_RELEASE_GATE_MATRIX.csv")
