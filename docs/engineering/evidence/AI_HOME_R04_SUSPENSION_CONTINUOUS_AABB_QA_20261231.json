@@ -1,0 +1,45 @@
+{
+  "evidence": {
+    "workflow": "AI HOME R04 Suspension Geometry QA",
+    "workflow_run_id": 52828125460,
+    "source_commit": "b5f62fe4f2d2eb2c0372a3b2bbe4b9db313adc36",
+    "generated_by": "GitHub Actions",
+    "scope": "Generated R04 concept STEP geometry only"
+  },
+  "scope": "Analytic continuous-angle interval AABB lower-bound enclosure for full idealized arm capsules and wheel envelopes; static and bracket bounds extracted from generated STEP solids",
+  "units": "mm",
+  "travel_deg": [
+    -12,
+    12
+  ],
+  "interval_width_deg": 1,
+  "corners": 4,
+  "intervals_per_corner": 24,
+  "continuous_angle_intervals": 96,
+  "moving_interval_envelopes": 192,
+  "fixed_component_envelopes": 16,
+  "static_bounds_source": "Bounding boxes extracted from 16 generated static STEP files by CadQuery",
+  "bracket_bounds_source": "Two individual cheek-solid bounding boxes extracted from each generated pivot_bracket STEP",
+  "moving_to_static_screen_count": 3072,
+  "bracket_to_static_screen_count": 128,
+  "moving_to_bracket_screen_count": 1344,
+  "bracket_to_bracket_screen_count": 24,
+  "same_corner_wheel_to_bracket_method": "Conservative full-annulus radial lower bound combined with X-interval separation; full 360-degree annulus is a superset of the actual +/-12 degree wheel sweep.",
+  "cross_corner_moving_interval_pair_screen_count": 13824,
+  "minimum_aabb_gap_lower_bound_mm": 6.324555,
+  "required_clearance_mm": 3,
+  "moving_static_or_bracket_findings": 0,
+  "bracket_findings": 0,
+  "finding_count": 0,
+  "findings": [],
+  "bracket_pair_findings": [],
+  "limitations": [
+    "AABB lower bounds conservatively enclose the full capsule arm segment from fixed pivot to moving axle and the wheel envelope over every angular interval; this is not exact B-rep swept-volume proof.",
+    "Moving arm and wheel envelopes use the parametric dimensions that generate the concept STEP; fixed and bracket bounds are extracted directly from generated STEP solids.",
+    "Same-corner swing-arm/pivot-bracket and same-corner swing-arm/wheel axle joint regions are excluded as intentional interfaces and remain unvalidated pending detailed joint design.",
+    "AABB overlap or gap below 3 mm is a review candidate, not proof of physical collision; resolve with exact geometry and joint design.",
+    "Excludes manufacturing tolerances, deflection, bearing/axle/fasteners, spring/damper, cables, guards, tyre deformation and coupled chassis motion.",
+    "No load, FEA, fatigue, floor contact, traction, braking, stability or physical tests."
+  ],
+  "status": "PASS_CONSERVATIVE_CONTINUOUS_INTERVAL_AABB_SCREEN"
+}
