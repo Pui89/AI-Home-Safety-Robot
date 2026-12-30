@@ -15,24 +15,26 @@
 python build_ai_home_r04.py
 python suspension_sweep.py
 python tools/suspension_exact_brep_pose_sweep.py
+python tools/suspension_continuous_brep_sweep.py
 python tools/suspension_aabb_swept_check.py
-python -m py_compile build_ai_home_r04.py suspension_sweep.py tools/suspension_exact_brep_pose_sweep.py tools/suspension_aabb_swept_check.py
 ```
 
 ## Verification scope
 - Generator exports four swing-arm, four wheel and four bracket STEP files plus one 16-solid assembly and reads all 13 STEP files back.
-- Exact B-rep workflow imports the generated arm/wheel/bracket STEP solids, rotates the arm and wheel about the pivot at 1-degree poses, and checks against 16 rebuilt static R04 STEP reference components. Static brackets are checked separately. Axle and pivot interfaces are intentional and excluded from collision checks.
-- A separate analytic interval AABB workflow encloses the idealized arm and wheel envelopes continuously between each adjacent degree boundary and screens against 17 manually transcribed static component bounds. This is a conservative broad-phase bound, not exact continuous B-rep swept-volume proof.
-- Passing these checks means only the generated concept geometry passes the stated checks. It does not validate selected hardware or production tolerances.
+- Discrete exact B-rep workflow checks imported generated STEP arm/wheel/bracket geometry at 1-degree poses.
+- New continuous workflow revolves each imported generated arm and wheel STEP solid through the full -12° to +12° interval using OpenCascade. It checks swept solids against 16 static R04 reference STEP components, non-own pivot brackets, bracket-to-bracket pairs and cross-corner moving solids.
+- Same-corner arm-to-pivot-bracket and arm-to-wheel axle regions are intentional interfaces and remain explicitly unvalidated pending detailed joint design.
+- Interval AABB remains a separate conservative broad-phase cross-check, not exact continuous B-rep proof.
+- A PASS applies only to idealized generated concept STEP geometry, not selected hardware, tolerances or product safety.
 
 ## Remaining engineering HOLD
-- Replace reference envelopes with verified hardware geometry and supplier datasheets; design detailed pivot/axle/bearing/fastener interfaces and spring/damper system.
-- Compare static component AABBs against exported STEP bounds automatically and close any mismatch.
-- Exact continuous B-rep swept-volume or validated CAD kernel swept-solid analysis remains unproven.
-- Tolerance stack, deflection, load transfer, FEA, fatigue, mass/CG, coupled chassis motion and floor contact.
-- Traction, braking, slope, tip stability, obstacle, recovery, impact, ingress, thermal and environmental physical tests.
-- Verified BOM/MPN/COO, non-China ownership/control evidence, physical prototype and manufacturing release.
+- Detailed pivot/axle/bearing/fastener interfaces and supplier hardware.
+- Spring/damper sizing using verified sprung mass, motion ratio, travel and damping target.
+- Load transfer, hand calculations, FEA, fatigue, material allowables and tolerance stack.
+- Mass/CG with verified material densities and supplier masses.
+- Verified BOM/MPN/COO and non-China ownership/control evidence.
+- Physical prototype, calibrated test equipment and performance/safety tests.
 
-Recovery/tow points, bumper energy absorption, service modules and environmental sealing are not yet engineered or tested. No IP rating, impact rating, obstacle capability or service-life claim is made.
+No obstacle, braking, stability, impact, ingress, thermal, environmental or service-life claim is made.
 
 **Decision: HOLD — concept engineering only.**
