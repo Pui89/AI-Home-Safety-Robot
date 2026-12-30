@@ -25,8 +25,8 @@ The generator creates four swing arms, four wheel envelopes and four pivot brack
 ## Local verification results
 - STEP export/read-back: 13/13 PASS; master: 16 solids.
 - Python compilation: PASS.
-- Conservative swept AABB screening: 2,600 moving-envelope/component checks; 0 candidates below 3 mm.
-- Minimum AABB lower-bound gap: 10.0 mm.
+- Conservative swept AABB screening: **3,400** moving-envelope/component checks, including four motor reference envelopes; 0 candidates below 3 mm.
+- Minimum AABB lower-bound gap: **10.0 mm**.
 - Pivot bracket cheek screening: 0 candidates below 3 mm.
 - The AABB result is a conservative broad-phase screen for the encoded idealized geometry, not continuous exact B-rep swept-volume proof.
 
