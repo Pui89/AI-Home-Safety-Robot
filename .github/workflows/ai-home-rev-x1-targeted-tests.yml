@@ -1,5 +1,6 @@
 name: AI HOME Rev X1 Targeted Tests
 on:
+  workflow_dispatch:
   push:
     branches:
       - feat/ai-home-rev-x1-freecad-native-foundation
