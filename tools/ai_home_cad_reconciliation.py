@@ -7,6 +7,7 @@ Fails closed on incomplete or inconsistent evidence. Standard-library only.
 from __future__ import annotations
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Any
@@ -36,13 +37,15 @@ def _bbox(report: dict[str, Any], role: str) -> dict[str, float]:
     result = {}
     for axis, keys in aliases.items():
         value = next((raw[k] for k in keys if k in raw), None)
-        if not isinstance(value, (int, float)):
-            raise ValueError(f"{role}: missing numeric {axis}")
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)) or float(value) <= 0:
+            raise ValueError(f"{role}: {axis} must be a finite positive number")
         result[axis] = float(value)
     return result
 
 
 def reconcile(source: dict[str, Any], qa: dict[str, Any], tolerance_mm: float = TOLERANCE_MM) -> dict[str, Any]:
+    if isinstance(tolerance_mm, bool) or not isinstance(tolerance_mm, (int, float)) or not math.isfinite(float(tolerance_mm)) or tolerance_mm < 0:
+        raise ValueError("tolerance_mm must be a finite non-negative number")
     src, measured = _bbox(source, "source"), _bbox(qa, "qa")
     deltas = {axis: round(src[axis] - measured[axis], 6) for axis in AXES}
     target_delta = {axis: round(measured[axis] - TARGET[axis], 6) for axis in AXES}
@@ -53,6 +56,9 @@ def reconcile(source: dict[str, Any], qa: dict[str, Any], tolerance_mm: float = 
         errors.append("QA_GEOMETRY_DOES_NOT_MATCH_PROVISIONAL_OWNER_TARGET")
     src_count = source.get("step_readback_solids", source.get("solid_count"))
     qa_count = qa.get("step_readback_solids", qa.get("solid_count", qa.get("solids")))
+    for role, count in (("source", src_count), ("qa", qa_count)):
+        if count is not None and (isinstance(count, bool) or not isinstance(count, int) or count < 0):
+            errors.append(f"{role.upper()}_SOLID_COUNT_INVALID")
     if src_count is not None and qa_count is not None and src_count != qa_count:
         errors.append("SOURCE_QA_SOLID_COUNT_MISMATCH")
     if qa.get("invalid_solids", 0) != 0:
@@ -80,8 +86,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--tolerance-mm", type=float, default=TOLERANCE_MM)
     args = parser.parse_args()
-    if args.tolerance_mm < 0:
-        parser.error("--tolerance-mm must be non-negative")
+    if not math.isfinite(args.tolerance_mm) or args.tolerance_mm < 0:
+        parser.error("--tolerance-mm must be finite and non-negative")
     try:
         result = reconcile(_read(args.source), _read(args.qa), args.tolerance_mm)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
