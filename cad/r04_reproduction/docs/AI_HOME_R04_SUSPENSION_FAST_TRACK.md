@@ -11,7 +11,7 @@ Run independent workstreams in parallel where inputs exist. Close a task only wi
 3. Exact OpenCascade revolution of imported generated STEP wheel solids through the full angular interval; for arms, remove the singular 0.5 mm coaxial numerical pivot-axis joint zone before revolving the remaining body. Full untrimmed arms are checked separately only at discrete 1-degree poses.
 4. Check swept solids against static reference parts, non-own pivot brackets, bracket pairs and cross-corner moving solids.
 5. Keep the 0.5 mm pivot-axis exclusion, same-corner pivot and axle regions as explicit unvalidated joint interfaces.
-6. Run independent interval AABB cross-check.
+6. Run the conservative interval AABB screen as the primary continuous-angle enclosure check; it must cover moving/static, moving/bracket, bracket/bracket and cross-corner moving pairs.
 Closure: source commit, CI logs, generated JSON reports, zero unreviewed findings, geometry review.
 
 ## B — Pivot / bearing / axle / fasteners
@@ -54,7 +54,7 @@ Closure: EVT/DVT protocol, traceable raw data, deviations/corrective actions and
 ## Current closure matrix
 | Workstream | Current status | Can GPT/GitHub close now? |
 |---|---|---|
-| A Geometry | Exact continuous B-rep workflow corrected to exclude the singular pivot-axis joint region; latest CI pending | Geometry only; excluded pivot/axle interfaces remain HOLD |
+| A Geometry | Discrete exact B-rep + expanded continuous interval AABB screen; experimental exact continuous B-rep is non-blocking and not yet proven | Geometry only; excluded pivot/axle interfaces remain HOLD |
 | B Joints | BLOCKED — loads and MPNs missing | Framework only |
 | C Spring/damper | NOT SIZED — mass and motion ratio missing | Calculation framework only |
 | D Loads/FEA/fatigue | NOT RUN — loads/material inputs missing | Test plan only |
@@ -63,7 +63,7 @@ Closure: EVT/DVT protocol, traceable raw data, deviations/corrective actions and
 | G Physical validation | NOT TESTED — prototype absent | Protocol only |
 
 ## Release gates
-1. Geometry: exact continuous B-rep + interval cross-check; no unresolved geometric collisions except documented intentional joint regions.
+1. Geometry: discrete exact B-rep + conservative continuous interval AABB coverage of the full arm/wheel envelopes; no AABB candidates. Experimental exact continuous B-rep is additional evidence only when validly completed. Intentional joint regions remain separately HOLD.
 2. Mechanical design: joints, spring/damper, load paths, tolerances, FEA/fatigue and mass/CG reviewed.
 3. Supply chain: verified BOM/MPN/COO/ownership and safety/compliance documents.
 4. EVT/DVT: prototype and safety/performance evidence.
