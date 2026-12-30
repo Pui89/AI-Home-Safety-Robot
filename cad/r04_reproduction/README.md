@@ -2,29 +2,30 @@
 
 **Single external envelope:** **270 × 320 × 304 mm (W × D × H)**.
 
-This iteration develops the R04-derived concept toward a global home/office/facility robot. It updates the wheel and chassis envelopes, preserves the common external dimensions, and adds an all-pairs static B-rep collision/clearance audit.
+This R04 iteration develops the global home/office/facility robot concept and includes static B-rep collision/clearance screening plus a separate first-pass suspension concept.
 
 ## Reproduce and verify
+
 ```bash
 python build_ai_home_r04.py
 python tools/pairwise_clearance_audit.py
-python -m py_compile build_ai_home_r04.py tools/pairwise_clearance_audit.py
+python suspension_sweep.py
+python -m py_compile build_ai_home_r04.py tools/pairwise_clearance_audit.py suspension_sweep.py
 ```
 
-The pairwise audit checks all 190 unique pairs across 20 STEP parts. It fails on any volumetric intersection, any non-contact clearance below 3.0 mm, or any envelope mismatch.
+## Existing static CAD gate
+- 20 STEP parts; 190 unique pairs.
+- 0 volumetric intersections; 0 non-contact clearance failures.
+- Minimum non-contact clearance 3.22 mm; 4 declared mating interfaces.
+- Exact envelope 270 × 320 × 304 mm.
 
-## Current verified result
-- Outer bounding box: 270 × 320 × 304 mm; delta 0/0/0.
-- Four 80 mm wheel reference envelopes; 240 mm wheelbase; 200 mm track.
-- Static chassis ground clearance: 58 mm (simplified geometry only).
-- Static pairwise CAD run: 190 pairs, 0 collisions, 0 non-contact clearance failures, minimum non-contact clearance 3.22 mm, 4 declared mating interfaces.
-- 20 individual STEP files read back successfully; URDF XML parses.
+## New suspension concept gate
+- Four short swing arms with lateral pivots; ±12° concept angular travel.
+- 25 samples per wheel; 100 wheel-centre kinematic samples.
+- 13 STEP exports re-imported successfully; master assembly contains 16 solids.
+- Python compile and local generator checks passed.
 
-## Engineering limits / HOLD
-- Suspension is not modelled; no claim of reliable rough-floor or slippery-floor mobility.
-- Traction, slip, braking, slopes, obstacle crossing, tip stability, impact, ingress, fatigue and environmental performance are NOT TESTED.
-- Mass/CG, FEA, swept volumes, exact hardware/BOM and non-China COO are NOT VERIFIED.
-- Reference motor/battery/compute/sensor envelopes are not approved parts.
-- FreeCAD FCStd is not generated in this runtime.
-- Manufacturing release is NOT APPROVED.
-See `docs/AI_HOME_GLOBAL_DESIGN_BASELINE.md` and `reports/AI_HOME_GLOBAL_DESIGN_QA.json`.
+## Release HOLD
+The suspension concept is not yet integrated into the R04 master assembly. Full swept-solid interference against chassis/body/cables/guards, spring/damper sizing, axle/bearing/fastener design, mount strength, FEA, mass/CG, exact BOM and non-China COO remain unverified. Physical traction, slip, braking, slope, obstacle, tip, impact, ingress, fatigue and environmental tests have not been run. Manufacturing release is not approved.
+
+See `docs/AI_HOME_GLOBAL_DESIGN_BASELINE.md`, `docs/AI_HOME_SUSPENSION_CONCEPT.md` and `reports/AI_HOME_SUSPENSION_SWEEP_QA.json`.
