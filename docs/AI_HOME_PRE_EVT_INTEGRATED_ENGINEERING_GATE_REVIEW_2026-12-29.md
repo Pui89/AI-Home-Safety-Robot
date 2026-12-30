@@ -112,3 +112,47 @@ Plan one robot per accessible indoor floor for up to 150 m² per robot per floor
 **Interpretation:** These are software-source verification results only. They do not verify FreeCAD native geometry, component fit, BOM identity, non-China COO, ownership, mass/CoG, stability, drive/braking, battery, electrical, thermal, sensors, privacy shutter, ROS 2/Gazebo model fidelity, area coverage or any physical safety function.
 
 **Gate decision unchanged:** PRE-EVT / NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE. The 13 CAD inputs remain HOLD; the BOM and assembly instance registers still contain 10 subsystem placeholders each; no item is APPROVED/RELEASED; the Rev X2 42 mm height discrepancy remains open; physical EVT remains NOT STARTED.
+
+
+## Founder execution priority update — 30 December 2026
+
+**Commercial/storefront decision:** Defer the PUI89 AI HOME Official Store build and all paid-order implementation until a physical AI HOME prototype has been built and has passed the applicable engineering verification. The existing website storefront work is a non-transactional preview only. Do not collect customer details or payments, publish a sale price, promise a delivery date, or represent the product as available.
+
+**Immediate engineering priority:** close the Rev X1 integrated engineering baseline before authorising EVT. This is a controlled work order, not a claim that the listed work has been completed.
+
+### A. Reconcile all CAD revisions before editing geometry
+
+1. Obtain and checksum the complete CAD source package and every linked dependency, source drawing, STEP export and revision manifest.
+2. The latest Library source is AI_HOME_CAD_Rev0.4_Parametric.py (CadQuery 2.8.0). I independently executed this exact source and re-imported its outputs. The regenerated Assembly STEP contains 35 valid solids (0 invalid) and measures 270.0 × 314.0 × 300.8 mm; the regenerated Exploded STEP contains 35 valid solids (0 invalid) and measures 326.0 × 358.0 × 552.8 mm. The source reports 35 conceptual components. The Library QA_Rev0.4.md instead reports Assembly height 303.93 mm. **The QA report and reproducible source output therefore disagree by 3.13 mm in assembly height** and must be reconciled against the exact source/output pair before treating the 303.93 mm result as valid. The reproducible geometry is 6 mm below the 320 mm depth target and 3.2 mm below the 304 mm height target. Internal components are provisional envelopes, not selected hardware.
+3. Rev0.3.1 is the prior 27-solid development geometry (264 × 314 × 303 mm), not the latest CAD concept. The repository's separate Rev X2 exported STL record reports 270 × 320 × 262 mm, 42 mm below the 304 mm nominal target height. Do not silently treat Rev0.4, Rev0.3.1, repository Rev X2, Rev X1 or historical R05 as the same model; reconcile all revision lineage and source checksums.
+4. Preserve each original revision unchanged. Select one controlled CAD source only after comparing source provenance, geometry, dimensions, solids/instances, dependencies and checksums. The project CAD standard identifies FreeCAD as the primary mechanical CAD authority; the Rev0.4 source is CadQuery, and no verified native FreeCAD FCStd master is established by the available QA record. Decide and document the migration/authority strategy before creating another competing master.
+5. Reopen and inspect the selected Assembly and Exploded STEP; record bounds, solid validity, unique part definitions versus assembly instances, interference/clearance, component keep-outs, mass-property inputs and SHA-256. Meshes and renders are not substitutes for native editable source or STEP. Generate controlled 2D drawings only after the source and interfaces are reconciled.
+
+### B. Close the Rev X1 product definition
+
+- Four-wheel, indoor-only baseline; no stairs or lift traversal in the initial product.
+- Provisional envelope target: W 270 × D 320 × H 304 mm; complete mass target 4–6 kg including battery and installed hardware; 10 kg maximum design ceiling; payload remains TBD.
+- No face recognition, identity inference, demographic inference or persistent cross-session identity.
+- Camera lenses require the owner-operated physical privacy shutter and independent capture inhibit specified by the product requirements.
+- No China-origin hardware, components, materials, subassemblies, production inputs or prohibited supply-chain control/partnership. Unknown country of origin, manufacturing site or ownership evidence remains HOLD.
+- No part may enter the approved BOM until exact manufacturer, MPN, manufacturing site, COO, ownership, datasheet, dimensions, mass, power, lifecycle, commercial-use rights and evidence references are recorded.
+
+### C. Execute in dependency order
+
+1. **Source intake and requirements:** CAD source manifest, requirements traceability, interface-control dimensions and measurable acceptance criteria.
+2. **Mechanical packaging:** wheel topology, wheel sweep, guards, service access, cable paths, battery/compute/sensor envelopes, thermal paths, structure, mass budget and centre-of-gravity inputs.
+3. **Drive and power:** exact candidate motor/gearbox/wheel/driver, torque-speed-current and braking calculations, battery/BMS/charger architecture, fusing, wiring, connector and thermal budgets. No invented motor count, torque or component SKU.
+4. **Sensors and signals:** choose the minimum justified sensor set from official manufacturer evidence; document field of view/range, blind zones, calibration, timing, interfaces, power, privacy and origin. Camera-free does not mean signal-free; any radar/radio or other non-imaging modality still requires exact model and provenance verification.
+5. **Software and safety:** sensor adapters, timestamped observations, stale/fault rejection, uncertainty and abstention, diagnostics, watchdog, emergency stop, independent motor disable, physical camera inhibit and secure recovery. AI must not directly control hazardous actuators.
+6. **Simulation and bench verification:** deterministic scenarios, injected sensor/communication faults, stopping-distance and stability calculations, test fixtures, calibrated measurement methods, acceptance thresholds and recorded results.
+7. **EVT readiness review:** reconcile CAD, drawings, BOM, wiring, firmware/software, assembly instructions, inspection plan, risk file, supplier-origin evidence and prototype test protocol. Only then decide whether one supervised EVT prototype build can be authorised.
+
+### D. Hard stop / release rules
+
+- Current project state remains **PRE-EVT / NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE**.
+- No factory outreach or procurement is authorised by this update.
+- No physical prototype, integrated sensor performance, safety validation, 150 m² coverage validation, certification or manufacturing capability is claimed.
+- Existing 44/44 software tests and compile/audit results are software-source evidence only; they do not close CAD, BOM, origin, power, safety or physical gates.
+- Storefront work remains deferred. After a prototype passes the required tests, prepare the official single-brand PUI89 store integrated into the main PUI89 website. Live orders/payments require separately verified production cost/capacity, non-China BOM and suppliers, fulfilment plan, payment eligibility, customer terms, security/privacy and end-to-end tests.
+
+**Next acceptance milestone:** reproduce and reconcile the Rev0.4 source/QA height mismatch, resolve the 6 mm depth shortfall through controlled design review (not arbitrary scaling), then produce one reconciled editable CAD master + STEP + 2D drawing + part/instance register + evidence-linked non-China BOM candidate package. This milestone is engineering evidence only; it is not prototype completion or manufacturing release.
