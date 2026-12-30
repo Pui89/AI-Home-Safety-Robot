@@ -1,0 +1,147 @@
+"""Tests for the controlled AI HOME component-input package contract."""
+from __future__ import annotations
+
+import csv
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+MODULE = Path(__file__).parents[1] / "cad/ai_home_v0_3_component_input/validate_component_package.py"
+SPEC = importlib.util.spec_from_file_location("component_package_validator", MODULE)
+VALIDATOR = importlib.util.module_from_spec(SPEC)
+assert SPEC and SPEC.loader
+SPEC.loader.exec_module(VALIDATOR)
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_csv(path: Path, rows: list[dict]) -> None:
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]) if rows else [])
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+class ComponentInputPackageTests(unittest.TestCase):
+    def make_package(self, root: Path) -> None:
+        (root / "cad/native").mkdir(parents=True)
+        (root / "cad/neutral").mkdir(parents=True)
+        (root / "evidence").mkdir()
+        (root / "manifest.json").write_text(json.dumps({
+            "package_id": "PUI89-AIHOME-COMPONENT-INPUT",
+            "package_revision": "test",
+            "units": {"length": "mm", "mass": "g", "angle": "deg"},
+            "release_authorization": False,
+        }), encoding="utf-8")
+        native, step, datasheet, evidence = (
+            root / "cad/native/part.FCStd",
+            root / "cad/neutral/part.step",
+            root / "evidence/datasheet.pdf",
+            root / "evidence/origin.pdf",
+        )
+        native.write_bytes(b"synthetic test native CAD bytes")
+        step.write_bytes(b"synthetic test STEP bytes")
+        datasheet.write_bytes(b"synthetic test datasheet bytes")
+        evidence.write_bytes(b"synthetic test origin evidence bytes")
+        write_csv(root / "evidence_register.csv", [{
+            "evidence_id": "EV-001", "subject_id": "CMP-001",
+            "evidence_type": "manufacturer_datasheet", "issuer": "TEST FIXTURE ONLY",
+            "document_number": "TEST-001", "document_revision": "A",
+            "document_date": "2026-01-01", "document_path": "evidence/origin.pdf",
+            "sha256": digest(evidence), "review_status": "PRIMARY_SOURCE_REVIEWED",
+            "reviewer": "TEST FIXTURE ONLY", "review_date": "2026-01-02",
+            "claim_scope": "Synthetic test only; not real supplier evidence",
+        }])
+        write_csv(root / "component_register.csv", [{
+            "component_id": "CMP-001", "part_id": "PART-001",
+            "description": "Synthetic test part", "manufacturer": "TEST FIXTURE ONLY",
+            "manufacturer_part_number": "TEST-MPN", "manufacturer_revision": "A",
+            "quantity_per_robot": "1", "mass_each_g": "100",
+            "dimensions_xyz_mm_json": json.dumps({"x": 10, "y": 20, "z": 30}),
+            "datum_reference": "TEST DATUM ONLY", "actual_country_of_origin": "Thailand",
+            "manufacturing_site": "TEST FIXTURE ONLY",
+            "ownership_control_result": "NON_CHINA_VERIFIED",
+            "subtier_provenance_result": "NON_CHINA_VERIFIED",
+            "native_cad_path": "cad/native/part.FCStd", "native_cad_sha256": digest(native),
+            "step_path": "cad/neutral/part.step", "step_sha256": digest(step),
+            "datasheet_path": "evidence/datasheet.pdf", "datasheet_sha256": digest(datasheet),
+            "evidence_ids": "EV-001", "status": "SUBMITTED_FOR_REVIEW",
+        }])
+        write_csv(root / "interface_register.csv", [{
+            "interface_id": "IF-001", "component_a_id": "CMP-001",
+            "component_b_id": "CMP-002", "interface_type": "TEST FIXTURE ONLY",
+            "datum_definition": "TEST DATUM ONLY",
+            "dimensions_tolerance_json": json.dumps({"pitch_mm": 10, "tolerance_mm": 0.1}),
+            "evidence_ids": "EV-001", "status": "SUBMITTED_FOR_REVIEW",
+        }])
+
+    def test_empty_template_returns_hold_not_pass(self):
+        report = VALIDATOR.audit(MODULE.parent)
+        self.assertEqual(report["status"], "HOLD")
+        self.assertGreater(report["blocker_count"], 0)
+
+    def test_complete_synthetic_fixture_is_only_ready_for_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            # Add the second interface component only in the same fixture package.
+            # The component register has one real row; add a second test-only row
+            # by cloning it with distinct IDs and files to satisfy interface references.
+            rows = list(csv.DictReader((root / "component_register.csv").open(encoding="utf-8")))
+            second = dict(rows[0])
+            second.update({"component_id": "CMP-002", "part_id": "PART-002",
+                           "native_cad_path": "cad/native/part.FCStd",
+                           "step_path": "cad/neutral/part.step"})
+            write_csv(root / "component_register.csv", [rows[0], second])
+            report = VALIDATOR.audit(root)
+            self.assertEqual(report["status"], "READY_FOR_INDEPENDENT_ENGINEERING_REVIEW")
+            self.assertEqual(report["blocker_count"], 0)
+            self.assertIn("not an engineering PASS", report["limitations"][0])
+
+    def test_hash_mismatch_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            rows = list(csv.DictReader((root / "component_register.csv").open(encoding="utf-8")))
+            rows[0]["step_sha256"] = "0" * 64
+            write_csv(root / "component_register.csv", rows)
+            report = VALIDATOR.audit(root)
+            self.assertTrue(any("SHA-256 does not match" in item for item in report["blockers"]))
+
+    def test_path_traversal_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            rows = list(csv.DictReader((root / "component_register.csv").open(encoding="utf-8")))
+            rows[0]["native_cad_path"] = "../outside.FCStd"
+            write_csv(root / "component_register.csv", rows)
+            report = VALIDATOR.audit(root)
+            self.assertTrue(any("safe package-relative" in item for item in report["blockers"]))
+
+    def test_china_origin_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            rows = list(csv.DictReader((root / "component_register.csv").open(encoding="utf-8")))
+            rows[0]["actual_country_of_origin"] = "PRC"
+            write_csv(root / "component_register.csv", rows)
+            report = VALIDATOR.audit(root)
+            self.assertTrue(any("China-origin" in item for item in report["blockers"]))
+
+    def test_empty_or_duplicate_headers_are_input_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            path = root / "component_register.csv"
+            path.write_text("component_id,component_id\n", encoding="utf-8")
+            with self.assertRaisesRegex(VALIDATOR.PackageInputError, "duplicate header"):
+                VALIDATOR.read_csv(path, VALIDATOR.COMPONENT_COLUMNS)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
