@@ -23,7 +23,7 @@ python -m py_compile build_ai_home_r04.py tools/pairwise_clearance_audit.py susp
 - 80 mm wheel envelopes; ±12° concept angular travel.
 - 25 samples per wheel; 100 wheel-centre samples.
 - 13 STEP exports re-imported; master contains 16 solids.
-- Conservative AABB screen: 2,600 moving-envelope/component checks; minimum lower-bound gap 10.0 mm; zero candidates below 3 mm. This is not continuous exact B-rep swept-volume proof.
+- Conservative AABB screen: 3,400 moving-envelope/component checks including motor reference envelopes; minimum lower-bound gap 10.0 mm; zero candidates below 3 mm. This is not continuous exact B-rep swept-volume proof.
 
 ## Release HOLD
 Suspension remains a concept and is not fully integrated into the R04 master assembly. Spring/damper sizing, axle/bearing/fastener design, bracket load transfer, FEA, mass/CG, verified BOM and non-China COO remain open. Slippery/rough-floor traction, braking, slope, obstacle, recovery, impact, ingress, fatigue, thermal and environmental performance have not been physically tested. Tow/recovery points, replaceable service modules, bumper energy absorption and environmental seals are not yet engineered. Manufacturing release is not approved.
