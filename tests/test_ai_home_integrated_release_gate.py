@@ -127,7 +127,7 @@ class IntegratedReleaseGateAuditTests(unittest.TestCase):
                 path = Path(directory) / "bad_headers.csv"
                 headers = list(FIELDS)
                 headers[0] = header
-                path.write_text(",".join(headers) + "\\n", encoding="utf-8")
+                path.write_text(",".join(headers) + "\n", encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "Blank or whitespace-padded"):
                     AUDIT.audit(path)
 
