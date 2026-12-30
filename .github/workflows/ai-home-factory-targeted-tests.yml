@@ -1,0 +1,29 @@
+name: AI HOME Factory Package Targeted Tests
+on:
+  push:
+    branches:
+      - feat/gpt-factory-readiness-refresh-20261229
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "tools/validate_ai_home_factory_package.py"
+      - "tools/ai_home_preliminary_engineering_calculator.py"
+      - "tests/test_ai_home_factory_package.py"
+      - "tests/test_ai_home_preliminary_engineering_calculator.py"
+      - ".github/workflows/ai-home-factory-targeted-tests.yml"
+permissions:
+  contents: read
+jobs:
+  factory-package-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run factory package gate tests
+        run: python -m unittest discover -s tests -p "test_ai_home_factory_package.py" -v
+      - name: Run preliminary engineering calculator tests
+        run: python -m unittest discover -s tests -p "test_ai_home_preliminary_engineering_calculator.py" -v
