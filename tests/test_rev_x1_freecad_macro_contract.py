@@ -35,14 +35,29 @@ class RevX1MacroContractTests(unittest.TestCase):
 
     def test_vendor_import_requires_traceability_and_origin_evidence(self):
         for token in (
-            '"manufacturer"', '"mpn"', '"country_of_origin"', '"step_sha256"',
-            '"datasheet"', '"origin_evidence"', '"release_status"',
+            '"manufacturer"', '"mpn"', '"country_of_origin"', '"manufacturer_control_country"',
+            '"coo_verified"', '"ownership_control_verified"', '"step_sha256"',
+            '"datasheet"', '"datasheet_sha256"', '"origin_evidence"', '"release_status"',
             '"transform_mm_deg"', '"APPROVED_FOR_CAD_ASSEMBLY"',
             '"china"', '"prc"', '"cn"',
         ):
             self.assertIn(token, self.source)
         self.assertIn("digest.lower()==str(item[\"step_sha256\"]).lower()", self.compact)
         self.assertIn("len(item[\"origin_evidence\"])>0", self.compact)
+
+    def test_origin_and_datasheet_evidence_are_verified_not_merely_named(self):
+        for token in (
+            'item["coo_verified"] is True',
+            'item["ownership_control_verified"] is True',
+            'item["manufacturer_control_country"]',
+            'evidence_file(evidence,item["id"]+" origin")',
+            'evidence_file(datasheet_record,item["id"]+" datasheet")',
+            'sha256_file(path).lower()==str(record["sha256"]).lower()',
+            'os.path.commonpath',
+        ):
+            self.assertIn(token, self.source)
+        self.assertIn('"datasheet_sha256"', self.source)
+        self.assertIn('"ownership_control_verified"', self.source)
 
 
     def test_unresolved_interfaces_and_component_geometry_remain_held(self):
