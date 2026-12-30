@@ -36,12 +36,14 @@ class RevX1MacroContractTests(unittest.TestCase):
     def test_vendor_import_requires_traceability_and_origin_evidence(self):
         for token in (
             '"manufacturer"', '"mpn"', '"country_of_origin"', '"step_sha256"',
-            '"datasheet"', '"origin_evidence"', '"release_status"',
+            '"datasheet_evidence"', '"origin_evidence"', '"ownership_evidence"', '"release_status"',
             '"transform_mm_deg"', '"APPROVED_FOR_CAD_ASSEMBLY"',
             '"china"', '"prc"', '"cn"',
         ):
             self.assertIn(token, self.source)
         self.assertIn("digest.lower()==str(item[\"step_sha256\"]).lower()", self.compact)
+        self.assertIn("verify_evidence(item[\"datasheet_evidence\"]", self.compact)
+        self.assertIn("verify_evidence(item[\"ownership_evidence\"]", self.compact)
         self.assertIn("len(item[\"origin_evidence\"])>0", self.compact)
 
     def test_vendor_path_and_transform_are_hardened(self):
