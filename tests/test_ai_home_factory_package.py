@@ -80,6 +80,14 @@ class FactoryPackageGateTests(unittest.TestCase):
             (root / "cad/ai_home_v0_2/CAD_INPUT_CLOSURE_REGISTER.csv").unlink()
             self.assertEqual(audit(root)["status"], "STRUCTURE_FAIL")
 
+    def test_complete_structure_never_authorizes_release(self):
+        result = audit(ROOT)
+        self.assertEqual(result["status"], "STRUCTURE_PASS_RELEASE_HOLD")
+        self.assertFalse(result["release_authorized"])
+        self.assertTrue(all(row.get("status") == "HOLD" for row in __import__("csv").DictReader(
+            (ROOT / "engineering/one-person-build/MASTER_BOM.csv").open(encoding="utf-8-sig", newline="")
+        )))
+
 
 if __name__ == "__main__":
     unittest.main()
