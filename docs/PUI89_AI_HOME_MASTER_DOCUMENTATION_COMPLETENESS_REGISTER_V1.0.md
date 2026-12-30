@@ -58,7 +58,7 @@ GPT cannot physically procure, fabricate, assemble or operate physical test equi
 | DOC-028 | Prototype physical inspection, test raw data and failure reports | Factory executes; GPT authors/reviews | No physical prototype or physical test data | PHYSICAL EVIDENCE PENDING |
 | DOC-029 | Configuration management, revision manifest, SHA-256 and ECN/TQ/NCR forms | GPT | Partial revision/hash evidence; unified configuration/records pack not verified | WORKING BASELINE |
 | DOC-030 | Operating, charging, cleaning, maintenance, service and recovery manuals | GPT | AI_HOME_REV_X1_OPERATING_MAINTENANCE_SERVICE_MANUAL_SKELETON_V1.0.md | WORKING BASELINE — final instructions depend on released design and validation |
-| DOC-031 | Factory physical-build specification and one-prototype quotation scope | GPT | Factory Engineering Handoff V1.4 defines build-only scope and gates | WORKING BASELINE |
+| DOC-031 | Factory physical-build specification and one-prototype quotation scope | GPT | Factory Engineering Handoff V1.4 plus preliminary Thailand factory landscape screen: AIR-QC Priority A desk-screen candidate; NKE Priority B; no ownership/Non-China/site/capability audit or quote completed | WORKING BASELINE / FACTORY NOT SELECTED |
 | DOC-032 | As-built BOM, serial/lot/COO, deviations and calibration records | Factory supplies facts; GPT compiles/reviews | No physical build has occurred | PHYSICAL EVIDENCE PENDING |
 | DOC-033 | Final technical handover dossier and acceptance checklist | GPT | Handover structure defined; source artifacts and physical evidence incomplete | HOLD / TBD |
 
@@ -103,5 +103,7 @@ GPT cannot physically procure, fabricate, assemble or operate physical test equi
 ## 6. Current closeout decision
 
 **Documentation ownership is assigned to GPT/PUI89. Seven new controlled document baselines have been authored in this branch; documentation is not yet fully closed.** The preliminary calculation layer is a software capability only, not verified AI HOME engineering data. No four-wheel corner-load distribution is claimed without a validated compliance/preload model or physical measurements. Several foundation documents exist, but detailed CAD/ECAD, selected and provenance-verified BOM, complete calculations, risk/security analyses, manufacturing instructions, complete test procedures, operating/service manuals and final handover remain incomplete or depend on verified component inputs and physical evidence.
+
+**Factory search outcome (31 December 2026):** public capability evidence is sufficient to identify AIR-QC as the first one-roof candidate for a future capability screen and NKE as an alternative Thai system integrator. Neither has passed legal ownership/beneficial-control, Non-China supply-chain, site, certificate-scope or AI HOME one-off prototype capability gates. No factory is selected. The candidate screen is research only and does not authorise external contact or CAD disclosure.
 
 **Current release: HOLD / NOT FOR MANUFACTURE.** No supplier contact, purchase, procurement, fabrication, assembly or physical testing is authorised by this register. The register is the single master checklist for closing the remaining AI HOME documentation without creating duplicate handoff/RFQ documents.

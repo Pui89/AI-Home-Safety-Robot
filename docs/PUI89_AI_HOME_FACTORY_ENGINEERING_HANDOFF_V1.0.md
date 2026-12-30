@@ -86,13 +86,13 @@ The current GPT-authored CAD increment 0.2 contains one reference-envelope solid
 
 It is not a chassis, enclosure, wheel/drive assembly or component-level manufacturing package. No internal dimensions or component geometry have been guessed. Chassis, shell, wheel topology, motors/gearboxes/brakes, battery/BMS, compute, sensors, camera shutter, harness, fasteners, materials, tolerances, payload and mounting interfaces remain TBD/HOLD.
 
-FreeCAD is not installed in the current GPT authoring runtime; no native `.FCStd` assembly is claimed as generated or verified. No component fit, interference, clearance, tolerance stack, material, mass/CoG, wheel load, stability, structural, braking, E-stop, electrical, battery, thermal, mobility, manufacturability or physical-safety validation is claimed.
+FreeCAD is not installed in the GPT authoring runtime. GitHub Actions Run #40 did execute the native FreeCAD macro and generated `AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd`; this is a HOLD evidence document, not a complete native product assembly. No approved native product assembly is claimed. No component fit, interference, clearance, tolerance stack, material, mass/CoG, wheel load, stability, structural, braking, E-stop, electrical, battery, thermal, mobility, manufacturability or physical-safety validation is claimed.
 
 See [GPT-authored CAD increment 0.2](../cad/ai_home_rev_x1_cad_v0_2/README.md), [CAD model content register](../cad/ai_home_rev_x1_cad_v0_2/CAD_MODEL_CONTENT_REGISTER.csv), [CAD ownership boundary](../cad/ai_home_rev_x1_cad_v0_2/CAD_OWNERSHIP_AND_FACTORY_BOUNDARY.md) and [CAD validation report](../cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_CAD_VALIDATION_REPORT.json).
 
 ### 3.2 Software and AI evidence boundary
 
-The latest recorded AI HOME feature-branch native test run reports 55 tests run, OK, with one optional OpenSCAD CLI mesh test skipped because OpenSCAD was not installed on that runner. This is software test evidence only; it does not establish physical hardware, complete CAD, AI model accuracy, sensor performance, safety or manufacturing readiness.
+GitHub Actions Run #40 (31 December 2026, commit `2b336f655911f69573891c8b5d462d20ec4056ac`) completed successfully: 15 preliminary-calculation tests, 7 FreeCAD macro contract tests, 21 CadQuery/evidence-gate tests and 1 OpenSCAD mesh test passed (44 automated tests total); the reference drawing check also passed separately. Native FreeCAD macro execution generated a HOLD document with `verified_component_count=0` and `manufacturing_approved=false`. This is software/CAD-pipeline evidence only; it does not establish a complete product assembly, physical hardware, AI model accuracy, sensor performance, safety or manufacturing readiness. Run: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52826067309
 
 Shared AI Core model candidates remain subject to provenance/licence review. No unapproved model weights or inference results are represented as validated. Camera/sensor selection, compute, antenna/radio, motor/gearbox/wheel configuration and installed component locations remain GPT/PUI89 engineering decisions supported by official evidence and written approval.
 
@@ -273,3 +273,13 @@ PUI89 is an independent founder-led initiative. This document does not represent
 **Current status:** GPT/PUI89 engineering ownership and factory physical-build-only scope are defined. The current CAD is a reference envelope, not a complete build-to-print package. Component BOM, detailed CAD/ECAD, native FreeCAD assembly, design verification and G2 remain incomplete/HOLD.
 
 **Current build decision: HOLD.** No external sending, supplier contact, purchase, procurement, fabrication, assembly or physical testing is authorised until the relevant written approvals are issued. The factory's only future role is to build the one physical prototype from the complete GPT/PUI89-approved release package.
+
+
+## 11. Factory candidate desk-screen status — 31 December 2026
+
+Public capability research identifies AIR-QC Co., Ltd. (Rayong) as the first candidate for a one-prime-contractor capability screen because its public scope spans mechanical design, prototyping, metal fabrication, CNC machining, mechanical assembly, electrical integration, automation and testing. NKE is a Thai system-integrator alternative with custom-machine design/build and a Nakhon Ratchasima branch. These are screening leads only, not approved suppliers or selected factories.
+
+- AIR-QC: https://air-qc.co.th/about-us/ ; https://www.air-qc.co.th/our-services ; https://www.air-qc.co.th/manufacturing-process
+- NKE: https://www.nipponkikai.com/automation?lang=en
+
+No ownership, beneficial control, complete Non-China supply chain, current certificate scope, actual prototype capability, quotation or willingness to accept PUI89's build-only contract boundary has been verified. No supplier has passed the hard gates. Do not contact, disclose controlled files, request quotations, purchase or authorise fabrication until the Founder explicitly approves the next external step. AIR-QC is the first desk-screen candidate, not a factory selection.
