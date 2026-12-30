@@ -43,7 +43,7 @@ class FactoryPackageGateTests(unittest.TestCase):
             root = Path(tmp)
             self.copy_fixture(root)
             path = root / "docs/factory/AI_HOME_REQUIREMENT_TO_TEST_TRACEABILITY_REV_A.csv"
-            rows = list(csv.DictReader(path.open(encoding="utf-8", newline="")))
+            rows = read_csv(path)
             rows[0]["verification_test_ids"] = "T-DOES-NOT-EXIST"
             with path.open("w", encoding="utf-8", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
@@ -56,7 +56,7 @@ class FactoryPackageGateTests(unittest.TestCase):
             root = Path(tmp)
             self.copy_fixture(root)
             path = root / "docs/factory/AI_HOME_DESIGN_VERIFICATION_PLAN_DVP_R_REV_A.csv"
-            rows = list(csv.DictReader(path.open(encoding="utf-8", newline="")))
+            rows = read_csv(path)
             rows[0]["status"] = "PASS"
             with path.open("w", encoding="utf-8", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
@@ -70,7 +70,7 @@ class FactoryPackageGateTests(unittest.TestCase):
             root = Path(tmp)
             self.copy_fixture(root)
             path = root / "engineering/one-person-build/AI_HOME_ENGINEERING_CALCULATION_INPUT_REGISTER.csv"
-            rows = list(csv.DictReader(path.open(encoding="utf-8", newline="")))
+            rows = read_csv(path)
             rows[0]["status"] = "PASS"
             with path.open("w", encoding="utf-8", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
@@ -89,9 +89,7 @@ class FactoryPackageGateTests(unittest.TestCase):
         result = audit(ROOT)
         self.assertEqual(result["status"], "STRUCTURE_PASS_RELEASE_HOLD")
         self.assertFalse(result["release_authorized"])
-        self.assertTrue(all(row.get("status") == "HOLD" for row in __import__("csv").DictReader(
-            (ROOT / "engineering/one-person-build/MASTER_BOM.csv").open(encoding="utf-8-sig", newline="")
-        )))
+        self.assertTrue(all(row.get("status") == "HOLD" for row in read_csv(ROOT / "engineering/one-person-build/MASTER_BOM.csv", encoding="utf-8-sig")))
 
 
 if __name__ == "__main__":
