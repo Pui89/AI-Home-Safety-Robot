@@ -7,6 +7,7 @@
 - `COMPONENT_SELECTION_SCREENING.md` — initial sourced candidate screening and mass-based rejection.
 - `COMPONENT_CANDIDATE_RESEARCH_ADDENDUM.md` — additional manufacturer-source candidates; all are research-only/HOLD.
 - `FACTORY_PRIME_CONTRACTOR_EVIDENCE_REQUEST.md` — draft no-cost information request for a single accountable prime contractor, real MPN/CAD intake, Non-China provenance and engineering evidence. It is not an RFQ or authorization to purchase/fabricate.
+- `FACTORY_PRIME_CONTRACTOR_SHORTLIST.md` — preliminary Thailand qualification shortlist; Maxwell Innovation first to qualify, Fullstack Robotics as robotics specialist, MMI Systems as manufacturing alternative. None is approved or contacted.
 
 ## Required package structure
 
