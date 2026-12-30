@@ -42,7 +42,7 @@
     "step_export_readback": "PASS",
     "python_compile_local": "PASS",
     "swept_aabb_lower_bound_screen": "PASS_CONSERVATIVE_SCREEN",
-    "swept_pair_screen_count": 2600,
+    "swept_pair_screen_count": 3400,
     "minimum_aabb_gap_lower_bound_mm": 10,
     "swept_candidates_below_3mm": 0,
     "pivot_bracket_candidates_below_3mm": 0,
