@@ -116,6 +116,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
               "release_status":"APPROVED_FOR_CAD_ASSEMBLY",
               "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
         attach_verified_test_evidence(item,root)
+        item["manufacturer_control_country"]=control
         return item
 
     def test_reject_china_controlled_manufacturer(self):
