@@ -83,7 +83,7 @@ def drive_torque_required(mass_kg, slope_deg, acceleration_m_s2,
 def braking_distance(speed_m_s, deceleration_m_s2, control_latency_s=0.0):
     """Idealized stopping distance with latency then constant deceleration."""
     speed = _positive("speed_m_s", speed_m_s, True)
-    decel = _positive("deceleration_m_s2", deceleration_m_s)
+    decel = _positive("deceleration_m_s2", deceleration_m_s2)
     latency = _positive("control_latency_s", control_latency_s, True)
     latency_distance = speed * latency
     braking = speed * speed / (2.0 * decel)
