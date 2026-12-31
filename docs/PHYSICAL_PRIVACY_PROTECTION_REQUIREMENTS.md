@@ -25,7 +25,9 @@ A software label, app toggle or status LED alone is not proof that the optical p
 | HOME-PRIV-007 | No remote command, agent, model or network request may open the physical shutter. Opening requires deliberate local physical action by the owner or authorised person. | Interface/API threat review and remote-command rejection test. | PROPOSED |
 | HOME-PRIV-008 | The enclosure must cover all optical camera apertures; no secondary or auxiliary camera may remain active in Privacy Mode. | Hardware inventory and physical inspection. | PROPOSED |
 | HOME-PRIV-009 | Camera privacy state must be visible both on-device and in the local interface, with wording that distinguishes physical confirmation from software request. | UI/state tests for OPEN, CLOSED and UNKNOWN. | PROPOSED |
-| HOME-PRIV-010 | Camera shutter state must not be represented as microphone mute. Microphone capture requires its own independent physical control and status. | Hardware/UI inspection and audio-input tests. | PROPOSED |\n| HOME-PRIV-011 | The shutter must be opened and closed only by direct manual operation of the physical slider at the robot; no motor, servo, solenoid or other powered actuator may move the cover. | Physical design inspection and attempted software/remote-actuation tests. | PROPOSED |\n| HOME-PRIV-012 | The slider must provide distinct tactile end positions/detents and a high-contrast position marker mechanically linked to the opaque cover; the marker must not be independently software-controlled. | Mechanical inspection and repeated-cycle usability/wear tests. | PROPOSED |
+| HOME-PRIV-010 | Camera shutter state must not be represented as microphone mute. Microphone capture requires its own independent physical control and status. | Hardware/UI inspection and audio-input tests. | PROPOSED |
+| HOME-PRIV-011 | The shutter must be opened and closed only by direct manual operation of the physical slider at the robot; no motor, servo, solenoid or other powered actuator may move the cover. | Physical design inspection and attempted software/remote-actuation tests. | PROPOSED |
+| HOME-PRIV-012 | The slider must provide distinct tactile end positions/detents and a high-contrast position marker mechanically linked to the opaque cover; the marker must not be independently software-controlled. | Mechanical inspection and repeated-cycle usability/wear tests. | PROPOSED |
 | HOME-PRIV-013 | Every image-capturing camera must have one dedicated opaque manual physical shutter; shared shutters are prohibited. | Camera inventory mapped one-to-one to shutter IDs; physical inspection confirms each optical aperture is independently covered. | PROPOSED |
 | HOME-PRIV-014 | Every camera must have its own independent hardware capture-inhibit path that application software cannot override. | Per-camera schematic review, power/capture-enable measurement and negative software-override test. | PROPOSED |
 | HOME-PRIV-015 | CLOSED, UNKNOWN and FAULT states must block all image capture and propagation for that camera. | Per-camera test proves no frames reach AI/perception, recording, storage, transmission or remote viewing. | PROPOSED |
@@ -76,7 +78,9 @@ The design review and tests must cover at least:
 - Camera power switch or capture-enable line stuck on.
 - Reboot, brownout, battery removal and power restoration.
 - Malicious or compromised software attempts to activate the camera.
-- Remote/network/voice command attempts to open or close the shutter.\n- Any proposed motor, servo, solenoid or powered actuator attempts to move the shutter.\n- Repeated manual operation causes wear, loose travel, marker misalignment or incomplete aperture coverage.
+- Remote/network/voice command attempts to open or close the shutter.
+- Any proposed motor, servo, solenoid or powered actuator attempts to move the shutter.
+- Repeated manual operation causes wear, loose travel, marker misalignment or incomplete aperture coverage.
 - Secondary camera, depth camera or auxiliary optical sensor remains active.
 - Frames accidentally written to cache, logs, temporary files, crash reports or backups.
 - Microphone remains active while the UI incorrectly implies all sensors are private.
