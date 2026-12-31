@@ -4,7 +4,7 @@
 **Revision:** 2.7  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest verified source/test head (31 Dec 2026):** PR #206, commit `55720480e266da2804c5bd406cd42b6d7e529c7e` — 6/6 GitHub Actions workflows successful, 437 unit tests passed, compileall successful, 95-function software traceability audit and controlled component/provenance regression suites passed within their software-only scope, and R04 reference CAD reproduction passed within its stated static/reference scope. This is not physical verification or Manufacturing Release.
+**Latest verified source/test head (1 Jan 2027):** PR #206, commit `526693b0c3990c4ed2705a1bac4bd17ab9ad3ac5` — 6/6 GitHub Actions workflows successful, 571 unit tests passed, compileall successful, 95-function software traceability audit PASS (structure only), controlled component/provenance regression PASS, Shared AI Core adapter PASS, and R04 reference CAD reproduction PASS within its static/reference scope. This is not physical verification or Manufacturing Release.
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -853,3 +853,66 @@ The PR #206 software traceability map now links these modules/tests for 19 relev
 **Combined validation boundary:** PR #206's full 437-test suite passed on exact head `55720480e266da2804c5bd406cd42b6d7e529c7e` before these copied source/test files were added. PR #207's 215-test suite passed with the new reference-layer files on its own exact head. The combined PR #206 tree at `531990ee1dd359dc3cb91a11c3d85b8476942f70` has **not yet received a complete GitHub Actions rerun**; no workflow run was returned for the connector-created commits. Do not claim a combined 469-test or 437+32 PASS until the combined tree is actually executed.
 
 These are software-only layers. Physical sensors, calibration, provenance authentication, physical camera shutter, independent hardware capture inhibit, persistent storage, UI, notification delivery, robot motion and safety hardware remain NOT VERIFIED / HOLD.
+
+
+## 28. Full Fast Track continuation — notification, multi-unit, update and user-guide contracts (1 January 2027)
+
+**Canonical PR:** #206 — OPEN / DRAFT / NOT MERGED  
+**Exact tested source/test head:** `526693b0c3990c4ed2705a1bac4bd17ab9ad3ac5`  
+**Full Fast Track:** 6/6 GitHub Actions workflows SUCCESS on this exact head.
+
+| Workflow | Result | Run |
+|---|---|---|
+| AI HOME Full Unit Test Suite | **SUCCESS — 571 tests PASS; 95-function structural audits PASS; integrated gate and CAD artifact audits correctly HOLD; compileall PASS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53013978394 |
+| Controlled Component Input Package | **SUCCESS — blank production intake correctly remains HOLD** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53013978361 |
+| Repository Quality Gate | **SUCCESS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53013978427 |
+| Security Audit | **SUCCESS — limited static repository baseline only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53013978356 |
+| Shared AI Core v0.1 Adapter | **SUCCESS — adapter contract scope only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53013978365 |
+| R04 Reference CAD Reproduction | **SUCCESS — static/reference geometry only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53013978387 |
+
+### Software traceability — current 95-row classification
+
+| Classification | Count |
+|---|---:|
+| SOFTWARE_CONTRACT_TESTED | 19 |
+| PARTIAL_SOFTWARE_CONTRACT_TESTED | 69 |
+| ADAPTER_CONTRACT_ONLY | 1 |
+| PROHIBITED_CAPABILITY_GUARD_TESTED | 1 |
+| NOT_IMPLEMENTED | 5 |
+| **Total** | **95** |
+
+The 5 remaining `NOT_IMPLEMENTED` rows are MFR-006 physical emergency stop, MFR-007 motor disable/restart interlock, MFR-073 cable routing/entanglement protection, MFR-092 secure boot/firmware integrity and MFR-095 EMC/electrical-noise resilience. These remain hardware/platform/physical engineering dependencies and must not be represented as implemented by software-only tests.
+
+New software-only increments:
+- MFR-002/MFR-004: ideal differential-drive kinematics and conservative advisory path-candidate selection; no motor command, perception/localization accuracy or dynamic mobility proof.
+- MFR-010: charging precondition policy only; no charge enable authority or approved battery/BMS/charger.
+- MFR-013/014/015/019/020/021/083/084: evidence-linked environmental observation contracts, water-presence input validation and dew-point-margin calculation; no sensor acquisition, calibration or field/chamber validation.
+- MFR-023/024/027: per-camera privacy policy and microphone policy contracts; no physical shutter, hardware capture inhibit or microphone mute/capture-path proof.
+- MFR-039/040: data-minimised notification-intent and deterministic multi-unit event reconciliation; no network transport, secure device identity or delivery.
+- MFR-042: payload SHA-256/target/version/rollback metadata preflight only; no cryptographic signature verification, secure boot, installation or rollback execution.
+- MFR-050: safety/privacy quick-start content draft only; explicitly not released and not an operating manual.
+- MFR-074/075: human inspection-record and manual-recovery review contracts only; no structural certification, physical isolation, brake release or transport authority.
+
+All software labels describe bounded contracts and test coverage, not verified product functions. The Master Function Register remains **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product implementations / 0 approved deferrals**.
+
+### Exact-head R04 reference geometry
+
+- 20 concept/reference parts and 190 unique static pairs.
+- 0 collision pairs; 0 non-contact clearance-fail pairs.
+- Minimum non-contact clearance 3.22 mm against the configured 3.00 mm reference threshold.
+- Envelope STEP read-back: 270 × 320 × 304 mm, zero bounding-box delta.
+- Four drive interfaces remain OPEN / UNVERIFIED.
+- Rev X1 envelope-only STEP is one valid solid; it is not a populated product assembly.
+
+These are static/reference results only. Native FreeCAD product assembly, production STEP/mesh/2D drawings, dynamic swept-volume and tolerance closure, mass/CoG, FEA, physical fit, strength, thermal, electrical safety, mobility and manufacturability remain NOT VERIFIED.
+
+### Remaining engineering and physical HOLD
+
+- Integrated engineering release: **13 gates / 0 CLOSED / 6 PARTIAL / 7 HOLD or NOT RUN**.
+- Production CAD/ECAD inventory: **0/7 release artifact categories**; CAD input register **13/13 HOLD**.
+- Premium Non-China BOM: **28/28 HOLD**; no production component is approved.
+- Physical verification: **37 planned tests / 0 run / 0 physical PASS**.
+- No physical E-stop/motor isolation/braking evidence, per-camera opaque shutter and independent hardware capture-inhibit proof, qualified battery/BMS/charger, electrical/thermal/EMC test, physical EVT or independent safety approval.
+- ZCOR-6 and factory qualification remain HOLD. No supplier contact, RFQ, purchase, payment, procurement, fabrication, charging, energising, powered movement, EVT or Manufacturing Release is authorized.
+
+**Disposition:** Software/repository/adapter/static reference-CAD automation PASS within the exact tested scope; 95-row traceability structure PASS only; product engineering HOLD; Master Function Verification HOLD; component qualification HOLD; EVT CLOSED / NOT AUTHORIZED; NOT FOR MANUFACTURE. PR #206 remains OPEN / DRAFT / UNMERGED; no merge without Founder approval.
