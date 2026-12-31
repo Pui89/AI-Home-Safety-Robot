@@ -10,7 +10,7 @@ from pui89_home.observation import SensorObservation
 from pui89_home.time_sync import assess_timestamp_synchronisation
 
 
-NOW = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)
+NOW = datetime(2027, 1, 1, 0, 0, 1, tzinfo=timezone.utc)
 
 
 def observation(sensor_id: str, observed_at: str, **overrides):
@@ -20,7 +20,7 @@ def observation(sensor_id: str, observed_at: str, **overrides):
         source_ref="synthetic-time-sync-fixture",
         unit="degC",
         observed_at=observed_at,
-        received_at="2027-01-01T00:00:00+00:00",
+        received_at=NOW.isoformat(),
         value=20.0,
         uncertainty=0.1,
         sensor_healthy=True,
@@ -90,8 +90,8 @@ class TimestampSynchronisationTests(unittest.TestCase):
         current = observation("sensor-b", "2027-01-01T00:00:00+00:00")
         self.assertEqual(self.assess([stale, current]).status, "HOLD")
         future = observation(
-            "sensor-a", "2027-01-01T00:00:01+00:00",
-            received_at="2027-01-01T00:00:01+00:00",
+            "sensor-a", "2027-01-01T00:00:02+00:00",
+            received_at="2027-01-01T00:00:02+00:00",
         )
         self.assertEqual(self.assess([future, current]).status, "HOLD")
 
