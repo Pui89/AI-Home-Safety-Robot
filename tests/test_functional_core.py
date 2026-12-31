@@ -98,6 +98,21 @@ class FunctionalCoreTests(unittest.TestCase):
         r=evaluate_camera_privacy(owner_permission=False,manual_shutter_open=False,hardware_capture_inhibit_released=False,state_sensor_healthy=True,microphone_enabled=True)
         self.assertTrue(r["microphone_enabled"])
         self.assertTrue(r["microphone_is_separate_control"])
+
+    def test_microphone_control_requires_actual_boolean(self):
+        for invalid in (1, "true", "false", [], object()):
+            with self.subTest(invalid_type=type(invalid).__name__):
+                r=evaluate_camera_privacy(owner_permission=False,manual_shutter_open=False,
+                    hardware_capture_inhibit_released=False,state_sensor_healthy=True,
+                    microphone_enabled=invalid)
+                self.assertFalse(r["microphone_enabled"])
+                self.assertIn("microphone_control_state_invalid", r["reasons"])
+
+    def test_camera_truthy_non_boolean_does_not_enable_capture(self):
+        r=evaluate_camera_privacy(owner_permission=1,manual_shutter_open=True,
+            hardware_capture_inhibit_released=True,state_sensor_healthy=True)
+        self.assertFalse(r["camera_enabled"])
+        self.assertIn("owner_permission_absent_or_invalid", r["reasons"])
     def test_software_cannot_actuate_shutter(self):
         r=evaluate_camera_privacy(owner_permission=True,manual_shutter_open=True,hardware_capture_inhibit_released=True,state_sensor_healthy=True)
         self.assertFalse(r["remote_or_software_shutter_actuation_allowed"])
