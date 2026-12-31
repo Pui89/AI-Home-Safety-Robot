@@ -54,6 +54,12 @@ class FunctionalCoreTests(unittest.TestCase):
         self.assertEqual(validate_observation(obs("temperature_c",float("nan")),now=NOW)[1],"numeric_value_not_finite")
     def test_infinity_rejected(self):
         self.assertEqual(validate_observation(obs("temperature_c",float("inf")),now=NOW)[1],"numeric_value_not_finite")
+    def test_unrepresentably_large_numeric_values_fail_closed(self):
+        huge = 10 ** 10000
+        self.assertEqual(validate_observation(obs("temperature_c", huge), now=NOW)[1], "numeric_value_not_finite")
+        self.assertEqual(validate_observation(obs(), now=NOW, max_age_seconds=huge)[1], "observation_validation_policy_invalid")
+        with self.assertRaisesRegex(ValueError, "invalid_threshold"):
+            evaluate_observations([obs("temperature_c", 20)], now=NOW, configured_thresholds={"temperature_c": huge})
     def test_humidity_out_of_range_rejected(self):
         self.assertEqual(validate_observation(obs("relative_humidity_pct",101),now=NOW)[1],"humidity_out_of_range")
     def test_boolean_signal_rejects_integer(self):
