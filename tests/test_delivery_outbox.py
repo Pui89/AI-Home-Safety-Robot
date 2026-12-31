@@ -167,17 +167,22 @@ class LocalNotificationOutboxTests(unittest.TestCase):
             managed.get("managed")
 
     def test_failed_initialization_closes_memory_keeper(self):
-        keeper = sqlite3.connect(":memory:")
         instance = LocalNotificationOutbox.__new__(LocalNotificationOutbox)
+        captured_keepers = []
+
+        def fail_after_keeper_creation():
+            captured_keepers.append(instance._keeper)
+            raise RuntimeError("injected_init_failure")
+
         with patch.object(LocalNotificationOutbox, "_connect",
-                          side_effect=RuntimeError("injected_init_failure")):
+                          side_effect=fail_after_keeper_creation):
             with self.assertRaisesRegex(RuntimeError, "injected_init_failure"):
                 LocalNotificationOutbox.__init__(instance, ":memory:")
         self.assertIsNone(instance._keeper)
         self.assertTrue(instance._closed)
+        self.assertEqual(len(captured_keepers), 1)
         with self.assertRaises(sqlite3.ProgrammingError):
-            keeper.execute("SELECT 1")
-        keeper.close()
+            captured_keepers[0].execute("SELECT 1")
 
 
     def test_failed_storage_write_rolls_back_and_can_retry(self):
