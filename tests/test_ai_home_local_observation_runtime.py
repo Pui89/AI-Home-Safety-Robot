@@ -26,6 +26,14 @@ class LocalRuntimeTests(unittest.TestCase):
   r=compare_independent_observations(obs(),obs(source_id="S2",value=30,independence_group="B"),now=NOW,max_age_seconds=5,max_skew_seconds=2,tolerance=1); self.assertEqual(r.state,"DISAGREEMENT")
  def test_correlated_sources_not_independent(self):
   r=compare_independent_observations(obs(),obs(source_id="S2"),now=NOW,max_age_seconds=5,max_skew_seconds=2,tolerance=1); self.assertEqual(r.state,"INSUFFICIENT_INDEPENDENCE")
+ def test_blank_or_normalized_duplicate_independence_identity_holds(self):
+  for other in (obs(source_id="S2",independence_group=" "), obs(source_id=" S1 ",independence_group="B"), obs(source_id="S2",independence_group=" a ")):
+   r=compare_independent_observations(obs(),other,now=NOW,max_age_seconds=5,max_skew_seconds=2,tolerance=1)
+   self.assertEqual(r.state,"INSUFFICIENT_INDEPENDENCE")
+ def test_non_finite_sensor_difference_holds(self):
+  r=compare_independent_observations(obs(value=1e308),obs(source_id="S2",value=-1e308,independence_group="B"),now=NOW,max_age_seconds=5,max_skew_seconds=2,tolerance=1)
+  self.assertEqual(r.state,"HOLD")
+  self.assertIn("sensor_difference_not_finite",r.reasons)
  def test_rule_event_has_provenance_and_scope(self):
   r=evaluate_event_rule(obs(),EventRule("TEMP","temperature","degC","F1",None,24,"NOTICE","Configured notice"),now=NOW,max_age_seconds=5)
   self.assertEqual(r["state"],"EVENT"); self.assertEqual(r["event"]["evidence_ref"],"sha256:synthetic"); self.assertIn("NOT_DIAGNOSIS",r["event"]["assessment_scope"])
