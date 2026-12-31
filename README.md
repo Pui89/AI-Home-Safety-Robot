@@ -1156,3 +1156,16 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - [Pre-EVT integrated engineering gate review](docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md)
 
 **Current gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE. No validated BOM, approved non-China component origin evidence, physical prototype, field coverage result, safety test pass or conformity certification is claimed.
+
+
+## Mandatory camera-by-camera physical privacy protection — 2026-12-31
+
+**Binding product requirement:** EVERY image-capturing camera installed in AI HOME must have its own dedicated, manually operated, opaque physical lens cover/privacy shutter. No camera is exempt. A single shared cover is not an acceptable substitute for a dedicated cover on each camera lens. The owner must be able to verify each cover's OPEN/CLOSED state directly at the device. AI, software, apps, voice commands, automation, network services and remote operators must never open a cover; opening requires deliberate direct physical action by the owner or an authorised person.
+
+**Hardware Capture Inhibit:** Each camera must also be protected by a hardware-level capture/power inhibit that disables that camera's capture path when its physical cover is closed. Software must not be able to override the inhibit. If shutter position or inhibit state is unknown, contradictory or faulty, that camera must remain disabled (fail closed). Opening a cover does not by itself grant capture permission; separate owner-authorised camera permission is still required.
+
+**CAD and verification consequences:** The controlled CAD assembly and drawings must show a dedicated shutter/cover and its mounting, access, travel, stops/detents, physical state indication, clearances and service access for every camera. The camera inventory must map each camera ID to its lens aperture, shutter part/assembly, hardware inhibit channel and verification record. Exact geometry remains TBD until camera locations, selected camera MPN/datasheets and packaging are verified. Do not claim the shutters or interlocks are built or tested until physical evidence exists.
+
+**Release gate:** 100% of installed cameras must pass individual optical-occlusion, hardware-inhibit, software/remote-override rejection, power-cycle, fault-state and durability checks. Any uncovered or unverified camera blocks design freeze and manufacturing release. Face recognition and biometric identification remain prohibited.
+
+Status: MANDATORY DESIGN REQUIREMENT / CAD IMPLEMENTATION AND PHYSICAL VERIFICATION NOT YET VERIFIED.

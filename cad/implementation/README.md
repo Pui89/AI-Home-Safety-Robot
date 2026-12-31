@@ -46,3 +46,8 @@ The v0.1 envelope remains reference-only. No selected/purchased/assembled/weighe
 Nominal target: **270 × 320 × 304 mm (W × D × H)**; complete mass target **4–6 kg**, maximum design ceiling **10 kg**, payload TBD. These are not measured prototype results. Rev X2 exported STL measures **270 × 320 × 262 mm**, 42 mm below nominal height. Resolve the discrepancy and reconcile native CAD, assembly instances and BOM before design freeze.
 
 Area planning target: **150 m² per robot per accessible floor**, unvalidated. Each robot is assigned to one floor only; a floor may require multiple robots. Physical 50/100/150 m² trials are NOT RUN. See [controlled baseline](../../docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
+
+
+## Mandatory per-camera privacy hardware — CAD requirement
+
+The controlled CAD assembly must represent a dedicated physical opaque lens cover/privacy shutter for EVERY camera. Model one dedicated cover assembly per Camera ID; do not substitute one shared cover for multiple camera apertures. Each assembly must reserve space for manual finger access, full optical occlusion, travel/end stops or detents, visible mechanical OPEN/CLOSED indication, mounting, service access and collision/clearance checks. Show the associated hardware capture/power inhibit interface in the electrical/mechanical interface register. The shutter is manual-only: no motor, servo, solenoid or powered actuator. Exact dimensions and placement remain TBD until the camera MPN/datasheet and camera layout are approved. See [Camera Privacy Shutter CAD Requirements](CAMERA_PRIVACY_SHUTTER_CAD_REQUIREMENTS.md). This is a design requirement, not evidence that geometry is already modelled or validated.

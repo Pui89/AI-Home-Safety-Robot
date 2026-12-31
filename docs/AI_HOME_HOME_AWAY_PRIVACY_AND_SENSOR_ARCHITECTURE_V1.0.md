@@ -103,3 +103,8 @@ Required tests before capability claims:
 
 ## 10. Design principles
 Privacy by design · local-first · non-identifying perception · sensor diversity · evidence provenance · uncertainty-aware alerts · human oversight · fail-safe behaviour · commercial-use rights and origin screening for all selected components and datasets.
+
+
+## Binding camera-by-camera privacy requirement — 2026-12-31
+
+Every image-capturing camera must have its own dedicated opaque physical lens cover, manually operated at the device. A shared cover cannot replace a dedicated cover for each camera. Each camera must also have a hardware capture/power inhibit that software cannot override. When the cover is closed, or its state is UNKNOWN/faulted, that camera's capture and visual inference remain disabled. AI, app, voice, automation, network and remote operators cannot open a cover. Opening by hand does not itself grant capture permission; explicit owner authorisation remains required. The CAD and verification registers must trace every Camera ID to its lens, dedicated shutter, hardware inhibit channel and individual test evidence. Exact geometry remains TBD pending approved camera MPNs and placements. Implementation and physical validation remain NOT YET VERIFIED.

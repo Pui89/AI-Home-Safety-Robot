@@ -101,3 +101,8 @@ A physical shutter reduces the risk of visual capture through the covered apertu
 - [Safety and cybersecurity requirements](SAFETY_AND_CYBERSECURITY_REQUIREMENTS.md)
 - [System architecture](SYSTEM_ARCHITECTURE.md)
 - [Verification and validation plan](VERIFICATION_AND_VALIDATION_PLAN.md)
+
+
+## Mandatory clarification — every camera has its own physical cover (2026-12-31)
+
+This requirement is stricter than a generic enclosure-level or shared shutter: every image-capturing camera must have its own dedicated, opaque, manually operated physical lens cover. A shared mechanism is not acceptable as a substitute for a dedicated cover on each camera. Each camera also requires its own hardware capture/power inhibit path, or a separately verifiable channel that cannot be bypassed by software. Unknown/faulted state means that camera remains disabled. The CAD camera register must map Camera ID → lens aperture → dedicated shutter assembly → inhibit channel → individual verification evidence. All cameras must pass the release checks individually. Exact geometry remains TBD pending camera MPN, datasheet and controlled placement. This is a mandatory requirement; implementation and physical verification remain NOT YET VERIFIED.
