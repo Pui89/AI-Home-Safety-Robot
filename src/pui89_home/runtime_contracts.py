@@ -36,6 +36,9 @@ class RetryPolicy:
     def delay_for_attempt(self, attempt_number: int) -> float:
         if isinstance(attempt_number, bool) or not isinstance(attempt_number, int) or attempt_number < 1:
             raise ValueError("attempt_number_must_be_positive_integer")
+        saturation_attempt = max(1, math.ceil(math.log2(self.max_delay_seconds) - math.log2(self.base_delay_seconds)) + 1)
+        if attempt_number >= saturation_attempt:
+            return self.max_delay_seconds
         return min(self.base_delay_seconds * (2 ** (attempt_number - 1)), self.max_delay_seconds)
 
 
@@ -61,6 +64,8 @@ def evaluate_delivery_attempt(
         raise ValueError("attempt_number_must_be_nonnegative_integer")
     if any(type(x) is not bool for x in (transport_available, receipt_received, permanent_failure)):
         raise ValueError("delivery_flags_must_be_boolean")
+    if not isinstance(policy, RetryPolicy):
+        raise ValueError("retry_policy_invalid")
     if receipt_received and not transport_available:
         raise ValueError("receipt_without_transport_is_inconsistent")
     if receipt_received:
