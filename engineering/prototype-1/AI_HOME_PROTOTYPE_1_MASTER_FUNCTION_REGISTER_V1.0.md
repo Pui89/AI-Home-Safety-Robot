@@ -204,3 +204,10 @@ No function is marked IMPLEMENTED, VERIFIED or DEFERRED — APPROVED in this rev
 - `engineering/prototype-1/AI_HOME_PROTOTYPE_1_PREMIUM_NON_CHINA_DESIGN_BASELINE_V1.0.md`
 - `engineering/prototype-1/PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv`
 - `engineering/prototype-1/AI_HOME_PROTOTYPE_1_GAP_AUDIT_AND_TRACEABILITY_MATRIX_V1.0.md`
+
+
+## Controlled execution baseline pointer — 1 January 2027
+
+The current consolidated execution baseline is **PUI89-AIH-FT-001 Revision 2.5** at `docs/engineering/AI_HOME_PROTOTYPE1_FULL_FAST_TRACK_EXECUTION_BASELINE_20261231.md`. It records the exact PR #206 verification history, latest 437-test source/test head `55720480e266da2804c5bd406cd42b6d7e529c7e`, and the remaining engineering/physical HOLDs. The subsequent documentation-only baseline reconciliation is commit `cb76997b5c504576354f81eae6d4f3714271fa00`; this commit updates evidence bookkeeping only and does not alter function implementation or verification status.
+
+**Binding interpretation:** this 95-function register remains the scope authority. Software contract tests, static CAD reproduction and structural audits do not mark a product function IMPLEMENTED or VERIFIED. All 95 remain NOT_VERIFIED / NOT_RUN until function-specific objective evidence is attached and reviewed. No more than three functions may be deferred at final design freeze, and only with evidence and Founder approval. No procurement, supplier contact, CAD disclosure, fabrication, energising, powered motion or EVT is authorised by this documentation update.
