@@ -50,7 +50,7 @@ permissions:
 
 concurrency:
   group: ai-home-full-unit-tests-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   unit-tests:
