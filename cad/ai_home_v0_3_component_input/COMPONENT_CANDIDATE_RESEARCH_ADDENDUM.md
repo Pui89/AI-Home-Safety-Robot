@@ -116,3 +116,71 @@ The official manual provides substantially more engineering detail than the prod
 **What is still missing:** exact configured orderable article number; exact variant dimensional drawing and native CAD/STEP; measured/declared mass for that exact configuration; continuous thermal/duty curve and controller requirements; brake/holding behavior (do not assume a brake); acoustic/efficiency data; current manufacturing site and COO for the exact supplied unit; ownership/control and critical sub-tier/material provenance. The manual does not state product mass in the reviewed text.
 
 **Disposition remains HOLD — research candidate only.** It may be evaluated in a separate architecture study after AI HOME voltage, wheel geometry, speed, torque, load and mass allocations are defined. It is not approved for BOM or Product Assembly. Sources: Nanotec product page and Technical Manual Version 1.1.0, especially sections 4–5.
+
+
+## 8. Further integrated wheel-drive screening — exact models and mass data
+
+### 8.1 ElectroCraft MPW52 — highest-priority 24 V exact-model enquiry
+
+Manufacturer product page: https://electrocraft.com/products/wheel-drives/mpw52/  
+Manufacturer U.S. manufacturing locations: https://electrocraft.com/company/usa/  
+Manufacturer global manufacturing footprint: https://electrocraft.com/company/
+
+The manufacturer lists four configured models: MPW52-300V24, MPW52-300V48, MPW52-600V24 and MPW52-600V48. The 24 V options are useful for comparison without assuming that AI HOME has already frozen a 24 V bus.
+
+Key manufacturer-published data:
+- Integrated 52 mm BLDC motor, single-stage planetary gearbox and 150 mm wheel assembly.
+- 24 V model MPW52-300V24: peak torque 6.8 Nm; continuous torque at rated speed 2.6 Nm; continuous stall torque 3.4 Nm; rated wheel speed 2.2 m/s; continuous power at rated speed 75 W.
+- 24 V model MPW52-600V24: peak torque 12.4 Nm; continuous torque at rated speed 4.5 Nm; continuous stall torque 6.1 Nm; rated wheel speed 2.4 m/s; continuous power at rated speed 143 W.
+- Peak current 17.4 A (300 winding) or 26.5 A (600 winding); continuous stall current 6.4 A or 11.4 A respectively.
+- Mass without wheel: 1.25 kg (300 winding) or 1.41 kg (600 winding). Wheel mass is not included in this figure and remains required.
+- Overall length without encoder and brake: 83 mm (300) or 95 mm (600).
+- Maximum stated radial load 68 kg and axial load 22.7 kg per wheel.
+- Encoder and electromagnetic brake are configurable options. The manufacturer describes the brake as holding position when power is removed; do not treat it as a dynamic service brake.
+
+**Mass screening:** two motor/gearbox units without wheels would weigh 2.50 kg (300) or 2.82 kg (600), before the wheel assemblies, brackets, controller, chassis, battery, compute, sensors and wiring. This does not automatically fail the ~6 kg target, but no complete drive assembly mass is available. The 600 winding also carries high peak/continuous current demand and may consume a material part of the battery and thermal budget.
+
+**Non-China HOLD:** ElectroCraft publicly lists manufacturing facilities in the United States, Taiwan and China and describes a global supplier network. This is a material sourcing risk, not proof that the MPW52 is China-made. The exact MPW52 order must have a manufacturer-issued exact MPN + manufacturing-site + COO declaration, and relevant ownership/control and critical sub-tier/material origin evidence. A U.S. headquarters or U.S. facility does not establish the origin of this exact wheel drive.
+
+**Disposition: HOLD / highest-priority exact-configuration enquiry for the 24 V comparison.** Request exact option code with encoder/brake/cabling, full wheel-inclusive mass, dimensioned drawing, native CAD + STEP, torque-speed-duty/thermal curves, controller compatibility, brake duty rating, current manufacturing site, COO, ownership/control and critical sub-tier provenance. Do not place it in the product assembly yet.
+
+### 8.2 Dexmart AWJ Series — Taiwan-origin candidate lead
+
+Manufacturer: https://www.dexmart.com.tw/about  
+Product listing: https://www.computextaipei.com.tw/en/product/CBA4659B8C39B7F7FDF1E460B5B5CAE42F29A496040D2911/info.html
+
+Dexmart describes itself as a Taiwan-headquartered motion-control company designing and manufacturing integrated motion systems. Its AWJ Series listing describes an integrated wheel module combining motor, gearbox, encoder, optional electromagnetic brake, wheel and motor driver. The listed configuration is 48 VDC, 200 W, 134 mm wheel, 95 mm module length, 100 kg maximum single-wheel payload, 1.0 m/s maximum vehicle speed, dual encoder, and EtherCAT/CANopen/Modbus. The trade-show product listing states “Made in Taiwan”.
+
+**Missing:** exact orderable MPN/configuration, unit mass, full dimensioned/native CAD + STEP, torque-speed-duty curves, brake duty rating, exact production-site declaration, beneficial ownership/control chain and sub-tier/material origin. The product listing is an exhibitor catalogue, not a substitute for manufacturer-issued exact-order evidence.
+
+**Disposition: HOLD / request exact engineering package.** Taiwan is not China, but a Taiwan headquarters or product-page origin statement does not by itself verify the exact supplied unit's site, ownership/control or sub-tier provenance.
+
+### 8.3 KELO drive 100 — mass-based rejection for AI HOME
+
+Manufacturer product page: https://shop.kelo-robotics.com/product/kelo-drive-100/
+
+The manufacturer identifies article **KPLD-0011**, a 5 kg drive module containing two 24 V direct-drive hub motors and two 4-inch wheels, with 4.8 Nm torque, 24/36 V supply, 20 A continuous and 50 A 30-second peak current, EtherCAT interface, and a 125 kg payload claim.
+
+**Disposition: REJECT against the current ~6 kg robot target.** One module alone is 5 kg (about 83% of the entire target) before chassis, battery, compute, sensors, enclosure and wiring. Two drive modules would be 10 kg before the rest of the robot. This is a mass-screening rejection, not a quality judgement.
+
+### 8.4 ATOMBOTIX integrated wheel modules — HOLD pending manufacturer/provenance identity
+
+Public product listing: https://www.atombotix.com/IntegratedMotionModule/92.html
+
+The listing provides model identifiers and 24 V data, including AB-HW-D107-P0.1-C50 (107 mm wheel, 100 W, 2 Nm, 1.5 kg), AB-HW-D130-P0.1-C30 (130 mm, 100 W, 3 Nm, 2 kg) and other larger/heavier options. These masses are potentially relevant to the current mass budget.
+
+However, the reviewed listing does not provide enough primary evidence to establish the legal manufacturer, exact manufacturing sites, country of origin, ownership/control or critical sub-tier/material provenance. It also does not establish a full native CAD/STEP and detailed performance package for an exact configured unit.
+
+**Disposition: HOLD / do not shortlist as a Non-China source until legal manufacturer and provenance are independently established.** Do not infer origin from website language or catalogue presentation.
+
+### 8.5 Updated drive candidate comparison
+
+| Candidate | Useful exact public data | Mass against ~6 kg target | Voltage / provenance | Disposition |
+|---|---|---|---|---|
+| ElectroCraft MPW52-300V24 / 600V24 | 150 mm wheel; 24 V; 6.8/12.4 Nm peak; 1.25/1.41 kg motor+gearbox without wheel | Two units = 2.50/2.82 kg without wheels | 24 V options; global footprint includes China; exact part COO HOLD | HOLD; best current exact 24 V enquiry |
+| Dexmart AWJ Series | 134 mm wheel; 200 W; 95 mm length; 100 kg load; optional brake | Mass not published | 48 V; Made in Taiwan claim on exhibitor listing; exact site/ownership/sub-tier HOLD | HOLD; request exact package |
+| Nanotec WD42 | 48 V; 103 mm length; 4.88–10.63 Nm rated torque; 0.5–2.2 m/s; 200 kg wheel load | Mass not published | 48 V; exact COO/ownership/sub-tier HOLD | HOLD; 48 V architecture candidate |
+| ATOMBOTIX AB-HW-D107-P0.1-C50 | 24 V; 100 W; 2 Nm; 1.5 kg listing | Two units = 3.0 kg (listing basis; exact assembly contents require confirmation) | Manufacturer/site/COO/ownership not verified | HOLD; provenance gate unresolved |
+| KELO KPLD-0011 | 24/36 V; 4.8 Nm; two direct-drive wheels in one module | Single module = 5 kg; two = 10 kg | Product page lists Germany-based company; exact COO/ownership/sub-tier still not verified | REJECT on current mass target |
+
+**Updated decision:** ElectroCraft MPW52-300V24 is the first 24 V candidate to request as a fully configured exact product because its manufacturer publishes useful torque/current data and a motor+gearbox mass without the wheel. This is an enquiry priority only, not a selection. The wheel-inclusive mass and exact Non-China provenance remain gating evidence. Dexmart AWJ is a second candidate if a 48 V architecture is justified. No candidate is approved or placed into the product assembly.
