@@ -65,7 +65,13 @@ class Disagreement:
 
 def compare_independent_observations(a,b,*,now,max_age_seconds,max_skew_seconds,tolerance):
     if not isinstance(a,Observation) or not isinstance(b,Observation): return Disagreement("HOLD",None,("invalid_observation",))
-    if a.source_id==b.source_id or not a.independence_group or not b.independence_group or a.independence_group==b.independence_group:
+    source_a = a.source_id.strip().casefold() if isinstance(a.source_id, str) else ""
+    source_b = b.source_id.strip().casefold() if isinstance(b.source_id, str) else ""
+    group_a = a.independence_group.strip().casefold() if isinstance(a.independence_group, str) else ""
+    group_b = b.independence_group.strip().casefold() if isinstance(b.independence_group, str) else ""
+    if not source_a or not source_b or not group_a or not group_b:
+        return Disagreement("INSUFFICIENT_INDEPENDENCE",None,("independence_not_proven",))
+    if source_a == source_b or group_a == group_b:
         return Disagreement("INSUFFICIENT_INDEPENDENCE",None,("independence_not_proven",))
     if (a.metric,a.unit,a.zone_id)!=(b.metric,b.unit,b.zone_id): return Disagreement("INCOMPARABLE",None,("scope_mismatch",))
     for o in (a,b):
@@ -74,6 +80,8 @@ def compare_independent_observations(a,b,*,now,max_age_seconds,max_skew_seconds,
     if not _num(max_skew_seconds) or max_skew_seconds<0 or not _num(tolerance) or tolerance<0: return Disagreement("HOLD",None,("comparison_limits_invalid",))
     if abs((_time(a.timestamp)-_time(b.timestamp)).total_seconds())>max_skew_seconds: return Disagreement("UNCERTAIN",None,("time_skew_exceeded",))
     delta=abs(float(a.value)-float(b.value))
+    if not math.isfinite(delta):
+        return Disagreement("HOLD",None,("sensor_difference_not_finite",))
     return Disagreement("DISAGREEMENT" if delta>tolerance else "AGREEMENT_WITHIN_TOLERANCE",delta,("sensor_values_disagree",) if delta>tolerance else ())
 
 @dataclass(frozen=True)
