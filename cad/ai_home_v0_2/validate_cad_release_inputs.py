@@ -23,7 +23,7 @@ BOM_REQUIRED = {
     "manufacturing_site", "ownership_screen", "source_evidence_url", "sha256", "status",
 }
 INSTANCE_REQUIRED = {
-    "instance_id", "assembly_id", "part_id", "instance_quantity",
+    "instance_id", "assembly_id", "parent_instance_id", "part_id", "instance_quantity",
     "installation_location", "orientation_or_datum", "source_cad_ref", "status",
 }
 UNKNOWN = {"", "TBD", "UNKNOWN", "N/A", "NOT VERIFIED", "HOLD", "NONE"}
@@ -143,12 +143,15 @@ def audit(bom_rows, instance_rows):
             blockers.append(f"{tag}: sha256 is missing or is not exactly 64 hexadecimal characters")
 
     instance_ids = set()
+    instances_by_id = {}
     for line, row in enumerate(instance_rows, start=2):
         tag = f"Instance row {line} ({value(row, 'instance_id') or '?'})"
         iid = value(row, "instance_id")
         if is_unknown(iid) or iid in instance_ids:
             blockers.append(f"{tag}: instance_id missing/TBD or duplicated")
         instance_ids.add(iid)
+        if not is_unknown(iid):
+            instances_by_id[iid] = row
         part_id = value(row, "part_id")
         if part_id not in part_ids or is_unknown(part_id):
             blockers.append(f"{tag}: part_id does not resolve to a BOM part")
@@ -164,6 +167,44 @@ def audit(bom_rows, instance_rows):
                 raise ValueError
         except ValueError:
             blockers.append(f"{tag}: instance_quantity is not a positive integer")
+
+    # Validate the assembly hierarchy independently of BOM identity. ROOT is the
+    # only explicit root marker; blank/TBD/NONE parents are not silently treated
+    # as roots. This catches orphaned references, self-parenting and cycles.
+    root_markers = {"ROOT", "__ROOT__"}
+    for iid, row in instances_by_id.items():
+        parent_id = value(row, "parent_instance_id")
+        tag = f"Instance {iid}"
+        if parent_id.upper() in root_markers:
+            continue
+        if is_unknown(parent_id):
+            blockers.append(f"{tag}: parent_instance_id is unresolved; use ROOT only for a true root")
+            continue
+        if parent_id not in instances_by_id:
+            blockers.append(f"{tag}: parent_instance_id does not resolve to an assembly instance")
+        elif parent_id == iid:
+            blockers.append(f"{tag}: instance cannot be its own parent")
+
+    reported_cycles = set()
+    for start_id in instances_by_id:
+        path = []
+        positions = {}
+        current_id = start_id
+        while current_id in instances_by_id:
+            if current_id in positions:
+                cycle = tuple(sorted(path[positions[current_id]:]))
+                if cycle not in reported_cycles:
+                    reported_cycles.add(cycle)
+                    blockers.append("Assembly parent cycle detected: " + " -> ".join(cycle))
+                break
+            positions[current_id] = len(path)
+            path.append(current_id)
+            parent_id = value(instances_by_id[current_id], "parent_instance_id")
+            if parent_id.upper() in root_markers or is_unknown(parent_id):
+                break
+            if parent_id not in instances_by_id:
+                break
+            current_id = parent_id
 
     return blockers
 
