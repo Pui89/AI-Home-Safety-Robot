@@ -32,6 +32,16 @@ def _aware_timestamp(value):
     return parsed.tzinfo is not None and parsed.utcoffset() is not None
 
 
+def _finite_number(value):
+    """Return False for non-numeric, non-finite, or unrepresentably large values."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 def validate_environmental_observation(observation, expected_kind):
     """Validate one evidence-linked, calibrated, quality-good scalar observation."""
     if expected_kind not in {*_RANGES, "water_presence", "internal_water_presence"}:
@@ -59,7 +69,7 @@ def validate_environmental_observation(observation, expected_kind):
     else:
         low, high, unit = _RANGES[expected_kind]
         value = observation["value"]
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        if not _finite_number(value):
             return {"state": "HOLD", "reasons": ["measurement_not_finite_numeric"], **_DENIED}
         if observation["unit"] != unit:
             return {"state": "HOLD", "reasons": ["measurement_unit_mismatch"], **_DENIED}
@@ -85,8 +95,7 @@ def assess_internal_condensation_risk(temperature_c, relative_humidity_pct,
                                       *, risk_margin_limit_c, evidence_ref):
     """Calculate dew-point margin from supplied values; threshold is caller-controlled."""
     values = (temperature_c, relative_humidity_pct, risk_margin_limit_c)
-    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
-           for v in values):
+    if any(not _finite_number(value) for value in values):
         return {"state": "HOLD", "reasons": ["temperature_humidity_or_limit_invalid"], **_DENIED}
     if not -40.0 <= temperature_c <= 125.0 or not 0.0 < relative_humidity_pct <= 100.0:
         return {"state": "HOLD", "reasons": ["temperature_or_humidity_out_of_range"], **_DENIED}
