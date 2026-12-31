@@ -230,3 +230,14 @@ Exact-head GitHub Actions: **6/6 SUCCESS**.
 **Function status:** MFR-001–MFR-095 remain NOT_VERIFIED / NOT_DECIDED. The new code provides software-only reference behavior for parts of the observation, privacy and human-review domains; it does not connect to sensors, cameras, shutters, storage, notifications, motors or other hardware. No MFR row is promoted to IMPLEMENTED or VERIFIED. Physical and product evidence remains outstanding.
 
 **Engineering status remains PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE.** No phase change or physical activity is authorized.
+
+
+## Additional software supervision increment — 1 January 2027
+
+Code baseline: `0104b35aa40940c0471de43f32b593a06aa4930b`.
+
+Added `src/pui89_home/supervision.py` for configurable same-unit sensor disagreement assessment, calibration due-date status, heartbeat freshness, threshold-based informational environmental-change review, and declared software startup self-checks. Added `tests/test_ai_home_supervision.py`. Malformed units, invalid/missing thresholds, boolean-as-number values, non-finite/overflowing numbers and invalid/future/stale timestamps fail closed. These functions do not calibrate sensors, verify hardware watchdogs, operate startup/power controls, detect actual hazards, or authorise movement.
+
+Related function areas include MFR-016–MFR-018, MFR-029, MFR-031, MFR-045, MFR-048, MFR-068, MFR-071, MFR-089 and MFR-090. This is software-reference coverage only. **All MFR-001–MFR-095 remain NOT_VERIFIED / NOT_DECIDED**; no product-level status is promoted.
+
+The exact code baseline's Full Unit Test Suite reports **244 tests PASS** and compileall PASS; the 13-gate engineering audit remains correctly HOLD (0 closed, 6 partial, 7 HOLD/NOT RUN, 13 blockers). Full Fast Track results are recorded on PR #207 after completion of all six workflows.
