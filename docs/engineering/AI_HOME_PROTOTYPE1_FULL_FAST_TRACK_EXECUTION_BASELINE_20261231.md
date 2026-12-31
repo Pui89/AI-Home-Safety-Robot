@@ -300,7 +300,7 @@ This section records the corrective code/test change set after the historical Re
 - CAD input tests cover the canonical 13/13 HOLD state, actual local-file hash verification, mismatched hashes, path traversal, remote references, invalid approval dates, duplicate IDs and malformed schema.
 - These tests validate software controls only. They do not authenticate supplier evidence, prove ownership, validate geometry or establish physical performance.
 
-**Revalidation status at the time this section was authored:** the new exact-head GitHub Actions run is pending. Do not claim this corrective change set as PASS until the new full workflow set has completed successfully on its exact commit.
+**Revalidation:** the evidence-gate hardening passed in the exact-head six-workflow run recorded in Section 14. A later exact-head revalidation also includes the complete 95-function coverage audit.
 
 
 ## 13. Reconciled 95-function coverage
@@ -308,3 +308,57 @@ This section records the corrective code/test change set after the historical Re
 The authoritative Master Function Register contains **95 functions (MFR-001–MFR-095)**. The existing AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv contains a separate **31-row subset** covering selected environmental sensing, platform prerequisites and privacy scope; it is not the complete 95-function register and must not be described as such.
 
 The new AI_HOME_MASTER_95_FUNCTION_COVERAGE_REGISTER.csv mirrors all 95 authoritative master rows and carries explicit implementation, deferral, test and evidence fields. Initial disposition is **95 NOT_VERIFIED / 95 NOT_RUN / 0 approved deferrals / 0 verified implementations**. This is a truthful traceability baseline, not evidence that functions are implemented. The companion audit and tests enforce exact ID/name/source matching, block unsupported IMPLEMENTED/PASS claims, and enforce the maximum-three approved deferral rule. The audit result is structural only and does not close product gates.
+
+
+## 14. Final integrated Fast Track revalidation — exact head (31 December 2026)
+
+**Canonical PR:** #206 — OPEN / DRAFT / NOT MERGED  
+**Canonical branch:** \`engineering/ai-home-prototype1-premium-nonchina-20261231\`  
+**Exact tested code/test head:** \`41e9496297d59a37b33c3cb410622014498eae5d\`  
+**Validation scope:** all six repository workflows completed successfully on this exact SHA. This commit includes the BOM/CAD evidence-gate hardening and the full 95-function coverage register/audit.
+
+### Exact-head GitHub Actions — 6/6 SUCCESS
+
+| Workflow | Result | Run |
+|---|---|---|
+| AI HOME Full Unit Test Suite | SUCCESS — **246 tests PASS**, compileall PASS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996347612 |
+| AI HOME R04 Reference CAD Reproduction | SUCCESS — reference-only scope below | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996347668 |
+| AI HOME Controlled Component Input Package | SUCCESS — empty production package correctly remains HOLD | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996347680 |
+| PUI89 Automated Repository Quality Gate | SUCCESS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996347617 |
+| PUI89 Security Audit | SUCCESS — static baseline only, not penetration testing | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996347655 |
+| PUI89 AI HOME Shared AI Core v0.1 Adapter | SUCCESS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996347642 |
+
+### Full 95-function coverage audit
+
+- Master Function Register: **95 IDs (MFR-001–MFR-095)**.
+- Full coverage register: **95 rows / 95 IDs matched** to the authoritative master.
+- Structural audit result: \`PASS_TRACEABILITY_STRUCTURE_ONLY\`.
+- Initial disposition: **95 NOT_VERIFIED / 95 NOT_RUN / 0 IMPLEMENTED / 0 test PASS / 0 approved deferrals / 0 structural blockers**.
+- The maximum-three approved deferral rule is enforced by regression tests. No function is declared implemented, tested or physically verified. The 31-row older subset remains a subset and is not the 95-function master register.
+- This PASS is only ID/name/source/field traceability structure. It does not authenticate evidence, run the 95 tests, implement the functions or close product gates.
+
+### Exact-head reference-CAD evidence
+
+- R04 reference reproduction: 20 reference solids; generated URDF XML parses.
+- Static pairwise audit: **190 pairs**, 0 volumetric collision pairs, 0 clearance-fail pairs, minimum non-contact clearance **3.22 mm** against the 3.00 mm reference threshold.
+- Envelope smoke test: envelope-only valid solid at **270 × 320 × 304 mm**.
+- Drive interface audit: **4/4 pairs open/unverified**; motor-to-wheel gap **25.831 mm** and motor-to-chassis gap **43.382 mm** per reference pair. The shaft/gearbox, bearing, mount, retention and load path are not modeled. Disposition remains \`HOLD_MECHANICAL_DRIVE_INTERFACE_NOT_MODELED\`.
+- These results are reference/static evidence only. They are not a populated product assembly, functional drivetrain, dynamic clearance/tolerance closure, FEA, verified mass/CoG or physical fit.
+
+### Remaining exact blockers — not passed
+
+- Integrated engineering gates: **13 total / 0 CLOSED / 6 PARTIAL / 7 HOLD or NOT RUN / 13 blockers**.
+- Controlled component intake: **0 component rows / 0 interface rows / 0 evidence rows**; production package HOLD.
+- CAD release artifact inventory: **0/7** required production artifact categories.
+- CAD input closure: **13/13 HOLD**.
+- Premium Non-China BOM: **28/28 HOLD**.
+- Physical verification: **37 planned cases / 0 run / 0 physical PASS**.
+- Product engineering HOLD; EVT CLOSED / NOT READY; Manufacturing Release NOT AUTHORIZED.
+
+### Final decision for this exact tested head
+
+**SOFTWARE / REPOSITORY / REFERENCE-CAD AUTOMATION: PASS** on \`41e9496297d59a37b33c3cb410622014498eae5d\` — six workflows successful, 246 tests passed, compileall passed, and 95-function structural coverage audit passed within its limited scope.
+
+**PRODUCT ENGINEERING: HOLD. ZCOR-6 / FACTORY QUALIFICATION: HOLD. PHYSICAL EVT: NOT RUN / NOT AUTHORIZED. MANUFACTURING RELEASE: NOT AUTHORIZED.**
+
+No supplier contact, RFQ, purchase, payment, CAD disclosure, fabrication, battery assembly, charging, energising or powered movement is authorized. A later code/CAD/test change requires a new exact-head regression; do not transfer PASS from this SHA.
