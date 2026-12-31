@@ -71,3 +71,38 @@ The new dependency-free `src/pui89_home/functional_core.py` provides:
 - Certified smoke, fire, CO, gas and electrical protections remain independent and primary.
 
 **Decision:** Software functional foundations are expanded and locally unit-tested. Hardware integration and physical verification remain HOLD. The matrix does not claim that all AI HOME product functions are complete or that Prototype 1 is ready to build.
+
+
+## Fast-track gap audit — 31 December 2026 (branch inspection)
+
+This audit supersedes any interpretation that the six remaining subsystems below are complete merely because a software contract or synthetic unit test exists.
+
+| Remaining subsystem | Verified software evidence in this branch | Missing implementation / evidence | Current gate |
+|---|---|---|---|
+| Live camera / microphone | Existing perception decision logic and opt-in vision adapter contracts; camera privacy gate in functional core | No live camera capture driver, microphone capture driver, device permissions, stream lifecycle, physical shutter feedback or end-to-end privacy test | HOLD — no live I/O |
+| Fall / audio event models | Existing OWLv2/DPT adapter is an optional visual proposal adapter; proposals remain human-review-only | No validated fall model, no audio classifier/model, no representative validated dataset, no sensitivity/specificity or false-alarm evaluation, no live audio pipeline | HOLD — model not validated |
+| Phone notification delivery | Bilingual alert payload generation with explicit NOT_SENT status | No configured push/SMS provider, credentials, device registration, delivery receipts, retry/backoff, offline queue or end-to-end delivery test | HOLD — payload only |
+| Navigation / motor / E-stop | Existing indoor perception can request SAFE_HOLD; safety gate blocks motor/actuator execution | No localization/mapping integration, planner/controller, motor driver, independent hardware E-stop, power-cut path, encoder feedback or physical stopping-distance test | HOLD — no actuator hardware |
+| Docking / battery / BMS | Battery voltage/temperature observation names exist in the data contract | No exact approved cell/pack/BMS/charger MPN, datasheets, supplier COO/control evidence, charging protocol, dock alignment/control, thermal/current protection integration or abuse/charging tests | HOLD — no approved parts or hardware |
+| Physical shutter / hardware capture inhibit | Software privacy gate fails closed unless owner permission, manual shutter-open state, healthy state sensing and inhibit-release state are all true | No physical shutter, independent electrical capture-inhibit circuit, tamper/fault response or test evidence proving the camera cannot capture while inhibited | HOLD — physical test required |
+
+### Additional gaps found in the existing completion matrix
+
+- Door/window sensors have no live adapter.
+- Crack/moisture-mark visual screening has no validated implementation.
+- Child/pet risk-zone awareness is only a partial label-level proposal, not a validated zone-risk system.
+- Prolonged-inactivity logic is not implemented or validated.
+- Local console / household network and offline recovery remain architecture or partial-policy work, not integrated functions.
+- No exact approved MPN, manufacturer datasheet, COO and ownership/control evidence exists for the listed sensors, compute, motors, battery, BMS or charger. Apply ZCOR-6: unknown origin/control remains HOLD; do not substitute an unverified source.
+
+### Test execution evidence boundary
+
+- The branch contains 10 test modules under `tests/`; the full workflow command is `PYTHONPATH=src:pui89_models python -m unittest discover -s tests -v`, followed by compileall.
+- The existing workflow is configured for push to `main`, pull requests targeting `main`, and manual dispatch. It is not configured to run on pushes to this feature branch.
+- Branch Actions history inspected for this audit returned zero workflow runs. No GitHub Actions PASS is claimed.
+- A local full-suite rerun could not be performed in this execution environment because the repository could not be cloned (network name resolution to github.com failed). The earlier 33/33 functional-core result is the prior local test evidence only; it is not a fresh run of the complete branch test suite.
+- Do not spend Actions quota or change workflow triggers merely to manufacture a green badge. Prefer a local full-suite run against the exact branch snapshot when a local repository checkout is available; use GitHub Actions only when quota and explicit execution constraints permit.
+
+### Fast-track release decision
+
+**Software foundations: PARTIAL. Six requested subsystems: 0/6 integration-verified. Physical verification: 0/6.** This is not a claim that all six have no software logic; it means none has the required live integration and/or physical evidence to be marked PASS. Prototype 1, EVT, DVT, PVT and Manufacturing Release remain HOLD. No factory build, purchase, supplier commitment or powered hardware test is authorized by this audit.
