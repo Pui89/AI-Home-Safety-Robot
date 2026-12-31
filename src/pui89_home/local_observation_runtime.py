@@ -104,7 +104,18 @@ class LocalEventLedger:
         self.db=sqlite3.connect(path); self.db.row_factory=sqlite3.Row
         self.db.executescript("""CREATE TABLE IF NOT EXISTS events(event_id TEXT PRIMARY KEY,created_at TEXT NOT NULL,zone_id TEXT NOT NULL,metric TEXT NOT NULL,severity TEXT NOT NULL,status TEXT NOT NULL,payload TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS audit(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT,action TEXT NOT NULL,at TEXT NOT NULL,detail TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS audit_chain_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);""")
+        CREATE TABLE IF NOT EXISTS audit_chain_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS notifications(
+            notification_id TEXT PRIMARY KEY,
+            event_id TEXT NOT NULL,
+            channel TEXT NOT NULL,
+            state TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            attempt_count INTEGER NOT NULL DEFAULT 0,
+            transport_ref TEXT NOT NULL DEFAULT '',
+            error_code TEXT NOT NULL DEFAULT ''
+        );""")
         columns={row["name"] for row in self.db.execute("PRAGMA table_info(audit)")}
         if "previous_hash" not in columns:
             self.db.execute("ALTER TABLE audit ADD COLUMN previous_hash TEXT")
@@ -250,6 +261,81 @@ class LocalEventLedger:
             "FROM events WHERE status='OPEN' "
             "ORDER BY CASE severity WHEN 'WARNING' THEN 0 WHEN 'NOTICE' THEN 1 ELSE 2 END,"
             "created_at,event_id")]
+
+    def enqueue_notification(self,notification_id,event_id,channel,*,at):
+        """Persist a metadata-only notification request; this method sends nothing."""
+        if not all(isinstance(v,str) and v.strip() for v in (notification_id,event_id,channel)):
+            raise ValueError("notification_id_event_id_channel_required")
+        if len(notification_id)>80 or len(channel)>40 or channel not in {"LOCAL_REVIEW","LOCAL_INDICATOR","REMOTE_OPTIONAL"}:
+            raise ValueError("notification_channel_or_identifier_invalid")
+        if _time(at) is None:
+            raise ValueError("timezone_aware_notification_timestamp_required")
+        integrity=self.verify_audit_chain()
+        if integrity["state"] not in {"VALID","VALID_LEGACY_BASELINE_NOT_AUTHENTICATED"}:
+            raise ValueError("audit_chain_invalid_notification_enqueue_refused")
+        if self.db.execute("SELECT 1 FROM events WHERE event_id=?",(event_id,)).fetchone() is None:
+            raise KeyError(event_id)
+        if self.db.execute("SELECT 1 FROM notifications WHERE notification_id=?",(notification_id,)).fetchone():
+            raise ValueError("notification_id_duplicate")
+        detail=json.dumps({"channel":channel,"state":"QUEUED"},sort_keys=True,separators=(",",":"))
+        self.db.execute(
+            "INSERT INTO notifications(notification_id,event_id,channel,state,created_at,updated_at) "
+            "VALUES(?,?,?,'QUEUED',?,?)",(notification_id,event_id,channel,at,at))
+        self._append_audit(event_id,"NOTIFICATION_QUEUED",at,detail)
+        self.db.commit()
+
+    def mark_notification_attempt(self,notification_id,*,at):
+        """Record that an external transport attempt was initiated; does not perform it."""
+        if not isinstance(notification_id,str) or not notification_id.strip() or _time(at) is None:
+            raise ValueError("notification_id_or_attempt_time_invalid")
+        integrity=self.verify_audit_chain()
+        if integrity["state"] not in {"VALID","VALID_LEGACY_BASELINE_NOT_AUTHENTICATED"}:
+            raise ValueError("audit_chain_invalid_notification_attempt_refused")
+        row=self.db.execute("SELECT * FROM notifications WHERE notification_id=?",(notification_id,)).fetchone()
+        if row is None: raise KeyError(notification_id)
+        if row["state"]!="QUEUED": raise ValueError("notification_not_queued")
+        self.db.execute("UPDATE notifications SET state='ATTEMPTED',updated_at=?,attempt_count=attempt_count+1 WHERE notification_id=?",(at,notification_id))
+        detail=json.dumps({"notification_id":notification_id,"state":"ATTEMPTED","attempt_count":row["attempt_count"]+1},sort_keys=True,separators=(",",":"))
+        self._append_audit(row["event_id"],"NOTIFICATION_ATTEMPTED",at,detail)
+        self.db.commit()
+
+    def report_notification_result(self,notification_id,result,*,at,transport_ref="",error_code=""):
+        """Persist a caller-reported transport result; no transport or delivery is implemented here."""
+        if result not in {"DELIVERED","FAILED"} or not isinstance(notification_id,str) or not notification_id.strip() or _time(at) is None:
+            raise ValueError("notification_result_or_timestamp_invalid")
+        if not isinstance(transport_ref,str) or not isinstance(error_code,str) or len(transport_ref)>160 or len(error_code)>80:
+            raise ValueError("notification_result_metadata_invalid")
+        if result=="DELIVERED" and not transport_ref.strip():
+            raise ValueError("delivered_result_requires_transport_reference")
+        if result=="FAILED" and not error_code.strip():
+            raise ValueError("failed_result_requires_error_code")
+        integrity=self.verify_audit_chain()
+        if integrity["state"] not in {"VALID","VALID_LEGACY_BASELINE_NOT_AUTHENTICATED"}:
+            raise ValueError("audit_chain_invalid_notification_result_refused")
+        row=self.db.execute("SELECT * FROM notifications WHERE notification_id=?",(notification_id,)).fetchone()
+        if row is None: raise KeyError(notification_id)
+        if row["state"]!="ATTEMPTED": raise ValueError("notification_attempt_required")
+        self.db.execute(
+            "UPDATE notifications SET state=?,updated_at=?,transport_ref=?,error_code=? WHERE notification_id=?",
+            (result,at,transport_ref.strip(),error_code.strip(),notification_id))
+        detail=json.dumps({"notification_id":notification_id,"state":result,
+                           "transport_ref":transport_ref.strip(),"error_code":error_code.strip(),
+                           "result_source":"caller_reported_not_independently_verified"},
+                          sort_keys=True,separators=(",",":"))
+        self._append_audit(row["event_id"],"NOTIFICATION_RESULT_REPORTED",at,detail)
+        self.db.commit()
+
+    def notification_queue(self,*,include_terminal=False):
+        """Return metadata-only queue state; never claims transport delivery independently."""
+        if not isinstance(include_terminal,bool): raise ValueError("include_terminal_must_be_boolean")
+        query="SELECT notification_id,event_id,channel,state,created_at,updated_at,attempt_count,transport_ref,error_code FROM notifications"
+        if not include_terminal: query+=" WHERE state IN ('QUEUED','ATTEMPTED')"
+        query+=" ORDER BY created_at,notification_id"
+        return [dict(r) for r in self.db.execute(query)]
+
+    def notification_status_counts(self):
+        return {r["state"]:r["count"] for r in self.db.execute(
+            "SELECT state,COUNT(*) AS count FROM notifications GROUP BY state ORDER BY state")}
 
     def list_events(self): return [dict(r) for r in self.db.execute("SELECT * FROM events ORDER BY created_at,event_id")]
     def audit_history(self): return [dict(r) for r in self.db.execute("SELECT * FROM audit ORDER BY seq")]
