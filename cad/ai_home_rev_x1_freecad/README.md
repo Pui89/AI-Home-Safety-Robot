@@ -2,8 +2,8 @@
 
 **Status: EXECUTION VERIFIED IN GITHUB ACTIONS / HOLD / NOT FOR MANUFACTURE.**
 
-The macro was executed successfully in the native FreeCAD runtime by GitHub Actions Run #42. It saved `cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd` and a JSON run report. The evidence artifact is available at:
-https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52827048524/artifacts/18272691504
+The macro was executed successfully in the native FreeCAD runtime by GitHub Actions Run #43. It saved `cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd` and a JSON run report. The evidence artifact is available at:
+https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52938800607/artifacts/18318384361
 
 ## What the native document contains
 
@@ -12,7 +12,7 @@ https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52827048524/artifacts
 - Evidence-gated verified-vendor-components group.
 - HOLD release state and manufacturing approval explicitly false.
 
-**Run #42 verified_component_count = 0.** The manifest contains no approved real component records, so the native document has no wheels, motors, gearboxes, battery, chassis, sensors, fasteners or payload geometry. This is a native FreeCAD reference foundation, not a populated robot assembly.
+**Run #43 verified_component_count = 0.** The manifest contains no approved real component records, so the native document has no wheels, motors, gearboxes, battery, chassis, sensors, fasteners or payload geometry. This is a native FreeCAD reference foundation, not a populated robot assembly.
 
 ## Run
 
