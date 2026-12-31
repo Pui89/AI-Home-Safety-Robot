@@ -52,6 +52,8 @@ class SoftwareTraceTests(unittest.TestCase):
   self.assertEqual(rows["MFR-066"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-067"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-043"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
+  self.assertEqual(rows["MFR-012"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
+  self.assertEqual(rows["MFR-025"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-028"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-069"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   for fid in ("MFR-016","MFR-017"):
