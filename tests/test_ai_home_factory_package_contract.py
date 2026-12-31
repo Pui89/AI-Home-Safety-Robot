@@ -108,5 +108,51 @@ class FactoryPackageContractTests(unittest.TestCase):
         self.assertIn("HOLD / NOT VERIFIED", self.text)
 
 
+    def test_master_function_register_has_contiguous_75_function_ids(self):
+        register_path = (
+            Path(__file__).resolve().parents[1]
+            / "engineering"
+            / "prototype-1"
+            / "AI_HOME_PROTOTYPE_1_MASTER_FUNCTION_REGISTER_V1.0.md"
+        )
+        register = register_path.read_text(encoding="utf-8")
+        import re
+        ids = re.findall(r"\\| MFR-(\\d{3}) \\|", register)
+        self.assertEqual(ids, [f"{i:03d}" for i in range(1, 76)])
+
+    def test_vibration_and_impact_functions_are_in_prototype_scope(self):
+        register_path = (
+            Path(__file__).resolve().parents[1]
+            / "engineering"
+            / "prototype-1"
+            / "AI_HOME_PROTOTYPE_1_MASTER_FUNCTION_REGISTER_V1.0.md"
+        )
+        register = register_path.read_text(encoding="utf-8")
+        required = (
+            "MFR-051 | Robot vibration measurement",
+            "MFR-052 | Motor and gearbox vibration condition monitoring",
+            "MFR-053 | Wheel, bearing and fastener vibration anomaly monitoring",
+            "MFR-054 | Environmental vibration observation",
+            "MFR-055 | Tilt, pitch, roll and tip-over risk monitoring",
+            "MFR-056 | Cliff, stair-edge and drop-off detection",
+            "MFR-057 | Physical bumper/contact detection",
+            "MFR-058 | Wheel jam, slip and traction-loss detection",
+        )
+        for phrase in required:
+            with self.subTest(function=phrase):
+                self.assertIn(phrase, register)
+
+    def test_vibration_sensor_architecture_separates_robot_and_room_signals(self):
+        architecture_path = (
+            Path(__file__).resolve().parents[1]
+            / "docs"
+            / "AI_HOME_HOME_AWAY_PRIVACY_AND_SENSOR_ARCHITECTURE_V1.0.md"
+        )
+        architecture = architecture_path.read_text(encoding="utf-8")
+        self.assertIn("### 3.2 Vibration and impact", architecture)
+        self.assertIn("onboard IMU", architecture)
+        self.assertIn("room-level coverage requires appropriately placed sensor nodes", architecture)
+        self.assertIn("Bench-test each vibration", architecture)
+
 if __name__ == "__main__":
     unittest.main()
