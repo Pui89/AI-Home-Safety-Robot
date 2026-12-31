@@ -1,7 +1,7 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 1.1  
+**Revision:** 1.2  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
 **Latest completed regression head:** PR #206, commit `b1d5699cf4a3d9c1a1f3309a6643887534584aeb` — 5/5 GitHub Actions workflows successful, 140 unit tests passed, compileall successful  
@@ -156,3 +156,69 @@ Not permitted without a separate explicit Founder decision: paid APIs/services, 
 | EVT | Mandatory design and physical evidence incomplete | CLOSED |
 
 **Final instruction:** continue parallel zero-cost engineering and simulation; correct every reproducible software/design defect; rerun full regression on every resulting head; search for missing authoritative evidence; preserve all unresolved physical and provenance gaps as HOLD. No EVT, purchase, fabrication, supplier award or manufacturing release is authorised by this plan.
+
+
+## 8. Fast Track implementation increment — 31 December 2026
+
+This increment adds executable zero-cost engineering outputs across all eight work packages. It does not close hardware or provenance gates.
+
+### FT-01 Vibration — software filter pipeline implemented
+
+- Added dependency-free Blackman-windowed FIR low-pass and band-pass design, causal FIR application, and anti-alias filtering before integer decimation.
+- Added validation for finite sample data, sample-rate/cutoff bounds, odd FIR tap count, clipping flag and decimation factor.
+- Added deterministic synthetic tests for passband/stopband behaviour, band-pass rejection, anti-alias decimation and invalid input.
+- Software output is labelled synthetic/software-only; startup transient is explicit. No analogue anti-alias front-end, sensor MPN, calibration, measured baseline, fault diagnosis or physical sensitivity claim is established.
+
+### FT-02 Safety — preliminary hazard analysis and fault matrix
+
+- Added 20-hazard preliminary register and eight safety-function definitions in `AI_HOME_PRELIMINARY_SAFETY_HAZARD_ANALYSIS_20261231.md`.
+- Expanded software fault tests to cover false/unknown states across E-stop-related interlocks, watchdog, brake, cliff, bumper, tilt, wheel motion, localization, sensor freshness and service cover.
+- Severity, exposure, avoidability, PLr, safety circuit, physical response and acceptance limits remain for competent risk assessment and exact hardware design. No physical safety PASS.
+
+### FT-03 Privacy — per-camera hardware interface contract
+
+- Added per-camera interface-control specification with one-to-one Camera/Shutter/Inhibit identities, fail-closed state precedence, frame-path restrictions and individual test matrix.
+- Added an executable inventory contract that rejects missing or duplicate camera/shutter/inhibit identifiers.
+- Camera count and exact MPNs remain unfrozen. Native shutters, hardware inhibit channels, electrical schematics, camera bus isolation and physical tests remain HOLD.
+
+### FT-04 Power — power/battery/thermal architecture
+
+- Added six functional power domains, charge/dock interlock requirements, BMS/cell/protection coordination, wiring/EMC constraints and thermal design requirements.
+- Existing software telemetry guard remains a simulation aid and never grants power or charge authority.
+- Chemistry, topology, voltages, current limits, fuses, BMS/charger MPNs, exact provenance, schematic, calibrated thermal data and physical battery tests remain HOLD.
+
+### FT-05 Mechanical — input and dynamic-clearance closure protocol
+
+- Added six interface-control definitions and a dynamic swept-volume/tolerance method covering actual moving parts, runout, bearing play, deflection, harness movement, thermal expansion and wear.
+- Expanded the 13-row CAD input register with evidence URI, SHA-256, reviewer, approval date and approved interface reference fields.
+- Added a fail-closed CAD input evidence validator. The current register remains 13/13 HOLD. It does not generate or approve geometry.
+- The 304 mm vs 262 mm envelope discrepancy remains unresolved. No native production assembly, dimensioned release drawings, FEA or physical fit is claimed.
+
+### FT-06 BOM — provenance evidence gate
+
+- Added a fail-closed CSV evidence-completeness screen for manufacturer, exact MPN, COO, actual manufacturing site, ownership/sub-tier evidence, official datasheet/certificate and CAD instance mapping.
+- Complete rows become eligible for human ZCOR-6 review only; the tool cannot authenticate evidence or auto-approve a supplier.
+- Current Premium Non-China BOM remains 28/28 HOLD. No component, supplier or manufacturing site is approved.
+
+### FT-07 Full regression
+
+The following changed files and all dependent tests must be checked on the exact new commit: vibration filters/tests, privacy inventory validator/tests, BOM provenance gate/tests, CAD input gate/tests, subsystem architecture documents, CAD input CSV schema and this baseline. The previously recorded 140-test regression is historical evidence only and must not be carried forward to the new head.
+
+### FT-08 EVT gate
+
+The eight work packages have executable software and controlled design outputs, but mandatory physical and supplier evidence remains missing. EVT stays CLOSED. No paid services, purchase, supplier outreach, fabrication, battery assembly, energising or physical test is authorized.
+
+### Current evidence classification for this increment
+
+| Work package | New output | Current classification | Remaining gate |
+|---|---|---|---|
+| Vibration | FIR low-pass/band-pass, anti-alias decimator and synthetic tests | SOFTWARE / SYNTHETIC — pending exact-head CI | Analogue front-end, exact sensor/provenance, calibration and bench |
+| Safety | 20 hazards, eight safety functions, expanded fault matrix | REQUIREMENTS + SOFTWARE CONTRACT — pending exact-head CI | Competent risk assessment, PLr, circuit and physical tests |
+| Privacy | Per-camera hardware interface and unique-ID inventory contract | INTERFACE + SOFTWARE CONTRACT — pending exact-head CI | Camera count/MPNs, physical shutter/inhibit, frame-path proof |
+| Power | Six-domain architecture and protection/thermal requirements | ARCHITECTURE — pending exact-head CI | Exact pack/BMS/charger and physical electrical/thermal tests |
+| Mechanical | 13-input evidence fields and dynamic-clearance method | PROCESS + GATE SOFTWARE — pending exact-head CI | Real component inputs, native master CAD and dynamic analysis |
+| BOM | Provenance evidence completeness gate | GATE SOFTWARE — pending exact-head CI | Authoritative part/lot evidence and human ZCOR-6 review |
+| Regression | Exact-head CI plan and added tests | PENDING | All required workflows on this exact commit |
+| EVT | Consolidated gate boundary | CLOSED | All mandatory evidence and separate Founder authorization |
+
+**Current decision remains: ENGINEERING HOLD / EVT CLOSED / NOT FOR MANUFACTURE.**

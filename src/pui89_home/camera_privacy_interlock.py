@@ -70,3 +70,31 @@ def evaluate_camera_privacy(inputs: CameraPrivacyInputs) -> CameraPrivacyAssessm
         True,
         ("physical_shutter_and_hardware_inhibit_require_independent_verification",),
     )
+
+
+def validate_camera_privacy_inventory(records):
+    """Check one-to-one camera/shutter/inhibit identifiers; never proves hardware."""
+    if not isinstance(records, (list, tuple)) or not records:
+        return {"state": "HOLD", "reason": "camera_inventory_missing", "camera_count": 0,
+                "hardware_verified": False}
+    normalized = []
+    for record in records:
+        if not isinstance(record, dict):
+            return {"state": "HOLD", "reason": "invalid_inventory_record",
+                    "camera_count": len(records), "hardware_verified": False}
+        values = tuple(record.get(key) for key in ("camera_id", "shutter_id", "inhibit_id"))
+        if any(not isinstance(value, str) or not value.strip() for value in values):
+            return {"state": "HOLD", "reason": "camera_shutter_inhibit_id_missing",
+                    "camera_count": len(records), "hardware_verified": False}
+        normalized.append(tuple(value.strip() for value in values))
+    for column, label in enumerate(("camera_id", "shutter_id", "inhibit_id")):
+        values = [record[column] for record in normalized]
+        if len(set(values)) != len(values):
+            return {"state": "HOLD", "reason": f"duplicate_{label}",
+                    "camera_count": len(records), "hardware_verified": False}
+    return {
+        "state": "INVENTORY_CONTRACT_COMPLETE",
+        "reason": "unique_one_to_one_ids_only_hardware_not_verified",
+        "camera_count": len(normalized),
+        "hardware_verified": False,
+    }

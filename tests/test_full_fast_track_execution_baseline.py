@@ -8,6 +8,10 @@ STANDARDS = ROOT / "docs" / "engineering" / "AI_HOME_SAFETY_AND_BATTERY_STANDARD
 REGISTER = ROOT / "engineering" / "prototype-1" / "AI_HOME_PROTOTYPE_1_MASTER_FUNCTION_REGISTER_V1.0.md"
 BOM = ROOT / "engineering" / "prototype-1" / "PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv"
 CAD_INPUTS = ROOT / "cad" / "ai_home_v0_2" / "CAD_INPUT_CLOSURE_REGISTER.csv"
+SAFETY = ROOT / "docs" / "engineering" / "AI_HOME_PRELIMINARY_SAFETY_HAZARD_ANALYSIS_20261231.md"
+PRIVACY = ROOT / "docs" / "engineering" / "AI_HOME_PER_CAMERA_PRIVACY_HARDWARE_INTERFACE_20261231.md"
+POWER = ROOT / "docs" / "engineering" / "AI_HOME_POWER_BATTERY_THERMAL_ARCHITECTURE_20261231.md"
+MECHANICAL = ROOT / "docs" / "engineering" / "AI_HOME_MECHANICAL_DYNAMIC_CLEARANCE_CLOSURE_PROTOCOL_20261231.md"
 
 
 class FullFastTrackExecutionBaselineTests(unittest.TestCase):
@@ -18,6 +22,10 @@ class FullFastTrackExecutionBaselineTests(unittest.TestCase):
         cls.register = REGISTER.read_text(encoding="utf-8")
         cls.bom = BOM.read_text(encoding="utf-8")
         cls.cad_inputs = CAD_INPUTS.read_text(encoding="utf-8")
+        cls.safety = SAFETY.read_text(encoding="utf-8")
+        cls.privacy = PRIVACY.read_text(encoding="utf-8")
+        cls.power = POWER.read_text(encoding="utf-8")
+        cls.mechanical = MECHANICAL.read_text(encoding="utf-8")
 
     def test_all_eight_work_packages_are_present(self):
         for package in ("FT-01", "FT-02", "FT-03", "FT-04", "FT-05", "FT-06", "FT-07", "FT-08"):
@@ -78,6 +86,16 @@ class FullFastTrackExecutionBaselineTests(unittest.TestCase):
         rows = [line for line in self.bom.splitlines()[1:] if line.strip()]
         self.assertEqual(len(rows), 28)
         self.assertTrue(all(',"HOLD",' in row for row in rows))
+
+    def test_new_subsystem_architecture_documents_cover_all_fast_track_gaps(self):
+        for phrase in ("H-001", "H-020", "SF-01 E-stop", "PLr", "watchdog"):
+            self.assertIn(phrase, self.safety)
+        for phrase in ("PRIV-n-01", "PRIV-n-03", "no frame", "one-to-one"):
+            self.assertIn(phrase.lower(), self.privacy.lower())
+        for phrase in ("PWR-01", "BMS", "reverse polarity", "thermal", "charge_enable_authority"):
+            self.assertIn(phrase.lower(), self.power.lower())
+        for phrase in ("IF-01", "swept volume", "NOT COMPUTABLE", "42 mm", "no-guess"):
+            self.assertIn(phrase.lower(), self.mechanical.lower())
 
     def test_all_13_cad_inputs_remain_hold_until_real_inputs_are_verified(self):
         rows = [line for line in self.cad_inputs.splitlines()[1:] if line.strip()]

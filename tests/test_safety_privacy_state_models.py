@@ -1,7 +1,7 @@
 """Synthetic contract tests for software-only safety and privacy state models."""
 import unittest
 
-from pui89_home.camera_privacy_interlock import CameraPrivacyInputs, evaluate_camera_privacy
+from pui89_home.camera_privacy_interlock import (CameraPrivacyInputs, evaluate_camera_privacy, validate_camera_privacy_inventory)
 from pui89_home.safety_state_model import SafetyInputs, evaluate_safety_inputs
 
 
@@ -85,6 +85,22 @@ class SafetyStateModelTests(unittest.TestCase):
         self.assertEqual(result.state, "HOLD")
         self.assertFalse(result.motor_enable_command)
 
+    def test_each_safety_input_false_or_unknown_denies_execution(self):
+        fields = (
+            "motor_inhibit_feedback_ok", "watchdog_heartbeat_ok", "brake_feedback_ok",
+            "cliff_clear", "bumper_clear", "tilt_safe", "wheel_motion_consistent",
+            "localization_confident", "sensors_fresh", "service_cover_closed",
+        )
+        for field in fields:
+            for value in (False, None):
+                with self.subTest(field=field, value=value):
+                    result = evaluate_safety_inputs(
+                        healthy_safety_inputs(**{field: value}), manual_reset_confirmed=True
+                    )
+                    self.assertFalse(result.motor_enable_command)
+                    self.assertFalse(result.execution_authority)
+                    self.assertNotEqual(result.state, "PRECHECK_READY_FOR_INDEPENDENT_HARDWARE_REVIEW")
+
     def test_all_assessments_have_no_execution_authority(self):
         for result in (
             evaluate_safety_inputs(healthy_safety_inputs()),
@@ -148,6 +164,24 @@ class CameraPrivacyInterlockTests(unittest.TestCase):
         result = evaluate_camera_privacy(open_camera_inputs(camera_id=" "))
         self.assertFalse(result.capture_allowed)
         self.assertEqual(result.camera_id, "UNKNOWN")
+
+    def test_inventory_requires_unique_one_to_one_camera_shutter_inhibit_ids(self):
+        valid = [
+            {"camera_id": "CAM-001", "shutter_id": "SHUT-001", "inhibit_id": "INH-001"},
+            {"camera_id": "CAM-002", "shutter_id": "SHUT-002", "inhibit_id": "INH-002"},
+        ]
+        result = validate_camera_privacy_inventory(valid)
+        self.assertEqual(result["state"], "INVENTORY_CONTRACT_COMPLETE")
+        self.assertEqual(result["camera_count"], 2)
+        self.assertFalse(result["hardware_verified"])
+
+    def test_missing_or_duplicate_camera_privacy_inventory_fails_closed(self):
+        self.assertEqual(validate_camera_privacy_inventory([])["state"], "HOLD")
+        duplicate = [
+            {"camera_id": "CAM-001", "shutter_id": "SHUT-001", "inhibit_id": "INH-001"},
+            {"camera_id": "CAM-002", "shutter_id": "SHUT-001", "inhibit_id": "INH-002"},
+        ]
+        self.assertEqual(validate_camera_privacy_inventory(duplicate)["reason"], "duplicate_shutter_id")
 
     def test_each_camera_is_evaluated_independently(self):
         first = evaluate_camera_privacy(open_camera_inputs(camera_id="CAM-001"))
