@@ -49,3 +49,53 @@ Sources:
 | Dexmart AWJ Series | Taiwan company/public Made-in-Taiwan product listing and nominal series specs | Fixed MPN, exact assembly/site/COO, beneficial ownership/control, all sub-tiers | HOLD |
 
 No candidate is cleared solely by brand nationality, headquarters address, marketing statement, trade-show listing, or a generic corporate manufacturing statement. Continue only with exact public primary-source evidence and maintain unknown fields as HOLD. Supplier outreach, RFQ, NDA, disclosure, purchase, or physical integration remains outside this work increment and requires separate Founder authorization.
+
+
+## 5. PowerTech Systems — PowerBrick 12V-7.5Ah Pro
+
+- The current official product page identifies the PowerBrick 12V-7.5Ah Pro and lists several product-code variants (BT1-700 through BT4-700). It reports 12.8 V, 96 Wh, 0.92 kg and 151 × 65 × 92 mm; the page describes an integrated BMS and IP65 enclosure.
+- The official product page states that most manufacturing takes place in France, and the current linked manufacturer PDF identifies PowerTech Systems SAS in France. This is evidence of the company's manufacturing footprint and document issuer, not proof that this exact pack/lot was assembled in France or that its cells and sub-tier materials are non-China.
+- A separate older MSDS identifies LiFePO4 chemistry but does not close exact cell-maker, lot COO, manufacturing-site or upstream origin.
+- **Unresolved:** exact orderable pack MPN/variant among the listed codes, cell manufacturer and cell COO, pack assembly site/lot, BMS board and firmware provenance, charger compatibility, beneficial ownership/control and sub-tier evidence.
+- **Disposition:** HOLD. Do not select or purchase; do not assume two 12 V units in series are a qualified 24 V pack without manufacturer confirmation and independent electrical review.
+
+Sources:
+- https://www.powertechsystems.eu/products/12v-lithium-battery-pack-powerbrick/7-5ah-12v-lithium-ion-battery-pack-powerbrick/
+- https://www.powertechsystems.eu/wp-content/uploads/specs/PowerBrick_PRO%2B_batterie_Lithium-Ion_12V_7.5Ah.pdf
+- https://www.powertechsystems.eu/
+
+## 6. Sensirion — SHT41-AD1F humidity/temperature sensor
+
+- Official Sensirion product material identifies SHT41-AD1F as a filtered humidity/temperature sensor. Public specifications include typical RH accuracy 1.8% RH, typical temperature accuracy 0.2 °C, 1.08–3.6 V supply, I²C and a 1.5 × 1.5 × 0.69 mm package. The current catalog exposes SHT41-AD1F-R2 as an inventory variant.
+- **Unresolved:** exact die fabrication, assembly/test site and lot COO for the exact SHT41-AD1F-R2, PCB/module assembly origin if used, ownership/control and sub-tier provenance. Public performance specifications do not establish ZCOR-6.
+- **Disposition:** HOLD / technical candidate only. Do not freeze a PCB footprint or select a module until exact supply-chain evidence and calibration/placement requirements are reviewed.
+
+Sources:
+- https://sensirion.com/products/catalog/SHT41-AD1F
+- https://sensirion.com/products/catalog/SHT41-AD1F?show_inventory=SHT41-AD1F-R2
+
+## 7. Terabee — TB-IND-TOF-1-RS485
+
+- The official Terabee specification sheet identifies the exact product code TB-IND-TOF-1-RS485, with 0.5–12.5 m range, 11 ms measurement access, RS485/Modbus, 94 × 56 × 31 mm, 99 g and IP65. The sheet warns that performance depends on target reflectivity and lighting; its stated near-range accuracy is ±4 cm in the first 4 m.
+- A distributor listing currently marks this exact part number obsolete. This is a lifecycle warning from a distributor, not a manufacturer-issued end-of-life notice; obtain authoritative current lifecycle confirmation before considering it.
+- **Unresolved:** current orderability/lifecycle, exact manufacturing site and COO, module sub-tier provenance, ownership/control, and performance on target surfaces and under actual AI HOME lighting.
+- **Disposition:** HOLD; not suitable as a safety-rated obstacle sensor on the public accuracy statement alone.
+
+Sources:
+- https://www.terabee.com/wp-content/uploads/2019/06/IND-TOF-1_specification-sheet.pdf
+- https://www.digikey.com/en/products/detail/terabee-sas/tb-ind-tof-1-rs485/13682866
+
+## 8. PCB Piezotronics — 354C03 vibration reference candidate
+
+- The official product page provides model-specific technical and accessory information for 354C03; the manufacturer's corporate page states PCB Piezotronics is a wholly owned subsidiary of Amphenol Corporation.
+- PCB's corporate manufacturing statements and facility information are not proof of the 354C03 lot's COO, assembly/test site or upstream sub-tier route.
+- **Unresolved:** exact 354C03 production site/lot COO, sensor element and connector/cable provenance, beneficial ownership/control and complete measurement-chain requirements.
+- **Disposition:** HOLD / possible future reference instrument only; no purchase or test equipment acquisition authorised.
+
+Sources:
+- https://www.pcb.com/products?m=354c03
+- https://www.pcb.com/about
+
+## 9. ZCOR-6 research conclusion
+
+Public-source research has added technical details and better-defined lifecycle/provenance questions, but it has **not** cleared any of these candidates. Exact lot/site COO, ownership/control and relevant sub-tier provenance remain mandatory. No brand nationality, company headquarters, distributor listing or generic statement that most manufacturing occurs in a country is accepted as proof of exact product origin. Unknown = HOLD; China origin/control = REJECT. Supplier contact, RFQ, paid service, samples and procurement remain unauthorised.
