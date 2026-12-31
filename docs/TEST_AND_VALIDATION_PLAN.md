@@ -59,3 +59,8 @@ For every completed test, record:
 ## 5. Explicit non-claims
 
 This milestone does not validate sensor accuracy, fire/smoke/CO detection, electrical safety, leak detection, structural condition, robot mobility, battery safety, reliability in a home, or regulatory compliance.
+
+
+## 6. Prototype 1 acceptance mapping
+
+The active P1 scope and acceptance IDs are controlled by [AI HOME Phase 1 Zero-Cost Preparation & Prototype 1 Scope](engineering/AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md). The current browser/software scenarios above cover only a subset of P1 software behaviour. P1-AT-01 through P1-AT-10 are not considered passed until their exact software, bench or physical procedures have been executed and evidence reviewed. Mobility, E-stop, battery, camera privacy (if a camera is ever added), sensor accuracy and environmental performance remain NOT RUN / NOT VERIFIED unless separate evidence is recorded.

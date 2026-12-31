@@ -4,7 +4,7 @@
 
 ## Requirement
 
-Provide a user-operated mechanical privacy shutter for every camera lens capable of capturing images. The owner/user must be able to close the physical cover directly by hand.
+Provide one user-operated, opaque mechanical privacy shutter for every camera lens capable of capturing images. Each camera must have its own dedicated shutter; a shared shutter is prohibited. The owner/user must be able to close the physical cover directly by hand.
 
 ## Required behavior
 
@@ -15,12 +15,18 @@ Provide a user-operated mechanical privacy shutter for every camera lens capable
 5. **Obvious state:** OPEN/CLOSED must be visually distinguishable without relying only on an app.
 6. **Fail-safe state:** if a shutter-position sensor is included, uncertain position or sensor failure must not be interpreted as OPEN. Image processing remains disabled until OPEN is physically confirmed.
 7. **No software override:** software cannot override the physical cover or reactivate image capture while CLOSED.
+8. **Per-camera hardware capture inhibit:** each camera must have its own independent hardware path that disables camera power or capture enable while its shutter is CLOSED, UNKNOWN or FAULT. Software-only disabling is insufficient.
+9. **Fail-closed data path:** while inhibited, no image frame may enter visual AI/perception, recording, storage, transmission or remote viewing.
+10. **One-to-one traceability:** every installed camera ID maps to exactly one dedicated shutter ID and one capture-inhibit ID; every camera must have an individual verification record.
 
 ## Verification required before product validation
 
+- Inventory every image-capturing camera and confirm a one-to-one mapping to its dedicated physical shutter and independent hardware capture-inhibit path.
 - Confirm full optical occlusion for every covered lens.
 - Confirm the camera stream is unavailable while CLOSED.
-- Confirm no recording, image processing, transmission or remote viewing occurs while CLOSED.
+- Confirm no recording, image processing, transmission or remote viewing occurs while CLOSED, UNKNOWN or FAULT.
+- Confirm the hardware inhibit cannot be overridden by application software, AI, voice, app, automation or remote command.
+- Confirm no image frames are captured or propagated for each inhibited camera; retain per-camera raw evidence and hashes.
 - Test restart, power loss, network loss and software update behavior.
 - Test state indication and reasonable mechanical durability.
 - Retain test procedures, results, device/firmware versions and evidence.

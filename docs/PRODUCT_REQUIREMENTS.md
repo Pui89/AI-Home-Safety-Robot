@@ -97,3 +97,13 @@ Acceptance evidence must include repeatable 1-, 2- and 3-unit tests for registra
 Nominal dimensions: **270 × 320 × 304 mm (W × D × H)**. Complete mass target: 4–6 kg including battery and installed hardware; maximum design ceiling: 10 kg; payload TBD. These are targets, not measured prototype specifications. Rev X2 exported STL measures **270 × 320 × 262 mm**, 42 mm below nominal height; CAD closure remains HOLD.
 
 Area planning target: **150 m² per robot per accessible indoor floor**. Calculate each floor independently using `ceil(floor_area_m2 / 150)`. One robot is assigned to one floor only; a large floor may require multiple robots. This is unvalidated planning arithmetic, not a customer guarantee. Physical 50/100/150 m² trials are NOT RUN. Retain the existing acceptance requirement for repeatable 1-, 2- and 3-unit network tests; all remain PROPOSED / NOT VERIFIED.
+
+
+## 10. Prototype 1 scope control — Phase 1 baseline
+
+Prototype 1 is limited to the three core functions in [AI HOME Phase 1 Zero-Cost Preparation & Prototype 1 Scope](engineering/AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md):
+1. Local home activity and appliance-state estimation.
+2. Hazard indication and sensor-health/fault detection.
+3. Local dashboard, alerts, offline operation and manual override.
+
+Prototype 1 is camera-independent by default; no camera or face recognition is required. Visual obstacle/context proposals remain research scope and are not a P1 release function. If any camera is later installed, its dedicated manual opaque physical shutter and independent hardware capture-inhibit path remain mandatory. P1 does not directly switch mains appliances, breakers, valves, locks or certified alarms. This scope limit does not relax mechanical, electrical, battery or safety quality.

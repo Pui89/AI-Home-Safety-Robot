@@ -16,13 +16,14 @@ The system shall provide clearly visible, resident-controlled modes:
 | FULL PAUSE / OFF | Camera disabled and monitoring paused | Monitoring paused except independent certified safety devices | Clearly report that AI HOME monitoring is paused |
 
 Requirements:
-- Provide a direct, easy-to-reach physical camera privacy shutter. Software must not be able to reopen or override the shutter.
-- Show an unmistakable camera-active indicator whenever the camera is powered for capture. The indicator must be tied to camera power/enable state, not merely an application setting.
+- Provide one dedicated, opaque, manually operated physical lens shutter for every image-capturing camera. Each camera must have its own shutter; a shared shutter is not acceptable. Software must not be able to reopen or override any shutter.
+- Provide one independent hardware capture-inhibit path for each camera, separate from software permissions. Software-only disable is insufficient; a closed, unknown or faulted shutter state must fail closed and block that camera's capture.
+- Show an unmistakable camera-active indicator whenever any camera is powered for capture. The indicator must be tied to actual camera power/enable state, not merely an application setting.
 - Provide a physical master pause/off control and a clear on-device status display.
 - No remote user, cloud service, AI agent or automation may activate the camera or change HOME to AWAY without an explicit resident-authorised policy.
 - Do not use face recognition, biometric identification, emotion inference, identity matching or resident profiling to decide whether the home is occupied.
 - Prefer a resident-operated HOME/AWAY control or a resident-approved schedule. Optional non-imaging occupancy cues may be evaluated only with explicit consent and must not silently override the privacy mode.
-- When the camera shutter is closed, visual capture and visual inference must remain unavailable. Do not imply that the camera is active simply because other sensors remain active.
+- For each camera, CLOSED, UNKNOWN or FAULT shutter state must block capture, visual inference, recording, storage, transmission and remote viewing. No image frame may enter the AI/perception or data pipeline while that camera is inhibited.
 - Raw indoor video must not be uploaded or shared by default. Local-first processing and data minimisation are the design goals.
 
 ## 3. Sensor groups
@@ -90,7 +91,9 @@ These are examples of proposed alert wording, not demonstrated system outputs.
 
 ## 8. Verification plan — not yet executed
 Required tests before capability claims:
-- Verify physical shutter blocks the lens and cannot be reopened by software, remote commands or automation.
+- For every installed camera ID, verify a dedicated shutter physically blocks its lens and cannot be reopened by software, remote commands or automation.
+- Verify a separate hardware capture-inhibit path for each camera, including power/capture-enable measurements and attempted software override.
+- Verify CLOSED/UNKNOWN/FAULT states prevent image frames from entering processing, recording, storage, transmission or remote viewing; retain raw test evidence per camera.
 - Verify camera power/indicator behaviour and that visual data is not captured or processed in HOME/PRIVACY mode.
 - Verify HOME/AWAY transitions, user permissions, schedule boundaries, restart behaviour and network-loss behaviour.
 - Bench-test each vibration, leak, humidity, temperature and proximity sensor against known reference conditions.
