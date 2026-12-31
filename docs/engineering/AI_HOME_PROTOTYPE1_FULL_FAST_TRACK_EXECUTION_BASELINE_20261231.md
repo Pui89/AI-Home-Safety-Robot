@@ -1,116 +1,303 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
-**Revision:** 1.5  
-**Date:** 31 December 2026  
-**Canonical PR:** #206 — https://github.com/Pui89/AI-Home-Safety-Robot/pull/206  
-**Canonical branch:** `engineering/ai-home-prototype1-premium-nonchina-20261231`  
-**Evidence snapshot:** exact PR head `71068e97aa821acb88a5bf2bbbbb42d85310aa16`
 
-## 1. Executive decision
+**Document ID:** PUI89-AIH-FT-001  
+**Revision:** 1.4  
+**Issued:** 31 December 2026  
+**Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
+**Latest verified exact PR-head regression (31 Dec 2026):** PR #206, commit `7858a9925df33bf1bfe6a59fc6d9733fbcce141b` — 5/5 GitHub Actions workflows successful, 164 unit tests passed, compileall successful. R04 static reference CAD workflow also completed successfully on this exact head. See Section 11 for run IDs and scope. This is not physical verification or Manufacturing Release.  
+**Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
+**Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
-- **Repository/software CI:** PASS on the exact evidence snapshot; 6/6 workflows succeeded.
-- **Unit tests:** 231 passed; compileall passed.
-- **Reference CAD:** PASS only for the bounded static/reference reproduction checks described below.
-- **Integrated engineering release gates:** 0/13 CLOSED; 6 PARTIAL; 7 OPEN / HOLD / NOT RUN.
-- **Engineering:** HOLD. **EVT:** CLOSED / NOT READY. **Manufacturing:** NOT AUTHORIZED / NOT FOR MANUFACTURE.
-- PR #206 remains OPEN / DRAFT / NOT MERGED. This document does not authorize procurement, supplier contact, payment, fabrication, energising, physical EVT, or release.
+## 1. Mission and execution rule
 
-This baseline supersedes earlier status snapshots only for the exact commit and workflow runs recorded here. It does not transfer PASS status to later commits. Any new commit requires fresh exact-head validation.
+Close every engineering gap that can be closed with verified source, deterministic design work, calculations, software, simulation and available free tools. Run independent work packages in parallel. Integrate only at defined interfaces and rerun the complete regression suite after every code, CAD, interface, requirement or BOM change that can affect it.
 
-## 2. Exact-head automated evidence
+The objective is not to make every row look green. The objective is to produce a traceable, correct and testable design, expose every remaining blocker, and close only those gates supported by objective evidence.
 
-Commit: `71068e97aa821acb88a5bf2bbbbb42d85310aa16`
+**GPT work:** inspect the canonical repository and evidence; define architecture and interfaces; perform requirements and hazard analysis; research public manufacturer documentation; author specifications, CAD scripts, source code, simulations, test vectors and procedures; review outputs; correct defects; prepare consolidated engineering evidence.
 
-| Workflow | Result | Evidence |
+**GitHub Actions work:** execute reproducible builds, unit/contract/security tests, static analysis, CAD regeneration and geometry checks, simulation suites, artifact hashing and regression on the exact commit. Actions results are evidence only for the steps actually run.
+
+**Physical work boundary:** no AI or CI workflow can physically assemble, measure, calibrate, energise, test a battery, operate an E-stop, validate a shutter, perform vibration bench tests, or prove mobility. Such evidence requires a real device, calibrated equipment, controlled test conditions and competent review. Until available, record NOT RUN / NOT VERIFIED / HOLD.
+
+## 2. Parallel work package map
+
+All eight packages start in parallel. A dependency blocks only the affected output, not unrelated research or simulation.
+
+| WP | Work package | Parallel GPT outputs | GitHub / executable outputs | Exit evidence |
+|---|---|---|---|---|
+| FT-01 | Vibration subsystem | Sensor requirements; bandwidth/range/noise and mounting trade study; onboard vs fixed-node architecture; sampling/anti-aliasing; signal pipeline; feature definitions; calibration and test protocols | Deterministic synthetic waveforms; filtering/FFT/features; unit/property tests; injected faults; repeatable benchmark and plots | Requirements and simulation PASS separately; exact sensor/MPN, calibration, reference comparison and physical bench test remain separate gates |
+| FT-02 | Safety subsystem | Hazard analysis; safe-state and fault-state tables; E-stop and drive-isolation architecture; restart interlocks; tip-over, cliff, bumper, slip/jam and watchdog requirements; sensor coverage and acceptance matrix | State-machine and fault-injection tests; stale/invalid/conflicting sensor tests; watchdog timeout and restart simulations; traceability tests | Software simulation PASS does not equal hardware safety PASS; physical E-stop/brake/sensor tests required |
+| FT-03 | Privacy subsystem | Camera inventory and data-flow map; per-camera Camera/Shutter/Inhibit IDs; opaque manual shutter architecture; independent hardware inhibit circuit requirements; fail-closed states | Privacy state-machine tests; no-frame data-path contracts; fault/reboot/override simulations; one-to-one traceability tests | Every installed camera needs its own physical shutter, independent hardware inhibit, schematic, physical occlusion and capture-path evidence |
+| FT-04 | Power subsystem | Power tree; battery/cell/pack/BMS/charger requirements; fuse and protection coordination; wiring/connector schedule; thermal fault analysis; charge interlocks | Arithmetic/range/contract tests; simulated voltage/current/temperature faults; brownout and watchdog interaction tests; schematic/ERC checks where source exists | Exact qualified parts and provenance, electrical review, calibrated bench and battery/thermal lab evidence |
+| FT-05 | Mechanical subsystem | Close design-input list; datum/interface-control documents; chassis/drive/guard/shutter interfaces; mass/CoG ledger; tolerance and dynamic-clearance method; assembly/service sequence | Native CAD build/recompute/export/read-back tests; static and swept-volume checks; tolerance scripts; geometry/manifest regression | Native FreeCAD master assembly, reconciled STEP/2D drawings, approved interfaces, dynamic clearance and physical fit evidence |
+| FT-06 | BOM and provenance closure | 100% line-by-line manufacturer/MPN/grade review; datasheet and lifecycle review; COO, actual manufacturing site, ownership/control and sub-tier evidence | BOM schema validation; evidence completeness checks; duplicate/placeholder detection; release-gate tests | Every purchased line has authoritative evidence and passes ZCOR-6; unknown or conflicting evidence remains HOLD |
+| FT-07 | Full regression and integration | Requirements-to-test map; risk-based regression selection; change-impact rules; evidence index and release checklist | Run all relevant workflows on each changed head; full unit/security/quality/CAD/simulation regression; retain logs, artifacts and SHA-256 | Exact-head CI results and test artifacts; no stale result is reused as current |
+| FT-08 | EVT gate and independent review | Consolidated gate dossier; residual-risk register; test readiness; qualified lab/specialist capability gaps; final Founder decision pack | Fail-closed gate validator; mandatory evidence-link and status checks; report generator | EVT remains CLOSED until every required design, sourcing, safety, privacy, power, mechanical and test prerequisite is objectively evidenced and Founder authorizes it |
+
+## 3. Detailed subsystem work and current blockers
+
+### FT-01 — Vibration
+
+**Required architecture**
+- Separate robot self-condition monitoring from environmental vibration monitoring.
+- Onboard IMU/accelerometer may observe chassis, motor/gearbox and wheel-related vibration only to the extent supported by mounting, bandwidth, dynamic range and validated signal paths.
+- Room/door/window/equipment monitoring requires separately placed fixed sensor nodes; the robot's onboard sensor alone must not be described as whole-house coverage.
+- Record sensor ID, axis, units, sample rate, anti-aliasing, timestamp quality, calibration state, clipping, missing samples, mounting and operating mode.
+- Signal chain: acquisition and health checks → detrending/windowing → anti-alias/filtering → time/frequency features → baseline comparison → anomaly/uncertainty state → human-reviewed event.
+- Candidate features include RMS, peak, crest factor, kurtosis, band-limited energy and spectral peaks. No threshold or diagnosis is accepted until supported by reference measurements and controlled validation.
+- Synthetic signals are for software correctness and fault handling only; they cannot establish real sensor sensitivity or anomaly-detection performance.
+
+**Current blockers:** no approved sensor MPN or Non-China provenance; no datasheet-based sampling/range/noise decision; no calibration; no commissioned baseline; no reference instrument comparison; no motor/gearbox/wheel/bearing bench test; no environmental vibration trial. All four vibration functions MFR-051–MFR-054 remain HOLD/PLANNED/FEASIBILITY as recorded in the function register. A public-source candidate comparison covers ADXL355BEZ, IIS3DWBTR and PCB Piezotronics 354C03; all are research candidates only and remain ZCOR-6 HOLD.
+
+### FT-02 — Safety
+
+Cover at minimum: physical E-stop, motor/drive energy inhibit, fail-safe brake/holding behaviour, deliberate restart, tip-over/tilt, cliff/drop-off, bumper/contact, wheel slip/jam/traction loss, unexpected motion, watchdog/heartbeat, localisation-confidence inhibit, independent safety arbitration, guards and safe manual recovery.
+
+**Design rule:** AI, perception, application, voice, network and cloud cannot override a deterministic hardware safety path. Unknown, stale, invalid, contradictory or uncalibrated safety input must transition to the defined safe state, not be interpreted as SAFE.
+
+**Current blockers:** no physical E-stop chain or measured stop performance; no selected brake/drive topology; no physical tip-over/cliff/bumper/slip/jam coverage tests; no hardware watchdog/drive-inhibit proof; no supervised safety bench. A software-only fail-closed state model and invalid reset/latch tests now exist; they never issue motor-enable authority. Simulated state machines and fault injection can close software defects only.
+
+### FT-03 — Privacy
+
+For every image-capable camera, enforce one-to-one identity:
+`Camera ID ↔ dedicated opaque manual Shutter ID ↔ independent hardware Capture-Inhibit ID ↔ BOM/MPN ↔ CAD ↔ individual test record`.
+
+CLOSED, UNKNOWN, FAULT, startup and disagreement must fail closed. Each shutter is opened only by deliberate local manual action. Software, AI, voice, application, automation, remote operator and network must not open it or bypass the hardware inhibit. Inhibited frames must not enter inference, buffers, recording, storage, transmission or remote viewing.
+
+**Current blockers:** camera MPN inventory and count not frozen; no native per-camera shutter subassemblies; no hardware inhibit schematic or selected switch/relay/enable topology; no harness/interface geometry; no physical occlusion, capture-path measurement, fault injection, reboot or override tests. Existing privacy documents are mandatory requirements, not implementation evidence. A software-only per-camera evaluator and adversarial invalid-state tests now exist; they do not implement or verify physical shutters, hardware capture inhibit or frame-path isolation.
+
+### FT-04 — Power, battery and thermal
+
+Create a single controlled power tree and interface set for cells/pack, BMS, charger/dock, fuses, motor drivers, compute, sensors and indicators. Coordinate overcurrent/short-circuit, cell voltage/imbalance, overcharge/over-discharge, reverse polarity, charge contact faults, motor stall, brownout, thermal runaway isolation and safe shutdown. Ratings and thresholds must derive from exact datasheets and reviewed calculations; never invent a chemistry, cell count, current, fuse or thermal limit.
+
+**Current blockers:** no approved cell/pack/BMS/charger MPN; no verified COO/site/ownership/sub-tier; no complete schematic/harness; no validated fuse/protection coordination; no measured load/runtime; no calibrated thermal data or battery safety test. No battery assembly, charging or abuse test is permitted in this zero-cost preparation phase.
+
+### FT-05 — Mechanical
+
+Close the 13-row CAD input register using actual component geometry and datasheets. Define coordinate frames, datums, interface-control documents, part/instance IDs, fasteners, harness routes, guards, camera mounts, shutter clearances, service access and mass properties. Reconcile native FreeCAD master assembly with STEP, STL and dimensioned 2D drawings.
+
+Dynamic clearance must cover all allowed wheel/drive/suspension motion, runout, bearing play, deflection, tolerance stack, assembly variation, cable movement, wear and thermal expansion. Static pairwise checks alone are insufficient.
+
+**Current blockers:** no approved native FreeCAD master assembly; no complete released STEP/2D package; CAD input closure remains 13/13 HOLD; unresolved 270 × 320 × 304 mm target versus 270 × 320 × 262 mm Rev X2 exported STL discrepancy remains open; no full dynamic swept-volume/tolerance validation; no verified mass/CoG, FEA or physical fit. Do not scale geometry to conceal the discrepancy.
+
+### FT-06 — BOM and Non-China provenance
+
+For each line, require actual manufacturer, exact MPN/revision, official datasheet, material/grade where relevant, actual COO, manufacturing site, manufacturer declaration or authoritative evidence, supplier legal identity, ownership/control, sub-tier traceability, lifecycle/compliance documents and source date. Screen raw materials, components, subassemblies, production equipment/inputs and software/firmware provenance.
+
+**Current blockers:** current 28-line Premium Non-China BOM is 28/28 HOLD. No supplier, manufacturer or component is approved. Distributor location, brand nationality or assembly in Thailand is not proof of COO. Unknown/conflicting provenance = HOLD or reject; no silent substitution. Public research is allowed; purchasing, paid enquiry, deposit and commitment are not authorised.
+
+### FT-07 — Regression
+
+Every change to requirements, code, interfaces, CAD scripts, geometry, BOM schema or gate logic triggers impact analysis and the relevant regression. At integration milestones, run the complete available suite on the exact new head. Record commit SHA, workflow/run IDs, job and step conclusions, test counts, generated artifacts and hashes. A cancelled, stale, partial or different-head run cannot be called PASS for the current head.
+
+Latest completed full regression: PR #206 commit `577ef4a979e0a8e646607df91ad2d71963d94653` had 5/5 GitHub Actions workflows successful. The Full Unit Test Suite passed 163 tests and compileall; Repository Quality Gate, Security Audit, Shared AI Core Adapter and R04 Reference CAD Reproduction all completed successfully. This is software/repository and reference-CAD evidence only. It does not prove physical safety, privacy, battery, vibration or mechanical performance. Any later commit, including documentation-only changes, requires exact-head regression before being called current PASS.
+
+### FT-08 — EVT gate
+
+EVT is not opened by schedule, CI, a supplier promise, a CAD render or a document checklist alone. All applicable requirements must have:
+- Approved requirements, hazard analysis, safe operating domain and acceptance criteria.
+- Reconciled native CAD, released drawings, complete BOM and verified interfaces.
+- Exact approved MPNs, datasheets, Non-China COO/site/ownership/sub-tier evidence.
+- Reviewed electrical/power/battery/thermal design and qualified test plan.
+- Per-camera physical shutter and independent hardware inhibit design and test plan.
+- E-stop, brake, watchdog, tip-over, cliff, bumper, slip/jam and recovery design with measurable test procedures.
+- Dynamic clearance, tolerance, structural, stability, mass/CoG and serviceability evidence.
+- Qualified personnel, safe test area, calibrated instruments and any required independent laboratory scope.
+- Complete software/CAD regression and resolved critical defects.
+- Residual risks, deviations and any deferrals documented; no more than three approved deferrals, with Founder approval.
+- Separate explicit Founder authorization for any paid work, procurement, fabrication, energising, movement testing or EVT.
+
+Until all required evidence exists, decision remains **EVT CLOSED / ENGINEERING HOLD / NOT FOR MANUFACTURE**.
+
+## 3A. Standards and conformity applicability screen\n\nA separate public-source applicability screen is maintained at `docs/engineering/AI_HOME_SAFETY_AND_BATTERY_STANDARDS_APPLICABILITY_SCREEN_20261231.md`. It identifies ISO 13482, ISO 12100, ISO 13850, ISO 13849-1, IEC 60204-1 and battery standards IEC 62133-2 / IEC 62619 as standards for applicability review, not as a declaration that every one applies or that the product complies. Final classification, required performance levels and target-market obligations require competent independent review.\n\n## 4. Execution sequence and integration checkpoints
+
+All packages begin in parallel. Integration checkpoints occur when:
+1. **Interface baseline:** safety state model, power tree, camera inventory, sensor inventory and mechanical coordinate/datum system are mutually consistent.
+2. **Design-input closure:** actual part dimensions, ratings, mass, mounting and provenance evidence are available or explicitly held.
+3. **Executable simulation:** vibration, safety, privacy and power software simulations pass their own stated acceptance criteria with synthetic data clearly labelled.
+4. **CAD and BOM reconciliation:** every physical part instance maps to a BOM line, interface, drawing and source evidence.
+5. **Full regression:** all available tests rerun against one exact commit after integration.
+6. **Independent gate review:** residual HOLDs and unavailable physical tests are enumerated; EVT remains closed if any mandatory gate is open.
+
+A missing supplier datasheet blocks the affected component interface, not independent algorithm development. A missing physical sensor blocks calibration/performance claims, not deterministic signal-processing unit tests. A missing camera blocks its physical privacy verification, not the implementation of fail-closed software contracts. A missing FreeCAD environment blocks native assembly verification, not CAD input schemas or script/static checks.
+
+## 5. Status vocabulary and evidence discipline
+
+- **PASS — SOFTWARE:** code/test behavior passed in a named reproducible software test.
+- **PASS — STATIC CAD:** specified static geometry checks passed for the exact named reference or design revision.
+- **PASS — SIMULATION:** a documented model passed a defined simulation; assumptions and synthetic inputs are explicit.
+- **PASS — PHYSICAL:** the real hardware passed a controlled test with raw evidence, instrument identity/calibration and reviewer.
+- **HOLD:** a required input, review or evidence is missing, uncertain or conflicting.
+- **NOT RUN:** the test has not been executed.
+- **NOT VERIFIED:** no sufficient objective evidence exists.
+- **FAIL:** a defined acceptance criterion was not met. Preserve the failure record and corrective action; do not relabel it HOLD merely to hide a failed test.
+
+Never merge these status classes into a single overall PASS. A subsystem can have software PASS and physical HOLD at the same time.
+
+## 6. Zero-cost and supplier-contact controls
+
+Permitted in this preparation phase: repository inspection, GPT-assisted engineering, public manufacturer datasheet research, open-source local tools, local CPU calculations, synthetic simulation, documentation, GitHub Actions within available quota and free public evidence review.
+
+Not permitted without a separate explicit Founder decision: paid APIs/services, paid cloud/GPU, subscriptions, paid laboratory work, purchase, sample order, factory contract, paid enquiry, deposit, fabrication, battery assembly, energising or physical EVT. Do not initiate supplier outreach or imply engagement through this plan.
+
+## 7. Current decision
+
+| Area | Current evidence | Decision |
 |---|---|---|
-| PUI89 AI HOME Shared AI Core v0.1 Adapter | SUCCESS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52993583753 |
-| AI HOME R04 Reference CAD Reproduction | SUCCESS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52993583796 |
-| AI HOME Controlled Component Input Package | SUCCESS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52993583771 |
-| AI HOME Full Unit Test Suite | SUCCESS — 231 tests; compileall PASS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52993583787 |
-| PUI89 Automated Repository Quality Gate | SUCCESS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52993583846 |
-| PUI89 Security Audit | SUCCESS — static baseline only | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52993583857 |
+| Repository CI | Last completed exact-head regression: 5/5 workflows; 163 tests; compileall on commit 577ef4a979e0a8e646607df91ad2d71963d94653. Any later commit requires a new exact-head run. | PASS — LAST VERIFIED CODE HEAD 577ef4a |
+| R04 reference CAD | 20 parts / 190 static pairs; reference-only reproduction | PASS — STATIC REFERENCE ONLY |
+| Vibration | No selected sensor, calibration, baseline or physical test | HOLD |
+| Safety | Requirements/register and software checks; no physical safety chain tests | HOLD |
+| Privacy | Requirements defined; no verified per-camera hardware implementation/tests | HOLD |
+| Power | No approved battery/BMS/charger MPN or physical/electrical evidence | HOLD |
+| Mechanical | 13/13 CAD inputs HOLD; no approved native master assembly/dynamic validation | HOLD |
+| BOM | 28/28 lines HOLD; no fully evidenced approved line | HOLD |
+| EVT | Mandatory design and physical evidence incomplete | CLOSED |
 
-The unit-test job executed the complete suite, integrated engineering-gate audit, CAD release-artifact inventory audit, and compile step. The CAD job rebuilt reference STEP parts/assembly, validated URDF XML, ran the static 190-pair audit, checked four reference drive interfaces, ran interface contract tests, and rebuilt the envelope-only Rev X1 STEP smoke test. The component-input job verified that an empty production intake correctly fails closed and ran its contract tests.
+**Final instruction:** continue parallel zero-cost engineering and simulation; correct every reproducible software/design defect; rerun full regression on every resulting head; search for missing authoritative evidence; preserve all unresolved physical and provenance gaps as HOLD. No EVT, purchase, fabrication, supplier award or manufacturing release is authorised by this plan.
 
-**Scope limitation:** workflow success means the configured automated checks completed successfully. It is not evidence of product certification, physical hardware operation, supplier provenance, penetration testing, or manufacturing readiness.
 
-## 3. Integrated implementation and function scope
+## 8. Fast Track implementation increment — 31 December 2026
 
-PR #206 selectively integrated the strengthened controls from PR #207 without merging #207 or creating a duplicate canonical PR:
-- controlled component-input package and fail-closed release-input validation;
-- strict CSV/header, finite numeric, HTTPS evidence URI, SHA-256, China-origin and ownership/control checks;
-- integrated 13-gate release audit;
-- P1 Master Function Register with 95 unique requirement IDs and scope-policy tests;
-- CAD release-artifact inventory audit;
-- four-drive interface gap audit;
-- electrical/harness, FEA/thermal, candidate research, factory-screen and Zero-Cost preparation material.
+This increment adds executable zero-cost engineering outputs across all eight work packages. It does not close hardware or provenance gates.
 
-The 95-function register is a requirements/traceability inventory. It is **not** proof that 95 functions are implemented, integrated, or verified on a physical prototype. Do not infer that the maximum-three-deferral objective is met until each function has implementation and verification evidence.
+### FT-01 Vibration — software filter pipeline implemented
 
-## 4. Current engineering gate status
+- Added dependency-free Blackman-windowed FIR low-pass and band-pass design, causal FIR application, and anti-alias filtering before integer decimation.
+- Added validation for finite sample data, sample-rate/cutoff bounds, odd FIR tap count, clipping flag and decimation factor.
+- Added deterministic synthetic tests for passband/stopband behaviour, band-pass rejection, anti-alias decimation and invalid input.
+- Software output is labelled synthetic/software-only; startup transient is explicit. No analogue anti-alias front-end, sensor MPN, calibration, measured baseline, fault diagnosis or physical sensitivity claim is established.
 
-| Gate / evidence domain | Current status | Required closure evidence |
-|---|---|---|
-| Integrated release gates | 0/13 closed; 6 partial; 7 open/HOLD/NOT RUN | Objective evidence for each individual gate; independent review |
-| Component intake | 0 component rows, 0 interface rows, 0 evidence rows; HOLD | Exact MPNs, interface data, controlled source files, hashes and linked official evidence |
-| Production CAD inventory | 0/7 production artifact categories | Native FreeCAD master; release STEP; mesh exports; editable 2D drawings; controlled PDFs; KiCad schematic and PCB |
-| Four drive interfaces | 4/4 unverified | Actual selected motor/gearbox/wheel/brake/encoder interfaces, verified geometry, loads, tolerances and functional tests |
-| CAD input register | 13/13 HOLD | Complete verified inputs; no guessed dimensions or tolerances |
-| Premium Non-China BOM | 28/28 HOLD | Exact manufacturer/MPN, actual COO and factory site, ownership/control and sub-tier provenance, official datasheets/certificates, CAD mapping |
-| Physical verification | 0 tests run; 0 physical PASS | Real prototype, approved numerical criteria, calibrated instruments, safe fixtures, qualified labs where applicable, signed evidence |
-| Safety | HOLD | Competent risk assessment/PLr, implemented safety architecture and measured physical response |
-| Privacy | HOLD | Frozen camera inventory, opaque manual shutter, independent hardware capture inhibit and per-camera optical/frame-path proof |
-| Power / battery | HOLD | Exact cell/pack/BMS/charger MPNs and provenance, released schematic, protection coordination, electrical and thermal evidence |
-| Mechanical | HOLD | Native master assembly, approved drawings/STEP, mass/CoG, dynamic swept-volume/tolerance analysis, FEA and physical fit |
-| EVT / Manufacturing Release | CLOSED / NOT AUTHORIZED | All prerequisite design, sourcing, safety, privacy, power, physical and independent approval gates |
+### FT-02 Safety — preliminary hazard analysis and fault matrix
 
-## 5. Reference CAD — strictly bounded PASS
+- Added 20-hazard preliminary register and eight safety-function definitions in `AI_HOME_PRELIMINARY_SAFETY_HAZARD_ANALYSIS_20261231.md`.
+- Expanded software fault tests to cover false/unknown states across E-stop-related interlocks, watchdog, brake, cliff, bumper, tilt, wheel motion, localization, sensor freshness and service cover.
+- Severity, exposure, avoidability, PLr, safety circuit, physical response and acceptance limits remain for competent risk assessment and exact hardware design. No physical safety PASS.
 
-The R04 workflow reports 20 reference parts, 190 static pairs, 0 volumetric collision pairs, 0 static clearance-fail pairs, and 3.22 mm minimum non-contact clearance. The Rev X1 envelope-only smoke test reports one valid solid at 270 × 320 × 304 mm.
+### FT-03 Privacy — per-camera hardware interface contract
 
-These are reference/static checks only. They do not prove a complete production assembly, functional drive joints, dynamic clearance, tolerances, serviceability, FEA, mass/CoG, ingress, safety, or physical fit. All four drive interfaces remain unverified. A separate reported Rev X2 export discrepancy (target 270 × 320 × 304 mm versus reported 270 × 320 × 262 mm) remains unresolved and must not be silently normalized.
+- Added per-camera interface-control specification with one-to-one Camera/Shutter/Inhibit identities, fail-closed state precedence, frame-path restrictions and individual test matrix.
+- Added an executable inventory contract that rejects missing or duplicate camera/shutter/inhibit identifiers.
+- Camera count and exact MPNs remain unfrozen. Native shutters, hardware inhibit channels, electrical schematics, camera bus isolation and physical tests remain HOLD.
 
-## 6. Physical verification plan
+### FT-04 Power — power/battery/thermal architecture
 
-The physical verification plan contains 37 planned test cases across vibration, mobility, safety/E-stop, privacy/shutter, power/battery/charging, mechanical, ingress, EMC and durability.
+- Added six functional power domains, charge/dock interlock requirements, BMS/cell/protection coordination, wiring/EMC constraints and thermal design requirements.
+- Existing software telemetry guard remains a simulation aid and never grants power or charge authority.
+- Chemistry, topology, voltages, current limits, fuses, BMS/charger MPNs, exact provenance, schematic, calibrated thermal data and physical battery tests remain HOLD.
 
-- Real-prototype tests run: **0**
-- Physical PASS: **0**
-- Physical FAIL: **0** (no physical test has been run; this is NOT a pass)
-- All 37 planned tests remain NOT RUN or HOLD pending exact hardware, approved criteria, calibrated instruments, safe fixtures and qualified facilities as applicable.
-- Destructive or battery-abuse testing is restricted to a qualified laboratory.
+### FT-05 Mechanical — input and dynamic-clearance closure protocol
 
-The test-plan contract tests verify document/matrix completeness only. They do not execute the physical tests.
+- Added six interface-control definitions and a dynamic swept-volume/tolerance method covering actual moving parts, runout, bearing play, deflection, harness movement, thermal expansion and wear.
+- Expanded the 13-row CAD input register with evidence URI, SHA-256, reviewer, approval date and approved interface reference fields.
+- Added a fail-closed CAD input evidence validator. The current register remains 13/13 HOLD. It does not generate or approve geometry.
+- The 304 mm vs 262 mm envelope discrepancy remains unresolved. No native production assembly, dimensioned release drawings, FEA or physical fit is claimed.
 
-## 7. Non-China provenance and supplier controls
+### FT-06 BOM — provenance evidence gate
 
-ZCOR-6 remains fail-closed:
-- exact manufacturer and orderable MPN required;
-- actual country of origin and manufacturing site required;
-- ownership/control and relevant sub-tier provenance required;
-- official manufacturer datasheets/certificates and traceable evidence required;
-- unknown or incomplete evidence = HOLD;
-- China origin or China control = REJECT.
+- Added a fail-closed CSV evidence-completeness screen for manufacturer, exact MPN, COO, actual manufacturing site, ownership/sub-tier evidence, official datasheet/certificate and CAD instance mapping.
+- Complete rows become eligible for human ZCOR-6 review only; the tool cannot authenticate evidence or auto-approve a supplier.
+- Current Premium Non-China BOM remains 28/28 HOLD. No component, supplier or manufacturing site is approved.
 
-No supplier/component is approved. GPV is excluded from the current target shortlist. Synergy Technology is a research-only, no-cost, non-binding due-diligence lead, not a selected or approved factory; legal entity, Thai site, capabilities, ownership/control and supply chain remain unverified. C.E. ANTS and Kimball Electronics Thailand are research leads only. No factory has been contacted and no confidential CAD has been disclosed.
+### FT-07 Full regression
 
-No RFQ award, PO, paid engagement, purchase, deposit, fabrication, battery assembly, charging, energising, powered movement or physical EVT is authorized. A future factory interaction, if separately authorized, is limited to non-binding capability/source-intake/DFM feasibility review after due diligence.
+The following changed files and all dependent tests must be checked on the exact new commit: vibration filters/tests, privacy inventory validator/tests, BOM provenance gate/tests, CAD input gate/tests, subsystem architecture documents, CAD input CSV schema and this baseline. The 163-test regression passed on exact PR head 577ef4a979e0a8e646607df91ad2d71963d94653. Any later commit requires a fresh exact-head run.
 
-## 8. Zero-Cost and product-safety constraints
+### FT-08 EVT gate
 
-Use only verifiably free preparation and local/standard GitHub-hosted execution. No paid APIs, subscriptions, cloud/GPU rentals, hidden-cost services or paid testing are authorized under the current preparation scope. Do not lower safety, durability, battery, electrical or material quality to meet a budget.
+The eight work packages have executable software and controlled design outputs; 5/5 CI workflows and 163 unit tests passed on exact head 577ef4a979e0a8e646607df91ad2d71963d94653, but mandatory physical and supplier evidence remains missing. EVT stays CLOSED. No paid services, purchase, supplier outreach, fabrication, battery assembly, energising or physical test is authorized.
 
-AI HOME must not use face recognition. Every camera requires an opaque manual physical shutter and independent hardware capture inhibit. Closed, unknown or fault states must fail closed; software, network and remote commands must not override the physical privacy barrier or remotely open the shutter.
+### Current evidence classification for this increment
 
-## 9. Next closure sequence
+| Work package | New output | Current classification | Remaining gate |
+|---|---|---|---|
+| Vibration | FIR low-pass/band-pass, anti-alias decimator and synthetic tests | SOFTWARE / SYNTHETIC — PASS — SOFTWARE / SYNTHETIC on commit 577ef4a979e0a8e646607df91ad2d71963d94653 | Analogue front-end, exact sensor/provenance, calibration and bench |
+| Safety | 20 hazards, eight safety functions, expanded fault matrix | REQUIREMENTS + SOFTWARE CONTRACT — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Competent risk assessment, PLr, circuit and physical tests |
+| Privacy | Per-camera hardware interface and unique-ID inventory contract | INTERFACE + SOFTWARE CONTRACT — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Camera count/MPNs, physical shutter/inhibit, frame-path proof |
+| Power | Six-domain architecture and protection/thermal requirements | ARCHITECTURE — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Exact pack/BMS/charger and physical electrical/thermal tests |
+| Mechanical | 13-input evidence fields and dynamic-clearance method | PROCESS + GATE SOFTWARE — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Real component inputs, native master CAD and dynamic analysis |
+| BOM | Provenance evidence completeness gate | GATE SOFTWARE — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Authoritative part/lot evidence and human ZCOR-6 review |
+| Regression | Exact-head CI plan and added tests | PASS — 5/5 workflows, 163 tests and compileall on verified code head 577ef4a | Any later change requires exact-head revalidation |
+| EVT | Consolidated gate boundary | CLOSED | All mandatory evidence and separate Founder authorization |
 
-1. Reconcile the authoritative 95-function register with actual code, subsystem interfaces and verification evidence; mark each function IMPLEMENTED / PARTIAL / NOT IMPLEMENTED / NOT VERIFIED with evidence links. Do not claim the maximum-three-deferral target until proven.
-2. Close software-only gaps with deterministic code, synthetic tests, static checks and independent review where the required inputs are known. Keep unknown physical inputs as HOLD.
-3. Populate component, interface and evidence intake only from official, verifiable manufacturer sources; reject unknown or China-controlled provenance.
-4. Resolve geometry/interface conflicts and create editable native CAD and production drawing artifacts only from approved source inputs; run exact-head CAD regression after every change.
-5. Complete safety, privacy, power, thermal, FEA and dynamic-clearance engineering when exact hardware and validated inputs exist.
-6. Conduct physical EVT and applicable EMC/battery/lab testing only after safe hardware, approved criteria, qualified facilities and explicit Founder authorization exist.
-7. Re-run the complete Fast Track validation on the final candidate commit. Record exact SHA, workflow run IDs, test counts, artifacts, unresolved failures and gate decisions. Never carry forward an older commit's PASS.
+**Current decision remains: ENGINEERING HOLD / EVT CLOSED / NOT FOR MANUFACTURE.**
 
-## 10. Change control
 
-This is a controlled evidence snapshot, not a declaration of completion. If the PR head changes, all status claims must be re-evaluated against the new exact SHA. A workflow not triggered, cancelled, skipped, or missing required evidence is NOT PASS. A passing validator that correctly reports HOLD is a PASS for the validator, not a PASS for the blocked product gate.
+## 9. Latest exact-head evidence and physical verification plan — 31 December 2026
+
+PR #206 advanced beyond the earlier 155-test checkpoint and the subsequent 162-test run. The latest verified head is 577ef4a979e0a8e646607df91ad2d71963d94653:
+- 5/5 GitHub Actions workflows completed successfully: Repository Quality Gate (52987345035), Full Unit Test Suite (52987345021), Security Audit (52987345014), Shared AI Core Adapter (52987344990), and R04 Reference CAD Reproduction (52987345023).
+- Full Unit Test Suite: 163 tests passed; compileall passed.
+- R04 result is reference-only STEP/URDF reproduction and static geometry audit; it is not a production assembly or physical test.
+- The 95-function register contains 95 unique requirement IDs. Requirements are not proof of implementation.
+- The Physical Verification Master Plan registers 37 tests across vibration, mobility, safety, privacy, power, mechanical, environment, EMC and durability. Physical tests run on a real prototype: 0; physical PASS: 0. All remain NOT RUN or HOLD.
+- Physical test-plan contract checks validate matrix structure and evidence rules only. They do not execute or pass any hardware test.
+
+### Standards correction record
+Official IEC catalogue evidence confirms the portable sealed secondary lithium-cell/battery safety publication intended here is IEC 62133-2:2017 + AMD1:2021, publication record https://webstore.iec.ch/en/publication/70017. IEC 62137 is a different series relating to electronics assembly and solder-joint test methods. The physical verification plan therefore uses IEC 62133-2, not IEC 62137-2. Battery-standard applicability remains conditional on final product and battery classification; this correction is not a compliance declaration.
+
+**Current decision:** software/repository CI PASS on the exact head above; reference CAD PASS only within its stated scope; all physical engineering gates HOLD/NOT RUN; EVT CLOSED; NOT FOR MANUFACTURE.
+
+
+## 10. Factory due-diligence correction and latest exact-head regression — 31 December 2026
+
+**Latest verified PR head at this record:** `e47c2dd5d1efefa1e73d3fb9b0d084491d134900`.
+
+- Corrected `AI_HOME_FACTORY_VERIFICATION_AND_GAP_CLOSURE_PLAN_20261231.md`: GPV is removed from the candidate shortlist. Synergy Technology is the first **no-cost, non-binding due-diligence lead only**. Its exact legal entity, Thai site, capability, ownership/control and supply-chain provenance remain unverified. It is not selected, approved, contacted or appointed.
+- Added a regression contract test to keep the disqualified factory out of the shortlist and require explicit non-binding and ZCOR-6 language. The first test run exposed two wording mismatches in the new test assertions (not product code); corrected the assertions to match the controlled document wording and reran successfully.
+- Factory package use is limited to a non-binding capability/source-intake/DFM feasibility review. It is not an RFQ award, paid engagement, purchase order, fabrication authorization, EVT authorization or Manufacturing Release. No confidential CAD has been disclosed.
+- Exact-head regression on `e47c2dd5d1efefa1e73d3fb9b0d084491d134900`: **5/5 GitHub Actions workflows SUCCESS**. Full Unit Test Suite: **164 tests passed** and compileall passed; Repository Quality Gate, Security Audit, Shared AI Core Adapter and R04 Reference CAD Reproduction all succeeded.
+- R04 static reference audit: 20 parts / 190 pairs / 0 collision pairs / 0 clearance-fail pairs / 3.22 mm minimum non-contact clearance. This is reference-only evidence. The separate Rev X1 envelope smoke test is a single valid envelope solid (270 × 320 × 304 mm); chassis, wheels, motors, battery, electronics, sensors, wiring and payload are not represented. Native FreeCAD master assembly, component fit, dynamic clearances, tolerance, mass/CoG, strength, thermal, electrical safety, mobility and physical safety remain unverified.
+- Physical verification on a real AI HOME prototype: **0 tests run; 0 physical PASS**. All 37 physical test cases remain NOT RUN or HOLD.
+- **Decision:** Software/repository CI PASS on the exact head above; reference CAD PASS only within its explicit static/reference scope; engineering HOLD; EVT CLOSED; Manufacturing Release NOT AUTHORIZED.
+
+Any later commit requires a new exact-head regression. Do not transfer PASS from a prior SHA.
+
+
+## 11. Exact-head revalidation and baseline correction — 31 December 2026
+
+This section supersedes the older “latest verified” commit references in Sections 1, 7, 8, 9 and 10 wherever they conflict with the current exact-head result below. Historical entries are retained as history and must not be interpreted as the current head.
+
+**Current PR:** #206 — OPEN / DRAFT / NOT MERGED  
+**Branch:** `engineering/ai-home-prototype1-premium-nonchina-20261231`  
+**Exact verified head:** `7858a9925df33bf1bfe6a59fc6d9733fbcce141b`
+
+**Exact-head GitHub Actions results (all completed successfully):**
+1. Full Unit Test Suite — SUCCESS; **164 tests passed**, compileall passed. [Run 52990375722](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52990375722)
+2. Repository Quality Gate — SUCCESS. [Run 52990375748](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52990375748)
+3. Security Audit — SUCCESS. [Run 52990375839](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52990375839)
+4. Shared AI Core Adapter — SUCCESS. [Run 52990375704](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52990375704)
+5. R04 Reference CAD Reproduction — SUCCESS. [Run 52990375721](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52990375721)
+
+**R04 scope boundary:** 20 reference parts / 190 static pairs / 0 collision pairs / 0 clearance-fail pairs / 3.22 mm minimum non-contact clearance. Rev X1 envelope-only smoke test: one valid solid, 270 × 320 × 304 mm. This does not represent a complete AI HOME assembly and does not prove native FreeCAD assembly integrity, component fit, dynamic clearance, tolerance stack, mass/CoG, strength, thermal performance, electrical safety, mobility or physical safety.
+
+**Additional implementation evidence:** the factory due-diligence contract test now guards against reintroducing GPV into the shortlist, requires Synergy Technology to remain a research-only no-cost/non-binding lead, and checks that ZCOR-6 language is preserved. The test suite passed on this exact head. This is a documentation-policy regression guard, not supplier qualification.
+
+**Current physical evidence:** 37 physical test cases registered; real-prototype physical tests run = **0**; physical PASS = **0**. Tests remain NOT RUN or HOLD pending a real prototype, exact approved components, approved criteria, calibrated equipment, safe fixtures and competent review. CAD input register remains 13/13 HOLD; Premium Non-China BOM remains 28/28 HOLD.
+
+**Current decision:** SOFTWARE / REPOSITORY CI PASS on exact head `7858a9925df33bf1bfe6a59fc6d9733fbcce141b`; R04 PASS — STATIC REFERENCE ONLY; ENGINEERING HOLD; EVT CLOSED; NOT FOR MANUFACTURE; Manufacturing Release NOT AUTHORIZED. No supplier is approved or contacted. No purchase, payment, fabrication, battery assembly, charging, energising or physical EVT is authorized.
+
+Any subsequent commit supersedes this exact-head result and requires a fresh exact-head regression. Never transfer PASS from a prior SHA.
+
+## 12. Corrective implementation — evidence-gate hardening (31 December 2026)
+
+This section records the corrective code/test change set after the historical Rev 1.4 evidence snapshot above. The latest exact-head result must be recorded separately after all required workflows complete; historical PASS results are not transferred to a later SHA.
+
+### BOM / ZCOR-6 validator correction
+- tools/ai_home_bom_provenance_gate.py now rejects malformed/duplicate CSV headers, missing required columns, malformed rows, duplicate or missing line IDs, invalid/non-positive quantities and unresolved placeholders.
+- COO screening now recognises China/PRC and Hong Kong/Macao aliases. Manufacturing-site and ownership/sub-tier screening detects positive China/PRC/Hong Kong/Macao control/origin indicators while avoiding a simple false-positive on an explicit non-China declaration.
+- A field-complete row is labelled COMPLETE_FIELDS_REQUIRES_HUMAN_ZCOR6_REVIEW; it is not approved, authenticated or released. The validator explicitly reports auto_approval=false and supplier_approval=false.
+
+### CAD input evidence correction
+- tools/ai_home_cad_input_gate.py now requires the complete 13-row schema, unique input IDs, CLOSED status, a valid ISO approval date, reviewer and interface reference.
+- Hashes are recomputed from actual repository-local evidence files referenced with repo://; missing files, unsafe/traversal paths, symlink escapes, invalid hashes and hash mismatches remain HOLD.
+- Remote URLs are not fetched or treated as hash-verified. A remote-only reference cannot make an input eligible for review.
+- Even a fully populated synthetic/local fixture is labelled READY_FOR_INDEPENDENT_REVIEW_ONLY; physical geometry and engineering gate closure remain false.
+
+### Regression coverage
+- BOM provenance tests cover the canonical 28-line HOLD state, human-review-only disposition, China origin, Hong Kong/Macao aliases, China-controlled ownership, explicit non-China wording, placeholders, duplicate IDs and malformed schema.
+- CAD input tests cover the canonical 13/13 HOLD state, actual local-file hash verification, mismatched hashes, path traversal, remote references, invalid approval dates, duplicate IDs and malformed schema.
+- These tests validate software controls only. They do not authenticate supplier evidence, prove ownership, validate geometry or establish physical performance.
+
+**Revalidation status at the time this section was authored:** the new exact-head GitHub Actions run is pending. Do not claim this corrective change set as PASS until the new full workflow set has completed successfully on its exact commit.

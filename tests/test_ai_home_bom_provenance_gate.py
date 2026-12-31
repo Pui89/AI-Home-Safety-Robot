@@ -11,7 +11,7 @@ class BomProvenanceGateTests(unittest.TestCase):
     def _write(self, rows, fields=None):
         handle = tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", delete=False)
         columns = fields or ("line_id", *REQUIRED, "quantity", "status")
-        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
         handle.close()
