@@ -34,3 +34,15 @@ Every image-capturing camera in the final product must have its own dedicated, m
 - FreeCAD FCStd is not generated in this runtime.
 - Manufacturing release is NOT APPROVED.
 See `docs/AI_HOME_GLOBAL_DESIGN_BASELINE.md` and `reports/AI_HOME_GLOBAL_DESIGN_QA.json`.
+
+
+## Latest exact-head reproduction record — 1 January 2027
+
+GitHub Actions run 53011919985 reproduced the reference geometry successfully:
+- 20 reference parts and 190 unique static pairs.
+- 0 collision pairs and 0 clearance-fail pairs.
+- Minimum non-contact clearance 3.22 mm against the configured 3.00 mm reference threshold.
+- Reference envelope read-back: 270 × 320 × 304 mm, with zero bounding-box delta.
+- Four drive-interface pairs remain OPEN / UNVERIFIED; no motor/shaft/gear/bearing/mount/load path is established.
+
+The separate Rev X1 envelope-only STEP smoke test also passed: one valid solid, 270 × 320 × 304 mm. This single solid is an envelope marker, not a product assembly. It excludes the chassis, wheels, motors, gearboxes, battery/BMS, compute, sensors, wiring, connectors, fasteners, guards, dock and payload. Neither result closes production CAD, dynamic clearance, tolerance, mass/CoG, FEA, safety or manufacturability gates.
