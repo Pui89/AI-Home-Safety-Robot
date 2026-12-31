@@ -164,7 +164,7 @@ Acceptance:
 - No interference throughout the approved motion envelope.
 - Clearance criteria include manufacturing tolerance, assembly variation, runout, bearing play, deflection, wear and thermal expansion; static 3.0 mm reference screen is not a substitute for this calculation.
 - No performance claim for rough floors, slopes, thresholds, wet/slippery surfaces or obstacle crossing until physically tested.
-- Factory records solver/model versions, assumptions, mesh/convergence or analytical method, loads, constraints and independent review.
+- The qualified analyst/provider records solver/model versions, assumptions, mesh/convergence or analytical method, loads, constraints and independent review; PUI89 reviews the report against the controlled design inputs.
 
 ### WP-07 — Electrical, battery and thermal engineering
 
@@ -196,7 +196,7 @@ Required architecture:
 - No AI output directly commands hazardous actuators or certified household protection devices.
 - Secure update/recovery, access control, signed artifacts where supported, minimal data collection, retention/deletion and audit logs.
 
-Deliverables: hazard analysis/FMEA, safety requirements, wiring/logic diagram, threat model, privacy/data-flow diagram, fault-injection protocols and test reports.
+**PUI89 + GPT design deliverables:** hazard analysis/FMEA, product safety requirements, safety-state architecture, privacy/data-flow and threat models, camera/shutter/inhibit design requirements, fault-injection protocols and measurable acceptance criteria. **Factory / qualified specialist deliverables:** DFM findings, manufacturing/assembly records, physical test setup, executed fault-injection and per-camera test reports with raw evidence; all design changes remain subject to PUI89 approval.
 
 Acceptance: every safety-critical requirement has an executed verification record. Camera privacy acceptance is 100% camera-by-camera: physical shutter fitted to each lens, independent hardware capture inhibit verified for each camera, fail-closed behavior demonstrated, and no image data captured or propagated in inhibited states. If the factory cannot validate a safety function, it must nominate an independent competent test provider; do not self-certify by declaration.
 
