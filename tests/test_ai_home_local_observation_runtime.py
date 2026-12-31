@@ -59,6 +59,37 @@ class LocalRuntimeTests(unittest.TestCase):
    db.export_bundle_json()
   db.close()
 
+ def test_persistent_review_queue_prioritises_warning_without_media(self):
+  db=LocalEventLedger()
+  db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"INFO"})
+  db.add({"event_id":"E2","created_at":NOW,"zone_id":"F1","metric":"water","severity":"WARNING"})
+  queue=db.review_queue()
+  self.assertEqual([x["event_id"] for x in queue],["E2","E1"])
+  self.assertNotIn("payload",queue[0])
+  self.assertEqual(db.verify_audit_chain()["state"],"VALID")
+  db.close()
+
+ def test_human_review_persists_reviewer_note_and_chain(self):
+  db=LocalEventLedger()
+  db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
+  db.review("E1","ACKNOWLEDGED",reviewer="local-owner",note="Inspected locally",at=NOW)
+  self.assertEqual(db.list_events()[0]["status"],"ACKNOWLEDGED")
+  audit=db.audit_history()[-1]
+  detail=__import__("json").loads(audit["detail"])
+  self.assertEqual(detail,{"note":"Inspected locally","reviewer":"local-owner"})
+  self.assertEqual(db.verify_audit_chain()["state"],"VALID")
+  db.close()
+
+ def test_human_review_requires_reviewer_and_note_and_open_state(self):
+  db=LocalEventLedger()
+  db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
+  with self.assertRaisesRegex(ValueError,"reviewer_required"):
+   db.review("E1","ACKNOWLEDGED",reviewer="",note="checked",at=NOW)
+  db.review("E1","DISMISSED",reviewer="owner",note="not relevant",at=NOW)
+  with self.assertRaisesRegex(ValueError,"only_OPEN_events_can_be_reviewed"):
+   db.review("E1","ACKNOWLEDGED",reviewer="owner",note="again",at=NOW)
+  db.close()
+
  def test_audit_hash_chain_valid_after_create_and_transition(self):
   db=LocalEventLedger()
   db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
