@@ -79,6 +79,16 @@ _BOOLEAN_SIGNALS = {
 _ALARM_SIGNALS = {"smoke_alarm", "co_alarm", "gas_alarm"}
 
 
+def _finite_number(value: object) -> bool:
+    """Return False, rather than raising, for unrepresentably large integers."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 def _parse_time(value: str) -> datetime:
     if not isinstance(value, str) or not value.strip():
         raise ValueError("timestamp_required")
@@ -99,7 +109,7 @@ def validate_observation(observation: Observation, *, now: str,
         return False, "observation_type_invalid"
     for policy_value in (max_age_seconds, allowed_future_skew_seconds):
         if (isinstance(policy_value, bool) or not isinstance(policy_value, (int, float))
-                or not math.isfinite(float(policy_value)) or policy_value < 0):
+                or not _finite_number(policy_value) or policy_value < 0):
             return False, "observation_validation_policy_invalid"
     required = (observation.observation_id, observation.sensor_id,
                 observation.signal_name, observation.zone, observation.source_type)
@@ -128,7 +138,7 @@ def validate_observation(observation: Observation, *, now: str,
     else:
         if isinstance(observation.value, bool) or not isinstance(observation.value, (int, float)):
             return False, "numeric_signal_requires_number"
-        if not math.isfinite(float(observation.value)):
+        if not _finite_number(observation.value):
             return False, "numeric_value_not_finite"
         if observation.signal_name == "relative_humidity_pct" and not 0 <= observation.value <= 100:
             return False, "humidity_out_of_range"
@@ -137,7 +147,7 @@ def validate_observation(observation: Observation, *, now: str,
     if observation.uncertainty is not None and (
         isinstance(observation.uncertainty, bool)
         or not isinstance(observation.uncertainty, (int, float))
-        or not math.isfinite(float(observation.uncertainty))
+        or not _finite_number(observation.uncertainty)
         or not 0 <= observation.uncertainty <= 1
     ):
         return False, "uncertainty_invalid"
@@ -173,14 +183,14 @@ def evaluate_observations(
         raise ValueError("configured_thresholds_must_be_mapping")
     if (isinstance(corroboration_window_seconds, bool)
             or not isinstance(corroboration_window_seconds, (int, float))
-            or not math.isfinite(float(corroboration_window_seconds))
+            or not _finite_number(corroboration_window_seconds)
             or corroboration_window_seconds < 0):
         raise ValueError("corroboration_window_must_be_nonnegative_finite")
     thresholds = dict(configured_thresholds or {})
     for key, threshold in thresholds.items():
         if key not in {"temperature_c", "relative_humidity_pct", "vibration_rms", "battery_temperature_c"}:
             raise ValueError(f"unsupported_threshold_signal:{key}")
-        if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not math.isfinite(float(threshold)):
+        if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not _finite_number(threshold):
             raise ValueError(f"invalid_threshold:{key}")
     valid, rejected, reasons = [], [], []
     for item in observations:
