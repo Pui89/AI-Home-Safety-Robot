@@ -442,11 +442,12 @@ Forth publicly offers R&D product design, prototype delivery, PCBA, box-build, N
 
 ### 13.7 Recommended evaluation order — not a final award
 
-1. **GPV Thailand:** first integrated prime-contractor capability screen, conditional on written Thailand-only project execution and complete no-China supply-chain traceability.
-2. **DMIC Lab:** parallel prototype-engineering feasibility screen for one-off device development, CAD, electronics/software and rapid iteration.
-3. **Benchmark Korat:** regional option for electronics/automation/test engineering close to PUI89's Korat region; verify one-off product prototype support.
-4. **Forth EMS:** alternative electronics/NPI/box-build and test partner; verify mechanical prime capability.
-5. **Fullstack Robotics:** specialist review for mobility/robotics architecture only; avoid adopting a closed proprietary stack without a documented export/ownership agreement.
+1. **Synergy Technology:** preferred first non-confidential capability screen, conditional on current certificates, ownership/control, Pathum Thani site, full mechanical/mechatronic prototype capability and complete non-China supply-chain evidence.
+2. **DMIC Lab:** parallel one-off prototype-engineering feasibility screen for CAD, electronics/software and rapid iteration.
+3. **GPV Thailand:** alternate integrated EMS/mechanics candidate only with written Thailand-only execution and complete non-China sub-tier traceability.
+4. **Benchmark Korat:** regional option for electronics/automation/test engineering close to PUI89's Korat region; verify one-off product prototype support.
+5. **Forth EMS:** alternative electronics/NPI/box-build and test partner; verify mechanical prime capability.
+6. **Fullstack Robotics:** specialist review for mobility/robotics architecture only; avoid adopting a closed proprietary stack without a documented export/ownership agreement.
 
 Do not choose by online rating, location, company size or marketing claims. Ask each candidate the same capability matrix, request anonymized sample deliverables, verify legal entity/site and sub-tier provenance, and compare written scope, cost, ownership, schedule, evidence quality and exclusions. No contact, disclosure of confidential CAD, paid work or purchase is implied by this research.
 
