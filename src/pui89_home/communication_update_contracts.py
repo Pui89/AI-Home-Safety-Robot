@@ -172,7 +172,7 @@ def verify_update_package_preflight(*, manifest, payload, current_version,
         return {"state": "HOLD", "reasons": ["current_version_missing"], **_DENIED}
     if not isinstance(target_hardware_id, str) or not target_hardware_id.strip():
         return {"state": "HOLD", "reasons": ["target_hardware_id_missing"], **_DENIED}
-    version_pattern = re.compile(r"^\d+(?:\.\d+){1,3}$")
+    version_pattern = re.compile(r"[0-9]+(?:\.[0-9]+){1,3}")
     versions = (manifest["version"], current_version, manifest["rollback_version"])
     if any(not version_pattern.fullmatch(v) for v in versions):
         return {"state": "HOLD", "reasons": ["version_format_invalid"], **_DENIED}
@@ -217,7 +217,7 @@ def validate_rollback_plan(*, current_version, rollback_version,
                rollback_payload_sha256, recovery_evidence_ref, rollback_test_evidence_ref)
     if any(not isinstance(x, str) or not x.strip() for x in strings):
         return {"state": "HOLD", "reasons": ["rollback_plan_metadata_missing"], **_DENIED}
-    pattern = re.compile(r"^\d+(?:\.\d+){1,3}$")
+    pattern = re.compile(r"[0-9]+(?:\.[0-9]+){1,3}")
     if any(not pattern.fullmatch(x) for x in (current_version, rollback_version, last_known_good_version)):
         return {"state": "HOLD", "reasons": ["rollback_version_format_invalid"], **_DENIED}
     if not re.fullmatch(r"[0-9a-f]{64}", rollback_payload_sha256):
