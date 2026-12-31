@@ -6,6 +6,9 @@
 
 ## 1. Product size and mass
 
+**Single CAD dimension authority:** `cad/AI_HOME_MASTER_ENVELOPE.json`, configuration `AIH-ENV-270-320-304`. Every active/generated AI HOME reference CAD set must use W 270 × D 320 × H 304 mm (X=width, Y=depth, Z=height from floor datum). Do not maintain independent nominal dimensions in individual generators or drawings. Historical measurements remain separately labelled evidence, not alternative targets.
+
+
 | Parameter | Controlled target | Status / interpretation |
 |---|---:|---|
 | Width (W) | 270 mm (27.0 cm) | Nominal design target |
