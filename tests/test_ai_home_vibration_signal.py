@@ -44,10 +44,16 @@ class VibrationSignalPipelineTests(unittest.TestCase):
             dominant_frequencies([0.0] * 7 + [float("nan")], 100.0)
 
     def test_rejects_invalid_sample_rate(self):
+        for rate in (0.0, float("inf"), True):
+            with self.subTest(rate=rate):
+                with self.assertRaises(VibrationInputError):
+                    dominant_frequencies([0.0] * 16, rate)
+
+    def test_rejects_boolean_measurement_samples(self):
         with self.assertRaises(VibrationInputError):
-            dominant_frequencies([0.0] * 16, 0.0)
+            dominant_frequencies([0.0] * 15 + [True], 100.0)
         with self.assertRaises(VibrationInputError):
-            dominant_frequencies([0.0] * 16, float("inf"))
+            time_domain_features([0.0, True])
 
     def test_sensor_fault_fails_closed_without_features(self):
         result = analyze_vibration_window([0.0] * 16, 100.0, sensor_status="DISCONNECTED")
