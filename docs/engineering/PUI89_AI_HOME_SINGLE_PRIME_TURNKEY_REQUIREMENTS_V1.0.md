@@ -2,10 +2,12 @@
 
 **Document ID:** P89-HOME-PRIME-REQ-001  
 **Revision:** 1.0 | **Date:** 29 December 2026  
-**Status:** INTERNAL PROCUREMENT-PREPARATION BASELINE — NOT AN RFQ RELEASE  
+**Status:** INTERNAL ZERO-COST PREPARATION BASELINE — NOT FOR DISTRIBUTION / NOT AN RFQ  
 **Authority:** PUI89 Founder / Design Authority
 
 ## 1. Binding execution decision
+
+The active Phase 1 plan limits Prototype 1 to three functions: local home activity/appliance-state estimation; hazard indication and sensor-health/fault detection; local dashboard/alerts with offline operation and manual override. Prototype 1 is camera-independent by default; no camera or face recognition is required. Any later-added camera must have its own physical shutter and independent hardware capture inhibit.
 
 PUI89 will pursue **one accountable manufacturing and physical-validation prime contractor** to build, integrate, inspect, test and hand over the approved AI HOME prototype as one integrated engagement. PUI89 + GPT retain product design authority and prepare the product design package before any factory release. The prime may subcontract specialist work, but remains fully accountable to PUI89 for every interface, subcontractor, supplier, schedule, quality record, safety case, origin declaration, test and final handover.
 
@@ -36,7 +38,7 @@ The prime is the single point of responsibility. PUI89 may approve named critica
 PUI89 retains requirements, design authority, approval rights, final acceptance authority and contractually defined IP rights. The contractor may not silently reinterpret or relax requirements.
 
 Current targets (not manufacturing tolerances or released dimensions). Prototype 1 is limited to the three functions and zero-cost Phase 1 rules in `docs/engineering/AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md`; no external contact or RFQ is authorized during Phase 1:
-- width 250–280 mm; depth 300–330 mm; height 300–350 mm;
+- target envelope: W 270 × D 320 × H 304 mm; target only, not validated/frozen or released for manufacture;
 - complete mass target 4–6 kg including battery and all installed hardware;
 - complete mass ceiling 10 kg;
 - four-wheel indoor configuration;

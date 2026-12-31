@@ -27,16 +27,19 @@ AI HOME is an additional awareness layer, not a replacement for certified smoke,
 Measure doorways, corridors, furniture clearance, floor transitions, rugs, cables, thresholds and turning space. Define wheel diameter/material, traction, floor marking, noise, braking and stopping distance. Calculate complete mass/CoG, wheel loads, tip stability, payload position and retention. Specify enclosure material, impact/cleaning/thermal/ventilation needs, battery runtime and charge conditions, sensor FOV/blind zones/calibration, connector retention, service access, alert meanings, accessibility and offline fallback.
 
 ## 5. Internal PUI89 + GPT deliverables before any factory release
-1. Dimensioned industrial design and full native CAD assembly; STEP and dimensioned PDF/DXF.
-2. Chassis strength, wheel load and tip-stability calculations.
-3. Wheel/motor/gearbox selection with exact MPN, torque/speed/duty and thermal datasheets.
-4. Electrical block diagram, schematics, harness, connector pinouts, fusing/protection and charging design.
-5. Battery/BMS specification and safety evidence.
-6. Sensor/compute mounting, thermal design and interface-control document.
-7. Draft BOM with exact manufacturer/MPN, material grade, origin, manufacturing site and sub-tier traceability.
-8. Assembly instructions, torque schedule, inspection and end-of-line tests.
-9. Safe-state, stop and communications-loss behaviour.
-10. Prototype plan, quote, verification matrix and service/spares proposal.
+
+1. Requirements baseline, P1-F01 to P1-F03 function scope, operating design domain and measurable acceptance criteria.
+2. Native FreeCAD master assembly and linked native parts; STEP/STL exports from the approved revision.
+3. Dimensioned editable DXF and controlled PDF drawings, exploded assembly, part/instance register and SHA-256 manifest.
+4. Six physical ICDs, datum scheme, interface dimensions and verified mount/circuit/connector compatibility.
+5. Chassis strength, wheel load, stability, mass/CoG, dynamic swept-volume and worst-case tolerance calculations from verified inputs.
+6. Exact wheel/motor/gearbox candidates with manufacturer datasheets, mass, torque/speed/duty/thermal/braking data and Non-China provenance.
+7. Electrical architecture, schematics, PCB source, harness, connector pinouts, fusing/protection and charging design.
+8. Battery/BMS specification and safety evidence from verified manufacturer sources.
+9. Sensor/compute mounting, thermal design, privacy and offline requirements.
+10. Editable BOM with exact manufacturer/MPN, material grade, COO, manufacturing site and ownership/sub-tier traceability.
+11. Assembly definition, inspection plan, test procedures, evidence schema and acceptance criteria.
+12. Internal factory capability matrix, DFM/DFA questions, specialist test scope and itemized cost/risk model. These remain internal during Phase 1; no quotation or supplier contact is authorized.
 
 A future prime contractor's deliverables are DFM/DFA findings, manufacturing process/fixture proposals, as-built records, inspection data, controlled test raw data and complete editable handover. It must not replace PUI89's master CAD or make unapproved design substitutions.
 
