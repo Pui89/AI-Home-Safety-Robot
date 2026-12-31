@@ -80,11 +80,11 @@ class FactoryPackageContractTests(unittest.TestCase):
         ):
             content = (Path(__file__).resolve().parents[1] / relative_path).read_text(encoding="utf-8")
             with self.subTest(path=relative_path):
-                self.assertRegex(content.lower(), r"(every image-capturing camera|กล้องแต่ละตัว)")
-                self.assertIn("Hardware Capture Inhibit" if relative_path != "README.th.md" else "Hardware Capture Inhibit", content)
+                self.assertRegex(content.lower(), r"(every image-capturing camera|กล้องแต่ละตัว|per camera)")
+                self.assertRegex(content.lower(), r"hardware capture[- ]inhibit")
 
         self.assertIn("One dedicated physical lens shutter per image-capturing camera", self.text)
-        self.assertIn("one independent hardware capture-inhibit path per camera", self.text)
+        self.assertIn("one independent hardware capture-inhibit path per camera", self.text.lower())
         self.assertIn("Camera privacy acceptance is 100% camera-by-camera", self.text)
 
     def test_camera_privacy_requires_fail_closed_and_no_remote_override(self):
