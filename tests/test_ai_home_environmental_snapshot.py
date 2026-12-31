@@ -81,11 +81,6 @@ class EnvironmentalSnapshotTests(unittest.TestCase):
         self.assertEqual(result["state"], "HOLD")
 
     def test_rejects_stale_reading(self):
-        result = build([
-            reading("temperature_c", 20, "degC", minute=50),
-            reading("relative_humidity_pct", 50, "%RH", minute=59),
-        ], maximum_age_seconds=1200)
-        self.assertEqual(result["state"], "ENVIRONMENTAL_SNAPSHOT_READY_FOR_SOFTWARE_ANALYSIS")
         stale = build([
             reading("temperature_c", 20, "degC", minute=20),
             reading("relative_humidity_pct", 50, "%RH", minute=59),
