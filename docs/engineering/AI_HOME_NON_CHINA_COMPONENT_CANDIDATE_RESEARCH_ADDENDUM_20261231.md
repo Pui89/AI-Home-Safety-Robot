@@ -1,0 +1,54 @@
+# AI HOME — Non-China component candidate research addendum
+**Date:** 31 December 2026  
+**Status:** Public-source desk research only / NOT SELECTED / NOT APPROVED / HOLD  
+**Scope:** Add candidate leads for drivetrain, battery/BMS and distance sensing. No company has been contacted. No quote, sample, CAD disclosure, procurement or engineering service is authorised.
+
+## Screening rules
+- Preserve the AI HOME target envelope 270 × 320 × 304 mm and complete mass target 4–6 kg (absolute ceiling 10 kg). These are design targets, not measured prototype values.
+- Do not lower safety, durability, battery or electrical quality to fit the envelope.
+- China-origin or China-controlled parts, manufacturers and relevant dependencies are excluded. Unknown actual COO, manufacturing site, ownership/control or sub-tier provenance = HOLD.
+- Public product claims are leads, not proof of manufacturing origin, quality, certification scope, ownership or suitability.
+- Candidate selection requires exact orderable MPN, current manufacturer-issued datasheet, mass/dimensions, torque/current/thermal/duty/brake data, source CAD/STEP, actual manufacturing site, legal ownership/control and sub-tier provenance.
+- Phase 1 remains zero-cost and no-contact. This research does not authorise supplier enquiries.
+
+## 1. Drive and wheel candidates
+
+| Candidate | Publicly stated data | Preliminary screen | Missing evidence / disposition |
+|---|---|---|---|
+| MinebeaMitsumi / NMB BLDC wheel-hub motor | Integrated planetary gear, BLDC motor, brake and electronics; 48 V; 360 W continuous S1, 660 W intermittent S3, 1,300 W maximum; 20 A nominal; 2.2 Nm brake holding torque; RS485/CAN options | High-quality industrial architecture lead, but power class appears high for the compact 4–6 kg home robot. No wheel diameter or mass shown on the public category page. | Exact MPN, dimensions, mass, wheel diameter, rated wheel torque/speed, brake details, manufacturing site/COO, ownership and sub-tier provenance all HOLD. Not selected. |
+| PMW Dynamics XR / IG via ACTRONIC-SOLUTIONS | Integrated in-wheel brushless motors; 24/48 V windings; IG family with gearbox; page lists 0.5–1.5 kW family and IGmini 320 W; ratios and optional brake variants | Technically relevant wheel-drive architecture; listed power range likely oversized except possibly the smallest IGmini configuration. | Exact model/MPN, continuous torque/current, dimensions, mass, brake/encoder configuration, thermal duty, actual COO/site and sub-tier provenance HOLD. Not selected. |
+| IntelliGienic 128 mm integrated BLDC drive wheel (Taiwan) | 128 mm wheel; 24–48 VDC; 5 Nm max torque; 2,000 rpm; 15 A; industrial AMR/AGV use | 128 mm wheel is incompatible with the current 80 mm reference-wheel geometry without a controlled redesign. | Exact orderable MPN, mass, rated torque/speed, brake, encoder, dimensions, COO/site and ownership/sub-tier evidence HOLD. Do not change geometry to fit this candidate. |
+| Trumman MGW160-K350E / MGW160-K350M | 160 mm wheel; 24 VDC; 350 W; 90 Nm rated torque; 350 kg maximum wheel load; encoder or electromagnetic-brake variants | REJECT for current design baseline: 160 mm wheel conflicts with 80 mm reference diameter and 90 Nm / 350 kg wheel class is grossly beyond the apparent home-robot scale. | Reconsider only after an approved architecture change; no current fit claim. |
+| SDP/SI NR3-AGV060B01 kit | 60 mm frame motor; 9:1 gearbox; 156 mm wheel; 11.52 Nm wheel torque; 24/48 V; kit assembly weight 15 kg; no brake | REJECT: 15 kg kit alone exceeds AI HOME's 10 kg complete-mass ceiling, and 156 mm wheel conflicts with the 80 mm reference. |
+
+## 2. Battery and BMS candidates
+
+| Candidate | Publicly stated data | Preliminary screen | Missing evidence / disposition |
+|---|---|---|---|
+| Murata FORTELION LIPY041WWPCSY6 | 25.6 V / 21 Ah / 537 Wh; BMU included; CAN; IP54; IEC/UL 62133, IEC 62619, UL 2271, CE EMC/RoHS; 195 × 132 × 180 mm; approx. 6.5 kg | REJECT for the current 4–6 kg complete-robot target: the module alone weighs approx. 6.5 kg before chassis, drives, sensors or compute. | Not a viable current P1 battery candidate unless the product mass target is formally redesigned; no such change is authorised. |
+| PowerTech Systems (France) PowerBrick / PowerModule | Manufacturer states traction, robotics and AGV applications; 12/24/48 V PowerBrick LFP with integrated BMS; PowerModule for industrial traction; most manufacturing stated to take place in France | Strong battery-engineering lead for a future custom low-voltage pack; PowerBrick architecture is more relevant than the large PowerModule family. | Exact small-pack MPN, mass, envelope, continuous/peak current, cell maker/COO, actual manufacturing site, BMS protection detail, ownership and sub-tier provenance HOLD. |
+| Hellpower Energy (Austria) custom pack | Company states custom LiFePO4/NMC/LTO packs, in-house engineering/production in Hausleiten, integrated BMS, CAN/SMBus/UART, matched charger, UN 38.3 / IEC 62619 / CE documentation and single-unit prototype capability | Potential custom-pack engineering lead if a small, light, low-voltage pack can be evidenced. Public claims are not independently verified. | Exact cell manufacturer/COO, pack mass/envelope, current/thermal limits, BMS schematics/firmware safety, charger, certificates and test scope, ownership and sub-tier provenance HOLD. |
+| Altertek (UK) custom LFP | Company states UK design/manufacturing, custom 12.8/25.6/51.2 V packs, 50 Ah minimum listed low-voltage range, IP65/IP67 and CAN/RS485/Bluetooth BMS options | Publicly listed 50 Ah minimum appears high-capacity for this compact robot; no current pack mass/envelope is provided. | Exact pack configuration, mass, cell COO, site, certification evidence, ownership and sub-tier provenance HOLD. Not selected. |
+
+## 3. Distance-sensor candidate
+
+| Candidate | Publicly stated data | Preliminary screen | Missing evidence / disposition |
+|---|---|---|---|
+| Terabee TB-IND-TOF-1-RS485 | 24 V; 0.5–12.5 m; 94 × 56 × 31 mm; 99 g; IP65; RS485 Modbus; 11 ms distance-measurement access; ±4 cm in first 4 m; 0–24 V NO/NC output | Useful optional industrial distance/presence sensor lead. The stated ±4 cm near-range accuracy is not enough to claim safety-rated obstacle protection or precise close-range collision avoidance. | Exact current revision/lifecycle, manufacturing COO/site, ownership/sub-tier provenance, optical performance on target surfaces, sunlight limitations and system-level coverage HOLD. It must not replace an independently validated safety system or certified alarm. |
+
+## 4. Evidence sources (manufacturer/product pages)
+- NMB Technologies / MinebeaMitsumi BLDC wheel hub: https://nmbtc.com/product-category/bldc-wheel-hub-motor/
+- ACTRONIC-SOLUTIONS / PMW Dynamics in-wheel motors: https://actronic-solutions.de/in-wheel-motors.html
+- IntelliGienic 128 mm integrated BLDC wheel: https://www.intelligienic.com/product-page/128mm-integrated-bldc-drive-wheel-agv-amr
+- Trumman MGW160 motor wheel: https://www.trumman.com.tw/en/2017products/jp-MGW160.html
+- SDP/SI NR3-AGV060B01 kit: https://sdp-si.com/products/Motors-Gearheads-and-Motion-Control/AGV060B01-AGV-Geared-Kits-60mm.php
+- Murata FORTELION 24 V battery module: https://www.murata.com/en-global/products/batteries/stbm
+- PowerTech Systems: https://www.powertechsystems.eu/
+- Hellpower Energy custom battery packs: https://www.hellpower.at/en/solutions/custom-battery-pack-manufacturer-europe
+- Altertek LFP packs: https://www.bmfenergy.com/lithium-iron-phosphate-battery-packs/
+- Terabee IND-TOF-1 datasheet: https://www.terabee.com/wp-content/uploads/2019/06/IND-TOF-1_specification-sheet.pdf
+
+## 5. Decision
+No new candidate is promoted to the BOM. The strongest additional public leads are PowerTech Systems and Hellpower for future small-pack battery engineering, NMB/MinebeaMitsumi and PMW Dynamics for wheel-drive architecture screening, and Terabee for optional distance sensing. Murata LIPY041WWPCSY6 and the Trumman/SDP wheel kits are rejected against the current mass or geometry targets. IntelliGienic remains HOLD due wheel-size mismatch. Every remaining lead is HOLD pending exact technical and Non-China evidence.
+
+This is public-source research only. No factory/supplier/lab contact, RFQ, purchase, sample order, prototype, charging, energisation, powered motion or EVT is authorised during Phase 1.
