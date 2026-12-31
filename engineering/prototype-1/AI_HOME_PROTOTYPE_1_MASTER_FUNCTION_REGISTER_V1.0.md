@@ -1,8 +1,8 @@
 # PUI89 AI HOME — Prototype 1 Master Function Register
 
 **Document ID:** AIH-P1-MFR-001  
-**Revision:** 1.0  
-**Issued:** 31 December 2026  
+**Revision:** 1.1  
+**Issued:** 31 December 2026 (Revision 1.1)  
 **Status:** WORKING ENGINEERING REGISTER — NOT FOUNDER-FROZEN; NOT A MANUFACTURING RELEASE  
 **Product:** PUI89 AI HOME — Premium Non-China Prototype 1  
 **Control:** This register is subordinate to the current premium Non-China baseline, safety requirements, camera privacy requirements and founder approvals.
@@ -82,6 +82,31 @@ No row may be marked IMPLEMENTED or VERIFIED until linked to the actual implemen
 | MFR-048 | Startup self-check | Run self-checks for sensors, storage, power, safety interlocks and privacy state; report incomplete checks | Must not imply a failed self-check is safe | PLANNED — P1 |
 | MFR-049 | Safe shutdown and recovery | Controlled shutdown and restart with no unexpected motion or capture; preserve fault evidence | Power architecture, watchdog, drive and privacy state | PLANNED — P1 |
 | MFR-050 | Product manual and quick-start support | Provide revision-matched English/Thai instructions, safety guide, maintenance and fault recovery | Final hardware/software revision required | PLANNED — P1 |
+| MFR-051 | Robot vibration measurement | Measure vibration at defined chassis/structure points over documented operating modes; record acceleration units, sample rate, axis, timestamp and sensor health | Sensor bandwidth, mounting stiffness, calibration and isolation from sensor self-noise | PLANNED — P1 |
+| MFR-052 | Motor and gearbox vibration condition monitoring | Establish baseline vibration signatures and flag repeatable deviations associated with motor/gearbox operation; report anomaly, not diagnosis | Requires approved motor/gearbox, controlled load/speed matrix and reference measurements | PLANNED — P1 |
+| MFR-053 | Wheel, bearing and fastener vibration anomaly monitoring | Detect abnormal periodic vibration or looseness indicators during controlled movement and maintenance checks | Must distinguish floor joints, surface roughness and normal manoeuvre effects | RESEARCH / FEASIBILITY |
+| MFR-054 | Environmental vibration observation | Record ambient vibration separately from self-generated robot vibration; provide timestamped trend/event only | No earthquake warning, structural-damage diagnosis or building-safety claim | RESEARCH / FEASIBILITY |
+| MFR-055 | Tilt, pitch, roll and tip-over risk monitoring | Detect excessive tilt or unstable orientation and enter a defined stop/hold state | IMU orientation calibration, mounting and threshold validation; no self-righting claim | PLANNED — P1 |
+| MFR-056 | Cliff, stair-edge and drop-off detection | Detect defined floor edges/drop-offs before the drive envelope reaches them; stop if sensing is uncertain | Must be independently tested on varied floor colours, lighting and edge geometries | PLANNED — P1 |
+| MFR-057 | Physical bumper/contact detection | Detect contact through a compliant bumper/switch or equivalent independent channel and stop drive | Mechanical coverage and safety response must be verified | PLANNED — P1 |
+| MFR-058 | Wheel jam, slip and traction-loss detection | Detect stalled wheels, abnormal encoder/current mismatch and loss of traction; stop/notify safely | Needs encoder/current evidence and tests on approved floor surfaces | PLANNED — P1 |
+| MFR-059 | Person and pet presence awareness | Detect a person/pet in the defined near-field movement envelope without identifying them; stop/slow under approved rules | No face recognition, biometric identity, or claim of perfect detection; privacy review required | PLANNED — P1 |
+| MFR-060 | Threshold, cable and floor-hazard awareness | Detect or safely respond to defined floor thresholds, loose cables and small trip/entanglement hazards | Test matrix must define detectable sizes/heights and known blind spots | RESEARCH / FEASIBILITY |
+| MFR-061 | Internal electronics temperature monitoring | Monitor compute, motor driver, power conversion and enclosure hot spots; derate/stop on validated limits | Sensor placement, thermal model and component datasheet limits required | PLANNED — P1 |
+| MFR-062 | Battery temperature and pack health monitoring | Monitor cell/pack temperatures, voltage, current, faults and validated state-of-health indicators | Qualified cells/BMS and pack-level safety tests required; no chemistry/origin assumption | PLANNED — P1 |
+| MFR-063 | Power-rail voltage/current monitoring | Measure key rails and load current to detect brownout, overload and abnormal consumption | Electrical schematic, sensor accuracy and protection coordination | PLANNED — P1 |
+| MFR-064 | Charging foreign-object and abnormal-heat protection | Prevent or interrupt charging when contact, temperature or electrical conditions are outside validated limits | Independent charger/BMS protections; no reliance on AI inference | PLANNED — P1 |
+| MFR-065 | Dock connection and charge interlock verification | Verify dock alignment/contact and valid charge-enable conditions before energising charge path | Mechanical/electrical interlock and fault-injection tests | PLANNED — P1 |
+| MFR-066 | Sensor obstruction and contamination detection | Detect blocked, dirty, disconnected or degraded sensing channels where technically supported; mark degraded coverage | Sensor-specific self-test and service procedure required | PLANNED — P1 |
+| MFR-067 | Enclosure-open / service-state detection | Identify authorised service access state and inhibit unsafe movement/capture/charging as required | Physical switch/interlock design; service-safe state and reset procedure | RESEARCH / FEASIBILITY |
+| MFR-068 | Watchdog and control-heartbeat supervision | Detect stalled control tasks, missed heartbeats and unsafe controller state; force defined hardware safe state | Independent safety path; recovery must not cause unexpected restart | PLANNED — P1 |
+| MFR-069 | Audible/visual status indication | Provide clear, configurable, accessible status and fault indications without exposing private data | Sound level, mute options, indicator meanings and accessibility review | PLANNED — P1 |
+| MFR-070 | Local map and permitted-zone configuration | Allow an owner to define permitted operating zones/no-go areas and show map/pose uncertainty | Mapping method, local storage, manual override and no unsupervised operation | RESEARCH / FEASIBILITY |
+| MFR-071 | Sensor-to-sensor time synchronisation | Maintain bounded timestamp consistency across sensor streams and flag clock drift | Local clock source, drift monitoring and event ordering tests | PLANNED — P1 |
+| MFR-072 | Safe motion envelope enforcement | Enforce validated speed, acceleration, turning and stopping limits for the approved test domain | Limits must derive from measured stopping tests and hazard analysis | PLANNED — P1 |
+| MFR-073 | Cable routing and entanglement protection | Prevent internal harness interference with wheels, gears, shutters and moving parts; detect relevant faults where possible | CAD routing, strain relief, inspection and endurance tests | PLANNED — P1 |
+| MFR-074 | Mechanical fastener/structure inspection support | Provide defined inspection points and recordable checks for looseness, cracks, deformation and wear | Inspection interval and limits require engineering validation; no autonomous structural diagnosis | PLANNED — P1 |
+| MFR-075 | Safe manual recovery and transport mode | Provide a documented safe way to move, isolate or recover the robot when disabled without unexpected drive engagement | Physical isolation, brake/drive release strategy and operator instructions | PLANNED — P1 |
 
 ## 4. Explicit prohibited claims and functions
 
@@ -141,9 +166,9 @@ This register does not authorise factory engagement, paid engineering, supplier 
 
 ## 8. Current evidence boundary
 
-At issue date, this is a requirements inventory assembled from the repository's existing product requirements, MVP, sensor, safety, privacy, manual and execution-plan documents. It is not proof that these functions have been implemented, that the hardware architecture is complete, or that all functions are physically feasible.
+At issue date, this is a requirements inventory assembled from the repository's existing product requirements, MVP, sensor, safety, privacy, manual and execution-plan documents, plus a focused gap review for vibration, stability, edge/drop-off, traction, people/pets, charging and internal health monitoring. It is not proof that these functions have been implemented, that the hardware architecture is complete, or that all functions are physically feasible.
 
-No function is marked IMPLEMENTED, VERIFIED or DEFERRED — APPROVED in this revision. Exact components, MPNs, manufacturing origins, electrical design, final CAD fit, mass, power, thermal performance and physical test evidence remain open/HOLD where not already verified. The Premium Non-China policy and per-camera privacy requirements remain mandatory.
+No function is marked IMPLEMENTED, VERIFIED or DEFERRED — APPROVED in this revision. The additional vibration and safety-monitoring functions are requirements only; no vibration sensor, MPN, calibration result, vibration baseline or physical vibration test has been selected or verified. Exact components, MPNs, manufacturing origins, electrical design, final CAD fit, mass, power, thermal performance and physical test evidence remain open/HOLD where not already verified. The Premium Non-China policy and per-camera privacy requirements remain mandatory.
 
 ## 9. Source documents
 
