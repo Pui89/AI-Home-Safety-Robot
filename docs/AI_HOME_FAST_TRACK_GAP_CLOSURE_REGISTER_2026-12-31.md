@@ -84,3 +84,11 @@ Added full event-history verification before append, household-network admission
 ### Integration correction — existing event append path
 
 The existing `functional_core.append_event_record` now calls `verify_event_history` before appending, rather than trusting only the last line's stored hash. A regression test mutates an earlier record and confirms the existing append API refuses to extend the corrupted history. This is still software-only integrity checking; a privileged attacker can rewrite and recompute the complete chain.
+
+
+## 31 December 2026 — SQLite outbox fault-recovery hardening
+
+- Fixed connection lifecycle: every short-lived SQLite connection is now closed in a finally block; the shared in-memory keeper has an explicit close() and context-manager lifecycle.
+- Startup now runs SQLite PRAGMA quick_check and validates the required outbox schema before accepting work. Database errors, malformed schema and failed integrity checks fail closed; no automatic destructive repair or data reset is attempted.
+- Added regression coverage for malformed existing schema, connection closure and in-memory keeper cleanup.
+- Boundary: this does not prove power-loss durability, filesystem permission recovery, disk-full behavior, multiprocess locking, encrypted storage, backups or physical-device recovery. These remain HOLD pending platform-level fault injection and privacy/security review.

@@ -1,4 +1,5 @@
 """Tests for the local AI HOME notification outbox; no network is used."""
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -122,6 +123,29 @@ class LocalNotificationOutboxTests(unittest.TestCase):
             self.outbox.enqueue("k1", alert(evidence_ids=[{"email": "private"}]), now_epoch=100)
         with self.assertRaises(ValueError):
             self.outbox.enqueue("k1", alert(message_en="x" * 3000), now_epoch=100)
+
+    def test_existing_wrong_schema_fails_closed(self):
+        wrong_db = Path(self.temp.name) / "wrong-schema.sqlite3"
+        with sqlite3.connect(wrong_db) as db:
+            db.execute("CREATE TABLE notification_outbox (id TEXT PRIMARY KEY)")
+        with self.assertRaisesRegex(RuntimeError, "outbox_storage_integrity_check_failed|outbox_schema_invalid"):
+            LocalNotificationOutbox(wrong_db)
+
+    def test_short_lived_connections_are_closed(self):
+        with self.outbox._connect() as db:
+            connection = db
+            self.assertEqual(db.execute("PRAGMA quick_check").fetchone()[0], "ok")
+        with self.assertRaises(sqlite3.ProgrammingError):
+            connection.execute("SELECT 1")
+
+    def test_context_manager_closes_memory_keeper(self):
+        with LocalNotificationOutbox(":memory:") as memory:
+            memory.enqueue("mem-2", alert(), now_epoch=10)
+            keeper = memory._keeper
+            self.assertIsNotNone(keeper)
+        self.assertIsNone(memory._keeper)
+        with self.assertRaises(sqlite3.ProgrammingError):
+            keeper.execute("SELECT 1")
 
 
 if __name__ == "__main__":

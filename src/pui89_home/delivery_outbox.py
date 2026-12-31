@@ -6,12 +6,13 @@ minimal, non-sensitive alert metadata and protect the device filesystem.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
 import sqlite3
-from typing import Any, Mapping
+from typing import Any, Iterator, Mapping
 
 from .runtime_contracts import (
     DeliveryDecision, DeliveryState, RetryPolicy, evaluate_delivery_attempt,
@@ -99,25 +100,55 @@ class LocalNotificationOutbox:
             path.parent.mkdir(parents=True, exist_ok=True)
             self._uri = self.database_path
             self._keeper = None
-        with self._connect() as db:
-            db.execute("""
-                CREATE TABLE IF NOT EXISTS notification_outbox (
-                    idempotency_key TEXT PRIMARY KEY,
-                    payload_json TEXT NOT NULL,
-                    state TEXT NOT NULL,
-                    attempts INTEGER NOT NULL DEFAULT 0,
-                    next_attempt_at INTEGER NOT NULL,
-                    last_error_code TEXT,
-                    created_at INTEGER NOT NULL,
-                    delivered_at INTEGER
-                )
-            """)
-            db.execute("CREATE INDEX IF NOT EXISTS idx_outbox_due ON notification_outbox(state, next_attempt_at)")
+        try:
+            with self._connect() as db:
+                db.execute("""
+                    CREATE TABLE IF NOT EXISTS notification_outbox (
+                        idempotency_key TEXT PRIMARY KEY,
+                        payload_json TEXT NOT NULL,
+                        state TEXT NOT NULL,
+                        attempts INTEGER NOT NULL DEFAULT 0,
+                        next_attempt_at INTEGER NOT NULL,
+                        last_error_code TEXT,
+                        created_at INTEGER NOT NULL,
+                        delivered_at INTEGER
+                    )
+                """)
+                db.execute("CREATE INDEX IF NOT EXISTS idx_outbox_due ON notification_outbox(state, next_attempt_at)")
+                check = db.execute("PRAGMA quick_check").fetchone()
+                if check is None or check[0] != "ok":
+                    raise RuntimeError("outbox_storage_integrity_check_failed")
+                columns = {row["name"] for row in db.execute(
+                    "PRAGMA table_info(notification_outbox)"
+                ).fetchall()}
+                required = {"idempotency_key", "payload_json", "state", "attempts",
+                            "next_attempt_at", "last_error_code", "created_at", "delivered_at"}
+                if not required.issubset(columns):
+                    raise RuntimeError("outbox_schema_invalid")
+        except (sqlite3.DatabaseError, OSError) as exc:
+            raise RuntimeError("outbox_storage_integrity_check_failed") from exc
 
-    def _connect(self) -> sqlite3.Connection:
+    @contextmanager
+    def _connect(self) -> Iterator[sqlite3.Connection]:
+        """Yield one short-lived connection and always close it after the unit of work."""
         db = sqlite3.connect(self._uri, timeout=5.0, uri=self._memory)
         db.row_factory = sqlite3.Row
-        return db
+        try:
+            yield db
+        finally:
+            db.close()
+
+    def close(self) -> None:
+        """Release the keeper connection used only to preserve an in-memory database."""
+        if self._keeper is not None:
+            self._keeper.close()
+            self._keeper = None
+
+    def __enter__(self) -> "LocalNotificationOutbox":
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, traceback: Any) -> None:
+        self.close()
 
     def enqueue(self, idempotency_key: str, payload: Mapping[str, Any], *, now_epoch: int) -> OutboxItem:
         if not isinstance(idempotency_key, str) or not idempotency_key.strip() or len(idempotency_key) > 200:

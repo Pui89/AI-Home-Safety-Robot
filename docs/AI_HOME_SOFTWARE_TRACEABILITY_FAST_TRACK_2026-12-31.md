@@ -47,3 +47,8 @@ Camera/microphone live drivers, validated fall/audio models, real provider notif
 ## Exact verification
 
 The complete repository command `python -m unittest discover -s tests -v` ran **171 tests — PASS** on commit `08cbab0074376d3f37534a80a331a3b36e88ecbe` in GitHub Actions [run #260](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52997663083). The subsequent full `compileall` command also passed. This is not a hardware or live-network validation.
+
+
+## Follow-on fault-recovery increment
+
+The SQLite outbox now closes every operation-scoped connection, exposes explicit keeper cleanup for in-memory tests, checks database integrity and validates the expected schema at startup. Invalid storage fails closed without auto-repair or deletion. New tests cover malformed schema and connection lifecycle. These are software-level checks only; power interruption, disk-full, permission, concurrency and real-device storage tests remain HOLD.
