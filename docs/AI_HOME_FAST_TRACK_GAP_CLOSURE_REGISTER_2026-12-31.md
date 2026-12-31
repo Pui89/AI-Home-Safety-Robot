@@ -107,3 +107,12 @@ Latest exact-head software verification: commit `0cc08ec7d3952c776c3b8d0823eab4f
 - Commit `61e83a6d4a13e5369e7944443a7e4fb863c62456`, GitHub Actions [#348](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012373975): **187 tests — PASS** and compileall — **PASS**.
 - Added recursive nested privacy checks to the event-history append path and expanded sensitive metadata deny-lists across event history, household-network and privacy contracts.
 - Follow-on review continues; this exact-head verification does not imply physical or live-system validation.
+
+
+## Fast Track verification — exact-head correction, 1 January 2027
+
+- Commit `79e6219526fda707b75554d4a282ede1484e2ecc`, Actions [#407](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53015892460): **FAILED**. The full suite ran 198 tests and reported 8 errors because two newly added contact-event tests in `tests/test_functional_core.py` called `evaluate_contact_event` without importing it. This was a test-module import defect, not evidence of a production function failure. The compileall step was skipped because unittest failed.
+- Corrected by importing `evaluate_contact_event` from `pui89_home.event_rules` in `tests/test_functional_core.py`.
+- Corrected exact-head commit: `4f2976d506b3eca7ab4005b6188faf42eea325f3`, Actions [#408](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53016517531): **198/198 tests PASS** and `python -m compileall -q src pui89_models tools tests` — **PASS**.
+- Retry backoff implementation uses `math.ldexp` to avoid intermediate exponent overflow when the final delay remains representable; two regression tests cover large valid exponent and saturation.
+- This closes the current exact-head software regression gate only. It does not close live data-flow, device storage fault-injection, hardware, model-validation, integration, CAD/BOM/FEA, supplier ZCOR-6 or regulatory gates. Preserve those as HOLD.
