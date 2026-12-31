@@ -23,19 +23,33 @@ def bom_row(**overrides):
     row = {
         "line_id": "BOM-001",
         "part_id": "PART-001",
+        "revision": "A",
         "description": "Test physical part",
         "part_class": "MECHANICAL",
-        "quantity_per_parent": "1",
+        "subsystem": "Test subsystem",
+        "make_or_buy": "BUY",
         "manufacturer": "Example Manufacturer",
         "manufacturer_part_number": "MPN-001",
         "material_grade": "Aluminium 6061-T6",
         "manufacturing_process": "CNC",
+        "quantity_per_parent": "1",
+        "unit": "ea",
+        "assembly_parent": "ASSY-001",
+        "drawing_id": "DWG-001",
+        "cad_file": "cad/parts/part.step",
+        "interface_reference": "IF-001",
         "mass_each_g": "100",
+        "mass_source": "Manufacturer datasheet",
+        "tolerance_reference": "ISO 2768-m",
+        "finish": "As specified",
+        "commercial_use_rights": "Reviewed",
         "actual_country_of_origin": "Thailand",
         "manufacturing_site": "Example site, Thailand",
         "ownership_screen": "NON_CHINA_VERIFIED",
         "source_evidence_url": "https://example.org/datasheet.pdf",
         "sha256": "a" * 64,
+        "inspection_method": "Visual and dimensional",
+        "criticality": "NORMAL",
         "status": "APPROVED",
     }
     row.update(overrides)
@@ -46,12 +60,21 @@ def instance_row(**overrides):
     row = {
         "instance_id": "INST-001",
         "assembly_id": "ASSY-001",
+        "parent_instance_id": "ROOT",
         "part_id": "PART-001",
+        "revision": "A",
         "instance_quantity": "1",
         "installation_location": "Test location",
         "orientation_or_datum": "XYZ datum",
-        "source_cad_ref": "part.step",
+        "fastener_group_id": "FAST-001",
+        "tool_access_check": "Reviewed",
+        "cable_or_fluid_interface": "None",
+        "assembly_step": "STEP-001",
+        "inspection_checkpoint": "QC-001",
+        "service_removal_path": "Top access",
+        "source_cad_ref": "cad/parts/part.step",
         "status": "APPROVED",
+        "notes": "",
     }
     row.update(overrides)
     return row
@@ -128,6 +151,34 @@ class CADReleaseInputValidatorTests(unittest.TestCase):
             [bom_row()], [instance_row(instance_quantity="NaN")]
         )
         self.assertTrue(any("instance_quantity" in item for item in blockers))
+
+    def test_parent_instance_must_resolve(self):
+        blockers = VALIDATOR.audit(
+            [bom_row()], [instance_row(parent_instance_id="INST-MISSING")]
+        )
+        self.assertTrue(any("parent_instance_id does not resolve" in item for item in blockers))
+
+    def test_parent_instance_cycles_are_blocked(self):
+        first = instance_row(instance_id="INST-001", parent_instance_id="INST-002")
+        second = instance_row(instance_id="INST-002", parent_instance_id="INST-001")
+        blockers = VALIDATOR.audit([bom_row()], [first, second])
+        self.assertTrue(any("parent cycle" in item for item in blockers))
+
+    def test_absolute_or_traversing_cad_reference_is_blocked(self):
+        for cad_ref in ("/tmp/part.step", "../outside/part.step"):
+            with self.subTest(cad_ref=cad_ref):
+                blockers = VALIDATOR.audit(
+                    [bom_row()], [instance_row(source_cad_ref=cad_ref)]
+                )
+                self.assertTrue(any("repository-relative path" in item for item in blockers))
+
+    def test_instance_quantity_must_be_finite(self):
+        for quantity in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(quantity=quantity):
+                blockers = VALIDATOR.audit(
+                    [bom_row()], [instance_row(instance_quantity=quantity)]
+                )
+                self.assertTrue(any("positive finite integer" in item for item in blockers))
 
     def test_cli_returns_hold_exit_code_for_placeholder_registers(self):
         root = Path(__file__).parents[1]
