@@ -57,6 +57,24 @@ class EventRuleTests(unittest.TestCase):
         r = evaluate_contact_event(contact_closed=True, source_type="physical",
             sensor_id="c1", calibrated=False, manufacturer="Maker", model="M1")
         self.assertEqual(r.status, "INSUFFICIENT_EVIDENCE")
+    def test_contact_malformed_types_fail_closed(self):
+        for contact in ([], 1, "false"):
+            with self.subTest(contact=contact):
+                r = evaluate_contact_event(contact_closed=contact, source_type="simulation",
+                    sensor_id="c1", calibrated=True)
+                self.assertEqual(r.status, "INSUFFICIENT_EVIDENCE")
+        for source in ([], {}):
+            with self.subTest(source=source):
+                r = evaluate_contact_event(contact_closed=True, source_type=source,
+                    sensor_id="c1", calibrated=True)
+                self.assertEqual(r.status, "INSUFFICIENT_EVIDENCE")
+
+    def test_physical_contact_requires_literal_true_calibration_and_text_provenance(self):
+        for calibrated, manufacturer, model in ((1, "Maker", "M1"), (True, [], "M1"), (True, "Maker", {})):
+            with self.subTest(calibrated=calibrated, manufacturer=manufacturer, model=model):
+                r = evaluate_contact_event(contact_closed=True, source_type="physical",
+                    sensor_id="c1", calibrated=calibrated, manufacturer=manufacturer, model=model)
+                self.assertEqual(r.status, "INSUFFICIENT_EVIDENCE")
 
     def test_audio_blocked_without_permission(self):
         r = validate_audio_model_evidence(model_id="m", weights_sha256="a"*64,
