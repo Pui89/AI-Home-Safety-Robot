@@ -87,9 +87,15 @@ class SoftwareTraceTests(unittest.TestCase):
   self.assertIn("hash-chain status",rows["MFR-047"]["remaining_product_boundary"])
   self.assertEqual(rows["MFR-035"]["code_reference"],"src/pui89_home/local_observation_runtime.py")
   self.assertEqual(rows["MFR-035"]["test_reference"],"tests/test_ai_home_local_observation_runtime.py")
-  for fid in ("MFR-006","MFR-007","MFR-073","MFR-092","MFR-095"):
+  for fid in ("MFR-006","MFR-007","MFR-092","MFR-095"):
    self.assertEqual(rows[fid]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
    self.assertEqual(rows[fid]["code_reference"],"src/pui89_home/safety_integrity_contracts.py")
    self.assertEqual(rows[fid]["test_reference"],"tests/test_ai_home_safety_integrity_contracts.py")
+  self.assertEqual(rows["MFR-073"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
+  self.assertEqual(rows["MFR-073"]["code_reference"],"src/pui89_home/safety_integrity_contracts.py")
+  self.assertEqual(rows["MFR-073"]["test_reference"].split(";"),[
+   "tests/test_ai_home_safety_integrity_contracts.py",
+   "tests/test_ai_home_numeric_overflow_fail_closed.py",
+  ])
 
 if __name__=="__main__": unittest.main()
