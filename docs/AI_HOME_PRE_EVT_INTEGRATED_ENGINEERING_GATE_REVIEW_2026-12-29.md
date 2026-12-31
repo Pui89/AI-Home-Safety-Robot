@@ -137,3 +137,25 @@ The MFR-001–MFR-095 inventory has 95 ordered function rows and a separate 95-r
 **Interpretation:** These are software-source and reference-geometry verification results only. They do not verify FreeCAD native geometry, component fit, BOM identity, non-China COO, ownership, mass/CoG, stability, drive/braking, battery, electrical, thermal, sensor performance, physical privacy shutter, ROS 2/Gazebo model fidelity, area coverage or any physical safety function.
 
 **Gate decision unchanged:** PRE-EVT / NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE. The integrated 13-gate audit remains 0 closed, 6 partial, 7 HOLD/NOT RUN and 13 blockers. The component/BOM inputs remain unapproved; Rev X2's 42 mm height discrepancy remains open; physical EVT remains NOT STARTED.
+
+## Latest software reference and exact-head Fast Track update — 1 January 2027
+
+**Exact PR #207 head:** `c30ee2945a177343f3e91e9b95bc28edd994b4b9` — OPEN / DRAFT / UNMERGED.
+
+Added dependency-free software reference layers:
+- `src/pui89_home/observation.py`: schema, provenance flags, timestamp ordering/freshness, finite numeric values, uncertainty, declared sensor health and calibration checks; invalid/unsupported inputs HOLD.
+- `src/pui89_home/privacy.py`: per-camera fail-closed policy; closed/unknown/faulted shutter, uncertain/active/faulted capture inhibit, missing independent inhibit or missing owner physical-open confirmation BLOCK. Even a complete software precheck never authorizes capture.
+- `src/pui89_home/review_events.py`: evidence-linked severity, human-review, acknowledgement and dismissal reference objects; in-memory only.
+- Regression suite: `tests/test_ai_home_software_reference_layers.py`; scope and non-claims: `docs/AI_HOME_SOFTWARE_REFERENCE_LAYERS_V1.0.md`.
+
+Exact-head GitHub Actions: **6/6 SUCCESS**.
+- Full Unit Test Suite: **215/215 PASS**, compileall PASS; 13-gate audit intentionally HOLD (0 closed, 6 partial, 7 HOLD/NOT RUN, 13 blockers). [Run 53012218978](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012218978).
+- Controlled Component Input Package: 15 package-contract + 13 provenance tests PASS; actual production package HOLD (0 component, 0 interface, 0 evidence rows; 3 blockers). [Run 53012218968](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012218968).
+- R04 reference CAD: SUCCESS for reference geometry only (20 reference solids, 190 static pairs, 0 collisions, 0 clearance-fail pairs, 3.22 mm minimum non-contact clearance); four drive interfaces remain unverified. [Run 53012219084](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012219084).
+- Shared AI Core adapter: 8 adapter + 3 shared-core tests PASS. [Run 53012219011](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012219011).
+- Static repository security baseline SUCCESS, not penetration testing. [Run 53012218977](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012218977).
+- Repository quality gate SUCCESS. [Run 53012219186](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012219186).
+
+**Function status:** MFR-001–MFR-095 remain NOT_VERIFIED / NOT_DECIDED. The new code provides software-only reference behavior for parts of the observation, privacy and human-review domains; it does not connect to sensors, cameras, shutters, storage, notifications, motors or other hardware. No MFR row is promoted to IMPLEMENTED or VERIFIED. Physical and product evidence remains outstanding.
+
+**Engineering status remains PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE.** No phase change or physical activity is authorized.
