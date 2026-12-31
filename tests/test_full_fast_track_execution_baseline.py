@@ -64,8 +64,8 @@ class FullFastTrackExecutionBaselineTests(unittest.TestCase):
             self.assertIn(phrase, self.text)
 
     def test_latest_regression_evidence_is_scoped_to_exact_commit(self):
-        self.assertIn("b1d5699cf4a3d9c1a1f3309a6643887534584aeb", self.text)
-        self.assertIn("140 tests", self.text)
+        self.assertIn("97efd781a0af236612f6e911e885d460a4f7b91b", self.text)
+        self.assertIn("155 tests", self.text)
         self.assertIn("Any later commit, including documentation-only changes, requires exact-head regression", self.text)
         self.assertIn("EVT remains CLOSED", self.text)
 
