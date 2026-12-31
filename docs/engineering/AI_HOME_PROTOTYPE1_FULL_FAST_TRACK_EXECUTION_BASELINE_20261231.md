@@ -601,3 +601,37 @@ The 95-row software traceability map currently records **19 SOFTWARE_CONTRACT_TE
 - ZCOR-6 and factory qualification HOLD; no supplier contact, RFQ, procurement, payment, CAD disclosure, fabrication, charging, energising or powered movement authorized.
 
 **Disposition:** Software/repository/static reference-CAD automation PASS within tested scope. Product engineering HOLD; Master Function Verification HOLD; component qualification HOLD; EVT CLOSED / NOT AUTHORIZED; Manufacturing Release NOT AUTHORIZED.
+
+
+## 22. Fast Track continuation — vibration feature comparison contracts (31 December 2026)
+
+**Canonical PR:** #206 — OPEN / DRAFT / NOT MERGED  
+**Exact tested source/test head:** \`c48a98bd0f8fd24ea347725642962cefc04579d8\`  
+**Full Fast Track:** 6/6 GitHub Actions workflows SUCCESS on this exact head.
+
+| Workflow | Result | Run |
+|---|---|---|
+| AI HOME Full Unit Test Suite | **SUCCESS — 393 tests PASS; compileall PASS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005729368 |
+| AI HOME Controlled Component Input Package | **SUCCESS — 15 package-contract + 19 provenance integration tests**; production template remains HOLD | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005729364 |
+| PUI89 Automated Repository Quality Gate | **SUCCESS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005729371 |
+| PUI89 Security Audit | **SUCCESS — limited static baseline only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005729380 |
+| PUI89 AI HOME Shared AI Core v0.1 Adapter | **SUCCESS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005729355 |
+| AI HOME R04 Reference CAD Reproduction | **SUCCESS — static reference geometry only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005729373 |
+
+### Latest software traceability classification
+
+The 95-row software traceability map currently records **19 SOFTWARE_CONTRACT_TESTED, 38 PARTIAL_SOFTWARE_CONTRACT_TESTED, 1 ADAPTER_CONTRACT_ONLY, 1 PROHIBITED_CAPABILITY_GUARD_TESTED, and 36 NOT_IMPLEMENTED**. These are software-contract classifications, not verified product functions. The 95-row Master Function Register remains **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product implementations / 0 approved deferrals**.
+
+MFR-052 and MFR-053 now share a vibration feature-comparison contract for motor/gearbox and wheel/bearing/fastener subsystems. It compares caller-supplied RMS, peak, crest-factor and kurtosis features against a caller-supplied baseline and tolerance. It fails closed when calibration is not current and never claims fault diagnosis, anomaly certification or actuation authority. Physical sensor selection, calibrated reference signatures, operating-speed/load/floor matrices, fault signatures and false-positive/negative performance remain unverified.
+
+### Remaining not-passed / HOLD inventory
+
+- Integrated engineering release: **13 gates / 0 CLOSED / 6 PARTIAL / 7 HOLD or NOT RUN / 13 blockers**.
+- Production CAD inventory: **0/7**; CAD input register **13/13 HOLD**.
+- Premium Non-China BOM: **28/28 HOLD**; controlled component intake empty.
+- Physical verification: **37 planned tests / 0 run / 0 physical PASS**.
+- R04 static reference audit: **190 pairs / 0 collisions / 0 clearance failures / 3.22 mm minimum reference clearance**; all four drive interfaces remain OPEN / UNVERIFIED.
+- No native FreeCAD product master assembly, production drawings, FEA, verified mass/CoG, dynamic tolerance closure, physical E-stop, shutter/capture-inhibit, battery/power safety or physical EVT evidence.
+- ZCOR-6 and factory qualification HOLD; no supplier contact, RFQ, procurement, payment, CAD disclosure, fabrication, charging, energising or powered movement authorized.
+
+**Disposition:** Software/repository/static reference-CAD automation PASS within tested scope. Product engineering HOLD; Master Function Verification HOLD; component qualification HOLD; EVT CLOSED / NOT AUTHORIZED; Manufacturing Release NOT AUTHORIZED.
