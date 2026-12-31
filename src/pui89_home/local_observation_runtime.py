@@ -4,7 +4,10 @@ from dataclasses import dataclass
 from datetime import datetime
 import hashlib, json, math, sqlite3
 
-def _num(x): return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(float(x))
+def _num(x):
+ if isinstance(x,bool) or not isinstance(x,(int,float)): return False
+ try: return math.isfinite(float(x))
+ except (OverflowError,TypeError,ValueError): return False
 def _time(x):
     if not isinstance(x,str) or not x.strip(): return None
     try: d=datetime.fromisoformat(x.replace("Z","+00:00"))
