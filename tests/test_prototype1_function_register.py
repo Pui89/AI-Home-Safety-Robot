@@ -68,6 +68,51 @@ class Prototype1FunctionRegisterTests(unittest.TestCase):
         ):
             self.assertIn(phrase, self.text)
 
+    def test_all_95_functions_have_one_complete_traceability_row(self):
+        gap_path = ROOT / "engineering" / "prototype-1" / "AI_HOME_PROTOTYPE_1_GAP_AUDIT_AND_TRACEABILITY_MATRIX_V1.0.md"
+        gap_text = gap_path.read_text(encoding="utf-8")
+        lines = gap_text.splitlines()
+        start = next(i for i, line in enumerate(lines)
+                     if line.startswith("## 3. Function-to-system traceability matrix"))
+        end = next(i for i in range(start + 1, len(lines))
+                   if lines[i].startswith("## 4. "))
+        rows = []
+        for line in lines[start:end]:
+            match = re.match(r"^\\|\\s*(MFR-\\d{3})\\s*\\|(.+)\\|$", line)
+            if match:
+                cells = [cell.strip() for cell in match.group(2).split("|")]
+                rows.append((match.group(1), cells))
+
+        expected_ids = [f"MFR-{number:03d}" for number in range(1, 96)]
+        self.assertEqual([row[0] for row in rows], expected_ids)
+        for function_id, cells in rows:
+            self.assertEqual(len(cells), 5, function_id)
+            self.assertTrue(all(cells), f"{function_id}: blank traceability field")
+            self.assertEqual(cells[-1], "TBD / HOLD",
+                             f"{function_id}: unverified traceability cannot be promoted")
+
+    def test_traceability_function_names_match_master_register(self):
+        gap_path = ROOT / "engineering" / "prototype-1" / "AI_HOME_PROTOTYPE_1_GAP_AUDIT_AND_TRACEABILITY_MATRIX_V1.0.md"
+        gap_text = gap_path.read_text(encoding="utf-8")
+        lines = gap_text.splitlines()
+        start = next(i for i, line in enumerate(lines)
+                     if line.startswith("## 3. Function-to-system traceability matrix"))
+        end = next(i for i in range(start + 1, len(lines))
+                   if lines[i].startswith("## 4. "))
+        master = {
+            function_id: name.strip()
+            for function_id, name in re.findall(
+                r"^\\|\\s*(MFR-\\d{3})\\s*\\|\\s*([^|]+)\\|",
+                self.text, flags=re.MULTILINE
+            )
+        }
+        trace = {}
+        for line in lines[start:end]:
+            match = re.match(r"^\\|\\s*(MFR-\\d{3})\\s*\\|([^|]+)\\|", line)
+            if match:
+                trace[match.group(1)] = match.group(2).strip()
+        self.assertEqual(trace, master)
+
     def test_gap_matrix_is_linked(self):
         self.assertIn("AI_HOME_PROTOTYPE_1_GAP_AUDIT_AND_TRACEABILITY_MATRIX_V1.0.md", self.text)
 
