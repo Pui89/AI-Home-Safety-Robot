@@ -1,0 +1,60 @@
+# AI HOME Fast-Track Gap Closure Register — 31 December 2026
+
+**Canonical branch:** `feature/ai-home-functional-core-20261231`  
+**Product gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE  
+**Authority:** Product requirements remain proposed until implementation and evidence are reviewed. This register does not convert physical requirements into software PASS.
+
+## Scope audit
+
+The register is based on the current `docs/PRODUCT_REQUIREMENTS.md`, `docs/SYSTEM_ARCHITECTURE.md`, sensor integration, privacy, safety/cybersecurity, indoor perception, offline-independence and verification plans. It supersedes the older 24-row matrix as a complete product requirement count: the 24 entries are only a tracking snapshot, not an exhaustive feature registry.
+
+| Requirement | Software evidence in branch | Remaining evidence / closure condition | Gate |
+|---|---|---|---|
+| HOME-REQ-001 observation provenance | Functional core schema and validation tests | Approved physical sensor MPNs, calibration certificates and driver integration | HOLD |
+| HOME-REQ-002 uncertainty and bad inputs | Fail-closed validators, event rules, safety gate | Live sensor fault injection and conflicting-source trials | Partial |
+| HOME-REQ-003 observed vs inference vs recommendation | Finding/alert payload distinguishes possible event and human review | Full UI/report evidence-link and uncertainty tests | HOLD |
+| HOME-REQ-004 human authority / no direct actuation | Safety gate and navigation gate never authorize commands | API/interface architecture audit and hardware separation inspection | Partial |
+| HOME-REQ-005 safe stop/hold | Navigation gate forces SAFE_HOLD on missing evidence | Localization/controller integration, independent E-stop, motor disable and stopping-distance tests | HOLD |
+| HOME-REQ-006 certified life-safety independence | Documentation boundary; no control API | Architecture and physical wiring inspection; independent certified devices | HOLD |
+| HOME-REQ-007 privacy/data minimization | Camera permission contract; media-key rejection in event log/outbox | Data-flow, retention, access/deletion, cache/crash/log and filesystem tests | HOLD |
+| HOME-REQ-008 traceability/licensing | Pinned GitHub Actions actions; dependency-free unit workflow | Full model/asset/dependency inventory, licences and COO/control evidence | HOLD |
+| HOME-REQ-009 sensing validation | Thresholds require explicit configuration; audio/fall evidence gates | Per-sensor calibration, ground truth, validation metrics and limitations | HOLD |
+| HOME-REQ-010 failure and recovery | Offline queue state, bounded retry, SAFE_HOLD, fail-closed data gates | Process/power-loss, storage-full, filesystem-corruption, live network recovery tests | Partial |
+| HOME-REQ-011 physical shutter/inhibit | Software gate requires manual shutter and independent inhibit confirmation | Physical opaque shutter, mechanical indicator, independent electrical inhibit, fault/power-cycle/override tests | HOLD |
+| HOME-REQ-012 no persistent raw media | Event log/outbox accept metadata only | Inspect camera buffers, caches, crash dumps, backups and retention/deletion | HOLD |
+| HOME-REQ-013 separate camera/mic controls | Separate camera/microphone state in software contract | Independent physical input/mute and UI tests | Partial |
+
+## Newly added software closure in this increment
+
+- `src/pui89_home/delivery_outbox.py`: SQLite standard-library local notification outbox with idempotency, due-time listing, offline queue preservation, retry scheduling, delivery-receipt state and dead-letter handling.
+- `tests/test_delivery_outbox.py`: storage persistence, idempotency, retry timing, delivery state, privacy allowlist and fail-closed tests.
+
+The outbox stores only a restricted alert metadata allowlist. It rejects raw media and identity/credential fields. It is **not encrypted**, has no OS-level permission management, no push/SMS provider, no device registration, and no actual transport. The outbox cannot claim a notification was delivered without an explicit provider receipt supplied by a future adapter. No provider adapter is implemented or authorized.
+
+## Full repository test gate
+
+The dependency-free full-suite workflow runs:
+`PYTHONPATH=src:pui89_models python -m unittest discover -s tests -v`
+followed by:
+`python -m compileall -q src pui89_models tools tests`.
+
+The new commit must receive its own successful workflow run before the added tests can be called PASS. Earlier run #238 passed 125 tests on its own exact commit; it is not evidence for this later change.
+
+## Remaining release blockers — no software-only substitution
+
+1. Live camera/microphone drivers and physical capture/mute controls.
+2. Validated fall and audio models, representative consented datasets, ground truth, sensitivity/specificity, false-positive/false-negative analysis and model provenance/licensing.
+3. Door/window sensor adapter and physical fault tests.
+4. Validated crack/moisture visual screening and child/pet risk-zone system; do not advertise as available before validation.
+5. Local console, authenticated household network, multi-unit registration, event deduplication/conflict/clock-drift handling and network-partition recovery.
+6. Navigation/localization/planning integration, motor drivers, encoder feedback, independent E-stop/motor power cut and supervised stopping-distance tests.
+7. Approved battery/pack/BMS/charger/dock MPNs, datasheets, COO, manufacturer ownership/control and electrical/thermal/charging tests.
+8. Physical shutter and independent hardware capture-inhibit circuit, including power-rail and sensor-fault injection.
+9. Native CAD master assembly, released drawings, controlled BOM and resolved geometry/clearance/structural evidence.
+10. Full ZCOR-6 supplier and component provenance. Unknown origin/control remains HOLD.
+11. Regulatory and product-safety applicability review for target markets.
+12. Data retention, encryption at rest, access control, export/deletion, backup and incident-response decisions before any resident data collection.
+
+## Release decision
+
+Software-only items may be closed only with exact-commit tests and review. Hardware integration, model validation, privacy hardware, sourcing, CAD, regulatory and physical verification remain separate gates. Do not report Prototype 1, EVT, DVT, PVT, Manufacturing Release or Mass Production as ready. No purchase, factory commitment, merge, deploy, or powered hardware test is authorized by this register.

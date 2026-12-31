@@ -1,0 +1,117 @@
+"""Tests for the local AI HOME notification outbox; no network is used."""
+import tempfile
+import unittest
+from pathlib import Path
+
+from pui89_home.delivery_outbox import LocalNotificationOutbox
+from pui89_home.runtime_contracts import DeliveryState, RetryPolicy
+
+
+def alert(**overrides):
+    value = {
+        "alert_id": "alert-001", "observed_at": "2026-12-31T12:00:00+00:00",
+        "zone": "kitchen", "signal": "water_leak", "severity": "ADVISORY",
+        "requires_human_review": True, "execution_authorized": False,
+        "evidence_ids": ["obs-1"], "message_en": "Please check the area.",
+        "message_th": "โปรดตรวจสอบพื้นที่",
+        "delivery_status": "NOT_SENT",
+    }
+    value.update(overrides)
+    return value
+
+
+class LocalNotificationOutboxTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.db = Path(self.temp.name) / "outbox.sqlite3"
+        self.outbox = LocalNotificationOutbox(self.db)
+
+    def test_enqueue_persists_across_reopen(self):
+        item = self.outbox.enqueue("k1", alert(), now_epoch=100)
+        reopened = LocalNotificationOutbox(self.db)
+        self.assertEqual(reopened.get("k1"), item)
+
+    def test_enqueue_is_idempotent_for_same_payload(self):
+        a = self.outbox.enqueue("k1", alert(), now_epoch=100)
+        b = self.outbox.enqueue("k1", alert(), now_epoch=200)
+        self.assertEqual(a, b)
+
+    def test_idempotency_conflict_rejected(self):
+        self.outbox.enqueue("k1", alert(), now_epoch=100)
+        with self.assertRaises(ValueError):
+            self.outbox.enqueue("k1", alert(zone="bedroom"), now_epoch=100)
+
+    def test_offline_attempt_keeps_queue_and_attempt_count(self):
+        self.outbox.enqueue("k1", alert(), now_epoch=100)
+        result = self.outbox.record_attempt("k1", now_epoch=100, transport_available=False,
+                                            receipt_received=False)
+        item = self.outbox.get("k1")
+        self.assertEqual(result.state, DeliveryState.QUEUED_OFFLINE)
+        self.assertEqual(item.attempts, 0)
+
+    def test_online_without_receipt_schedules_retry(self):
+        self.outbox.enqueue("k1", alert(), now_epoch=100)
+        result = self.outbox.record_attempt("k1", now_epoch=100, transport_available=True,
+                                            receipt_received=False)
+        self.assertEqual(result.state, DeliveryState.RETRY_WAIT)
+        self.assertEqual(self.outbox.get("k1").attempts, 1)
+
+    def test_retry_is_not_due_before_backoff(self):
+        self.outbox.enqueue("k1", alert(), now_epoch=100)
+        self.outbox.record_attempt("k1", now_epoch=100, transport_available=True,
+                                   receipt_received=False,
+                                   policy=RetryPolicy(base_delay_seconds=10, max_delay_seconds=60))
+        self.assertEqual(self.outbox.list_due(now_epoch=109), ())
+        self.assertEqual(len(self.outbox.list_due(now_epoch=110)), 1)
+
+    def test_receipt_marks_delivered(self):
+        self.outbox.enqueue("k1", alert(), now_epoch=100)
+        result = self.outbox.record_attempt("k1", now_epoch=100, transport_available=True,
+                                            receipt_received=True)
+        self.assertTrue(result.delivery_confirmed)
+        self.assertEqual(self.outbox.get("k1").state, DeliveryState.DELIVERED)
+
+    def test_permanent_failure_dead_letters(self):
+        self.outbox.enqueue("k1", alert(), now_epoch=100)
+        result = self.outbox.record_attempt("k1", now_epoch=100, transport_available=True,
+                                            receipt_received=False, permanent_failure=True)
+        self.assertEqual(result.state, DeliveryState.DEAD_LETTER)
+
+    def test_dead_letter_is_not_due(self):
+        self.outbox.enqueue("k1", alert(), now_epoch=100)
+        self.outbox.record_attempt("k1", now_epoch=100, transport_available=True,
+                                   receipt_received=False, permanent_failure=True)
+        self.assertEqual(self.outbox.list_due(now_epoch=1000), ())
+
+    def test_executable_alert_rejected(self):
+        with self.assertRaises(ValueError):
+            self.outbox.enqueue("k1", alert(execution_authorized=True), now_epoch=100)
+
+    def test_human_review_cannot_be_disabled(self):
+        with self.assertRaises(ValueError):
+            self.outbox.enqueue("k1", alert(requires_human_review=False), now_epoch=100)
+
+    def test_raw_media_and_identity_fields_rejected(self):
+        for key in ("image", "audio", "email", "phone", "resident_name"):
+            with self.subTest(key=key):
+                with self.assertRaises(ValueError):
+                    self.outbox.enqueue("k1", alert(**{key: "private"}), now_epoch=100)
+
+    def test_unapproved_fields_rejected(self):
+        with self.assertRaises(ValueError):
+            self.outbox.enqueue("k1", alert(extra="not permitted"), now_epoch=100)
+
+    def test_invalid_epoch_and_limit_rejected(self):
+        with self.assertRaises(ValueError):
+            self.outbox.enqueue("k1", alert(), now_epoch=True)
+        with self.assertRaises(ValueError):
+            self.outbox.list_due(now_epoch=100, limit=0)
+
+    def test_unknown_item_rejected(self):
+        with self.assertRaises(KeyError):
+            self.outbox.get("missing")
+
+
+if __name__ == "__main__":
+    unittest.main()
