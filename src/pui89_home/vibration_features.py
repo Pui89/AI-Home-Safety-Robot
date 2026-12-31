@@ -1,4 +1,8 @@
-"""Feature extraction for supplied calibrated vibration sample windows."""
+"""Feature extraction for supplied calibrated vibration sample windows.
+
+Derived RMS, crest-factor and kurtosis calculations are range-checked; numeric
+overflow returns HOLD rather than emitting non-finite diagnostic features.
+"""
 import math
 
 def _finite_number(value):
