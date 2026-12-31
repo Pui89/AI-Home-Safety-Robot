@@ -2,7 +2,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
-import json, math, sqlite3
+import hashlib, json, math, sqlite3
 
 def _num(x): return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(float(x))
 def _time(x):
@@ -92,11 +92,82 @@ def evaluate_event_rule(o,rule,*,now,max_age_seconds,min_quality=.5):
     return {"state":"EVENT","event":{"rule_id":rule.rule_id,"observation_id":o.observation_id,"source_id":o.source_id,"metric":o.metric,"value":float(o.value),"unit":o.unit,"zone_id":o.zone_id,"timestamp":o.timestamp,"quality":float(o.quality),"severity":rule.severity,"description":rule.description,"evidence_ref":o.provenance_ref,"assessment_scope":"INFORMATIONAL_NOT_DIAGNOSIS_OR_CERTIFIED_ALARM"},"reasons":["configured_threshold_exceeded"]}
 
 class LocalEventLedger:
-    """SQLite metadata ledger; never stores raw media, credentials or tokens."""
+    """SQLite metadata ledger with a tamper-evident (not tamper-proof) audit hash chain.
+
+    The ledger stores metadata only. A hash chain detects row edits when independently
+    checked, but an attacker able to rewrite the whole database can recompute it.
+    This is not a secure element, digital signature, authenticated log, or certification.
+    """
+    _GENESIS = "0" * 64
+
     def __init__(self,path=":memory:"):
         self.db=sqlite3.connect(path); self.db.row_factory=sqlite3.Row
         self.db.executescript("""CREATE TABLE IF NOT EXISTS events(event_id TEXT PRIMARY KEY,created_at TEXT NOT NULL,zone_id TEXT NOT NULL,metric TEXT NOT NULL,severity TEXT NOT NULL,status TEXT NOT NULL,payload TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS audit(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT,action TEXT NOT NULL,at TEXT NOT NULL,detail TEXT NOT NULL);"""); self.db.commit()
+        CREATE TABLE IF NOT EXISTS audit(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT,action TEXT NOT NULL,at TEXT NOT NULL,detail TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS audit_chain_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);""")
+        columns={row["name"] for row in self.db.execute("PRAGMA table_info(audit)")}
+        if "previous_hash" not in columns:
+            self.db.execute("ALTER TABLE audit ADD COLUMN previous_hash TEXT")
+        if "record_hash" not in columns:
+            self.db.execute("ALTER TABLE audit ADD COLUMN record_hash TEXT")
+        legacy=self.db.execute("SELECT 1 FROM audit WHERE record_hash IS NULL LIMIT 1").fetchone()
+        if legacy:
+            self.db.execute("INSERT OR REPLACE INTO audit_chain_meta(key,value) VALUES('legacy_history_rehashed','true')")
+            for row in self.db.execute("SELECT * FROM audit ORDER BY seq").fetchall():
+                if row["record_hash"] is None:
+                    self._seal_existing_audit_row(row)
+        self.db.commit()
+
+    @staticmethod
+    def _audit_digest(seq,event_id,action,at,detail,previous_hash):
+        body={"seq":seq,"event_id":event_id,"action":action,"at":at,
+              "detail":detail,"previous_hash":previous_hash}
+        canonical=json.dumps(body,sort_keys=True,separators=(",",":"),allow_nan=False)
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+    def _seal_existing_audit_row(self,row):
+        previous=self.db.execute(
+            "SELECT record_hash FROM audit WHERE seq < ? ORDER BY seq DESC LIMIT 1",
+            (row["seq"],)).fetchone()
+        previous_hash=previous["record_hash"] if previous else self._GENESIS
+        digest=self._audit_digest(row["seq"],row["event_id"],row["action"],
+                                  row["at"],row["detail"],previous_hash)
+        self.db.execute("UPDATE audit SET previous_hash=?,record_hash=? WHERE seq=?",
+                        (previous_hash,digest,row["seq"]))
+
+    def _append_audit(self,event_id,action,at,detail):
+        cursor=self.db.execute(
+            "INSERT INTO audit(event_id,action,at,detail,previous_hash,record_hash) "
+            "VALUES(?,?,?,?,NULL,NULL)",(event_id,action,at,detail))
+        seq=cursor.lastrowid
+        previous=self.db.execute(
+            "SELECT record_hash FROM audit WHERE seq < ? ORDER BY seq DESC LIMIT 1",
+            (seq,)).fetchone()
+        previous_hash=previous["record_hash"] if previous else self._GENESIS
+        digest=self._audit_digest(seq,event_id,action,at,detail,previous_hash)
+        self.db.execute("UPDATE audit SET previous_hash=?,record_hash=? WHERE seq=?",
+                        (previous_hash,digest,seq))
+
+    def verify_audit_chain(self):
+        """Verify row hashes and links without overstating historical provenance."""
+        previous_hash=self._GENESIS
+        rows=self.db.execute("SELECT * FROM audit ORDER BY seq").fetchall()
+        for row in rows:
+            if row["previous_hash"] != previous_hash:
+                return {"state":"INVALID","verified_records":0,
+                        "failed_sequence":row["seq"],"reason":"previous_hash_mismatch"}
+            expected=self._audit_digest(row["seq"],row["event_id"],row["action"],
+                                         row["at"],row["detail"],previous_hash)
+            if row["record_hash"] != expected:
+                return {"state":"INVALID","verified_records":0,
+                        "failed_sequence":row["seq"],"reason":"record_hash_mismatch"}
+            previous_hash=expected
+        legacy=self.db.execute(
+            "SELECT value FROM audit_chain_meta WHERE key='legacy_history_rehashed'").fetchone()
+        return {"state":"VALID_LEGACY_BASELINE_NOT_AUTHENTICATED" if legacy else "VALID",
+                "verified_records":len(rows),
+                "reason":"pre-upgrade history was rehashed; earlier authenticity is not established" if legacy else "hash_chain_consistent"}
+
     def add(self,event):
         keys=("event_id","created_at","zone_id","metric","severity")
         allowed={
@@ -132,14 +203,14 @@ class LocalEventLedger:
                 raise ValueError("event text field exceeds metadata limit")
         payload=json.dumps(event,sort_keys=True,separators=(",",":"),allow_nan=False)
         self.db.execute("INSERT INTO events VALUES(?,?,?,?,?,?,?)",(event["event_id"],event["created_at"],event["zone_id"],event["metric"],event["severity"],"OPEN",payload))
-        self.db.execute("INSERT INTO audit(event_id,action,at,detail) VALUES(?,?,?,?)",(event["event_id"],"CREATED",event["created_at"],"metadata_event_created")); self.db.commit()
+        self._append_audit(event["event_id"],"CREATED",event["created_at"],"metadata_event_created"); self.db.commit()
     def transition(self,event_id,action,*,at):
         if action not in {"ACKNOWLEDGED","DISMISSED"} or _time(at) is None: raise ValueError("invalid transition")
         row=self.db.execute("SELECT status FROM events WHERE event_id=?",(event_id,)).fetchone()
         if row is None: raise KeyError(event_id)
         if row["status"]!="OPEN": raise ValueError("only OPEN events transition")
         self.db.execute("UPDATE events SET status=? WHERE event_id=?",(action,event_id))
-        self.db.execute("INSERT INTO audit(event_id,action,at,detail) VALUES(?,?,?,?)",(event_id,action,at,"user_state_transition")); self.db.commit()
+        self._append_audit(event_id,action,at,"user_state_transition"); self.db.commit()
     def list_events(self): return [dict(r) for r in self.db.execute("SELECT * FROM events ORDER BY created_at,event_id")]
     def audit_history(self): return [dict(r) for r in self.db.execute("SELECT * FROM audit ORDER BY seq")]
     def export_json(self): return json.dumps(self.list_events(),sort_keys=True,indent=2,allow_nan=False)
@@ -151,7 +222,7 @@ class LocalEventLedger:
             marks=",".join("?" for _ in ids)
             self.db.execute(f"UPDATE audit SET event_id=NULL WHERE event_id IN ({marks})",ids)
         self.db.execute("DELETE FROM events")
-        self.db.execute("INSERT INTO audit(event_id,action,at,detail) VALUES(NULL,'DATA_DELETION',?,?)",(at,f"deleted_event_count={n}")); self.db.commit(); return n
+        self._append_audit(None,"DATA_DELETION",at,f"deleted_event_count={n}"); self.db.commit(); return n
     def close(self): self.db.close()
 
 def transition_notification(notification_id,current_state,requested_state,*,local_event_recorded):
