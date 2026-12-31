@@ -38,7 +38,7 @@ A static collision-free result for reference solids is not proof of a connected 
 
 1. Keep 270 × 320 × 304 mm as the provisional owner target, clearly labelled not frozen/not physically validated.
 2. Keep the R04 20-solid concept report as reference-only evidence.
-3. Keep the Rev X2 270 × 320 × 262 mm STL measurement open as a separate discrepancy. This remains the outstanding dimensional exception: the 42 mm height shortfall is unresolved pending authoritative native source intake and repeatable source-to-export reconciliation; do not silently override it with the R04 reference envelope.
+3. Keep the Rev X2 270 × 320 × 262 mm STL measurement open as a separate discrepancy. This remains the outstanding dimensional exception: the 42 mm height shortfall is unresolved pending authoritative native source intake and repeatable source-to-export reconciliation; do not silently override it with the R04 reference envelope. This remains the outstanding dimensional exception: the 42 mm height shortfall is unresolved pending authoritative native source intake and repeatable source-to-export reconciliation; do not silently override it with the R04 reference envelope.
 4. Do not use R05 or 35-solid historical QA measurements as the current assembly baseline.
 5. Do not claim native CAD repair, assembly closure, production fit, structural integrity, mass/CoG compliance or manufacturing readiness.
 6. Preserve unknown component origin, ownership/control or sub-tier provenance as HOLD under ZCOR-6.
