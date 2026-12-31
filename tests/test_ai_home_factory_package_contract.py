@@ -108,7 +108,7 @@ class FactoryPackageContractTests(unittest.TestCase):
         self.assertIn("HOLD / NOT VERIFIED", self.text)
 
 
-    def test_master_function_register_has_contiguous_75_function_ids(self):
+    def test_master_function_register_has_contiguous_95_function_ids(self):
         register_path = (
             Path(__file__).resolve().parents[1]
             / "engineering"
@@ -118,7 +118,7 @@ class FactoryPackageContractTests(unittest.TestCase):
         register = register_path.read_text(encoding="utf-8")
         import re
         ids = re.findall(r"\| MFR-(\d{3}) \|", register)
-        self.assertEqual(ids, [f"{i:03d}" for i in range(1, 76)])
+        self.assertEqual(ids, [f"{i:03d}" for i in range(1, 96)])
 
     def test_vibration_and_impact_functions_are_in_prototype_scope(self):
         register_path = (
