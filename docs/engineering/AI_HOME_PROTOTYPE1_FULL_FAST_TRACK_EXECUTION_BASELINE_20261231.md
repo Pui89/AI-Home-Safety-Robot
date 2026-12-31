@@ -1,7 +1,7 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 2.5  
+**Revision:** 2.6  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
 **Latest verified source/test head (31 Dec 2026):** PR #206, commit `55720480e266da2804c5bd406cd42b6d7e529c7e` — 6/6 GitHub Actions workflows successful, 437 unit tests passed, compileall successful, 95-function software traceability audit and controlled component/provenance regression suites passed within their software-only scope, and R04 reference CAD reproduction passed within its stated static/reference scope. This is not physical verification or Manufacturing Release.
@@ -818,3 +818,18 @@ The 95-row software traceability register classifies **19 SOFTWARE_CONTRACT_TEST
 **Disposition:** software/repository CI PASS within exact tested scope; component/provenance validator PASS for synthetic regression fixtures only; R04 reference CAD PASS — STATIC / REFERENCE ONLY; engineering HOLD; Master Function Verification HOLD; EVT CLOSED / NOT AUTHORIZED; NOT FOR MANUFACTURE.
 
 No supplier contact, RFQ, NDA, CAD/BOM disclosure, purchase, procurement, payment, fabrication, charging, energising, powered movement or EVT is authorized. PR #206 remains OPEN / DRAFT / UNMERGED.
+
+
+## 29. Add 95-function verification-protocol crosswalk (1 January 2027)
+
+**Current PR #206 head at this addition:** `acadda99f21ed814b726053e9c1e3fc40e609f64`  
+**Full GitHub Actions CI source/test head:** `55720480e266da2804c5bd406cd42b6d7e529c7e` (6/6 workflows SUCCESS; 437 unit tests PASS; compileall PASS).  
+**New controlled files:**
+- `engineering/prototype-1/AI_HOME_P1_MFR_95_TRACEABILITY_REGISTER.csv` — 95 ordered function rows with verification protocol, evidence requirements, source references and explicit NOT_VERIFIED / NOT_DECIDED status.
+- `tests/test_ai_home_p1_mfr_95_traceability.py` — regression tests for ID order, master-register alignment, acceptance/dependency/disposition consistency, protocol presence, evidence status and the maximum-three-deferral rule.
+
+### Protocol crosswalk audit on current PR branch
+
+A read-only audit of the current branch files completed **14/14 checks PASS**: 95 rows; ordered MFR-001–MFR-095; 95 matching master rows; names, acceptance criteria, dependencies and initial dispositions match; all methods are populated, labelled as protocols and distinct from acceptance text; all rows remain NOT_VERIFIED / NOT_DECIDED; all source references are present; no more than three approved deferrals are present.
+
+**Execution boundary:** this 14-check audit was executed against the current branch data through the available read-only repository interface. The new Python unittest file has **not yet been executed by GitHub Actions**: no workflow run was returned for the new commit `acadda99f21ed814b726053e9c1e3fc40e609f64`. Therefore do not claim that the new test has passed under Actions or that the full 437-test suite was rerun on this new head. The last complete GitHub Actions result remains the exact source/test head `55720480e266da2804c5bd406cd42b6d7e529c7e`. No product implementation or verification status is changed by adding this traceability file.
