@@ -142,6 +142,14 @@ class FactoryPackageContractTests(unittest.TestCase):
             with self.subTest(function=phrase):
                 self.assertIn(phrase, register)
 
+    def test_factory_due_diligence_shortlist_is_nonbinding_and_origin_gated(self):
+        self.assertNotIn("GPV", self.text)
+        self.assertIn("Synergy Technology", self.text)
+        self.assertIn("no-cost capability due diligence", self.text.lower())
+        self.assertIn("not selected or approved", self.text.lower())
+        self.assertIn("Unknown, conflicting or unverifiable origin/control remains HOLD", self.text)
+        self.assertIn("No contact, NDA, CAD disclosure, paid enquiry, quotation commitment, purchase or fabrication is implied", self.text)
+
     def test_vibration_sensor_architecture_separates_robot_and_room_signals(self):
         architecture_path = (
             Path(__file__).resolve().parents[1]
