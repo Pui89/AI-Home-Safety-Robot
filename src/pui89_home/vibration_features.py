@@ -1,17 +1,22 @@
 """Feature extraction for supplied calibrated vibration sample windows."""
 import math
 
+def _finite_number(value):
+    if isinstance(value,bool) or not isinstance(value,(int,float)): return False
+    try: return math.isfinite(float(value))
+    except (OverflowError,TypeError,ValueError): return False
+
 def extract_vibration_features(samples, *, sample_rate_hz, calibration_state, evidence_ref):
     denied={"fault_diagnosis_authority":False,"actuation_authority":False}
     if calibration_state!="CURRENT":
         return {"state":"HOLD","reasons":["vibration_sensor_calibration_not_current"],**denied}
     if not isinstance(evidence_ref,str) or not evidence_ref.strip():
         return {"state":"HOLD","reasons":["sample_window_evidence_missing"],**denied}
-    if isinstance(sample_rate_hz,bool) or not isinstance(sample_rate_hz,(int,float)) or not math.isfinite(sample_rate_hz) or sample_rate_hz<=0:
+    if not _finite_number(sample_rate_hz) or sample_rate_hz<=0:
         return {"state":"HOLD","reasons":["sample_rate_invalid"],**denied}
     if not isinstance(samples,(list,tuple)) or len(samples)<8:
         return {"state":"HOLD","reasons":["insufficient_samples"],**denied}
-    if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in samples):
+    if any(not _finite_number(v) for v in samples):
         return {"state":"HOLD","reasons":["sample_invalid_or_nonfinite"],**denied}
     mean=math.fsum(float(v) for v in samples)/len(samples)
     ac=[float(v)-mean for v in samples]
