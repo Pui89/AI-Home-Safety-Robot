@@ -67,7 +67,7 @@ Numeric latency, accuracy, false-alarm, runtime, power and stopping thresholds r
 
 ## 4. Zero-cost internal work sequence — parallel only where inputs are independent
 
-1. Build and lock the complete function-level inventory under P1-F01 to P1-F03, map every planned function to acceptance criteria, and identify no more than three justified deferrals.
+1. Complete and review `engineering/one-person-build/AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv` under P1-F01 to P1-F03, map every planned function to acceptance criteria and evidence, and identify no more than three justified deferrals.
 2. Audit existing CAD/assembly sources, revision consistency, native file presence, dimensions, mass/CoG, clearances, fasteners, mounts, circuit/PCB fit, cable routing and service access.
 3. Audit every candidate BOM line for exact manufacturer, MPN, datasheet, actual manufacturing site, COO, ownership/control, sub-tier provenance, dimensions, mass, power, thermal and lifecycle evidence. ZCOR-6: China-origin/control is rejected; unknown or unverifiable evidence = HOLD.
 4. Verify circuit/PCB, sensor, motor, battery and mounting compatibility using only verified source data. Do not fabricate missing dimensions or assume generic footprints.
@@ -88,7 +88,7 @@ Numeric latency, accuracy, false-alarm, runtime, power and stopping thresholds r
 ## 6. Phase 1 exit gate
 
 Phase 1 may be recommended for a later phase-change decision only when:
-- A complete function-level register covers all planned Prototype 1 capabilities, each mapped to measurable acceptance criteria and verification evidence; no more than three functions are formally deferred, with documented reasons and Founder review.
+- `AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv` has been reviewed for completeness against all planned Prototype 1 capabilities, every function maps to measurable acceptance criteria and verification evidence, and no more than three functions are formally deferred with documented reasons and Founder approval.
 - Existing CAD/assembly and electrical/circuit/mount compatibility are audited with source hashes and explicit gaps.
 - Exact candidate BOM evidence is complete enough to support engineering decisions; unresolved origin/control remains HOLD and no part is approved.
 - PUI89-owned portable deliverables and factory capability/test questions are internally prepared.
