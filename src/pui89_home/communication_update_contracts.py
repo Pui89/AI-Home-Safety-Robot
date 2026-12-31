@@ -114,6 +114,8 @@ def reconcile_multi_unit_events(*, events, unit_registry_verified, now,
         seq = event["sequence"]
         if isinstance(seq, bool) or not isinstance(seq, int) or seq < 1:
             return {"state": "HOLD", "reasons": ["multi_unit_sequence_invalid"], **_DENIED}
+        if seq > 9_223_372_036_854_775_807:
+            return {"state": "HOLD", "reasons": ["multi_unit_sequence_out_of_range"], **_DENIED}
         timestamp = _aware_time(event["observed_at"])
         if timestamp is None or timestamp > now or (now - timestamp).total_seconds() > max_age_seconds:
             return {"state": "HOLD", "reasons": ["multi_unit_event_time_invalid_stale_or_future"], **_DENIED}
