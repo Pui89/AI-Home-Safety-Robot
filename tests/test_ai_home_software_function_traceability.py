@@ -69,6 +69,7 @@ class SoftwareTraceTests(unittest.TestCase):
   self.assertEqual(rows["MFR-093"]["code_reference"],"src/pui89_home/local_access.py")
   self.assertEqual(rows["MFR-093"]["test_reference"],"tests/test_ai_home_local_access.py")
   self.assertEqual(rows["MFR-094"]["software_status"],"SOFTWARE_CONTRACT_TESTED")
-  self.assertIn("no remote transport",rows["MFR-094"]["remaining_product_boundary"])
+  self.assertIn("notification transport/delivery",rows["MFR-094"]["remaining_product_boundary"])
+  self.assertIn("no durable storage",rows["MFR-094"]["remaining_product_boundary"])
 
 if __name__=="__main__": unittest.main()
