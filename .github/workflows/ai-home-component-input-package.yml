@@ -5,12 +5,16 @@ on:
     branches: [main]
     paths:
       - "cad/ai_home_v0_3_component_input/**"
+      - "cad/r04_reproduction/**"
+      - "tests/test_r04_drive_interface_gap.py"
       - "tests/test_component_input_package.py"
       - ".github/workflows/ai-home-component-input-package.yml"
   pull_request:
     branches: [main]
     paths:
       - "cad/ai_home_v0_3_component_input/**"
+      - "cad/r04_reproduction/**"
+      - "tests/test_r04_drive_interface_gap.py"
       - "tests/test_component_input_package.py"
       - ".github/workflows/ai-home-component-input-package.yml"
   workflow_dispatch:

@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "cad/ai_home_rev_x1_reference/**"
+      - "cad/r04_reproduction/**"
       - ".github/workflows/ai-home-cad-reference-smoke.yml"
   push:
     branches: [main]
     paths:
       - "cad/ai_home_rev_x1_reference/**"
+      - "cad/r04_reproduction/**"
       - ".github/workflows/ai-home-cad-reference-smoke.yml"
   workflow_dispatch:
 

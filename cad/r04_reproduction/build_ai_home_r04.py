@@ -1,0 +1,140 @@
+from pathlib import Path
+import json, csv, math
+import cadquery as cq
+from cadquery import Vector
+
+ROOT=Path(__file__).resolve().parent
+PARTS=ROOT/'cad/parts'; STEPS=ROOT/'cad/step'; REPORTS=ROOT/'reports'
+for p in (PARTS,STEPS,REPORTS): p.mkdir(parents=True,exist_ok=True)
+
+# R04 dimension-reconciled concept baseline, mm. Exact outer envelope target 270 x 320 x 304.
+def rounded_box(x,y,z,h,r=8,center=(0,0,0)):
+    # centered in XY; bottom at center z
+    w=cq.Workplane('XY').box(x,y,h,centered=(True,True,False)).translate((center[0],center[1],center[2]))
+    try: w=w.edges('|Z').fillet(r)
+    except Exception: pass
+    return w
+
+def chassis():
+    # 230 x 275 x 8 structural plate; z=58..66
+    return rounded_box(180,110,8,8,10,(0,0,58)).val()
+
+def lower_tray():
+    # shallow battery/electronics tray perimeter walls; z=66..105
+    floor=rounded_box(160,100,4,4,8,(0,0,66))
+    walls=(cq.Workplane('XY').workplane(offset=70)
+           .rect(160,100).extrude(35))
+    inner=(cq.Workplane('XY').workplane(offset=70)
+           .rect(150,90).extrude(36))
+    return floor.union(walls.cut(inner)).val()
+
+def wheel(x,y):
+    # Wheel axis X; cylinder default Z, rotate Y 90; center at z=35
+    return cq.Solid.makeCylinder(40,25,Vector(x-12.5,y,40),Vector(1,0,0))
+
+def motor(x,y):
+    # Reference motor/gearbox envelope, not a selected purchasable part
+    return rounded_box(42,52,34,34,4,(x,y,105)).val()
+
+def battery():
+    return rounded_box(130,75,45,45,6,(0,0,70)).val()
+
+def compute():
+    return rounded_box(100,80,30,30,5,(0,0,145)).val()
+
+def body_shell():
+    outer=rounded_box(244,285,164,164,18,(0,0,120)) # z 120..284; shortened to fit 304 mm total height
+    inner=rounded_box(232,273,158,158,14,(0,0,120)) # cavity open through top/bottom; thin walls
+    return outer.cut(inner).val()
+
+def top_cover():
+    return rounded_box(244,285,8,8,18,(0,0,284)).val() # z 284..292
+
+def bumper_rails():
+    # four perimeter rails define exact outer width=270 and depth=320 mm.
+    parts=[]
+    parts.append(rounded_box(262,8,18,18,3,(0,-156,275)).val())
+    parts.append(rounded_box(262,8,18,18,3,(0,156,275)).val())
+    parts.append(rounded_box(8,298,18,18,3,(-131,0,275)).val())
+    parts.append(rounded_box(8,298,18,18,3,(131,0,275)).val())
+    return parts
+
+def sensor_bar():
+    # front-facing sensor pod inside envelope
+    pod=rounded_box(92,11,30,30,5,(0,-154.5,240))
+    # camera apertures facing -Y: bores along Y
+    for x in (-24,24):
+        bore=(cq.Workplane('XZ').workplane(offset=149).center(x,240).circle(7).extrude(11))
+        pod=pod.cut(bore)
+    return pod.val()
+
+def estop():
+    # low-profile E-stop reference cap at rear top, within envelope
+    collar=cq.Workplane('XY').workplane(offset=292).center(0,120).circle(13).extrude(6)
+    cap=cq.Workplane('XY').workplane(offset=298).center(0,120).circle(16).extrude(6)
+    return collar.union(cap).val()
+
+parts={
+ '01_structural_chassis.step':chassis(),
+ '02_lower_tray.step':lower_tray(),
+ '03_battery_envelope_REFERENCE.step':battery(),
+ '04_compute_envelope_REFERENCE.step':compute(),
+ '05_body_shell.step':body_shell(),
+ '06_top_cover.step':top_cover(),
+ '07_front_sensor_pod_REFERENCE.step':sensor_bar(),
+ '08_estop_reference.step':estop(),
+}
+for i,(x,y) in enumerate([(-120,-100),(120,-100),(-120,100),(120,100)],1):
+    parts[f'{8+i:02d}_wheel_{i:02d}_REFERENCE.step']=wheel(x,y)
+    mx=(-80 if x < 0 else 80); my=y
+    parts[f'{12+i:02d}_motor_{i:02d}_REFERENCE.step']=motor(mx,my)
+for i,s in enumerate(bumper_rails(),17): parts[f'{i:02d}_bumper_rail.step']=s
+
+colors={
+ '01_structural_chassis.step':(0.18,0.30,0.29,1), '02_lower_tray.step':(0.34,0.40,0.40,1),
+ '03_battery_envelope_REFERENCE.step':(0.48,0.52,0.56,1),'04_compute_envelope_REFERENCE.step':(0.55,0.58,0.60,1),
+ '05_body_shell.step':(0.04,0.32,0.32,0.72),'06_top_cover.step':(0.05,0.26,0.28,1),
+ '07_front_sensor_pod_REFERENCE.step':(0.12,0.22,0.24,1),'08_estop_reference.step':(0.78,0.12,0.12,1)}
+asm=cq.Assembly(name='PUI89_AI_HOME_R04_COMPACT_4W')
+for name,shape in parts.items():
+    cq.exporters.export(shape,str(PARTS/name))
+    col=colors.get(name,(0.10,0.20,0.17,1))
+    asm.add(shape,name=name.replace('.step',''),color=cq.Color(*col))
+asm.save(str(STEPS/'PUI89_AI_HOME_MASTER_ASM_R04.step'))
+# Compound export for broad CAD import compatibility
+compound=cq.Compound.makeCompound(list(parts.values()))
+cq.exporters.export(compound,str(STEPS/'PUI89_AI_HOME_MASTER_COMPOUND_R04.step'))
+
+# BOM explicitly separates reference envelopes from approved hardware
+rows=[]
+for name in parts:
+    category='Reference envelope – not selected/approved' if 'REFERENCE' in name else 'Concept structural geometry'
+    rows.append([name,category,'TBD','TBD','NOT VERIFIED','Do not procure from this CAD release'])
+with (REPORTS/'PUI89_AI_HOME_BOM_R04.csv').open('w',newline='') as f:
+    w=csv.writer(f); w.writerow(['CAD Part','Classification','Manufacturer / exact P/N','Material','COO status','Procurement status']); w.writerows(rows)
+
+# Geometric bounding-box audit only; no collision/strength certification.
+allbox=compound.BoundingBox()
+report={
+ 'release':'R04 preliminary compact four-wheel indoor CAD',
+ 'units':'mm',
+ 'target_envelope_mm':{'width':270,'depth':320,'height':304},
+ 'actual_geometry_bbox_mm':{'width':round(allbox.xlen,2),'depth':round(allbox.ylen,2),'height':round(allbox.zlen,2),
+                            'xmin':round(allbox.xmin,2),'xmax':round(allbox.xmax,2),'ymin':round(allbox.ymin,2),'ymax':round(allbox.ymax,2),'zmin':round(allbox.zmin,2),'zmax':round(allbox.zmax,2)},
+ 'part_count':len(parts), 'individual_step_exports':len(parts),
+ 'geometry_scope':'Concept geometry and reference envelopes only',
+ 'checks':{'STEP_export':'PASS','exact_envelope_match':'PASS' if all(round(v,2)==t for v,t in [(allbox.xlen,270),(allbox.ylen,320),(allbox.zlen,304)]) else 'FAIL',
+           'collision_clearance':'PENDING_SEPARATE_PAIRWISE_AUDIT','mass_properties':'NOT VERIFIED','structural_analysis':'NOT TESTED','traction_braking_stability':'NOT TESTED','COO':'NOT VERIFIED','manufacturing_release':'NOT APPROVED'},
+ 'mass_target_kg':[4,6], 'maximum_design_ceiling_kg':10, 'payload':'TBD after structural, traction, braking and stability calculations',
+ 'mobility':'four independent drive concept; 80 mm wheels; compliant suspension required but not modelled; surface capability NOT VERIFIED'
+}
+(REPORTS/'PUI89_AI_HOME_R04_GEOMETRY_REPORT.json').write_text(json.dumps(report,indent=2))
+
+# Simple URDF visual/collision model: four fixed wheel locations with continuous wheel joints.
+# Geometry is deliberately primitive and must be reconciled against final CAD before robot use.
+urdf='''<?xml version="1.0"?>\n<robot name="pui89_ai_home_r04">\n  <link name="base_footprint"/>\n  <link name="base_link"><visual><origin xyz="0 0 0.062"/><geometry><box size="0.18 0.11 0.008"/></geometry></visual><collision><origin xyz="0 0 0.062"/><geometry><box size="0.18 0.11 0.008"/></geometry></collision><inertial><origin xyz="0 0 0.12"/><mass value="5.0"/> <!-- placeholder only; replace with measured assembly mass --><inertia ixx="0.03" ixy="0" ixz="0" iyy="0.03" iyz="0" izz="0.04"/></inertial></link>\n  <joint name="base_fixed" type="fixed"><parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 0"/></joint>\n'''
+for i,(x,y) in enumerate([(-.120,-.100),(.120,-.100),(-.120,.100),(.120,.100)],1):
+    urdf+=f'''  <link name="wheel_{i}_link"><visual><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></visual><collision><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></collision><inertial><mass value="0.20"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/></inertial></link>\n  <joint name="wheel_{i}_joint" type="continuous"><parent link="base_link"/><child link="wheel_{i}_link"/><origin xyz="{x} {y} 0.040"/><axis xyz="1 0 0"/></joint>\n'''
+urdf+='</robot>\n'
+(ROOT/'ros2_description/urdf/ai_home_r04.urdf').write_text(urdf)
+print(json.dumps(report,indent=2))

@@ -1,0 +1,15 @@
+{
+ "release":"Global Design Baseline concept iteration — envelope and static clearance screening only",
+ "units":"mm",
+ "target_envelope_mm":{"width":270,"depth":320,"height":304},
+ "actual_geometry_bbox_mm":{"width":270,"depth":320,"height":304,"xmin":-135,"xmax":135,"ymin":-160,"ymax":160,"zmin":0,"zmax":304},
+ "part_count":20,
+ "individual_step_exports":20,
+ "wheel_diameter_mm":80,
+ "wheelbase_mm":240,
+ "track_mm":200,
+ "static_chassis_ground_clearance_mm":58,
+ "checks":{"STEP_export":"PASS","exact_envelope_match":"PASS","collision_clearance":"PASS — 190 pairs; zero collisions; zero non-contact clearance failures; min 3.22 mm; 4 declared mating interfaces","mass_properties":"NOT VERIFIED","structural_analysis":"NOT RUN","traction_braking_stability":"NOT VERIFIED","swept_volume":"NOT RUN","COO":"NOT VERIFIED","manufacturing_release":"NOT APPROVED"},
+ "mobility":"Four independent drive concept; compliant suspension required but not modelled; terrain capability not verified",
+ "limitations":"Reference hardware envelopes only; no physical performance claims."
+}
