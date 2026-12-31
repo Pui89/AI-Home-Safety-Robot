@@ -131,12 +131,15 @@ class LocalNotificationOutboxTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "outbox_storage_integrity_check_failed|outbox_schema_invalid"):
             LocalNotificationOutbox(wrong_db)
 
-    def test_short_lived_connections_are_closed(self):
+    def test_short_lived_connections_are_closed_and_commit(self):
         with self.outbox._connect() as db:
             connection = db
-            self.assertEqual(db.execute("PRAGMA quick_check").fetchone()[0], "ok")
+            db.execute("CREATE TABLE lifecycle_probe (value TEXT)")
+            db.execute("INSERT INTO lifecycle_probe VALUES ('committed')")
         with self.assertRaises(sqlite3.ProgrammingError):
             connection.execute("SELECT 1")
+        with self.outbox._connect() as db:
+            self.assertEqual(db.execute("SELECT value FROM lifecycle_probe").fetchone()[0], "committed")
 
     def test_context_manager_closes_memory_keeper(self):
         with LocalNotificationOutbox(":memory:") as memory:
