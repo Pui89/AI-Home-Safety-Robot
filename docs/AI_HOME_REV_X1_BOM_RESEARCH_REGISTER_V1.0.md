@@ -70,6 +70,6 @@ A document is not considered technically closed merely because it has been draft
 
 ## Research update — 31 December 2026
 
-A broader exact-part discovery pass has been recorded in [AI HOME Rev X1 Component & Supplier Provenance Research Dossier](AI_HOME_REV_X1_COMPONENT_RESEARCH_CANDIDATES_20261231.md). It adds official-source candidates for maxon EC-i 30 539477, FAULHABER 3274.00001 and 32GPT 24:1, maxon GP 32 HD 526091, Blickle 611061, TENTE 990004471, Saft MP 176065 xtd, Murata US18650VTC6, Sensirion SHT45-AD1B-R2, Bosch BME688, TI BQ76952/DRV8323, ADI LTC4162-L and TRACO POWER TSR 2-2450.
+A broader exact-part discovery pass has been recorded in [AI HOME Rev X1 Component & Supplier Provenance Research Dossier](AI_HOME_REV_X1_COMPONENT_RESEARCH_CANDIDATES_20261231.md). It adds official-source candidates for maxon EC-i 30 539477, FAULHABER 3274.00001 and 32GPT 24:1, maxon GP 32 HD 526091, Blickle 611061, TENTE 990004471, Saft MP 176065 xtd, Murata US18650VTC6, Molicel INR-21700-P45B (Taiwan manufacturing-site evidence), Sensirion SHT45-AD1B-R2, Bosch BME688, TI BQ76952/DRV8323, ADI LTC4162-L and TRACO POWER TSR 2-2450.
 
 These are research candidates only. Official STEP/datasheet links are listed where found; login-gated CAD downloads are not accessed and no vendor account was created. Actual manufacturing site/lot COO and full sub-tier/input traceability remain unverified for every candidate. The assembly manifest remains empty and the approved component count remains zero. No item has been selected, approved, procured or disclosed to a factory.
