@@ -81,6 +81,16 @@ class HouseholdNetworkTests(unittest.TestCase):
    payload={**self.msg.payload,"evidence_ids":[{key:"private"}]}
    msg=HouseholdMessage("r1","nested-"+key,2,100,160,payload)
    self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
+ def test_unicode_and_separator_sensitive_key_aliases_rejected(self):
+  for key in ("e-mail", "Ｅｍａｉｌ", "ＦａｃｅＥｍｂｅｄｄｉｎｇ"):
+   payload={**self.msg.payload,"evidence_ids":[{key:"private"}]}
+   msg=HouseholdMessage("r1","alias-"+key,2,100,160,payload)
+   self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
+ def test_email_shaped_nested_value_rejected(self):
+  payload={**self.msg.payload,"evidence_ids":["contact user@example.com"]}
+  msg=HouseholdMessage("r1","email-value",2,100,160,payload)
+  self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
+
  def test_nested_unbounded_payload_rejected(self):
   payload={**self.msg.payload,"evidence_ids":["x"*1025]}
   msg=HouseholdMessage("r1","large",2,100,160,payload)
