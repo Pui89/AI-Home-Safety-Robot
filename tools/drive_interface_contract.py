@@ -6,6 +6,15 @@ VOLUME_TOL_MM3 = 1e-3
 CONTACT_TOL_MM = 0.01
 
 
+def _finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 def classify_gap(
     distance_mm: float,
     intersection_volume_mm3: float,
@@ -16,7 +25,7 @@ def classify_gap(
     if any(
         isinstance(value, bool)
         or not isinstance(value, (int, float))
-        or not math.isfinite(float(value))
+        or not _finite_number(value)
         for value in values
     ):
         raise ValueError("geometry measurements and tolerance must be finite numbers")
