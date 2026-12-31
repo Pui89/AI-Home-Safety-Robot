@@ -48,7 +48,7 @@ class PersistentEventAssessmentTests(unittest.TestCase):
         self.assertEqual(result["consecutive_count"], 3)
         self.assertEqual(result["evidence_refs"], [
             "synthetic://temperature/5", "synthetic://temperature/6",
-            "synthetic://temperature/8"])
+            "synthetic://temperature/7"])
         self.assertFalse(result["diagnostic_authority"])
         self.assertFalse(result["certified_alarm_authority"])
         self.assertFalse(result["actuation_authority"])
