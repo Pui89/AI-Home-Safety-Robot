@@ -13,6 +13,14 @@ def _time(value):
     except ValueError: return None
     return d if d.tzinfo is not None and d.utcoffset() is not None else None
 
+def _finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
 def evaluate_calibration_record(record, *, observed_at):
     required={"sensor_id","calibrated_at","due_at","certificate_ref","provider","status"}
     if not isinstance(record,dict) or set(record)!=required:
@@ -35,7 +43,7 @@ def evaluate_calibration_record(record, *, observed_at):
 
 def compare_calibration_sample(*, measured_value, reference_value, tolerance, unit):
     values=(measured_value,reference_value,tolerance)
-    if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in values):
+    if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not _finite_number(x) for x in values):
         return {"state":"HOLD","reasons":["measurement_or_tolerance_invalid"],"measurement_authority":False}
     if tolerance<0 or not isinstance(unit,str) or not unit.strip():
         return {"state":"HOLD","reasons":["tolerance_or_unit_invalid"],"measurement_authority":False}
