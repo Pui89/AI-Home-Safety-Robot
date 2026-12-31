@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTER = ROOT / "docs" / "AI_HOME_SOFTWARE_TRACEABILITY_FAST_TRACK_2026-12-31.md"
 WORKFLOW = ROOT / ".github" / "workflows" / "ai-home-full-unit-tests.yml"
 EXPECTED_IDS = {f"HOME-REQ-{number:03d}" for number in range(1, 14)}
-TEST_REF = re.compile(r"(tests/[A-Za-z0-9_./-]+\\.py)::(test_[A-Za-z0-9_]+)")
+TEST_REF = re.compile(r"(tests/[A-Za-z0-9_./-]+\.py)::(test_[A-Za-z0-9_]+)")
 
 
 class RequirementTraceabilityTests(unittest.TestCase):
@@ -20,7 +20,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
 
     def test_explicit_source_and_test_paths_exist(self):
         text = REGISTER.read_text(encoding="utf-8")
-        referenced = re.findall(r"`((?:src|tests)/[A-Za-z0-9_./-]+\\.py)`", text)
+        referenced = re.findall(r"`((?:src|tests)/[A-Za-z0-9_./-]+\.py)`", text)
         self.assertTrue(referenced, "register_must_contain_explicit_python_paths")
         for relative in referenced:
             with self.subTest(path=relative):
@@ -56,16 +56,16 @@ class RequirementTraceabilityTests(unittest.TestCase):
                     path = ROOT / relative
                     self.assertTrue(path.is_file(), f"test_path_missing:{relative}")
                     source = path.read_text(encoding="utf-8")
-                    self.assertRegex(source, rf"^\\s*def {re.escape(test_name)}\\(")
+                    self.assertRegex(source, rf"^\s*def {re.escape(test_name)}\(")
 
     def test_ci_workflow_is_pinned_and_dependency_free(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("permissions:\\n  contents: read", workflow)
+        self.assertIn("permissions:\n  contents: read", workflow)
         self.assertRegex(workflow, r"uses: actions/checkout@[0-9a-f]{40}")
         self.assertRegex(workflow, r"uses: actions/setup-python@[0-9a-f]{40}")
         self.assertIn("python -m unittest discover -s tests -v", workflow)
         self.assertIn("python -m compileall -q src pui89_models tools tests", workflow)
-        self.assertNotRegex(workflow, r"(?i)\\bpip\\s+install\\b")
+        self.assertNotRegex(workflow, r"(?i)\bpip\s+install\b")
         self.assertIn("docs/AI_HOME_SOFTWARE_TRACEABILITY_FAST_TRACK_2026-12-31.md", workflow)
 
 
