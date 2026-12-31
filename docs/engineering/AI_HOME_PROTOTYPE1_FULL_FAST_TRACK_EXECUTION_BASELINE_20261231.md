@@ -238,3 +238,17 @@ PR #206 advanced beyond the earlier 155-test checkpoint and the subsequent 162-t
 Official IEC catalogue evidence confirms the portable sealed secondary lithium-cell/battery safety publication intended here is IEC 62133-2:2017 + AMD1:2021, publication record https://webstore.iec.ch/en/publication/70017. IEC 62137 is a different series relating to electronics assembly and solder-joint test methods. The physical verification plan therefore uses IEC 62133-2, not IEC 62137-2. Battery-standard applicability remains conditional on final product and battery classification; this correction is not a compliance declaration.
 
 **Current decision:** software/repository CI PASS on the exact head above; reference CAD PASS only within its stated scope; all physical engineering gates HOLD/NOT RUN; EVT CLOSED; NOT FOR MANUFACTURE.
+
+
+## 10. Factory due-diligence correction and latest exact-head regression — 31 December 2026
+
+**Latest verified PR head at this record:** `abbba74e84fe01b64aed26a0917bf9f71a318510`.
+
+- Corrected `AI_HOME_FACTORY_VERIFICATION_AND_GAP_CLOSURE_PLAN_20261231.md`: GPV is removed from the candidate shortlist. Synergy Technology is the first **no-cost, non-binding due-diligence lead only**. Its exact legal entity, Thai site, capability, ownership/control and supply-chain provenance remain unverified. It is not selected, approved, contacted or appointed.
+- The factory package may be used only for a non-binding capability/source-intake/DFM feasibility review. It is not an RFQ award, paid engagement, purchase order, fabrication authorization, EVT authorization or Manufacturing Release. No confidential CAD has been disclosed.
+- Exact-head regression on `abbba74e84fe01b64aed26a0917bf9f71a318510`: **5/5 GitHub Actions workflows SUCCESS** — Full Unit Test Suite (163 tests + compileall), Repository Quality Gate, Security Audit, Shared AI Core Adapter and R04 Reference CAD Reproduction.
+- R04 static reference audit: 20 parts / 190 pairs / 0 collision pairs / 0 clearance-fail pairs / 3.22 mm minimum non-contact clearance. This is reference-only evidence. The separate Rev X1 envelope smoke test is a single valid envelope solid (270 × 320 × 304 mm); chassis, wheels, motors, battery, electronics, sensors, wiring and payload are not represented. Native FreeCAD master assembly, component fit, dynamic clearances, tolerance, mass/CoG, strength, thermal, electrical safety, mobility and physical safety remain unverified.
+- Physical verification on a real AI HOME prototype: **0 tests run; 0 physical PASS**. All 37 physical test cases remain NOT RUN or HOLD.
+- **Decision:** Software/repository CI PASS on the exact head above; reference CAD PASS only within its explicit static/reference scope; engineering HOLD; EVT CLOSED; Manufacturing Release NOT AUTHORIZED.
+
+Any later commit requires a new exact-head regression. Do not transfer PASS from a prior SHA.
