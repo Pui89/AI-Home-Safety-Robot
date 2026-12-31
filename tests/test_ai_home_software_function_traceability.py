@@ -40,6 +40,7 @@ class SoftwareTraceTests(unittest.TestCase):
   self.assertEqual(rows["MFR-034"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-034"]["code_reference"],"src/pui89_home/local_observation_runtime.py")
   self.assertEqual(rows["MFR-037"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
+  self.assertEqual(rows["MFR-038"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   for fid in ("MFR-001","MFR-009","MFR-060"):
    self.assertEqual(rows[fid]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
    self.assertTrue(rows[fid]["code_reference"])
