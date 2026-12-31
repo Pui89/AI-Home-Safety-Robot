@@ -158,6 +158,31 @@ class MotionRecoveryContractTests(unittest.TestCase):
             load_secured=True, area_clear=True, evidence_ref="recovery://1")
         self.assertEqual(r["state"], "HOLD")
 
+    def test_path_selector_rejects_collision_flag_false(self):
+        candidates = [{"path_id": "A", "segment_clearances_mm": [30], "collision_free": False, "evidence_ref": "p://a"}]
+        r = select_obstacle_avoidance_candidate(candidates=candidates,
+            required_clearance_mm=20, pose_confidence=0.9, minimum_pose_confidence=0.8,
+            map_fresh=True, evidence_ref="map://1")
+        self.assertEqual(r["state"], "HOLD")
+
+    def test_path_selector_rejects_invalid_pose_confidence(self):
+        r = select_obstacle_avoidance_candidate(candidates=[],
+            required_clearance_mm=20, pose_confidence=1.1, minimum_pose_confidence=0.8,
+            map_fresh=True, evidence_ref="map://1")
+        self.assertEqual(r["state"], "HOLD")
+
+    def test_inspection_rejects_unhashable_status(self):
+        r = validate_mechanical_inspection_record({"asset_id": "A", "inspector_id": "I",
+            "observed_at": "2026-12-31T12:00:00Z",
+            "findings": [{"item_id": "x", "status": [], "evidence_ref": "photo://1"}]})
+        self.assertEqual(r["state"], "HOLD")
+
+    def test_manual_recovery_requires_evidence(self):
+        r = evaluate_manual_recovery_policy(local_operator_present=True,
+            drive_isolation_feedback_ok=True, brake_safe_for_manual_recovery=True,
+            load_secured=True, area_clear=True, evidence_ref=" ")
+        self.assertEqual(r["state"], "HOLD")
+
 
 if __name__ == "__main__":
     unittest.main()
