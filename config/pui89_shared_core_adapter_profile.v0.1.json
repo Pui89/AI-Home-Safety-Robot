@@ -1,0 +1,53 @@
+{
+  "profile_version": "0.1.0",
+  "status": "specification_only",
+  "product_id": "ai_home",
+  "product_name": "AI HOME",
+  "shared_core_contract_version": "0.1.0",
+  "task_scope": "Non-private common-area home safety awareness, kitchen hazard alerts, environmental monitoring and maintenance advisories.",
+  "candidate_modalities": [
+    "rgb",
+    "depth",
+    "thermal",
+    "audio"
+  ],
+  "allowed_advisory_intents": [
+    "kitchen_safety_alert",
+    "environmental_anomaly_alert",
+    "fall_or_obstacle_awareness",
+    "robot_health_advisory",
+    "maintenance_advisory"
+  ],
+  "excluded_scope": [
+    "face_identification",
+    "biometric_identification",
+    "private_room_surveillance",
+    "law_enforcement",
+    "autonomous_physical_intervention",
+    "actuator_commands"
+  ],
+  "safety_boundary": {
+    "mode": "advisory_only",
+    "human_approval_required": true,
+    "execution_authorized": false,
+    "actuator_commands_allowed": false
+  },
+  "model_backend": {
+    "selected": false,
+    "model_version": null,
+    "weights_downloaded": false,
+    "training_authorized": false
+  },
+  "integration_status": "not_verified",
+  "verification_requirements": [
+    "schema-conformant positive and negative fixtures",
+    "reproducible CPU contract tests",
+    "product-specific safety regression tests",
+    "commercial-use and origin review for every model, dataset and dependency"
+  ],
+  "limitations": [
+    "No model inference is implemented by this profile.",
+    "No sensor, hardware, vehicle, robot or actuator access is permitted.",
+    "No real-world validation, certification or product-readiness claim is made."
+  ]
+}

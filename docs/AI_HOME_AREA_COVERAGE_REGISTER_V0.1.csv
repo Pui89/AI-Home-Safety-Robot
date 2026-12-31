@@ -1,0 +1,11 @@
+id,workstream,deliverable,status,evidence_required,release_gate
+AREA-000,Capacity rule,One robot assigned to one floor only; allocate ceil(floor area / 150 m2) independently per floor; 100 m2 single floor=1; two 100 m2 floors=2 total; 300 m2 single floor=2,PROPOSED RULE,Robot-to-floor assignment; allocate robot count independently for each accessible floor,PRD
+AREA-001,Product requirement,150 m2 per robot per accessible floor,PROPOSED TARGET,Founder/product approval,PRD
+AREA-002,Operating domain,One indoor floor; no stairs/lifts,PROPOSED,ODD and risk review,PRD
+AREA-003,Small layout,50 m2 repeatable trial,NOT RUN,Ground-truth map and repeat trial logs,V&V
+AREA-004,Intermediate layout,100 m2 repeatable trial,NOT RUN,Ground-truth map and repeat trial logs,V&V
+AREA-005,Standard target,150 m2 repeatable trial,NOT RUN,Ground-truth map and repeat trial logs,V&V
+AREA-006,Stretch layout,200 m2 characterisation,NOT RUN,Ground-truth map and repeat trial logs,V&V
+AREA-007,Patrol metric,Patrolled and observed area separated,NOT BASELINED,Sensor quality masks and patrol traces,V&V
+AREA-008,Battery,Runtime reserve and dock return,NOT VERIFIED,Energy and dock success logs,V&V
+AREA-009,Customer claims,150 m2 marketing claim,NOT APPROVED,Validated representative tests and thresholds,Release

@@ -1,0 +1,13 @@
+workstream_id,workstream,priority,start,owner_role,deliverable,dependency,exit_criteria,status
+WS-01,Product requirements and use-case freeze,P0,Parallel,Product owner,Approved PRS and operating domain,None,One narrow use case with measurable requirements,NOT STARTED
+WS-02,CAD mechanical architecture and DFMA,P0,Parallel,Mechanical CAD lead,Controlled native CAD assembly and drawings,WS-01 inputs progressively,Interfaces and critical dimensions reviewed,IN PROGRESS - R05 reference only
+WS-03,Fabrication and assembly process,P0,Parallel,Manufacturing engineer,Process plan and assembly sequence,WS-02 interface updates,Build route and inspection points defined,NOT STARTED
+WS-04,Electrical power and battery,P0,Parallel,Electrical engineer,Power tree wiring and protection design,WS-01 and WS-02 interfaces,Datasheets and safety review complete,NOT STARTED
+WS-05,Mobility and stopping,P0,Parallel,Mechatronics engineer,Drive trade study and load torque stopping calculations,WS-01 and WS-02,Calculations reviewed and safe test plan defined,NOT STARTED
+WS-06,Embedded deterministic safety,P0,Parallel,Embedded controls engineer,Fault state watchdog E-stop and motor inhibit design,WS-04 and WS-05,No AI/cloud override path and fault tests specified,NOT STARTED
+WS-07,Sensors perception and local AI,P1,Parallel,AI/perception engineer,Sensor use-case matrix and local compute plan,WS-01 WS-04 WS-08,Provenance offline and sensor-health gates met,NOT STARTED
+WS-08,Privacy cybersecurity and UX,P0,Parallel,Privacy/security lead,Physical shutter and privacy threat controls,WS-01 and WS-02,Physical and data-flow tests defined,NOT STARTED
+WS-09,Non-China supply chain screening,P0,Parallel,Supply-chain compliance lead,Exact BOM origin and ownership evidence,All candidate inputs,Every line verified or HOLD; no unknown approval,NOT STARTED
+WS-10,Thai technician and manufacturer network,P0,Parallel,Manufacturing partner lead,Skills matrix and workshop evidence register,WS-02 and WS-03 scope,Shortlist evidence-based; no unapproved outreach,NOT STARTED
+WS-11,Verification quality and reliability,P0,Parallel,QA/test lead,Verification matrix procedures and record templates,All workstreams progressively,Acceptance limits and test methods approved,NOT STARTED
+WS-12,Cost serviceability and commercial readiness,P1,Parallel,Product/manufacturing lead,Mass cost service and make-buy model,WS-02 WS-03 WS-04 WS-09,Quotes estimates and unknowns separated,NOT STARTED
