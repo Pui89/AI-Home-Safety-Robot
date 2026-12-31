@@ -78,6 +78,8 @@ class SoftwareTraceTests(unittest.TestCase):
   self.assertEqual(rows["MFR-041"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertIn("hash-chained audit history",rows["MFR-034"]["remaining_product_boundary"])
   self.assertIn("no secure element",rows["MFR-035"]["remaining_product_boundary"])
+  self.assertEqual(rows["MFR-047"]["software_status"],"SOFTWARE_CONTRACT_TESTED")
+  self.assertIn("hash-chain status",rows["MFR-047"]["remaining_product_boundary"])
   self.assertEqual(rows["MFR-035"]["code_reference"],"src/pui89_home/local_observation_runtime.py")
   self.assertEqual(rows["MFR-035"]["test_reference"],"tests/test_ai_home_local_observation_runtime.py")
   for fid in ("MFR-006","MFR-007","MFR-073","MFR-092","MFR-095"):
