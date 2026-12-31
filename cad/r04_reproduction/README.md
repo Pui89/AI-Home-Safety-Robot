@@ -46,3 +46,10 @@ GitHub Actions run 53011919985 reproduced the reference geometry successfully:
 - Four drive-interface pairs remain OPEN / UNVERIFIED; no motor/shaft/gear/bearing/mount/load path is established.
 
 The separate Rev X1 envelope-only STEP smoke test also passed: one valid solid, 270 × 320 × 304 mm. This single solid is an envelope marker, not a product assembly. It excludes the chassis, wheels, motors, gearboxes, battery/BMS, compute, sensors, wiring, connectors, fasteners, guards, dock and payload. Neither result closes production CAD, dynamic clearance, tolerance, mass/CoG, FEA, safety or manufacturability gates.
+
+
+## Latest Full Fast Track reference run — 1 January 2027
+
+The exact-head R04 workflow run `53013978387` completed SUCCESS on AI HOME PR #206 head `526693b0c3990c4ed2705a1bac4bd17ab9ad3ac5`. It regenerated the reference STEP geometry, parsed the URDF, reproduced the 190-pair static audit, checked the four still-open drive interfaces, and rebuilt/read back the separate Rev X1 envelope-only STEP.
+
+This workflow PASS is limited to reproducible reference geometry and script/test execution. It does not close any product CAD, drive interface, tolerance, FEA, mass/CoG, safety, sourcing or physical verification gate. The next product CAD work still requires actual approved component geometry and datasheets; unknown MPN/COO/control remains HOLD.
