@@ -225,6 +225,19 @@ class LocalEventLedger:
     def list_events(self): return [dict(r) for r in self.db.execute("SELECT * FROM events ORDER BY created_at,event_id")]
     def audit_history(self): return [dict(r) for r in self.db.execute("SELECT * FROM audit ORDER BY seq")]
     def export_json(self): return json.dumps(self.list_events(),sort_keys=True,indent=2,allow_nan=False)
+    def export_bundle_json(self):
+        """Export event metadata and audit evidence only when the chain verifies."""
+        integrity=self.verify_audit_chain()
+        if integrity["state"] not in {"VALID","VALID_LEGACY_BASELINE_NOT_AUTHENTICATED"}:
+            raise ValueError("audit_chain_invalid_export_refused")
+        bundle={
+            "schema_version":1,
+            "export_scope":"metadata_only_no_raw_media_credentials_or_tokens",
+            "events":self.list_events(),
+            "audit_history":self.audit_history(),
+            "audit_chain":integrity,
+        }
+        return json.dumps(bundle,sort_keys=True,indent=2,allow_nan=False)
     def delete_all_events(self,*,at):
         if _time(at) is None: raise ValueError("timezone-aware deletion timestamp required")
         integrity=self.verify_audit_chain()
