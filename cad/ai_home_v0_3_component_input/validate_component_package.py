@@ -145,6 +145,7 @@ def audit(package: Path) -> dict:
     if not interfaces:
         blockers.append("No component mating-interface records submitted")
     component_ids: set[str] = set()
+    component_mpn_keys: set[tuple[str, str, str]] = set()
     evidence_ids: set[str] = set()
     evidence_by_id: dict[str, dict] = {}
     expected_subject_ids = {
@@ -180,6 +181,14 @@ def audit(package: Path) -> dict:
         if cid.upper() in UNKNOWN or cid in component_ids:
             blockers.append(f"{tag}: component_id missing or duplicated")
         component_ids.add(cid)
+        manufacturer = " ".join(text(row, "manufacturer").casefold().split())
+        mpn = " ".join(text(row, "manufacturer_part_number").casefold().split())
+        revision = " ".join(text(row, "manufacturer_revision").casefold().split())
+        if manufacturer and mpn and revision:
+            identity = (manufacturer, mpn, revision)
+            if identity in component_mpn_keys:
+                blockers.append(f"{tag}: duplicate manufacturer + MPN + revision; use one component row with quantity_per_robot")
+            component_mpn_keys.add(identity)
         for field in ("part_id", "description", "manufacturer", "manufacturer_part_number",
                       "manufacturer_revision", "datum_reference", "actual_country_of_origin",
                       "manufacturing_site", "ownership_control_result",
