@@ -41,6 +41,7 @@ def assess(snapshot=None, **overrides):
     args = {
         "snapshot": snapshot if snapshot is not None else ready_snapshot(),
         "quality_scores": {"temperature_c": 0.95, "relative_humidity_pct": 0.9},
+        "sensor_states": {"temperature_c": "HEALTHY", "relative_humidity_pct": "HEALTHY"},
         "now": NOW,
         "maximum_age_seconds": 300,
         "minimum_quality": 0.5,
@@ -69,6 +70,12 @@ class EnvironmentalRuntimeBridgeTests(unittest.TestCase):
         result = assess(quality_scores={})
         self.assertEqual(result["state"], "HOLD")
         self.assertIn("explicit_quality_scores_missing_or_scope_mismatch", result["reasons"])
+
+    def test_sensor_health_must_be_explicit_and_healthy(self):
+        self.assertEqual(assess(sensor_states={})["state"], "HOLD")
+        result = assess(sensor_states={"temperature_c": "FAULT", "relative_humidity_pct": "HEALTHY"})
+        self.assertEqual(result["state"], "HOLD")
+        self.assertIn("one_or_more_sensor_health_states_not_healthy", result["reasons"])
 
     def test_quality_score_scope_must_match_exactly(self):
         result = assess(quality_scores={"temperature_c": 0.9, "extra": 0.8})
