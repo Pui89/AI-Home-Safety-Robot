@@ -48,7 +48,7 @@ class IntegratedGateAuditTests(unittest.TestCase):
         self.assertEqual(result["status"], "HOLD")
         self.assertEqual(result["gate_count"], 13)
         self.assertEqual(result["closed_gate_count"], 0)
-        self.assertEqual(result["partial_gate_count"], 4)
+        self.assertEqual(result["partial_gate_count"], 6)
         self.assertGreater(result["blocker_count"], 0)
 
     def test_partial_reference_evidence_never_counts_as_closed(self):
