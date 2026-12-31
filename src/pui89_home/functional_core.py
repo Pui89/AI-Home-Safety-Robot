@@ -262,30 +262,15 @@ def build_human_alert(finding: Finding, *, observed_at: str) -> dict[str, Any]:
 
 
 def append_event_record(path: str | Path, record: Mapping[str, Any]) -> dict[str, str]:
-    """Append metadata-only JSONL event with a SHA-256 previous-record chain.
+    """Append metadata-only JSONL event using the shared recursive privacy/integrity gate.
 
-    Not encrypted storage. Do not pass raw media, credentials or identity data.
+    Not encrypted storage. The shared event-history validator rejects nested
+    media, identity, location and credential fields before any bytes are written.
     """
-    if not isinstance(record, Mapping):
-        raise TypeError("record_must_be_mapping")
-    forbidden = {"image", "frame", "audio", "video", "password", "token",
-                 "credential", "face_embedding"}
-    if forbidden.intersection(str(k).lower() for k in record):
-        raise ValueError("sensitive_payload_key_rejected")
-    target = Path(path)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    from .event_history import verify_event_history
-    verification = verify_event_history(target)
-    if not verification.valid:
-        raise ValueError(
-            f"event_history_integrity_failure:{verification.error_code}:{verification.error_line}"
-        )
-    previous_hash = verification.final_hash
-    payload = {"previous_hash": previous_hash, "record": dict(record)}
-    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"),
-                           ensure_ascii=False, allow_nan=False)
-    digest = sha256(canonical.encode("utf-8")).hexdigest()
-    entry = {**payload, "record_hash": digest}
-    with target.open("a", encoding="utf-8") as stream:
-        stream.write(json.dumps(entry, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n")
-    return {"record_hash": digest, "previous_hash": previous_hash}
+    from .event_history import append_verified_event
+
+    result = append_verified_event(path, record)
+    return {
+        "record_hash": str(result["record_hash"]),
+        "previous_hash": str(result["previous_hash"]),
+    }
