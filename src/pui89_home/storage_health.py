@@ -90,7 +90,7 @@ def inspect_local_storage(
         }
 
     try:
-        db = Path(database_path).resolve(strict=True)
+        db = Path(database_path).resolve(strict=False)
         if not db.is_file():
             return {
                 "state": "HOLD",
