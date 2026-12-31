@@ -26,4 +26,18 @@ class SoftwareTraceTests(unittest.TestCase):
   def f(rows): rows[1]["function_id"]=rows[0]["function_id"]
   with tempfile.TemporaryDirectory() as d:
    p=self.mutate(d,f); self.assertEqual(audit(MASTER,p,ROOT)["status"],"HOLD")
+
+ def test_safety_and_observation_statuses_are_not_overclaimed(self):
+  with REGISTER.open(encoding="utf-8-sig",newline="") as f:
+   rows={r["function_id"]:r for r in csv.DictReader(f)}
+  self.assertEqual(rows["MFR-079"]["software_status"],"NOT_IMPLEMENTED")
+  for fid in ("MFR-041","MFR-071","MFR-078","MFR-090"):
+   self.assertEqual(rows[fid]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
+   self.assertTrue(rows[fid]["code_reference"])
+   self.assertTrue(rows[fid]["test_reference"])
+  self.assertEqual(rows["MFR-079"]["code_reference"],"")
+  self.assertEqual(rows["MFR-079"]["test_reference"],"")
+  self.assertEqual(rows["MFR-094"]["software_status"],"SOFTWARE_CONTRACT_TESTED")
+  self.assertIn("no remote transport",rows["MFR-094"]["remaining_product_boundary"])
+
 if __name__=="__main__": unittest.main()

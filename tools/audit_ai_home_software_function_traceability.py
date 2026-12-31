@@ -32,7 +32,7 @@ def audit(master_path,register_path,root):
   if status!="NOT_IMPLEMENTED" and (not r.get("code_reference","").strip() or not r.get("test_reference","").strip()): blockers.append(f"{fid}:claimed_contract_missing_refs")
   for ref in refs:
    if not (Path(root)/ref).is_file(): blockers.append(f"{fid}:missing_ref:{ref}")
- return {"status":"PASS_TRACEABILITY_STRUCTURE_ONLY" if not blockers else "HOLD","master_count":len(source),"traceability_count":len(rows),"covered_ids":len(set(ids)&set(source)),"status_counts":{s:sum(r.get("software_status")==s for r in rows) for s in sorted(ALLOWED)},"blocker_count":len(blockers),"blockers":blockers,"limitation":"Checks source names and reference-file existence only; it does not execute tests or prove complete product/hardware function."}
+ return {"status":"PASS_TRACEABILITY_STRUCTURE_ONLY" if not blockers else "HOLD","master_count":len(source),"traceability_count":len(rows),"covered_ids":len(set(ids)&set(source)),"status_counts":{s:sum(r.get("software_status")==s for r in rows) for s in sorted(ALLOWED)},"blocker_count":len(blockers),"blockers":blockers,"limitation":"Checks master ID/name, allowed software status, boundary/next-action fields and referenced file existence only; it does not verify symbol presence, execute referenced tests or prove complete product/hardware function."}
 def main():
  p=argparse.ArgumentParser(); p.add_argument("--master",default="engineering/prototype-1/AI_HOME_PROTOTYPE_1_MASTER_FUNCTION_REGISTER_V1.0.md"); p.add_argument("--register",default="engineering/one-person-build/AI_HOME_SOFTWARE_FUNCTION_IMPLEMENTATION_TRACEABILITY.csv"); p.add_argument("--root",default="."); a=p.parse_args()
  try:r=audit(a.master,a.register,a.root)
