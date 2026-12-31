@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from datetime import datetime
 import hashlib
+import math
 import re
 
 _DENIED = {
@@ -86,7 +87,7 @@ def reconcile_multi_unit_events(*, events, unit_registry_verified, now,
     if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
         return {"state": "HOLD", "reasons": ["coordination_clock_invalid"], **_DENIED}
     if (isinstance(max_age_seconds, bool) or not isinstance(max_age_seconds, (int, float))
-            or max_age_seconds < 0):
+            or not math.isfinite(max_age_seconds) or max_age_seconds < 0):
         return {"state": "HOLD", "reasons": ["event_age_limit_invalid"], **_DENIED}
     if not isinstance(events, list) or not events:
         return {"state": "HOLD", "reasons": ["event_list_missing"], **_DENIED}
@@ -148,7 +149,8 @@ def verify_update_package_preflight(*, manifest, payload, current_version,
     if any(not version_pattern.fullmatch(v) for v in versions):
         return {"state": "HOLD", "reasons": ["version_format_invalid"], **_DENIED}
     def version_tuple(value):
-        return tuple(int(part) for part in value.split("."))
+        parts = tuple(int(part) for part in value.split("."))
+        return parts + (0,) * (4 - len(parts))
     digest = hashlib.sha256(payload).hexdigest()
     if not re.fullmatch(r"[0-9a-f]{64}", manifest["payload_sha256"]):
         return {"state": "HOLD", "reasons": ["payload_sha256_format_invalid"], **_DENIED}
@@ -158,7 +160,7 @@ def verify_update_package_preflight(*, manifest, payload, current_version,
         return {"state": "HOLD", "reasons": ["target_hardware_mismatch"], **_DENIED}
     if version_tuple(manifest["version"]) <= version_tuple(current_version):
         return {"state": "HOLD", "reasons": ["update_not_newer_than_current_version"], **_DENIED}
-    if manifest["rollback_version"] != current_version:
+    if version_tuple(manifest["rollback_version"]) != version_tuple(current_version):
         return {"state": "HOLD", "reasons": ["rollback_version_not_current_version"], **_DENIED}
     if not re.fullmatch(r"[0-9a-f]{64}", manifest["rollback_payload_sha256"]):
         return {"state": "HOLD", "reasons": ["rollback_payload_sha256_format_invalid"], **_DENIED}
@@ -189,8 +191,16 @@ def validate_rollback_plan(*, current_version, rollback_version,
         return {"state": "HOLD", "reasons": ["rollback_version_format_invalid"], **_DENIED}
     if not re.fullmatch(r"[0-9a-f]{64}", rollback_payload_sha256):
         return {"state": "HOLD", "reasons": ["rollback_digest_invalid"], **_DENIED}
-    if rollback_version != last_known_good_version or rollback_version == current_version:
-        return {"state": "HOLD", "reasons": ["rollback_target_not_last_known_good_distinct_version"], **_DENIED}
+    current_parts = tuple(int(part) for part in current_version.split("."))
+    rollback_parts = tuple(int(part) for part in rollback_version.split("."))
+    last_good_parts = tuple(int(part) for part in last_known_good_version.split("."))
+    current_parts += (0,) * (4 - len(current_parts))
+    rollback_parts += (0,) * (4 - len(rollback_parts))
+    last_good_parts += (0,) * (4 - len(last_good_parts))
+    if rollback_parts != last_good_parts:
+        return {"state": "HOLD", "reasons": ["rollback_target_not_last_known_good"], **_DENIED}
+    if rollback_parts >= current_parts:
+        return {"state": "HOLD", "reasons": ["rollback_target_not_older_than_current"], **_DENIED}
     if not boot_slot_configuration_known:
         return {"state": "HOLD", "reasons": ["boot_slot_configuration_not_known"], **_DENIED}
     return {
