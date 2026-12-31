@@ -110,6 +110,25 @@ class LocalNotificationOutboxTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.outbox.list_due(now_epoch=100, limit=0)
 
+    def test_epoch_outside_sqlite_integer_range_rejected(self):
+        too_large = (1 << 63)
+        with self.assertRaisesRegex(ValueError, "now_epoch_exceeds_storage_integer_range"):
+            self.outbox.enqueue("too-large", alert(), now_epoch=too_large)
+        with self.assertRaisesRegex(ValueError, "now_epoch_exceeds_storage_integer_range"):
+            self.outbox.list_due(now_epoch=too_large)
+        with self.assertRaisesRegex(ValueError, "cutoff_epoch_exceeds_storage_integer_range"):
+            self.outbox.purge_created_before(cutoff_epoch=too_large)
+
+    def test_retry_timestamp_overflow_fails_without_mutation(self):
+        self.outbox.enqueue("near-limit", alert(), now_epoch=(1 << 63) - 1)
+        with self.assertRaisesRegex(ValueError, "delivery_state_exceeds_storage_integer_range"):
+            self.outbox.record_attempt("near-limit", now_epoch=(1 << 63) - 1,
+                transport_available=True, receipt_received=False,
+                policy=RetryPolicy(base_delay_seconds=5, max_delay_seconds=5))
+        item = self.outbox.get("near-limit")
+        self.assertEqual(item.attempts, 0)
+        self.assertEqual(item.state, DeliveryState.QUEUED_OFFLINE)
+
     def test_unknown_item_rejected(self):
         with self.assertRaises(KeyError):
             self.outbox.get("missing")
