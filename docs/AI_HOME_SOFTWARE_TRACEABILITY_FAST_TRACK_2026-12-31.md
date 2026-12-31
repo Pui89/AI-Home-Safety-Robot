@@ -46,4 +46,4 @@ Camera/microphone live drivers, validated fall/audio models, real provider notif
 
 ## Exact verification
 
-The complete repository command `python -m unittest discover -s tests -v` ran **171 tests — PASS** on commit `1b58d7a1912ab57c27fa9f82495b2ef2147ddb67` in GitHub Actions [run #259](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52997560511). The subsequent full `compileall` command also passed. This is not a hardware or live-network validation.
+The complete repository command `python -m unittest discover -s tests -v` ran **171 tests — PASS** on commit `08cbab0074376d3f37534a80a331a3b36e88ecbe` in GitHub Actions [run #260](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52997663083). The subsequent full `compileall` command also passed. This is not a hardware or live-network validation.

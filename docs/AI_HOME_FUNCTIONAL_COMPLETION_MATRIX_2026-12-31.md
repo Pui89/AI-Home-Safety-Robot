@@ -195,8 +195,8 @@ See `docs/AI_HOME_SOFTWARE_TRACEABILITY_FAST_TRACK_2026-12-31.md` for requiremen
 
 ## Exact latest full regression — 31 December 2026
 
-- Exact source commit: `1b58d7a1912ab57c27fa9f82495b2ef2147ddb67`.
-- GitHub Actions [run #259](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52997560511).
+- Exact source commit: `08cbab0074376d3f37534a80a331a3b36e88ecbe`.
+- GitHub Actions [run #260](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52997663083).
 - Full repository suite: **171/171 PASS**.
 - `python -m compileall -q src pui89_models tools tests`: **PASS**.
 - The additional 29 tests cover event-history integrity, household-network admission/replay, privacy controls and corrupt SQLite fail-closed behavior.
