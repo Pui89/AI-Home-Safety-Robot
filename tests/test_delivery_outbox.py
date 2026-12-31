@@ -151,5 +151,24 @@ class LocalNotificationOutboxTests(unittest.TestCase):
             keeper.execute("SELECT 1")
 
 
+    def test_failed_storage_write_rolls_back_and_can_retry(self):
+        with sqlite3.connect(self.db) as db:
+            db.execute("""
+                CREATE TRIGGER reject_outbox_insert
+                BEFORE INSERT ON notification_outbox
+                BEGIN
+                    SELECT RAISE(ABORT, 'simulated_storage_write_failure');
+                END
+            """)
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "simulated_storage_write_failure"):
+            self.outbox.enqueue("fault-injected", alert(), now_epoch=200)
+        with self.assertRaises(KeyError):
+            self.outbox.get("fault-injected")
+        with sqlite3.connect(self.db) as db:
+            db.execute("DROP TRIGGER reject_outbox_insert")
+        item = self.outbox.enqueue("fault-injected", alert(), now_epoch=201)
+        self.assertEqual(item.state, DeliveryState.QUEUED_OFFLINE)
+        self.assertEqual(item.attempts, 0)
+
 if __name__ == "__main__":
     unittest.main()
