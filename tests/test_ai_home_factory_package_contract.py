@@ -117,7 +117,7 @@ class FactoryPackageContractTests(unittest.TestCase):
         )
         register = register_path.read_text(encoding="utf-8")
         import re
-        ids = re.findall(r"\\| MFR-(\\d{3}) \\|", register)
+        ids = re.findall(r"\| MFR-(\d{3}) \|", register)
         self.assertEqual(ids, [f"{i:03d}" for i in range(1, 76)])
 
     def test_vibration_and_impact_functions_are_in_prototype_scope(self):
