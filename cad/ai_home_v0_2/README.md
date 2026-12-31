@@ -33,3 +33,8 @@
 Nominal target: **270 × 320 × 304 mm (W × D × H)**; complete mass target **4–6 kg**, maximum design ceiling **10 kg**, payload TBD. These are not measured results. Rev X2 exported STL is **270 × 320 × 262 mm**, 42 mm below nominal height; resolve and re-export before design freeze. No physical-component assembly, validated BOM or manufacturing release is established.
 
 Area planning target: **150 m² per robot per accessible floor**. Each robot is assigned to one floor only; one floor may require multiple robots. This is unvalidated planning arithmetic; physical 50/100/150 m² trials are NOT RUN. See [controlled baseline](../../docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md) and [pre-EVT gate review](../../docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md).
+
+
+## Mandatory per-camera privacy CAD rule
+
+Every camera in the AI HOME assembly must have its own dedicated opaque manual lens cover. A shared shutter is not an acceptable substitute. Each camera also requires a hardware capture/power inhibit that cannot be overridden by software. Add a dedicated shutter component for each Camera ID to the controlled assembly and maintain the Camera ID → lens → shutter → inhibit-channel → verification mapping. Include manual access, full aperture coverage, stops/detents, mechanical state indication, mounting, service clearance and collision checks. Exact geometry remains TBD until camera models and positions are controlled. No CAD implementation or physical test is claimed by this requirement alone.
