@@ -7,7 +7,7 @@
 
 ## 1. Purpose and audit method
 
-This audit compares the 75-row function register with the product requirements, hardware specification, system architecture, safety/cybersecurity requirements, sensor integration, power/five-sense baseline, offline plan, verification plan, threat model, CAD/factory gap-closure documents and existing tests.
+This audit compares the 95-row function register with the product requirements, hardware specification, system architecture, safety/cybersecurity requirements, sensor integration, power/five-sense baseline, offline plan, verification plan, threat model, CAD/factory gap-closure documents and existing tests.
 
 The audit found that several safety and integrity requirements existed in other documents but were not independently represented as functions in the register. Twenty additional function rows (MFR-076–MFR-095) have therefore been added. They are distinct control/verification requirements, not claims that new hardware exists.
 
@@ -163,12 +163,24 @@ The following remain mandatory engineering requirements even when they are not c
 
 ## 6. Current verification status
 
-- Current inspected head before this audit: `71570b592d4ae07febc5b7e4682856aaa4067528`.
-- On that exact head, five PR workflows were found completed successfully: Full Unit Test Suite, R04 Reference CAD Reproduction, Shared AI Core Adapter, Security Audit and Repository Quality Gate.
-- The previous Full Unit Test Suite reported 82 passing tests and compileall success.
-- The R04 workflow is a reference-only 20-part/190-pair static geometry check plus envelope smoke test; it is not complete product CAD.
-- After this audit commit, all workflows must be checked again against the new exact head. Do not carry forward prior PASS results to a changed commit.
-- Hardware-dependent tests remain NOT RUN until approved hardware, exact MPNs, calibration references, controlled fixtures and safe test authorisation exist.
+**Exact inspected PR head:** `53781654e9de6eddfcde08eec2af307e2353c049`  
+**Branch:** `engineering/ai-home-evidence-gate-integration-20261231`  
+**Pull request:** [#207 — Integrate AI HOME component evidence and 13-gate release controls](https://github.com/Pui89/AI-Home-Safety-Robot/pull/207) — OPEN / DRAFT / UNMERGED.
+
+Six GitHub Actions workflows were confirmed completed successfully on this exact head:
+
+1. **AI HOME Full Unit Test Suite:** 152 tests PASS; compileall PASS. [Run 52984603016](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984603016)
+2. **AI HOME Controlled Component Input Package:** 15 tests PASS. The submitted package remains correctly HOLD with 0 component rows, 0 interface rows and 0 evidence rows; the validator reports the expected missing-input blockers. [Run 52984601813](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984601813)
+3. **AI HOME R04 Reference CAD Reproduction:** PASS for reference geometry only: 20 STEP solids, 190 static pairs, 0 volumetric collisions, 0 non-contact clearance failures, 3.22 mm minimum non-contact clearance and 270 × 320 × 304 mm reference envelope; URDF parses. Four drive interfaces remain HOLD, with 25.831 mm motor-to-wheel and 43.382 mm motor-to-chassis gaps per reference pair. [Run 52984601810](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984601810)
+4. **PUI89 Shared AI Core Adapter:** 8 adapter tests + 3 shared-core tests PASS. [Run 52984601790](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984601790)
+5. **PUI89 Security Audit:** SUCCESS for the static repository baseline only; this is not penetration testing or product cybersecurity validation. [Run 52984601821](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984601821)
+6. **PUI89 Repository Quality Gate:** SUCCESS; 0 errors / 0 warnings. [Run 52984603058](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984603058)
+
+The integrated 13-gate audit on this head reports **0/13 closed, 6 partial, 7 HOLD/NOT RUN and 13 blockers**. This is the expected fail-closed outcome, not a product release PASS.
+
+The R04 results are limited to reproducible reference geometry and do not establish a complete physical robot assembly, drive connection, dynamic swept-volume clearance, tolerance compliance, material strength or physical safety.
+
+Hardware-dependent tests remain NOT RUN until exact approved hardware, primary-source MPN evidence, calibration references, controlled fixtures and separate safe-test authorisation exist. No previous-head PASS is carried forward as evidence for a changed commit.
 
 ## 7. Non-negotiable scope and deferral rule
 
@@ -176,6 +188,6 @@ Prototype 1 must implement the greatest practical number of planned functions. T
 
 ## 8. Current conclusion
 
-**Requirements inventory: 95 functions registered. System-level gap audit: 20 additional requirements added. Software/repository status: to be rerun on the post-audit commit. Engineering and physical status: HOLD. NOT READY FOR EVT. NOT FOR MANUFACTURE.**
+**Requirements inventory: 95 functions registered (MFR-001–MFR-095). System-level gap audit: 20 additional requirements explicitly represented. Software/repository verification: 6/6 workflows successful on exact PR head `53781654e9de6eddfcde08eec2af307e2353c049`. Product engineering gates: 0/13 closed. Engineering and physical status: HOLD. NOT READY FOR EVT. NOT FOR MANUFACTURE.**
 
 No component purchase, supplier commitment, factory payment, deposit, fabrication or manufacturing release is authorised by this document.
