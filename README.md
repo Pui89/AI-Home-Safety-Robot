@@ -1150,3 +1150,13 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - [Pre-EVT integrated engineering gate review](docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md)
 
 **Current gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE. No validated BOM, approved non-China component origin evidence, physical prototype, field coverage result, safety test pass or conformity certification is claimed.
+
+
+## Prototype 1 — Premium Non-China engineering baseline (31 December 2026)
+
+**Founder direction:** Prototype 1 is to be engineered as a premium, durable, serviceable product from the first physical build. Do not create a low-cost China-sourced prototype for later replacement. China-origin materials/components/production inputs and China-controlled supply chains are REJECT; unknown or incomplete origin/control is HOLD. Brand nationality, reseller location or Thai final assembly is not proof of COO. No material or component is approved until exact MPN/grade, manufacturing site, lot COO, ownership/control, critical sub-tier provenance and engineering evidence are verified.
+
+- [Prototype 1 Premium Non-China Design Baseline](engineering/prototype-1/AI_HOME_PROTOTYPE_1_PREMIUM_NON_CHINA_DESIGN_BASELINE_V1.0.md)
+- [Prototype 1 Premium Non-China BOM Register](engineering/prototype-1/PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv)
+
+This baseline is design authority for Prototype 1 material/sourcing decisions. It does not claim that the BOM, supplier selection, CAD geometry or physical prototype is complete. All lines remain HOLD until evidenced and approved. No purchase or manufacturing is authorized.
