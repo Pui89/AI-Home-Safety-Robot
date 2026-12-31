@@ -32,6 +32,17 @@ class EventRuleTests(unittest.TestCase):
             post_motion_max_g=0.1, min_stillness_seconds=5)
         self.assertEqual(r.status, "INSUFFICIENT_EVIDENCE")
 
+    def test_unrepresentably_large_numbers_fail_closed(self):
+        huge = 10 ** 10000
+        result = evaluate_fall_like_window(FallLikeWindow(huge, 55, 0.02, 8),
+            impact_threshold_g=2.5, orientation_threshold_deg=45,
+            post_motion_max_g=0.1, min_stillness_seconds=5)
+        self.assertEqual(result.status, "INSUFFICIENT_EVIDENCE")
+        with self.assertRaisesRegex(ValueError, "thresholds_must_be_finite_numbers"):
+            evaluate_fall_like_window(FallLikeWindow(3, 55, 0.02, 8),
+                impact_threshold_g=huge, orientation_threshold_deg=45,
+                post_motion_max_g=0.1, min_stillness_seconds=5)
+
     def test_inactivity_requires_occupancy(self):
         r = evaluate_prolonged_inactivity(occupancy_confirmed=None,
             seconds_since_activity=900, configured_limit_seconds=600)
