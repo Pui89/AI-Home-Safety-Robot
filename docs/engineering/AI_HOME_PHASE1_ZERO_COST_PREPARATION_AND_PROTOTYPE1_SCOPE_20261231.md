@@ -20,9 +20,9 @@ Prohibited during Phase 1:
 
 A public supplier website, draft RFQ, factory shortlist or successful software/CAD-reference CI run does not create an exception. A later phase change requires explicit written Founder approval.
 
-## 2. Prototype 1 — maximum three core product functions
+## 2. Prototype 1 — maximize planned functionality; defer no more than three functions
 
-Prototype 1 is limited to these three functions. Do not add features or reduce material, electrical, battery, mechanical or safety quality to fit the scope.
+P1-F01 to P1-F03 below are three high-level capability groups, not a three-function cap. Prototype 1 must implement as many already-planned, technically achievable product functions as practicable. Before P1 design freeze, create a complete function-level register, map every planned function to requirements, interfaces and objective evidence, and prioritize implementation. If any planned functions cannot be completed in Prototype 1, the total number formally deferred must be no more than three. Each deferral requires a documented technical reason, safety/privacy impact, dependency, mitigation or workaround, and planned disposition for Founder review. Do not reduce material, electrical, battery, mechanical or safety quality to fit the scope. Do not add unapproved scope merely to inflate the function count.
 
 ### P1-F01 — Local home activity and appliance-state estimation
 - Use a minimum justified set of local, camera-independent, low-voltage/SELV sensing inputs.
@@ -41,6 +41,8 @@ Prototype 1 is limited to these three functions. Do not add features or reduce m
 - Continue essential local sensing, status and alerts during internet/cloud loss; clearly indicate unavailable remote notification.
 - Provide human acknowledgement/dismissal and manual safe-stop/power-isolation controls as appropriate to approved hardware.
 - AI/model output must not directly control an actuator or override deterministic safety functions.
+
+**Function-count rule:** F01-F03 are top-level capability groups; each may contain multiple separately testable functions. The function-level register must include all planned capabilities already present in the approved product direction and relevant product requirements. The maximum of three applies only to functions formally deferred from Prototype 1, not to the number of functions implemented. No function may be marked implemented without objective evidence. Safety, privacy, offline/fault-reporting and manual safe-stop boundaries remain mandatory; any camera-specific shutter and hardware capture-inhibit requirements apply if a camera is introduced.
 
 **Platform prerequisites, not additional product functions:** the four-wheel indoor robot architecture, supervised low-speed movement only after a separate hazard review, independent physical emergency stop, safe-stop/braking strategy, stability, obstacle/drop-off protection and service access.
 
@@ -65,7 +67,7 @@ Numeric latency, accuracy, false-alarm, runtime, power and stopping thresholds r
 
 ## 4. Zero-cost internal work sequence — parallel only where inputs are independent
 
-1. Lock P1-F01 to P1-F03 and their acceptance criteria.
+1. Build and lock the complete function-level inventory under P1-F01 to P1-F03, map every planned function to acceptance criteria, and identify no more than three justified deferrals.
 2. Audit existing CAD/assembly sources, revision consistency, native file presence, dimensions, mass/CoG, clearances, fasteners, mounts, circuit/PCB fit, cable routing and service access.
 3. Audit every candidate BOM line for exact manufacturer, MPN, datasheet, actual manufacturing site, COO, ownership/control, sub-tier provenance, dimensions, mass, power, thermal and lifecycle evidence. ZCOR-6: China-origin/control is rejected; unknown or unverifiable evidence = HOLD.
 4. Verify circuit/PCB, sensor, motor, battery and mounting compatibility using only verified source data. Do not fabricate missing dimensions or assume generic footprints.
@@ -86,7 +88,7 @@ Numeric latency, accuracy, false-alarm, runtime, power and stopping thresholds r
 ## 6. Phase 1 exit gate
 
 Phase 1 may be recommended for a later phase-change decision only when:
-- P1-F01, P1-F02 and P1-F03 are locked with measurable acceptance criteria.
+- A complete function-level register covers all planned Prototype 1 capabilities, each mapped to measurable acceptance criteria and verification evidence; no more than three functions are formally deferred, with documented reasons and Founder review.
 - Existing CAD/assembly and electrical/circuit/mount compatibility are audited with source hashes and explicit gaps.
 - Exact candidate BOM evidence is complete enough to support engineering decisions; unresolved origin/control remains HOLD and no part is approved.
 - PUI89-owned portable deliverables and factory capability/test questions are internally prepared.
@@ -97,7 +99,7 @@ Phase 1 may be recommended for a later phase-change decision only when:
 
 ## 7. Current status
 
-- P1 function scope: **PROPOSED FOR INTERNAL LOCK — based on prior Prototype 1 direction**.
+- P1 function policy: **FOUNDER-DIRECTED — maximize implementation of planned functions; no more than three may be deferred. Detailed function-level inventory and feasibility evidence remain OPEN.**
 - CAD/native assembly: **HOLD / NOT PRESENT in current repository snapshot**.
 - Circuit/mount compatibility: **NOT VERIFIED**.
 - Exact BOM/MPN/COO/ownership: **HOLD / NOT VERIFIED**.
