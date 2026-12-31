@@ -1,10 +1,10 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 3.0  
+**Revision:** 3.1  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest verified code/test head before this Rev 3.0 documentation refresh (1 Jan 2027):** PR #206, commit `3aa1e34617b7449622046257a0044c64c14d22c1` — Full Fast Track **6/6 GitHub Actions workflows SUCCESS**, Full Unit Test Suite **653 tests PASS**, 95-function software traceability structure audit PASS, compileall PASS, Shared AI Core adapter PASS, Controlled Component Input PASS, Security Audit PASS, Repository Quality Gate PASS, and R04 Reference CAD PASS within its static/reference scope. This Rev 3.0 documentation commit triggers a fresh exact-head Full Fast Track rerun; do not reuse the preceding result as proof for a later head. This is not physical verification or Manufacturing Release.
+**Latest verified code/test head before this Rev 3.1 documentation refresh (1 Jan 2027):** PR #206, commit `27ac88c60febcb3c84c8fe8a82de61f4fc9ede6d` — Full Fast Track **6/6 GitHub Actions workflows SUCCESS**, Full Unit Test Suite **654 tests PASS**, compileall PASS, 95-function software traceability structure audit PASS, Shared AI Core adapter PASS, Controlled Component Input PASS, Security Audit PASS, Repository Quality Gate PASS, and R04 Reference CAD PASS within its static/reference scope. This Rev 3.1 documentation commit triggers a fresh exact-head Full Fast Track rerun; do not reuse the preceding result as proof for a later head. This is not physical verification or Manufacturing Release.
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -986,3 +986,43 @@ The Rev 3.0 documentation commit must be tested again on its own exact HEAD. The
 ### Product boundary
 
 The Master Function Register remains **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product PASS / 0 approved deferrals**. Integrated gates remain **0/13 CLOSED**; 13 CAD inputs remain HOLD; 28 BOM lines remain HOLD; physical verification remains 0/37. No native FreeCAD master assembly, released production CAD/ECAD, approved ZCOR-6 component, physical E-stop/brake, camera shutter/capture-inhibit proof, battery/BMS/charger qualification, physical EMC/ingress/mobility/durability tests, EVT or Manufacturing Release is claimed.
+
+
+## 31. Rev 3.1 — consolidated PR #207 reconciliation and 654-test exact-head verification (1 January 2027)
+
+**Pre-documentation source/test head:** `27ac88c60febcb3c84c8fe8a82de61f4fc9ede6d`  
+**Full Fast Track on that exact head:** 6/6 workflows SUCCESS; Full Unit Test Suite 654/654 PASS; compileall PASS.  
+**PR reconciliation:** all 92 files changed by PR #207 are now present in PR #206 (zero missing changed paths). PR #206 remains OPEN / DRAFT / UNMERGED. PR #207 remains OPEN / DRAFT; no merge or close action is implied.
+
+### Software additions and corrections since Rev 3.0
+
+- MFR-071 timestamp metadata-skew evaluator `src/pui89_home/time_sync.py`, synthetic tests and a reference-test note are integrated. It compares supplied timestamp metadata only; it does not synchronise hardware clocks or prove clock accuracy. MFR-071 remains PARTIAL / product NOT VERIFIED.
+- MFR-039 now traces to both the data-minimised communication intent gate and the persistent local SQLite notification queue. Queue results are caller-reported, not independently verified; no remote transport, companion app, pairing or authenticated delivery is implemented.
+- Notification result validation now rejects non-string and unhashable result values with a controlled ValueError; regression coverage is included.
+- The R04 reference generator now reads the controlled `cad/AI_HOME_MASTER_ENVELOPE.json` and derives its external envelope/bumper coordinates from that source. This keeps the 270 × 320 × 304 mm nominal owner target in one configuration source; R04 remains reference/concept geometry only.
+- The Rev X2 262 mm height record and historical 3.13 mm discrepancy are explicitly retained as outstanding dimensional exceptions; no scaling, spacer or invented geometry repair was applied.
+- Startup self-check now rejects unknown check names and requires the full declared software checklist; software self-check still grants no device-ready or motion authority.
+
+### Current 95-function software traceability
+
+| Classification | Count |
+|---|---:|
+| SOFTWARE_CONTRACT_TESTED | 19 |
+| PARTIAL_SOFTWARE_CONTRACT_TESTED | 74 |
+| ADAPTER_CONTRACT_ONLY | 1 |
+| PROHIBITED_CAPABILITY_GUARD_TESTED | 1 |
+| NOT_IMPLEMENTED | 0 |
+| **Total mapped** | **95** |
+
+This is a software reference/contract classification, not product implementation or physical verification. The Master Function Register remains **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product PASS / 0 approved deferrals**.
+
+### Engineering and physical release state
+
+- Integrated engineering release matrix: **13 gates / 0 CLOSED**. Current dispositions are 2 PARTIAL_REFERENCE_ONLY, 2 NOT_RUN, 5 HOLD, 1 PARTIAL_PUBLIC_CANDIDATE_ONLY, 2 PARTIAL_REQUIREMENTS_ONLY and 1 PARTIAL_PLAN_ONLY.
+- Physical verification plan: **37 planned tests / 0 run / 0 physical PASS**.
+- Component intake: component, interface and evidence registers remain empty (0 real production rows); the validator's synthetic contract fixtures do not qualify as approved components or provenance.
+- BOM and assembly registers remain subsystem placeholders; no approved exact MPN, manufacturer datasheet, native CAD, lot/site COO, ownership/control or sub-tier provenance is established.
+- No native FreeCAD master assembly, production STEP/mesh/drawings, KiCad schematic/PCB, qualified battery/BMS/charger, independent physical E-stop/drive-energy inhibit, per-camera physical shutter plus hardware capture inhibit, physical EMC/thermal/ingress/durability evidence or EVT is closed.
+- R04 PASS is limited to reproducible reference STEP generation, URDF/static pairwise audit and envelope smoke test. It is not an approved physical assembly or manufacturing design.
+
+**Disposition:** software reference coverage is mapped across all 95 MFR IDs with zero NOT_IMPLEMENTED rows, but product verification remains 95 NOT_VERIFIED. Engineering release remains HOLD; EVT CLOSED / NOT AUTHORIZED; NOT FOR MANUFACTURE. No supplier contact, RFQ, procurement, payment, CAD/BOM disclosure, fabrication, charging, energising or powered movement is authorised. ZCOR-6 and Zero-Cost restrictions remain binding.
