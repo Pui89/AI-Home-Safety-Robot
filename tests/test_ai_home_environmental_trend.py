@@ -26,6 +26,8 @@ class EnvironmentalTrendTests(unittest.TestCase):
   self.assertEqual(call(minimum_duration_seconds=10**10000)["state"],"HOLD")
  def test_extremely_large_integer_observation_holds(self):
   x=obs(); x[0]["value"]=10**10000; self.assertEqual(call(observations=x)["state"],"HOLD")
+ def test_finite_observations_with_overflowing_trend_hold(self):
+  self.assertEqual(call(observations=obs((-1.7e308,0.0,1.7e308)))["state"],"HOLD")
  def test_no_alarm_authority(self):
   r=call(); self.assertFalse(r["diagnostic_authority"]); self.assertFalse(r["certified_alarm_authority"])
 if __name__=="__main__": unittest.main()
