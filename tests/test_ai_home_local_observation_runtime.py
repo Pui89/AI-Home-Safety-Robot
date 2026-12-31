@@ -58,4 +58,29 @@ class LocalRuntimeTests(unittest.TestCase):
  def test_notification_order_enforced(self):
   self.assertEqual(transition_notification("N1","QUEUED","SENT",local_event_recorded=True)["state"],"SENT")
   self.assertEqual(transition_notification("N1","DELIVERED","SENT",local_event_recorded=True)["state"],"HOLD")
+
+ def test_quality_out_of_range_invalid(self):
+  self.assertEqual(assess_observation(obs(quality=1.01),now=NOW,max_age_seconds=5).state,"INVALID")
+  self.assertEqual(assess_observation(obs(quality=-0.01),now=NOW,max_age_seconds=5).state,"INVALID")
+ def test_ledger_rejects_nested_unknown_fields(self):
+  db=LocalEventLedger()
+  with self.assertRaises(ValueError):
+   db.add({"event_id":"E2","created_at":NOW,"zone_id":"F1","metric":"x","severity":"INFO","metadata":{"password":"secret"}})
+  db.close()
+ def test_ledger_rejects_nested_objects_in_reason_codes(self):
+  db=LocalEventLedger()
+  with self.assertRaises(ValueError):
+   db.add({"event_id":"E3","created_at":NOW,"zone_id":"F1","metric":"x","severity":"INFO","reason_codes":[{"token":"secret"}]})
+  db.close()
+ def test_ledger_rejects_unsupported_severity(self):
+  db=LocalEventLedger()
+  with self.assertRaises(ValueError):
+   db.add({"event_id":"E4","created_at":NOW,"zone_id":"F1","metric":"x","severity":"CRITICAL"})
+  db.close()
+ def test_ledger_rejects_nonfinite_value(self):
+  db=LocalEventLedger()
+  with self.assertRaises(ValueError):
+   db.add({"event_id":"E5","created_at":NOW,"zone_id":"F1","metric":"x","severity":"INFO","value":float("nan")})
+  db.close()
+
 if __name__=="__main__": unittest.main()

@@ -26,7 +26,7 @@ def assess_observation(o,*,now,max_age_seconds,min_quality=.5):
     if not isinstance(o,Observation): return Assessment("INVALID",("invalid_observation",),None)
     fields=(o.observation_id,o.source_id,o.metric,o.unit,o.zone_id,o.provenance_ref)
     if any(not isinstance(v,str) or not v.strip() for v in fields): return Assessment("INVALID",("metadata_missing",),None)
-    if not _num(o.value) or not _num(o.quality): return Assessment("INVALID",("value_or_quality_invalid",),None)
+    if not _num(o.value) or not _num(o.quality) or not 0.0 <= float(o.quality) <= 1.0: return Assessment("INVALID",("value_or_quality_invalid",),None)
     if not _num(max_age_seconds) or max_age_seconds<0 or not _num(min_quality) or not 0<=min_quality<=1: return Assessment("INVALID",("limits_invalid",),None)
     t,n=_time(o.timestamp),_time(now)
     if t is None or n is None: return Assessment("INVALID",("timestamp_invalid_or_timezone_naive",),None)
@@ -100,9 +100,37 @@ class LocalEventLedger:
         CREATE TABLE IF NOT EXISTS audit(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT,action TEXT NOT NULL,at TEXT NOT NULL,detail TEXT NOT NULL);"""); self.db.commit()
     def add(self,event):
         keys=("event_id","created_at","zone_id","metric","severity")
-        if not isinstance(event,dict) or any(not isinstance(event.get(k),str) or not event[k].strip() for k in keys): raise ValueError("required event metadata missing")
-        if _time(event["created_at"]) is None: raise ValueError("timezone-aware created_at required")
-        if {"frame","image","video","audio","password","secret","credential","token"} & {str(k).lower() for k in event}: raise ValueError("media/credentials prohibited")
+        allowed={
+            "event_id","created_at","zone_id","metric","severity","observation_id",
+            "source_id","rule_id","value","unit","quality","timestamp","description",
+            "evidence_ref","assessment_scope","reason_codes",
+        }
+        if not isinstance(event,dict) or any(not isinstance(event.get(k),str) or not event[k].strip() for k in keys):
+            raise ValueError("required event metadata missing")
+        unknown=set(event)-allowed
+        if unknown:
+            raise ValueError("unsupported event fields; metadata allowlist only")
+        if _time(event["created_at"]) is None:
+            raise ValueError("timezone-aware created_at required")
+        if event["severity"] not in {"INFO","NOTICE","WARNING"}:
+            raise ValueError("unsupported event severity")
+        for field in ("value","quality"):
+            if field in event and not _num(event[field]):
+                raise ValueError(f"{field} must be finite numeric metadata")
+        if "quality" in event and not 0.0 <= float(event["quality"]) <= 1.0:
+            raise ValueError("quality must be in [0,1]")
+        if "timestamp" in event and _time(event["timestamp"]) is None:
+            raise ValueError("event timestamp must be timezone-aware")
+        if "reason_codes" in event and (
+            not isinstance(event["reason_codes"],list)
+            or not all(isinstance(item,str) and item.strip() for item in event["reason_codes"])
+        ):
+            raise ValueError("reason_codes must be a flat list of non-empty strings")
+        for key,value in event.items():
+            if isinstance(value,(dict,tuple,set,bytes,bytearray)):
+                raise ValueError("nested or binary event payloads prohibited")
+            if isinstance(value,str) and len(value)>512:
+                raise ValueError("event text field exceeds metadata limit")
         payload=json.dumps(event,sort_keys=True,separators=(",",":"),allow_nan=False)
         self.db.execute("INSERT INTO events VALUES(?,?,?,?,?,?,?)",(event["event_id"],event["created_at"],event["zone_id"],event["metric"],event["severity"],"OPEN",payload))
         self.db.execute("INSERT INTO audit(event_id,action,at,detail) VALUES(?,?,?,?)",(event["event_id"],"CREATED",event["created_at"],"metadata_event_created")); self.db.commit()
