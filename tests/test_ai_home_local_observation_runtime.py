@@ -82,6 +82,16 @@ class LocalRuntimeTests(unittest.TestCase):
   finally:
    os.remove(path)
 
+ def test_deletion_refuses_to_reseal_tampered_audit(self):
+  db=LocalEventLedger()
+  db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
+  db.db.execute("UPDATE audit SET detail='tampered' WHERE seq=1")
+  db.db.commit()
+  with self.assertRaisesRegex(ValueError,"audit_chain_invalid_deletion_refused"):
+   db.delete_all_events(at=NOW)
+  self.assertEqual(len(db.list_events()),1)
+  db.close()
+
  def test_ledger_rejects_raw_media_and_secrets(self):
   db=LocalEventLedger()
   for k in ("frame","audio","password","token"):
