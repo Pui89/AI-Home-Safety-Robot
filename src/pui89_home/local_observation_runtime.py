@@ -220,3 +220,34 @@ def evaluate_unexpected_motion(*,commanded_stationary,measured_speed_mps,thresho
     if commanded_stationary and measured_speed_mps>threshold_mps:
         return {"state":"UNEXPECTED_MOTION_FAULT_LATCHED","reasons":["motion_detected_while_stationary"],"drive_isolation_authority":False}
     return {"state":"NO_UNEXPECTED_MOTION_OBSERVED_NOT_SAFE_CERTIFICATION","reasons":[],"drive_isolation_authority":False}
+
+
+def evaluate_human_review_recommendation(recommendation):
+    """Validate an informational recommendation; never issue or execute commands."""
+    required = {"recommendation_id", "summary", "evidence_refs", "review_required"}
+    prohibited = {"command", "actuator", "device_target", "execute", "automation"}
+    if not isinstance(recommendation, dict) or set(recommendation) != required:
+        return {"state": "HOLD", "reasons": ["recommendation_schema_invalid"],
+                "execution_authority": False, "actuation_authority": False}
+    if prohibited.intersection(recommendation):
+        return {"state": "HOLD", "reasons": ["actuation_or_automation_field_prohibited"],
+                "execution_authority": False, "actuation_authority": False}
+    rid, summary = recommendation["recommendation_id"], recommendation["summary"]
+    refs, review = recommendation["evidence_refs"], recommendation["review_required"]
+    if (not isinstance(rid, str) or not rid.strip()
+            or not isinstance(summary, str) or not summary.strip()
+            or len(summary) > 512
+            or not isinstance(refs, (list, tuple))
+            or not refs
+            or not all(isinstance(x, str) and x.strip() for x in refs)
+            or not isinstance(review, bool)):
+        return {"state": "HOLD", "reasons": ["recommendation_fields_invalid"],
+                "execution_authority": False, "actuation_authority": False}
+    if not review:
+        return {"state": "HOLD", "reasons": ["human_review_cannot_be_bypassed"],
+                "execution_authority": False, "actuation_authority": False}
+    return {"state": "PENDING_HUMAN_REVIEW",
+            "reasons": ["informational_only_no_device_control"],
+            "recommendation_id": rid, "summary": summary,
+            "evidence_refs": tuple(refs),
+            "execution_authority": False, "actuation_authority": False}
