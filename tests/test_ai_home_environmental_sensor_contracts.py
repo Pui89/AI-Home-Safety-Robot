@@ -100,6 +100,10 @@ class EnvironmentalObservationContractTests(unittest.TestCase):
         o = observation("water_presence", 1, "boolean")
         self.assertEqual(validate_environmental_observation(o, "water_presence")["state"], "HOLD")
 
+    def test_extremely_large_integer_measurement_fails_closed(self):
+        o = observation("temperature_c", 10 ** 10000, "degC")
+        self.assertEqual(validate_environmental_observation(o, "temperature_c")["state"], "HOLD")
+
     def test_condensation_candidate_from_supplied_values(self):
         r = assess_internal_condensation_risk(20, 95, risk_margin_limit_c=2, evidence_ref="test://dew")
         self.assertEqual(r["state"], "CONDENSATION_RISK_CANDIDATE")
@@ -116,6 +120,18 @@ class EnvironmentalObservationContractTests(unittest.TestCase):
     def test_condensation_requires_evidence(self):
         self.assertEqual(assess_internal_condensation_risk(20, 50,
             risk_margin_limit_c=2, evidence_ref=" ")["state"], "HOLD")
+
+    def test_condensation_extremely_large_integer_inputs_fail_closed(self):
+        for field in ("temperature_c", "relative_humidity_pct", "risk_margin_limit_c"):
+            with self.subTest(field=field):
+                values = {"temperature_c": 20, "relative_humidity_pct": 50,
+                          "risk_margin_limit_c": 2}
+                values[field] = 10 ** 10000
+                result = assess_internal_condensation_risk(
+                    values["temperature_c"], values["relative_humidity_pct"],
+                    risk_margin_limit_c=values["risk_margin_limit_c"],
+                    evidence_ref="test://dew")
+                self.assertEqual(result["state"], "HOLD")
 
     def test_microphone_policy_fails_closed_when_disabled(self):
         r = evaluate_microphone_privacy_policy(local_manual_enable=False,
