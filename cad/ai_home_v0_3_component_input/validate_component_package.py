@@ -145,7 +145,6 @@ def audit(package: Path) -> dict:
     if not interfaces:
         blockers.append("No component mating-interface records submitted")
     component_ids: set[str] = set()
-    interface_ids_expected: set[str] = set()
     evidence_ids: set[str] = set()
     evidence_by_id: dict[str, dict] = {}
     expected_subject_ids = {
