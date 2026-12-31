@@ -34,3 +34,8 @@ This requirement applies to camera image capture. Non-imaging sensors (such as r
 **If the owner has not physically opened the lens, the AI must not open it or capture images through it.**
 
 This document defines a requirement only. It does not claim that a shutter has been designed, built, integrated or tested.
+
+
+## Binding clarification — dedicated cover for every camera (2026-12-31)
+
+Replace any interpretation that permits one shared cover for multiple cameras: **each camera lens must have its own dedicated opaque physical cover/privacy shutter.** Each cover is manually operated at the robot by the owner/authorised user. AI, software, app, voice, automation, network and remote access cannot open it. Every camera also has an independently verifiable hardware capture/power inhibit that remains effective while its cover is closed; software cannot override it. If the cover or inhibit state is UNKNOWN/faulted, that camera remains disabled. The CAD assembly must include one dedicated shutter component/assembly per camera and a traceable Camera ID-to-shutter-to-inhibit mapping. Geometry and component dimensions remain TBD until exact camera models and placements are approved. Individual camera-by-camera verification is mandatory before design freeze or manufacturing release. Status remains requirement specified; CAD implementation and physical tests NOT YET VERIFIED.
