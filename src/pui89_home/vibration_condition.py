@@ -4,6 +4,11 @@ import math
 _FEATURES={"rms_ac","peak_abs_ac","crest_factor","kurtosis"}
 _SUBSYSTEMS={"motor_gearbox","wheel_bearing_fastener"}
 
+def _finite_number(value):
+    if isinstance(value,bool) or not isinstance(value,(int,float)): return False
+    try: return math.isfinite(float(value))
+    except (OverflowError,TypeError,ValueError): return False
+
 def compare_condition_features(*, subsystem, sensor_id, baseline_id, current_id,
                                baseline, current, tolerances, unit,
                                calibration_state):
@@ -18,7 +23,7 @@ def compare_condition_features(*, subsystem, sensor_id, baseline_id, current_id,
         return {"state":"HOLD","reasons":["feature_schema_mismatch"],**denied}
     for name in _FEATURES:
         values=(baseline[name],current[name],tolerances[name])
-        if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in values):
+        if any(not _finite_number(v) for v in values):
             return {"state":"HOLD","reasons":[f"invalid_feature:{name}"],**denied}
         if tolerances[name]<0:
             return {"state":"HOLD","reasons":[f"negative_tolerance:{name}"],**denied}
