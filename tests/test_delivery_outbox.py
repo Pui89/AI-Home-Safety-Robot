@@ -150,6 +150,26 @@ class LocalNotificationOutboxTests(unittest.TestCase):
         with self.assertRaises(sqlite3.ProgrammingError):
             keeper.execute("SELECT 1")
 
+    def test_closed_memory_outbox_rejects_reuse(self):
+        memory = LocalNotificationOutbox(":memory:")
+        memory.enqueue("mem-closed", alert(), now_epoch=10)
+        memory.close()
+        with self.assertRaisesRegex(RuntimeError, "outbox_closed"):
+            memory.get("mem-closed")
+        with self.assertRaisesRegex(RuntimeError, "outbox_closed"):
+            memory.__enter__()
+
+    def test_context_manager_closes_file_backed_outbox(self):
+        with LocalNotificationOutbox(self.db) as managed:
+            managed.enqueue("managed", alert(), now_epoch=10)
+        with self.assertRaisesRegex(RuntimeError, "outbox_closed"):
+            managed.get("managed")
+
+    def test_failed_initialization_closes_memory_keeper(self):
+        bad = LocalNotificationOutbox.__new__(LocalNotificationOutbox)
+        with self.assertRaises(RuntimeError):
+            LocalNotificationOutbox.__init__(bad, self.db)
+
 
     def test_failed_storage_write_rolls_back_and_can_retry(self):
         with sqlite3.connect(self.db) as db:
