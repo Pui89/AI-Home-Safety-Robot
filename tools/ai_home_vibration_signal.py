@@ -24,6 +24,20 @@ def _finite_number(value: object) -> bool:
         return False
 
 
+def _stable_mean(values: tuple[float, ...]) -> float:
+    """Compute a mean without overflowing an otherwise representable average."""
+    scale = max(abs(value) for value in values)
+    if scale == 0.0:
+        return 0.0
+    try:
+        result = scale * (math.fsum(value / scale for value in values) / len(values))
+    except (OverflowError, ValueError) as exc:
+        raise VibrationInputError("sample mean is outside the supported numeric range") from exc
+    if not math.isfinite(result):
+        raise VibrationInputError("sample mean is outside the supported numeric range")
+    return result
+
+
 def _validated_window(
     samples: Iterable[float],
     sample_rate_hz: float,
@@ -57,20 +71,34 @@ def time_domain_features(samples: Iterable[float]) -> dict[str, float]:
         raise VibrationInputError("samples must be a finite numeric sequence") from exc
     if len(values) < 2:
         raise VibrationInputError("at least two finite samples are required")
-    mean = math.fsum(values) / len(values)
+    mean = _stable_mean(values)
     centered = tuple(value - mean for value in values)
-    mean_square = math.fsum(value * value for value in centered) / len(centered)
-    rms = math.sqrt(mean_square)
-    peak = max(abs(value) for value in centered)
-    kurtosis = (
-        math.fsum(value ** 4 for value in centered) / len(centered) / (mean_square ** 2)
-        if mean_square > 0 else 0.0
-    )
+    scale = max(abs(value) for value in centered)
+    if scale == 0.0:
+        mean_square = rms = peak = kurtosis = 0.0
+    else:
+        normalized = tuple(value / scale for value in centered)
+        try:
+            normalized_mean_square = math.fsum(value * value for value in normalized) / len(normalized)
+            mean_square = (scale * scale) * normalized_mean_square
+            rms = scale * math.sqrt(normalized_mean_square)
+            peak = scale * max(abs(value) for value in normalized)
+            kurtosis = (
+                math.fsum(value ** 4 for value in normalized) / len(normalized)
+                / (normalized_mean_square ** 2)
+            )
+        except (OverflowError, ValueError) as exc:
+            raise VibrationInputError("time-domain feature calculation exceeded numeric range") from exc
+        if not all(math.isfinite(value) for value in (mean_square, rms, peak, kurtosis)):
+            raise VibrationInputError("time-domain feature calculation exceeded numeric range")
+    crest_factor = peak / rms if rms > 0 else 0.0
+    if not all(math.isfinite(value) for value in (mean, crest_factor)):
+        raise VibrationInputError("time-domain feature calculation exceeded numeric range")
     return {
         "mean": mean,
         "rms_ac": rms,
         "peak_abs_ac": peak,
-        "crest_factor": peak / rms if rms > 0 else 0.0,
+        "crest_factor": crest_factor,
         "variance": mean_square,
         "kurtosis": kurtosis,
     }
@@ -118,13 +146,17 @@ def dominant_frequencies(
     values, rate = _validated_window(samples, sample_rate_hz)
     if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n < 1:
         raise VibrationInputError("top_n must be a positive integer")
-    mean = math.fsum(values) / len(values)
+    mean = _stable_mean(values)
     n = len(values)
     windowed = tuple(
         complex((value - mean) * (0.5 - 0.5 * math.cos(2.0 * math.pi * index / (n - 1))), 0.0)
         for index, value in enumerate(values)
     )
+    if any(not math.isfinite(value.real) or not math.isfinite(value.imag) for value in windowed):
+        raise VibrationInputError("windowed samples exceeded numeric range")
     spectrum = _fft(windowed)
+    if any(not math.isfinite(value.real) or not math.isfinite(value.imag) for value in spectrum):
+        raise VibrationInputError("FFT spectrum exceeded numeric range")
     bins = [
         {"frequency_hz": index * rate / n, "relative_amplitude": abs(spectrum[index])}
         for index in range(1, n // 2 + 1)
@@ -171,11 +203,17 @@ def design_bandpass_fir(
     if not _finite_number(low_cut_hz) or not _finite_number(high_cut_hz):
         raise VibrationInputError("band edges must be finite numbers")
     low, high = float(low_cut_hz), float(high_cut_hz)
-    if low <= 0 or high <= low or high >= float(sample_rate_hz) / 2:
+    if not _finite_number(sample_rate_hz):
+        raise VibrationInputError("sample rate must be finite")
+    rate = float(sample_rate_hz)
+    if rate <= 0 or low <= 0 or high <= low or high >= rate / 2:
         raise VibrationInputError("require 0 < low_cut_hz < high_cut_hz < Nyquist")
-    upper = design_lowpass_fir(sample_rate_hz, high, taps=taps)
-    lower = design_lowpass_fir(sample_rate_hz, low, taps=taps)
-    return tuple(a - b for a, b in zip(upper, lower))
+    upper = design_lowpass_fir(rate, high, taps=taps)
+    lower = design_lowpass_fir(rate, low, taps=taps)
+    coefficients = tuple(a - b for a, b in zip(upper, lower))
+    if any(not math.isfinite(value) for value in coefficients):
+        raise VibrationInputError("band-pass FIR coefficients exceeded numeric range")
+    return coefficients
 
 
 def apply_fir(samples: Iterable[float], coefficients: Sequence[float]) -> tuple[float, ...]:
@@ -192,9 +230,15 @@ def apply_fir(samples: Iterable[float], coefficients: Sequence[float]) -> tuple[
     values = tuple(float(v) for v in raw)
     taps = tuple(float(v) for v in coeffs)
     output = []
-    for index in range(len(values)):
-        output.append(math.fsum(taps[k] * values[index - k] for k in range(min(index + 1, len(taps)))))
-    return tuple(output)
+    try:
+        for index in range(len(values)):
+            value = math.fsum(taps[k] * values[index - k] for k in range(min(index + 1, len(taps))))
+            if not math.isfinite(value):
+                raise VibrationInputError("FIR output exceeded numeric range")
+            output.append(value)
+    except (OverflowError, ValueError) as exc:
+        raise VibrationInputError("FIR output exceeded numeric range") from exc
+    return tuple(output
 
 
 def anti_alias_decimate(
