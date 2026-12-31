@@ -64,8 +64,8 @@ class FullFastTrackExecutionBaselineTests(unittest.TestCase):
             self.assertIn(phrase, self.text)
 
     def test_latest_regression_evidence_is_scoped_to_exact_commit(self):
-        self.assertIn("97efd781a0af236612f6e911e885d460a4f7b91b", self.text)
-        self.assertIn("155 tests", self.text)
+        self.assertIn("9e2a4031dd71c782a2980037787925ace8bd2002", self.text)
+        self.assertIn("162 tests", self.text)
         self.assertIn("Any later commit, including documentation-only changes, requires exact-head regression", self.text)
         self.assertIn("EVT remains CLOSED", self.text)
 
@@ -73,6 +73,7 @@ class FullFastTrackExecutionBaselineTests(unittest.TestCase):
         for standard in ("ISO 13482:2014", "ISO 12100:2010", "ISO 13850:2015", "ISO 13849-1:2023", "IEC 60204-1", "IEC 62133-2", "IEC 62619:2022"):
             self.assertIn(standard, self.standards)
         self.assertIn("NOT A COMPLIANCE ASSESSMENT", self.standards)
+        self.assertNotIn("IEC 62137-2", self.standards)
         self.assertIn("APPLICABILITY REVIEW REQUIRED", self.standards)
 
     def test_master_function_register_contains_95_unique_function_ids(self):
