@@ -1,25 +1,16 @@
 """Synthetic-only tests for the AI HOME power telemetry guard."""
 import unittest
 
-from pui89_home.power_telemetry_guard import (
-    PowerLimits,
-    PowerReadings,
-    evaluate_power_telemetry,
-)
+from pui89_home.power_telemetry_guard import PowerLimits, PowerReadings, evaluate_power_telemetry
 
 
 def synthetic_limits(**overrides):
     values = dict(
-        min_pack_voltage_v=12.0,
-        max_pack_voltage_v=16.8,
-        max_charge_current_a=2.0,
-        max_discharge_current_a=5.0,
-        min_cell_voltage_v=3.0,
-        max_cell_voltage_v=4.2,
-        max_cell_imbalance_v=0.1,
-        max_battery_temp_c=45.0,
-        max_electronics_temp_c=70.0,
-        evidence_status="SYNTHETIC_TEST_ONLY",
+        min_pack_voltage_v=12.0, max_pack_voltage_v=16.8,
+        max_charge_current_a=2.0, max_discharge_current_a=5.0,
+        min_cell_voltage_v=3.0, max_cell_voltage_v=4.2,
+        max_cell_imbalance_v=0.1, max_battery_temp_c=45.0,
+        max_electronics_temp_c=70.0, evidence_status="SYNTHETIC_TEST_ONLY",
         evidence_ref="synthetic-test-vector-only",
     )
     values.update(overrides)
@@ -28,16 +19,10 @@ def synthetic_limits(**overrides):
 
 def nominal_readings(**overrides):
     values = dict(
-        pack_voltage_v=14.8,
-        charge_current_a=0.0,
-        discharge_current_a=1.0,
-        cell_voltages_v=(3.7, 3.7, 3.7, 3.7),
-        battery_temp_c=25.0,
-        electronics_temp_c=35.0,
-        bms_healthy=True,
-        charger_connected=False,
-        charge_interlock_ok=True,
-        telemetry_fresh=True,
+        pack_voltage_v=14.8, charge_current_a=0.0, discharge_current_a=1.0,
+        cell_voltages_v=(3.7, 3.7, 3.7, 3.7), battery_temp_c=25.0,
+        electronics_temp_c=35.0, bms_healthy=True, charger_connected=False,
+        charge_interlock_ok=True, telemetry_fresh=True,
     )
     values.update(overrides)
     return PowerReadings(**values)
@@ -68,25 +53,19 @@ class PowerTelemetryGuardTests(unittest.TestCase):
                 self.assertIn(reason, result.reasons)
 
     def test_charge_and_discharge_overcurrent_are_detected(self):
-        charge = evaluate_power_telemetry(nominal_readings(charge_current_a=2.1, discharge_current_a=0.0), synthetic_limits())
+        charge = evaluate_power_telemetry(nominal_readings(charge_current_a=2.1, charger_connected=True), synthetic_limits())
         discharge = evaluate_power_telemetry(nominal_readings(discharge_current_a=5.1), synthetic_limits())
         self.assertIn("charge_overcurrent", charge.reasons)
         self.assertIn("discharge_overcurrent", discharge.reasons)
 
     def test_cell_limits_and_imbalance_are_detected(self):
-        result = evaluate_power_telemetry(
-            nominal_readings(cell_voltages_v=(3.7, 3.7, 2.9, 4.3)),
-            synthetic_limits(),
-        )
+        result = evaluate_power_telemetry(nominal_readings(cell_voltages_v=(3.7, 3.7, 2.9, 4.3)), synthetic_limits())
         self.assertIn("cell_undervoltage", result.reasons)
         self.assertIn("cell_overvoltage", result.reasons)
         self.assertIn("cell_imbalance_exceeded", result.reasons)
 
     def test_battery_and_electronics_overtemperature_are_detected(self):
-        result = evaluate_power_telemetry(
-            nominal_readings(battery_temp_c=46.0, electronics_temp_c=71.0),
-            synthetic_limits(),
-        )
+        result = evaluate_power_telemetry(nominal_readings(battery_temp_c=46.0, electronics_temp_c=71.0), synthetic_limits())
         self.assertIn("battery_overtemperature", result.reasons)
         self.assertIn("electronics_overtemperature", result.reasons)
 
@@ -99,11 +78,30 @@ class PowerTelemetryGuardTests(unittest.TestCase):
         self.assertIn("power_telemetry_stale", result.reasons)
         self.assertIn("charge_interlock_not_confirmed", result.reasons)
 
+    def test_charge_current_without_connected_charger_is_rejected(self):
+        result = evaluate_power_telemetry(nominal_readings(charge_current_a=0.2, charger_connected=False), synthetic_limits())
+        self.assertEqual(result.state, "FAULT_HOLD")
+        self.assertIn("charging_current_without_charger_connection", result.reasons)
+
+    def test_conflicting_charge_and_discharge_current_is_rejected(self):
+        result = evaluate_power_telemetry(nominal_readings(charge_current_a=0.2, discharge_current_a=0.3, charger_connected=True), synthetic_limits())
+        self.assertIn("charge_and_discharge_current_conflict", result.reasons)
+
     def test_non_finite_and_boolean_telemetry_are_rejected(self):
         for readings in (
             nominal_readings(pack_voltage_v=float("nan")),
             nominal_readings(charge_current_a=True),
             nominal_readings(cell_voltages_v=(3.7, 3.7, 3.7, float("inf"))),
+        ):
+            with self.subTest(readings=readings):
+                result = evaluate_power_telemetry(readings, synthetic_limits())
+                self.assertEqual(result.state, "HOLD")
+
+    def test_non_boolean_power_flags_fail_closed(self):
+        for readings in (
+            nominal_readings(charger_connected=1),
+            nominal_readings(bms_healthy="yes"),
+            nominal_readings(telemetry_fresh=None),
         ):
             with self.subTest(readings=readings):
                 result = evaluate_power_telemetry(readings, synthetic_limits())
