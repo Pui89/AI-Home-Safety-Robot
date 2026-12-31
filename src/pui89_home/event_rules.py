@@ -133,6 +133,9 @@ def validate_audio_model_evidence(
         return EventResult("NOT_AVAILABLE", "audio_event", "model_not_validated_no_audio_inference_accepted")
     if not isinstance(class_scores, Mapping) or not class_scores:
         return EventResult("INSUFFICIENT_EVIDENCE", "audio_event", "class_scores_missing")
-    if any(not isinstance(k, str) or not k.strip() or not _finite_number(v) or not 0 <= float(v) <= 1 for k, v in class_scores.items()):
+    if len(class_scores) > 100:
+        return EventResult("INSUFFICIENT_EVIDENCE", "audio_event", "class_scores_invalid")
+    if any(not isinstance(k, str) or not k.strip() or len(k) > 128
+           or not _finite_number(v) or not 0 <= float(v) <= 1 for k, v in class_scores.items()):
         return EventResult("INSUFFICIENT_EVIDENCE", "audio_event", "class_scores_invalid")
     return EventResult("MODEL_OUTPUT_REQUIRES_HUMAN_REVIEW", "audio_event", "validated_model_output_contract_received_no_emergency_determination")

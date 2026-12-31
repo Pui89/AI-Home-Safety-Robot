@@ -187,3 +187,12 @@ Implemented on canonical branch `feature/ai-home-functional-core-20261231`:
 - Added regression tests for event-history fan-out/key/node budgets, malformed network payload field types and evidence identifiers, outbox evidence identifier injection, and future receive timestamps.
 - Verification: implementation and tests are committed together for one exact-head full CI run; no PASS is claimed until that run completes.
 - These are software contract improvements only. Single-writer event-history limitation, no fsync durability guarantee, no real TLS/cryptographic peer validation, no provider notification transport, and all physical sensor/privacy/safety gates remain open.
+
+
+## 2027-01-01 strict safety-gate and model-score bounds
+
+- The safety proposal gate now requires literal Boolean values for both action flags and all seven evidence flags. Truthy/falsy non-Boolean values cannot satisfy evidence or action controls; malformed action flags are BLOCKED and malformed evidence remains HOLD.
+- Audio-model evidence now rejects score mappings with more than 100 classes and class names longer than 128 characters, in addition to existing finite [0,1] score checks and capture-authorization requirements.
+- Added regression tests for integer/string substitutes in safety action/evidence flags and oversized audio class-score mappings/labels.
+- Verification: included in the same consolidated exact-head CI run as the cross-module metadata/timestamp changes; no PASS is claimed before workflow completion.
+- No validated audio model, live microphone, physical safety circuit, actuator, motor, or certified alarm is implemented by these software contracts.

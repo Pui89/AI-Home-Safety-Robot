@@ -59,6 +59,8 @@ def evaluate_proposal(
         return Decision.BLOCKED, ("invalid_action_request",)
     if not isinstance(action.category, str) or not action.category.strip():
         return Decision.BLOCKED, ("invalid_action_category",)
+    if type(action.human_review_required) is not bool or type(action.execution_requested) is not bool:
+        return Decision.BLOCKED, ("action_flags_must_be_boolean",)
     category = action.category.strip().lower()
     if category in RESTRICTED_ACTION_CATEGORIES:
         return Decision.BLOCKED, ("restricted_action_category",)
@@ -71,6 +73,9 @@ def evaluate_proposal(
 
     if not isinstance(evidence, EvidenceStatus):
         return Decision.HOLD, ("invalid_evidence_status",)
+    evidence_values = tuple(evidence.__dict__.values())
+    if any(type(value) is not bool for value in evidence_values):
+        return Decision.HOLD, ("evidence_flags_must_be_boolean",)
 
     checks = (
         ("source_missing", evidence.source_present),

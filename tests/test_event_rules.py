@@ -107,6 +107,14 @@ class EventRuleTests(unittest.TestCase):
             validation_status="VALIDATED", capture_authorized=True, class_scores={"alarm": 1.2})
         self.assertEqual(r.status, "INSUFFICIENT_EVIDENCE")
 
+    def test_audio_class_score_mapping_is_bounded(self):
+        too_many = {f"class-{i}": 0.1 for i in range(101)}
+        for scores in (too_many, {"x" * 129: 0.1}):
+            with self.subTest(size=len(scores)):
+                r = validate_audio_model_evidence(model_id="m", weights_sha256="a"*64,
+                    validation_status="VALIDATED", capture_authorized=True, class_scores=scores)
+                self.assertEqual(r.status, "INSUFFICIENT_EVIDENCE")
+
 
 if __name__ == "__main__":
     unittest.main()

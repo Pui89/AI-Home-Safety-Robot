@@ -86,6 +86,24 @@ class SafetyGateTests(unittest.TestCase):
         self.assertEqual(decision, Decision.HOLD)
         self.assertIn("human_review_required", reasons)
 
+    def test_action_flags_must_be_literal_booleans(self):
+        for overrides in ({"execution_requested": 0}, {"human_review_required": 1}):
+            with self.subTest(overrides=overrides):
+                decision, reasons = evaluate_proposal(
+                    GOOD_EVIDENCE, ActionRequest(category="report", **overrides)
+                )
+                self.assertEqual(decision, Decision.BLOCKED)
+                self.assertIn("action_flags_must_be_boolean", reasons)
+
+    def test_evidence_flags_must_be_literal_booleans(self):
+        values = GOOD_EVIDENCE.__dict__.copy()
+        values["source_present"] = "yes"
+        decision, reasons = evaluate_proposal(
+            EvidenceStatus(**values), ActionRequest(category="report")
+        )
+        self.assertEqual(decision, Decision.HOLD)
+        self.assertIn("evidence_flags_must_be_boolean", reasons)
+
     def test_no_decision_authorises_execution(self):
         decision, _ = evaluate_proposal(
             GOOD_EVIDENCE, ActionRequest(category="report")
