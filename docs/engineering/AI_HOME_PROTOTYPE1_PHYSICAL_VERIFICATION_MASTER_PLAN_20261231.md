@@ -80,17 +80,17 @@ Each test record must contain Test ID; linked MFR/hazard/safety-function IDs; pr
 - ISO 12100: machinery risk assessment/risk reduction framework.
 - ISO 13482: candidate personal-care robot standard; product classification and scope must be confirmed.
 - ISO 13850 / ISO 13849-1 / IEC 60204-1: candidate E-stop, safety-related control and machinery electrical standards; applicability and required performance levels need competent review.
-- IEC 62137-2: candidate portable sealed secondary lithium battery safety standard; includes mechanical vibration/shock test provisions. Confirm product/battery classification.
-- IEC 62619: candidate industrial lithium battery safety standard; not assumed interchangeable with IEC 62137-2.
+- IEC 62133-2: candidate portable sealed secondary lithium battery safety standard; includes mechanical vibration/shock test provisions. Confirm product/battery classification.
+- IEC 62619: candidate industrial lithium battery safety standard; not assumed interchangeable with IEC 62133-2.
 - IEC 61000-4-2 / -4-3 / -4-4 / -4-5 / -4-6: distinct EMC immunity methods (ESD, radiated RF, EFT/burst, surge, conducted RF). Select applicable tests/levels after final ports, environment and markets are classified.
 
 Official public scope references:
-- IEC 62137-2: https://webstore.iec.ch/en/publication/70017
+- IEC 62133-2: https://webstore.iec.ch/en/publication/70017
 - IEC 61000-4-2: https://webstore.iec.ch/en/publication/68954
 - IEC 61000-4-3: https://webstore.iec.ch/en/publication/59849
 - IEC 61000-4-4: https://webstore.iec.ch/en/publication/4222
 
-These public pages are scope references, not full standards or a compliance opinion. Do not purchase standards or engage paid labs during Zero-Cost preparation without separate Founder authorization.
+IEC 62133-2:2017 + AMD1:2021 is the official IEC portable sealed secondary lithium-cell/battery safety publication referenced here. IEC 62137 is a different series concerning electronics assembly and solder-joint test methods, not the battery-safety standard intended by this plan. Applicability remains conditional on final battery and product classification. These public pages are scope references, not full standards or a compliance opinion. Do not purchase standards or engage paid labs during Zero-Cost preparation without separate Founder authorization.
 
 ## 6. Initial execution result
 
