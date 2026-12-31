@@ -1,10 +1,10 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 2.3  
+**Revision:** 2.4  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest verified source/test head (31 Dec 2026):** PR #206, commit `bf1f6518eea724c081b147144b9df1385d279bd6` — 6/6 GitHub Actions workflows successful, 383 unit tests passed, compileall successful, 95-function structural traceability audit PASS, and R04 reference CAD reproduction PASS within its stated static/reference scope. This is not physical verification or Manufacturing Release.  
+**Latest verified source/test head (31 Dec 2026):** PR #206, commit `d9ea92603a2280999fd8b8524a4198706a083592` — 6/6 GitHub Actions workflows successful, 412 unit tests passed, compileall successful, 95-function structural traceability audit PASS, and R04 reference CAD reproduction PASS within its stated static/reference scope. This is not physical verification or Manufacturing Release.
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -707,3 +707,44 @@ The 95-row software traceability map currently records **19 SOFTWARE_CONTRACT_TE
 - ZCOR-6 and factory qualification HOLD; no supplier contact, RFQ, procurement, payment, CAD disclosure, fabrication, charging, energising or powered movement authorized.
 
 **Disposition:** Software/repository/static reference-CAD automation PASS within tested scope. Product engineering HOLD; Master Function Verification HOLD; component qualification HOLD; EVT CLOSED / NOT AUTHORIZED; Manufacturing Release NOT AUTHORIZED.
+
+
+## 27. Full Fast Track verification and consolidated software-function update — 31 December 2026
+
+**Canonical PR:** #206 — OPEN / DRAFT / NOT MERGED  
+**Exact tested source/test head:** \`d9ea92603a2280999fd8b8524a4198706a083592\`  
+**Full Fast Track:** 6/6 GitHub Actions workflows SUCCESS on this exact head.
+
+| Workflow | Result | Run |
+|---|---|---|
+| AI HOME Full Unit Test Suite | **SUCCESS — 412 tests PASS; compileall PASS; both 95-function structural audits PASS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53007291583 |
+| AI HOME Controlled Component Input Package | **SUCCESS**; empty production intake remains HOLD | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53007291482 |
+| PUI89 Automated Repository Quality Gate | **SUCCESS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53007291791 |
+| PUI89 Security Audit | **SUCCESS — static audit scope only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53007291493 |
+| PUI89 AI HOME Shared AI Core v0.1 Adapter | **SUCCESS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53007292012 |
+| AI HOME R04 Reference CAD Reproduction | **SUCCESS — static/reference geometry only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53007291554 |
+
+### Master function and software traceability
+
+- Master coverage: **95/95 IDs**, exact master names, 0 structural blockers. The audit reports 0 verified implementations and 0 product-test PASS; it validates traceability structure only.
+- Software traceability: **95/95 IDs**, 0 structural blockers. Status counts: **28 NOT_IMPLEMENTED; 46 PARTIAL_SOFTWARE_CONTRACT_TESTED; 19 SOFTWARE_CONTRACT_TESTED; 1 ADAPTER_CONTRACT_ONLY; 1 PROHIBITED_CAPABILITY_GUARD_TESTED**.
+- Software-contract status is not a claim that the complete product function is implemented, integrated or physically verified.
+
+### Software-only increments captured in the current traceability map
+
+- Local account authentication, roles and session revocation; read-only storage integrity/capacity checks; calibration due-date and supplied-tolerance comparison.
+- Evidence-linked maintenance diagnostics; local status snapshot and local-first readiness policy.
+- Environmental event/trend analysis from supplied observations; vibration feature extraction and caller-supplied baseline comparison.
+- Fail-closed sensor obstruction/service-state classification; advisory status-indicator mapping; media metadata ledger guard.
+- Software request gates for supervised mobility, dock alignment, low-battery fault HOLD and per-camera shutter fault/unknown-state handling.
+- Candidate cable/spill awareness is limited to model-supplied detections and human review/hold; no physical detection limits are proven.
+
+### Exact-head engineering HOLD results
+
+- Integrated engineering release audit: **13 gates / 0 CLOSED / 6 PARTIAL / 7 HOLD or NOT RUN / 13 blockers**. Audit limitation: it checks register structure and evidence-reference syntax; it does not authenticate evidence, recompute referenced hashes, or execute CAD, FEA, electrical, supplier, safety or physical tests.
+- Production CAD artifact inventory: **HOLD / release_ready=false**; all seven production categories remain absent: native FreeCAD master, STEP release exports, mesh exports, editable production 2D drawings, controlled production PDFs, KiCad schematic and KiCad PCB.
+- Physical verification plan: **37 planned tests / 0 run / 0 physical PASS**.
+- Four drive interfaces remain unverified. No approved production MPN/COO/ownership chain, physical E-stop/motor-disable proof, per-camera physical shutter/hardware-inhibit proof, qualified battery/BMS/charger package, physical EVT or Manufacturing Release evidence.
+- Strict ZCOR-6 and Zero-Cost remain binding. Unknown COO/control is HOLD. No supplier contact, RFQ, procurement, payment, CAD disclosure, fabrication, energising or powered movement is authorized.
+
+**Disposition:** Repository/software CI PASS within tested scope; 95-function traceability structure PASS only; R04 reference CAD PASS — STATIC / REFERENCE ONLY; engineering HOLD; EVT CLOSED / NOT AUTHORIZED; NOT FOR MANUFACTURE.
