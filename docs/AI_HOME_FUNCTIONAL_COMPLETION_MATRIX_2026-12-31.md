@@ -1,0 +1,73 @@
+# AI HOME — Functional Completion Matrix
+
+**Date:** 31 December 2026  
+**Branch:** `feature/ai-home-functional-core-20261231`  
+**Scope:** Software-side functional foundations and requirements traceability.  
+**Gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE.
+
+## Status definitions
+
+- **Requirement Confirmed:** the product requirement is documented; not proof of implementation.
+- **Software Implemented:** a code path exists. This may be a deterministic reference implementation using synthetic inputs, not a live model or sensor driver.
+- **Hardware Integrated:** exact approved hardware is physically installed and connected.
+- **Verified:** repeatable tests have passed for the stated scope. Software tests do not constitute physical verification.
+
+## This implementation increment
+
+The new dependency-free `src/pui89_home/functional_core.py` provides:
+1. Typed observation records with timestamp, unit, source, provenance, calibration, health and freshness checks.
+2. Fail-closed rejection of malformed, stale, future-dated, unhealthy, uncalibrated physical-sensor and out-of-range readings.
+3. Configured-threshold advisory evaluation; no unreviewed default hazard thresholds.
+4. Sensor corroboration only for distinct sensor IDs in the same zone and time window.
+5. Fail-closed camera permission model requiring owner permission, confirmed manual shutter-open state, healthy state sensing and independent hardware capture-inhibit release.
+6. Separate microphone state; no software/remote shutter actuation; no persistent camera recording permission.
+7. Thai/English human-review alert payload generation. It does not send phone notifications.
+8. Metadata-only JSONL event append with SHA-256 previous-record chaining. This is not encrypted storage and is not tamper-proof against an attacker able to rewrite the file.
+
+## Completion matrix
+
+| Function / subsystem | Requirement Confirmed | Software Implemented | Hardware Integrated | Verified |
+|---|---|---|---|---|
+| Observation schema, timestamp, unit and provenance validation | Yes | Yes — functional core | No | Software unit tests only |
+| Sensor health, stale/future data and calibration rejection | Yes | Yes — functional core | No | Software unit tests only |
+| Water-leak event advisory | Yes | Yes — simulated boolean input only | No | Synthetic tests only |
+| Temperature / humidity threshold advisory | Yes | Yes — configured thresholds only | No | Synthetic tests only |
+| Smoke / CO / gas sensor alert forwarding | Yes | Yes — advisory input only | No | Synthetic tests only |
+| Vibration anomaly threshold | Yes | Yes — configured threshold only | No | Synthetic tests only |
+| Multi-sensor corroboration | Yes | Yes — timestamp/zone/sensor-ID logic | No | Synthetic tests only |
+| Live camera person/object detection | Yes | Partial — existing frame decision layer only; no live camera | No | Synthetic frame tests only |
+| Crack / moisture-mark visual screening | Research requirement | No validated implementation | No | Not verified |
+| Door/window entry sensors | Yes | No live adapter | No | Not verified |
+| Audio event classification | Yes | No validated audio model/adapter | No | Not verified |
+| Fall-like event / prolonged inactivity | Yes | No validated implementation | No | Not verified |
+| Child/pet risk-zone awareness | Yes | Partial — object labels in existing frame decision layer; no validated risk-zone system | No | Synthetic frame tests only |
+| Human-reviewed bilingual alert content | Yes | Yes — payload generation | No | Software unit tests only |
+| Phone push/SMS delivery | Yes | No transport configured | No | Not verified |
+| Metadata event history | Yes | Yes — local JSONL helper | No | Software unit tests only |
+| Camera privacy policy gate | Yes | Yes — software gate only | No | Software unit tests only |
+| Physical shutter and independent hardware capture inhibit | Yes | Interface logic only | No | Physical verification not run |
+| Indoor mapping/localization and obstacle decision | Yes | Partial — existing perception decision layer | No | Synthetic frame tests only |
+| Motor drive, E-stop and independent motor disable | Yes | Safety requirements only | No | Not implemented / not tested |
+| Docking and automatic charging | Yes | No | No | Not verified |
+| Battery/BMS health and charging protection | Yes | Interface requirements only | No | Not verified |
+| Local console and household network | Yes | Architecture/specification only | No | Not verified |
+| Offline operation and fault recovery | Yes | Partial policy/reference logic only | No | Hardware/network-loss verification not run |
+
+## Test evidence for this increment
+
+- New functional-core tests: 33 tests; executed locally with Python standard library.
+- Result after correcting a timestamp comparison defect found by the first test run: **33/33 PASS**.
+- The first run was 21/33 PASS with 12 errors; the defect was corrected and the entire new test module was rerun successfully.
+- No GitHub Actions run was started in this increment. Do not infer a GitHub CI PASS from the local result.
+- Existing repository baseline recorded in the 29 December Pre-EVT Gate Review: 44/44 prior unit tests PASS. That historical result is not a rerun of the current branch.
+
+## Remaining holds / release boundaries
+
+- No exact MPN, manufacturer datasheet, manufacturing site, country of origin or ownership evidence has been approved for any sensor, motor, battery, BMS, charger, compute or controller.
+- No live sensor drivers, camera feed, microphone feed, phone-notification transport, motor control, docking control or physical event capture is integrated.
+- No camera shutter, hardware capture inhibit, E-stop, motor-disable, BMS or charging system has passed a physical test.
+- No physical prototype, EVT, DVT, PVT, regulatory certification or manufacturing release is claimed.
+- AI HOME must not autonomously operate locks, breakers, valves, appliances, certified alarms or emergency systems.
+- Certified smoke, fire, CO, gas and electrical protections remain independent and primary.
+
+**Decision:** Software functional foundations are expanded and locally unit-tested. Hardware integration and physical verification remain HOLD. The matrix does not claim that all AI HOME product functions are complete or that Prototype 1 is ready to build.
