@@ -25,7 +25,7 @@ class CalibrationStatusTests(unittest.TestCase):
   self.assertEqual(compare_calibration_sample(measured_value=True,reference_value=1,tolerance=.1,unit="V")["state"],"HOLD")
  def test_tolerance_is_never_invented(self):
   self.assertEqual(compare_calibration_sample(measured_value=1,reference_value=1,tolerance=0,unit="V")["state"],"WITHIN_CONFIGURED_TOLERANCE")
-    def test_finite_operands_with_overflowing_difference_hold(self):
+ def test_finite_operands_with_overflowing_difference_hold(self):
         result = compare_calibration_sample(measured_value=1.7e308, reference_value=-1.7e308, tolerance=1.0, unit="V")
         self.assertEqual(result["state"], "HOLD")
 if __name__=="__main__": unittest.main()
