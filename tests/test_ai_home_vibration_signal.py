@@ -134,7 +134,7 @@ class VibrationSignalPipelineTests(unittest.TestCase):
 
     def test_fft_rejects_nonfinite_intermediate_spectrum(self):
         with self.assertRaises(VibrationInputError):
-            dominant_frequencies([1e308, -1e308] + [0.0] * 14, 100.0)
+            dominant_frequencies([1e308, -1e308] * 8, 100.0)
 
     def test_fir_rejects_nonfinite_output(self):
         with self.assertRaises(VibrationInputError):
