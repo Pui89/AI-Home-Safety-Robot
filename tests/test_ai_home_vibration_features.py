@@ -10,6 +10,8 @@ class VibrationFeaturesTests(unittest.TestCase):
  def test_not_calibrated_holds(self): self.assertEqual(call(calibration_state="UNKNOWN")["state"],"HOLD")
  def test_invalid_sample_rate_holds(self): self.assertEqual(call(sample_rate_hz=0)["state"],"HOLD")
  def test_too_few_samples_holds(self): self.assertEqual(call(samples=[1,2,3])["state"],"HOLD")
+ def test_extremely_large_integer_sample_rate_holds(self): self.assertEqual(call(sample_rate_hz=10**10000)["state"],"HOLD")
+ def test_extremely_large_integer_sample_holds(self): self.assertEqual(call(samples=[10**10000]+S[1:])["state"],"HOLD")
  def test_nonfinite_samples_hold(self): self.assertEqual(call(samples=[1,2,3,4,5,6,7,float("nan")])["state"],"HOLD")
  def test_missing_evidence_holds(self): self.assertEqual(call(evidence_ref=" ")["state"],"HOLD")
  def test_constant_window_has_zero_features(self):
