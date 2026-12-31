@@ -6,12 +6,16 @@ on:
     paths:
       - "cad/r04_reproduction/**"
       - "cad/ai_home_rev_x1_reference/**"
+      - "tools/drive_interface_contract.py"
+      - "tests/test_r04_drive_interface_gap.py"
       - ".github/workflows/ai-home-r04-reference-cad-validation.yml"
   push:
     branches: [main, engineering/ai-home-factory-gap-closure-20261231]
     paths:
       - "cad/r04_reproduction/**"
       - "cad/ai_home_rev_x1_reference/**"
+      - "tools/drive_interface_contract.py"
+      - "tests/test_r04_drive_interface_gap.py"
       - ".github/workflows/ai-home-r04-reference-cad-validation.yml"
   workflow_dispatch:
 
@@ -39,12 +43,15 @@ jobs:
           python-version: "3.11"
 
       - name: Install CadQuery
-        run: python -m pip install --disable-pip-version-check "cadquery>=2.8,<3"
+        run: python -m pip install --disable-pip-version-check "cadquery==2.8.0"
 
       - name: Compile CAD scripts
         run: |
           python -m py_compile cad/r04_reproduction/build_ai_home_r04.py
           python -m py_compile cad/r04_reproduction/tools/pairwise_clearance_audit.py
+          python -m py_compile cad/r04_reproduction/tools/drive_interface_gap_audit.py
+          python -m py_compile tools/drive_interface_contract.py
+          python -m py_compile tests/test_r04_drive_interface_gap.py
           python -m py_compile cad/ai_home_rev_x1_reference/build_ai_home_rev_x1_reference.py
 
       - name: Rebuild R04 reference STEP parts and assembly
@@ -56,6 +63,9 @@ jobs:
 
       - name: Reproduce static 190-pair audit
         run: python cad/r04_reproduction/tools/pairwise_clearance_audit.py
+
+      - name: Audit four mechanical drive interfaces (reference envelopes only)
+        run: python cad/r04_reproduction/tools/drive_interface_gap_audit.py
 
       - name: Assert reference-only geometry report
         run: |
@@ -73,8 +83,16 @@ jobs:
           assert r["minimum_noncontact_clearance_mm"] >= 3.0
           assert "Static B-rep" in r["scope"]
           assert r["limitations"], "Reference geometry limitations must remain explicit"
-          print("PASS: reproducible R04 static reference geometry only; not Rev X1 release evidence")
+          d = json.loads(Path("cad/r04_reproduction/reports/DRIVE_INTERFACE_GAP_AUDIT.json").read_text(encoding="utf-8"))
+          assert d["drive_pairs_checked"] == 4, d["drive_pairs_checked"]
+          assert d["open_or_unverified_drive_pairs"] == 4, d["open_or_unverified_drive_pairs"]
+          assert d["overall_status"] == "HOLD_MECHANICAL_DRIVE_INTERFACE_NOT_MODELED", d["overall_status"]
+          assert d["power_or_motion_authorization"] == "NOT_AUTHORIZED"
+          print("PASS: static reference geometry reproduced; four disconnected drive interfaces correctly remain HOLD")
           PY
+
+      - name: Run drive-interface contract regression tests
+        run: python -m unittest discover -s tests -p "test_r04_drive_interface_gap.py" -v
 
       - name: Rebuild Rev X1 envelope-only STEP and run its geometry smoke test
         run: |
