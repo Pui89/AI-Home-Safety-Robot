@@ -635,3 +635,39 @@ MFR-052 and MFR-053 now share a vibration feature-comparison contract for motor/
 - ZCOR-6 and factory qualification HOLD; no supplier contact, RFQ, procurement, payment, CAD disclosure, fabrication, charging, energising or powered movement authorized.
 
 **Disposition:** Software/repository/static reference-CAD automation PASS within tested scope. Product engineering HOLD; Master Function Verification HOLD; component qualification HOLD; EVT CLOSED / NOT AUTHORIZED; Manufacturing Release NOT AUTHORIZED.
+
+
+## 25. Fast Track continuation — environmental trend contract (31 December 2026)
+
+**Canonical PR:** #206 — OPEN / DRAFT / NOT MERGED  
+**Exact tested source/test head:** \`335cfe8c6fb7197ad3aea1be8ea5c5b9e934cdb3\`  
+**Full Fast Track:** 6/6 GitHub Actions workflows SUCCESS on this exact head.
+
+| Workflow | Result | Run |
+|---|---|---|
+| AI HOME Full Unit Test Suite | **SUCCESS — 412 tests PASS; compileall PASS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53006666597 |
+| AI HOME Controlled Component Input Package | **SUCCESS — 15 package-contract + 19 provenance integration tests**; production template remains HOLD | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53006666550 |
+| PUI89 Automated Repository Quality Gate | **SUCCESS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53006666479 |
+| PUI89 Security Audit | **SUCCESS — limited static baseline only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53006666478 |
+| PUI89 AI HOME Shared AI Core v0.1 Adapter | **SUCCESS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53006666507 |
+| AI HOME R04 Reference CAD Reproduction | **SUCCESS — static reference geometry only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53006666519 |
+
+### Latest software traceability classification
+
+The 95-row software traceability map currently records **19 SOFTWARE_CONTRACT_TESTED, 44 PARTIAL_SOFTWARE_CONTRACT_TESTED, 1 ADAPTER_CONTRACT_ONLY, 1 PROHIBITED_CAPABILITY_GUARD_TESTED, and 30 NOT_IMPLEMENTED**. These are software-contract classifications, not verified product functions. The 95-row Master Function Register remains **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product implementations / 0 approved deferrals**.
+
+MFR-016 and MFR-017 now have a quality-gated environmental trend contract using caller-supplied, evidence-linked time series, minimum sample/duration/gap limits, quality thresholds and caller-supplied slope limits. It can report a candidate trend only; it does not establish calibrated humidity/temperature sensing, safe thermal limits, smoke/fire/gas detection or certified alarm behaviour.
+
+MFR-038 local-first runtime, MFR-037 status projection, MFR-043/093 local access, MFR-044 diagnostics, MFR-066/067 sensor/service state, MFR-069 indicator requests, MFR-089 calibration and MFR-091 read-only storage remain software-only contracts with explicit product/hardware boundaries.
+
+### Remaining not-passed / HOLD inventory
+
+- Integrated engineering release: **13 gates / 0 CLOSED / 6 PARTIAL / 7 HOLD or NOT RUN / 13 blockers**.
+- Production CAD inventory: **0/7**; CAD input register **13/13 HOLD**.
+- Premium Non-China BOM: **28/28 HOLD**; controlled component intake empty.
+- Physical verification: **37 planned tests / 0 run / 0 physical PASS**.
+- R04 static reference audit: **190 pairs / 0 collisions / 0 clearance failures / 3.22 mm minimum reference clearance**; all four drive interfaces remain OPEN / UNVERIFIED.
+- No native FreeCAD product master assembly, production drawings, FEA, verified mass/CoG, dynamic tolerance closure, physical E-stop, shutter/capture-inhibit, battery/power safety or physical EVT evidence.
+- ZCOR-6 and factory qualification HOLD; no supplier contact, RFQ, procurement, payment, CAD disclosure, fabrication, charging, energising or powered movement authorized.
+
+**Disposition:** Software/repository/static reference-CAD automation PASS within tested scope. Product engineering HOLD; Master Function Verification HOLD; component qualification HOLD; EVT CLOSED / NOT AUTHORIZED; Manufacturing Release NOT AUTHORIZED.
