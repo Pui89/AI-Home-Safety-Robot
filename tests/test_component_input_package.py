@@ -193,6 +193,24 @@ class ComponentInputPackageTests(unittest.TestCase):
             report = VALIDATOR.audit(root)
             self.assertTrue(any("SHA-256 does not match" in item for item in report["blockers"]))
 
+    def test_symlink_path_escape_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            outside = Path(tmp).parent / (Path(tmp).name + "-outside.FCStd")
+            outside.write_bytes(b"outside package test data")
+            try:
+                link = root / "cad/native/escape.FCStd"
+                link.symlink_to(outside)
+                rows = read_component_rows(root)
+                rows[0]["native_cad_path"] = "cad/native/escape.FCStd"
+                write_csv(root / "component_register.csv", rows)
+                report = VALIDATOR.audit(root)
+                self.assertTrue(any("path escapes package root" in item
+                                    for item in report["blockers"]))
+            finally:
+                outside.unlink(missing_ok=True)
+
     def test_path_traversal_is_blocked(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
