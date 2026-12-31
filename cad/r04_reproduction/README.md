@@ -13,6 +13,8 @@ python -m py_compile build_ai_home_r04.py tools/pairwise_clearance_audit.py
 
 The pairwise audit checks all 190 unique pairs across 20 STEP parts. It fails on any volumetric intersection, any non-contact clearance below 3.0 mm, or any envelope mismatch.
 
+The GitHub Actions workflow `AI HOME R04 Reference CAD Reproduction` reproduces the STEP exports and static pairwise audit on relevant pull requests. It also runs the separate Rev X1 envelope-only geometry smoke test. These are reproducible reference-geometry checks only; they do not establish a complete Rev X1 assembly, moving clearance, manufacturing tolerances, mass/CoG, FEA, safety or physical EVT.
+
 ## Current verified result
 - Outer bounding box: 270 × 320 × 304 mm; delta 0/0/0.
 - Four 80 mm wheel reference envelopes; 240 mm wheelbase; 200 mm track.
