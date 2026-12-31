@@ -32,6 +32,7 @@ def assess_snapshot_for_local_runtime(
     snapshot,
     *,
     quality_scores,
+    sensor_states,
     now,
     maximum_age_seconds,
     independence_groups=None,
@@ -74,6 +75,22 @@ def assess_snapshot_for_local_runtime(
         return {
             "state": "HOLD",
             "reasons": ["explicit_quality_scores_missing_or_scope_mismatch"],
+            "observations": [],
+            "assessments": [],
+            **_DENIED,
+        }
+    if not isinstance(sensor_states, dict) or set(sensor_states) != set(readings):
+        return {
+            "state": "HOLD",
+            "reasons": ["explicit_sensor_health_states_missing_or_scope_mismatch"],
+            "observations": [],
+            "assessments": [],
+            **_DENIED,
+        }
+    if any(state != "HEALTHY" for state in sensor_states.values()):
+        return {
+            "state": "HOLD",
+            "reasons": ["one_or_more_sensor_health_states_not_healthy"],
             "observations": [],
             "assessments": [],
             **_DENIED,
@@ -158,7 +175,7 @@ def assess_snapshot_for_local_runtime(
             timestamp=timestamp,
             zone_id=zone_id,
             quality=float(score),
-            sensor_state="HEALTHY",
+            sensor_state=sensor_states[kind],
             calibration_state="CURRENT",
             provenance_ref=evidence_ref,
             independence_group=independence_groups.get(kind, ""),
