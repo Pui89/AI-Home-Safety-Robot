@@ -39,6 +39,26 @@ class LocalRuntimeTests(unittest.TestCase):
   self.assertEqual([x["action"] for x in db.audit_history()],["CREATED","ACKNOWLEDGED"])
   with self.assertRaises(ValueError): db.transition("E1","DISMISSED",at=NOW)
   db.close()
+ def test_export_bundle_contains_events_audit_and_integrity(self):
+  db=LocalEventLedger()
+  db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
+  bundle=__import__("json").loads(db.export_bundle_json())
+  self.assertEqual(bundle["schema_version"],1)
+  self.assertEqual(bundle["audit_chain"]["state"],"VALID")
+  self.assertEqual(bundle["events"][0]["event_id"],"E1")
+  self.assertEqual(bundle["audit_history"][0]["action"],"CREATED")
+  self.assertIn("no_raw_media",bundle["export_scope"])
+  db.close()
+
+ def test_export_bundle_refuses_tampered_audit(self):
+  db=LocalEventLedger()
+  db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
+  db.db.execute("UPDATE audit SET detail='tampered' WHERE seq=1")
+  db.db.commit()
+  with self.assertRaisesRegex(ValueError,"audit_chain_invalid_export_refused"):
+   db.export_bundle_json()
+  db.close()
+
  def test_audit_hash_chain_valid_after_create_and_transition(self):
   db=LocalEventLedger()
   db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
