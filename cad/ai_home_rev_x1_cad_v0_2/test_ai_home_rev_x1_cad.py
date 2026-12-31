@@ -168,7 +168,10 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
 
     def test_freecad_macro_rejects_prc_controlled_territory_codes(self):
         s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()
-        self.assertIn('"hkg" in normalized',s)
+        self.assertIn('["hkg"]',s)
+        self.assertIn('["hk"]',s)
+        self.assertIn('["mo"]',s)
+        self.assertIn('["mac"]',s)
         self.assertIn('"hong" in normalized and "kong" in normalized',s)
         self.assertIn('"macao" in normalized or "macau" in normalized',s)
 
