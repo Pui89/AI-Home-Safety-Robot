@@ -1,6 +1,14 @@
 """Fail-closed local permitted-zone polygon configuration validator."""
 import math
 
+def _finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
 def _orient(a,b,c):
     return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
 def _intersects(a,b,c,d):
@@ -31,7 +39,7 @@ def validate_zone_configuration(config):
             return {"state":"HOLD","reasons":["polygon_too_few_vertices"],**denied}
         pts=[]
         for p in poly:
-            if not isinstance(p,(list,tuple)) or len(p)!=2 or any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in p):
+            if not isinstance(p,(list,tuple)) or len(p)!=2 or any(isinstance(v,bool) or not isinstance(v,(int,float)) or not _finite_number(v) for v in p):
                 return {"state":"HOLD","reasons":["polygon_coordinate_invalid"],**denied}
             pts.append((float(p[0]),float(p[1])))
         if len(set(pts))<3 or abs(sum(pts[i][0]*pts[(i+1)%len(pts)][1]-pts[(i+1)%len(pts)][0]*pts[i][1] for i in range(len(pts))))<1e-9:
