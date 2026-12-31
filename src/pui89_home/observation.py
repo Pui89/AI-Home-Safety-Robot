@@ -47,6 +47,15 @@ def _aware_datetime(value: Any, field: str) -> datetime:
     return parsed
 
 
+def _finite_numeric(value: Any) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 def assess_observation(
     observation: SensorObservation,
     *,
@@ -60,7 +69,7 @@ def assess_observation(
         return ObservationAssessment("HOLD", ("now_timezone_missing",))
     if (isinstance(max_age_seconds, bool)
             or not isinstance(max_age_seconds, (int, float))
-            or not isfinite(max_age_seconds) or max_age_seconds < 0):
+            or not _finite_numeric(max_age_seconds) or max_age_seconds < 0):
         return ObservationAssessment("HOLD", ("max_age_invalid",))
 
     reasons: list[str] = []
@@ -88,14 +97,9 @@ def assess_observation(
         elif (now - observed).total_seconds() > max_age_seconds:
             reasons.append("observation_stale")
 
-    if (isinstance(observation.value, bool)
-            or not isinstance(observation.value, (int, float))
-            or not isfinite(observation.value)):
+    if not _finite_numeric(observation.value):
         reasons.append("value_not_finite_numeric")
-    if (isinstance(observation.uncertainty, bool)
-            or not isinstance(observation.uncertainty, (int, float))
-            or not isfinite(observation.uncertainty)
-            or observation.uncertainty < 0):
+    if not _finite_numeric(observation.uncertainty) or observation.uncertainty < 0:
         reasons.append("uncertainty_invalid")
 
     for field in ("sensor_healthy", "calibration_valid", "provenance_verified"):

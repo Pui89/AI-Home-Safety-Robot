@@ -66,6 +66,12 @@ class SensorAgreementTests(unittest.TestCase):
                                          maximum_absolute_difference=float("nan"))
         self.assertEqual(result.status, "HOLD")
 
+    def test_missing_tolerance_holds_without_exception(self):
+        result = assess_sensor_agreement([reading("a", 20), reading("b", 20)],
+                                         now=NOW, max_age_seconds=2,
+                                         maximum_absolute_difference=None)
+        self.assertEqual(result.status, "HOLD")
+
     def test_non_string_unit_holds_without_exception(self):
         result = self.assess([reading("a", 20, unit=[]), reading("b", 20)])
         self.assertEqual(result.status, "HOLD")
@@ -116,6 +122,11 @@ class HeartbeatTests(unittest.TestCase):
     def test_future_heartbeat_holds(self):
         result = assess_heartbeat(last_heartbeat_at="2027-01-01T00:00:01+00:00",
                                   now=NOW, maximum_age_seconds=1)
+        self.assertEqual(result.status, "HOLD")
+
+    def test_missing_heartbeat_timeout_holds_without_exception(self):
+        result = assess_heartbeat(last_heartbeat_at="2027-01-01T00:00:00+00:00",
+                                  now=NOW, maximum_age_seconds=None)
         self.assertEqual(result.status, "HOLD")
 
 

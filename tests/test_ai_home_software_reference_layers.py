@@ -94,6 +94,20 @@ class ObservationContractTests(unittest.TestCase):
         self.assertIn("value_not_finite_numeric",
                       assess_observation(obs, now=NOW, max_age_seconds=2).reasons)
 
+    def test_huge_integer_value_is_rejected_without_exception(self):
+        obs = good_observation(value=10 ** 1000)
+        self.assertIn("value_not_finite_numeric",
+                      assess_observation(obs, now=NOW, max_age_seconds=2).reasons)
+
+    def test_huge_uncertainty_is_rejected_without_exception(self):
+        obs = good_observation(uncertainty=10 ** 1000)
+        self.assertIn("uncertainty_invalid",
+                      assess_observation(obs, now=NOW, max_age_seconds=2).reasons)
+
+    def test_huge_max_age_is_rejected_without_exception(self):
+        result = assess_observation(good_observation(), now=NOW, max_age_seconds=10 ** 1000)
+        self.assertEqual(result.status, "HOLD")
+
     def test_negative_uncertainty_is_rejected(self):
         obs = good_observation(uncertainty=-0.1)
         self.assertIn("uncertainty_invalid",

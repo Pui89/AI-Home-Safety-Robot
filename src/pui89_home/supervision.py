@@ -39,7 +39,7 @@ def _finite_nonnegative(value: float, field: str) -> float:
         raise ValueError(f"{field}_invalid")
     try:
         result = float(value)
-    except (OverflowError, ValueError) as exc:
+    except (OverflowError, TypeError, ValueError) as exc:
         raise ValueError(f"{field}_invalid") from exc
     if not isfinite(result) or result < 0:
         raise ValueError(f"{field}_invalid")
