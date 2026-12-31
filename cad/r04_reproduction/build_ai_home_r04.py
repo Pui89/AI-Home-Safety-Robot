@@ -4,6 +4,9 @@ import cadquery as cq
 from cadquery import Vector
 
 ROOT=Path(__file__).resolve().parent
+CONFIG=json.loads((ROOT.parent/'AI_HOME_MASTER_ENVELOPE.json').read_text(encoding='utf-8'))
+ENV=CONFIG['external_envelope']
+TARGET_W=float(ENV['width_x_mm']); TARGET_D=float(ENV['depth_y_mm']); TARGET_H=float(ENV['height_z_mm'])
 PARTS=ROOT/'cad/parts'; STEPS=ROOT/'cad/step'; REPORTS=ROOT/'reports'
 for p in (PARTS,STEPS,REPORTS): p.mkdir(parents=True,exist_ok=True)
 
@@ -118,12 +121,13 @@ allbox=compound.BoundingBox()
 report={
  'release':'R04 preliminary compact four-wheel indoor CAD',
  'units':'mm',
- 'target_envelope_mm':{'width':270,'depth':320,'height':304},
+ 'configuration_id':CONFIG['configuration_id'],
+ 'target_envelope_mm':{'width':TARGET_W,'depth':TARGET_D,'height':TARGET_H},
  'actual_geometry_bbox_mm':{'width':round(allbox.xlen,2),'depth':round(allbox.ylen,2),'height':round(allbox.zlen,2),
                             'xmin':round(allbox.xmin,2),'xmax':round(allbox.xmax,2),'ymin':round(allbox.ymin,2),'ymax':round(allbox.ymax,2),'zmin':round(allbox.zmin,2),'zmax':round(allbox.zmax,2)},
  'part_count':len(parts), 'individual_step_exports':len(parts),
  'geometry_scope':'Concept geometry and reference envelopes only',
- 'checks':{'STEP_export':'PASS','exact_envelope_match':'PASS' if all(round(v,2)==t for v,t in [(allbox.xlen,270),(allbox.ylen,320),(allbox.zlen,304)]) else 'FAIL',
+ 'checks':{'STEP_export':'PASS','exact_envelope_match':'PASS' if all(round(v,2)==t for v,t in [(allbox.xlen,TARGET_W),(allbox.ylen,TARGET_D),(allbox.zlen,TARGET_H)]) else 'FAIL',
            'collision_clearance':'PENDING_SEPARATE_PAIRWISE_AUDIT','mass_properties':'NOT VERIFIED','structural_analysis':'NOT TESTED','traction_braking_stability':'NOT TESTED','COO':'NOT VERIFIED','manufacturing_release':'NOT APPROVED'},
  'mass_target_kg':[4,6], 'maximum_design_ceiling_kg':10, 'payload':'TBD after structural, traction, braking and stability calculations',
  'mobility':'four independent drive concept; 80 mm wheels; compliant suspension required but not modelled; surface capability NOT VERIFIED'
@@ -139,4 +143,6 @@ urdf+='</robot>\n'
 urdf_path=ROOT/'ros2_description/urdf/ai_home_r04.urdf'
 urdf_path.parent.mkdir(parents=True,exist_ok=True)
 urdf_path.write_text(urdf,encoding='utf-8')
+if report['checks']['exact_envelope_match'] != 'PASS':
+    raise RuntimeError(f"R04 geometry does not match shared envelope {CONFIG['configuration_id']}: {report['actual_geometry_bbox_mm']}")
 print(json.dumps(report,indent=2))
