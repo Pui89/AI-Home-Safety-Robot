@@ -42,7 +42,7 @@ P1-F01 to P1-F03 below are three high-level capability groups, not a three-funct
 - Provide human acknowledgement/dismissal and manual safe-stop/power-isolation controls as appropriate to approved hardware.
 - AI/model output must not directly control an actuator or override deterministic safety functions.
 
-**Function-count rule:** F01-F03 are top-level capability groups; each may contain multiple separately testable functions. The function-level register must include all planned capabilities already present in the approved product direction and relevant product requirements. The maximum of three applies only to functions formally deferred from Prototype 1, not to the number of functions implemented. No function may be marked implemented without objective evidence. Safety, privacy, offline/fault-reporting and manual safe-stop boundaries remain mandatory; any camera-specific shutter and hardware capture-inhibit requirements apply if a camera is introduced.
+**Function-count rule:** F01-F03 are top-level capability groups; each may contain multiple separately testable functions. The controlled working master inventory is `engineering/prototype-1/AI_HOME_PROTOTYPE_1_MASTER_FUNCTION_REGISTER_V1.0.md` (MFR-001–MFR-095), with the supporting system gap and traceability audit at `engineering/prototype-1/AI_HOME_PROTOTYPE_1_GAP_AUDIT_AND_TRACEABILITY_MATRIX_V1.0.md`. The 31-row `AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv` is a narrower F01-F03 subregister and is not a replacement for the 95-function master register. The maximum of three applies only to functions formally deferred from Prototype 1, not to the number of functions implemented. No function may be marked implemented without objective evidence. Safety, privacy, offline/fault-reporting and manual safe-stop boundaries remain mandatory; any camera-specific shutter and hardware capture-inhibit requirements apply if a camera is introduced.
 
 **Platform prerequisites, not additional product functions:** the four-wheel indoor robot architecture, supervised low-speed movement only after a separate hazard review, independent physical emergency stop, safe-stop/braking strategy, stability, obstacle/drop-off protection and service access.
 
@@ -67,7 +67,7 @@ Numeric latency, accuracy, false-alarm, runtime, power and stopping thresholds r
 
 ## 4. Zero-cost internal work sequence — parallel only where inputs are independent
 
-1. Complete and review `engineering/one-person-build/AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv` under P1-F01 to P1-F03, map every planned function to acceptance criteria and evidence, and identify no more than three justified deferrals.
+1. Review the complete MFR-001–MFR-095 master register and its gap/traceability audit; reconcile every row against `engineering/one-person-build/AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv` under P1-F01 to P1-F03; map every planned function to acceptance criteria and objective evidence; identify no more than three justified deferrals (zero preferred).
 2. Audit existing CAD/assembly sources, revision consistency, native file presence, dimensions, mass/CoG, clearances, fasteners, mounts, circuit/PCB fit, cable routing and service access.
 3. Audit every candidate BOM line for exact manufacturer, MPN, datasheet, actual manufacturing site, COO, ownership/control, sub-tier provenance, dimensions, mass, power, thermal and lifecycle evidence. ZCOR-6: China-origin/control is rejected; unknown or unverifiable evidence = HOLD.
 4. Verify circuit/PCB, sensor, motor, battery and mounting compatibility using only verified source data. Do not fabricate missing dimensions or assume generic footprints.
@@ -88,7 +88,7 @@ Numeric latency, accuracy, false-alarm, runtime, power and stopping thresholds r
 ## 6. Phase 1 exit gate
 
 Phase 1 may be recommended for a later phase-change decision only when:
-- `AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv` has been reviewed for completeness against all planned Prototype 1 capabilities, every function maps to measurable acceptance criteria and verification evidence, and no more than three functions are formally deferred with documented reasons and Founder approval.
+- The MFR-001–MFR-095 master register and system gap/traceability audit have been reviewed against all planned Prototype 1 capabilities; the F01-F03 CSV subregister is reconciled; every function maps to measurable acceptance criteria and verification evidence; and no more than three functions are formally deferred with documented reasons and Founder approval.
 - Existing CAD/assembly and electrical/circuit/mount compatibility are audited with source hashes and explicit gaps.
 - Exact candidate BOM evidence is complete enough to support engineering decisions; unresolved origin/control remains HOLD and no part is approved.
 - PUI89-owned portable deliverables and factory capability/test questions are internally prepared.
