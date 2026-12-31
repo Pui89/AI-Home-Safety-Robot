@@ -64,6 +64,10 @@ def _validate_payload(payload: Mapping[str, Any]) -> str:
         raise ValueError("alert_payload_contains_unapproved_fields")
     if any(str(key).lower() in _FORBIDDEN_KEYS for key in keys):
         raise ValueError("sensitive_payload_key_rejected")
+    if type(payload.get("execution_authorized")) is not bool:
+        raise ValueError("execution_authorized_must_be_boolean")
+    if type(payload.get("requires_human_review")) is not bool:
+        raise ValueError("requires_human_review_must_be_boolean")
     if payload.get("execution_authorized") is not False:
         raise ValueError("outbox_only_accepts_non_executable_alerts")
     if payload.get("requires_human_review") is not True:
