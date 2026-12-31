@@ -21,6 +21,8 @@ class VibrationConditionTests(unittest.TestCase):
   c=dict(BASE); c["rms_ac"]=float("nan"); self.assertEqual(call(current=c)["state"],"HOLD")
  def test_negative_tolerance_holds(self):
   t=dict(TOL); t["rms_ac"]=-1; self.assertEqual(call(tolerances=t)["state"],"HOLD")
+ def test_extremely_large_integer_feature_holds(self):
+  c=dict(BASE); c["rms_ac"]=10**10000; self.assertEqual(call(current=c)["state"],"HOLD")
  def test_boolean_feature_holds(self):
   c=dict(BASE); c["rms_ac"]=True; self.assertEqual(call(current=c)["state"],"HOLD")
  def test_unit_and_ids_required(self):
