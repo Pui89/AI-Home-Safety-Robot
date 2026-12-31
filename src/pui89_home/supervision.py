@@ -61,10 +61,12 @@ def assess_sensor_agreement(
     except ValueError as exc:
         return SupervisionAssessment("HOLD", (str(exc),))
 
-    units = {item.unit for item in observations if isinstance(item, SensorObservation)}
-    if len(units) != 1 or len(units) != len({item.unit for item in observations if isinstance(item, SensorObservation)}):
+    if any(not isinstance(item, SensorObservation) for item in observations):
         return SupervisionAssessment("HOLD", ("sensor_units_mismatch_or_invalid",))
-    if len(units) != 1 or any(not isinstance(item, SensorObservation) for item in observations):
+    if any(not isinstance(item.unit, str) or not item.unit.strip() for item in observations):
+        return SupervisionAssessment("HOLD", ("sensor_units_mismatch_or_invalid",))
+    units = {item.unit for item in observations}
+    if len(units) != 1:
         return SupervisionAssessment("HOLD", ("sensor_units_mismatch_or_invalid",))
 
     failures: list[str] = []
@@ -154,6 +156,8 @@ def assess_environmental_change(
 ) -> SupervisionAssessment:
     """Apply an explicitly supplied threshold to two finite values; no diagnosis."""
     try:
+        if isinstance(baseline_value, bool) or isinstance(current_value, bool):
+            raise ValueError("environmental_value_invalid")
         baseline = _finite_nonnegative(abs(baseline_value), "baseline_value")
         current = _finite_nonnegative(abs(current_value), "current_value")
         limit = _finite_nonnegative(threshold, "threshold")

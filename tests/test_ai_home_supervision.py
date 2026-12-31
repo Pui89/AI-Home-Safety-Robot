@@ -66,6 +66,14 @@ class SensorAgreementTests(unittest.TestCase):
                                          maximum_absolute_difference=float("nan"))
         self.assertEqual(result.status, "HOLD")
 
+    def test_non_string_unit_holds_without_exception(self):
+        result = self.assess([reading("a", 20, unit=[]), reading("b", 20)])
+        self.assertEqual(result.status, "HOLD")
+
+    def test_invalid_observation_type_holds_without_exception(self):
+        result = self.assess([reading("a", 20), None])
+        self.assertEqual(result.status, "HOLD")
+
 
 class CalibrationStatusTests(unittest.TestCase):
     def test_calibration_current(self):
@@ -131,6 +139,10 @@ class EnvironmentalChangeTests(unittest.TestCase):
     def test_nan_is_rejected(self):
         self.assertEqual(assess_environmental_change(
             baseline_value=20, current_value=float("nan"), threshold=1).status, "HOLD")
+
+    def test_boolean_values_are_rejected(self):
+        self.assertEqual(assess_environmental_change(
+            baseline_value=True, current_value=20, threshold=1).status, "HOLD")
 
 
 class StartupSelfCheckTests(unittest.TestCase):
