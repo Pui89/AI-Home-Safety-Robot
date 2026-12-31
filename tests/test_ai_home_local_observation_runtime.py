@@ -39,6 +39,35 @@ class LocalRuntimeTests(unittest.TestCase):
   self.assertEqual([x["action"] for x in db.audit_history()],["CREATED","ACKNOWLEDGED"])
   with self.assertRaises(ValueError): db.transition("E1","DISMISSED",at=NOW)
   db.close()
+ def test_audit_hash_chain_valid_after_create_and_transition(self):
+  db=LocalEventLedger()
+  db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
+  db.transition("E1","ACKNOWLEDGED",at=NOW)
+  result=db.verify_audit_chain()
+  self.assertEqual(result["state"],"VALID")
+  self.assertEqual(result["verified_records"],2)
+  db.close()
+
+ def test_audit_hash_chain_detects_record_tampering(self):
+  db=LocalEventLedger()
+  db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
+  db.db.execute("UPDATE audit SET detail='rewritten' WHERE seq=1")
+  db.db.commit()
+  result=db.verify_audit_chain()
+  self.assertEqual(result["state"],"INVALID")
+  self.assertEqual(result["failed_sequence"],1)
+  self.assertEqual(result["reason"],"record_hash_mismatch")
+  db.close()
+
+ def test_audit_hash_chain_detects_link_tampering(self):
+  db=LocalEventLedger()
+  db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
+  db.add({"event_id":"E2","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
+  db.db.execute("UPDATE audit SET previous_hash=? WHERE seq=2",("f"*64,))
+  db.db.commit()
+  self.assertEqual(db.verify_audit_chain()["state"],"INVALID")
+  db.close()
+
  def test_ledger_rejects_raw_media_and_secrets(self):
   db=LocalEventLedger()
   for k in ("frame","audio","password","token"):
