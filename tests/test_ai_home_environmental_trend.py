@@ -22,6 +22,10 @@ class EnvironmentalTrendTests(unittest.TestCase):
  def test_wrong_zone_holds(self): self.assertEqual(call(observations=obs(zone="room-2"))["state"],"HOLD")
  def test_missing_evidence_holds(self):
   x=obs(); x[0]["evidence_ref"]=" "; self.assertEqual(call(observations=x)["state"],"HOLD")
+ def test_extremely_large_integer_limit_holds(self):
+  self.assertEqual(call(minimum_duration_seconds=10**10000)["state"],"HOLD")
+ def test_extremely_large_integer_observation_holds(self):
+  x=obs(); x[0]["value"]=10**10000; self.assertEqual(call(observations=x)["state"],"HOLD")
  def test_no_alarm_authority(self):
   r=call(); self.assertFalse(r["diagnostic_authority"]); self.assertFalse(r["certified_alarm_authority"])
 if __name__=="__main__": unittest.main()
