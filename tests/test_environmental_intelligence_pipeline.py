@@ -75,6 +75,18 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(result["trend_results"]["temperature_c"]["state"], "OK")
         self.assertEqual(len(trend.call_args.args[0]), 3)
 
+    def test_rejects_unordered_history_before_both_analyses(self):
+        self.kw["trend_history"]["temperature_c"].reverse()
+        self.kw["event_history"]["temperature_c"].reverse()
+        with patch("pui89_home.environmental_intelligence_pipeline.assess_snapshot_for_local_runtime", return_value=self.runtime), \\
+             patch("pui89_home.environmental_intelligence_pipeline.evaluate_environmental_trend") as trend, \\
+             patch("pui89_home.environmental_intelligence_pipeline.evaluate_persistent_deviation") as event:
+            result = evaluate_environmental_intelligence(self.snapshot, **self.kw)
+        self.assertEqual(result["trend_results"]["temperature_c"]["state"], "HOLD")
+        self.assertEqual(result["event_results"]["temperature_c"]["state"], "HOLD")
+        trend.assert_not_called()
+        event.assert_not_called()
+
     def test_history_scope_mismatch_holds_only_that_analysis(self):
         self.kw["event_history"]["temperature_c"][0]["zone_id"] = "bedroom"
         with patch("pui89_home.environmental_intelligence_pipeline.assess_snapshot_for_local_runtime", return_value=self.runtime), \
