@@ -110,7 +110,7 @@ EVT is not opened by schedule, CI, a supplier promise, a CAD render or a documen
 
 Until all required evidence exists, decision remains **EVT CLOSED / ENGINEERING HOLD / NOT FOR MANUFACTURE**.
 
-## 4. Execution sequence and integration checkpoints
+## 3A. Standards and conformity applicability screen\n\nA separate public-source applicability screen is maintained at `docs/engineering/AI_HOME_SAFETY_AND_BATTERY_STANDARDS_APPLICABILITY_SCREEN_20261231.md`. It identifies ISO 13482, ISO 12100, ISO 13850, ISO 13849-1, IEC 60204-1 and battery standards IEC 62133-2 / IEC 62619 as standards for applicability review, not as a declaration that every one applies or that the product complies. Final classification, required performance levels and target-market obligations require competent independent review.\n\n## 4. Execution sequence and integration checkpoints
 
 All packages begin in parallel. Integration checkpoints occur when:
 1. **Interface baseline:** safety state model, power tree, camera inventory, sensor inventory and mechanical coordinate/datum system are mutually consistent.
