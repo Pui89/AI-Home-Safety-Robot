@@ -94,3 +94,25 @@ The manufacturer describes an integrated gear, servo motor and drive package, EC
 | Sumitomo smartris | Integrated gear/servo/drive; brakes, feedback and STO options | Unit mass not established | HOLD; exact order code and evidence needed |
 
 **Decision:** Nanotec WD42 is the most useful next exact-configuration enquiry from the public data reviewed because it is explicitly a compact integrated wheel drive and has a short stated overall length. This is only a research-priority ranking, not an engineering recommendation or approval. No candidate can enter the product assembly until the AI HOME drive requirements are frozen and the exact variant passes technical and Non-China provenance review.
+
+
+## 7. Nanotec WD42 — updated technical manual review (variant remains HOLD)
+
+Manufacturer product page: https://www.nanotec.com/us/en/products/11091-wd42-compact-wheel-drives-with-motor  
+Manufacturer Technical Manual WD42, Version 1.1.0: https://www.nanotec.com/fileadmin/files/Handbuecher/robotics/whee-drives/wd42/WD42_Technical-Manual_V1.1.0.pdf
+
+The official manual provides substantially more engineering detail than the product summary:
+
+- The article-number pattern is `WD[wheel diameter]30-42[ratio]-50-[encoder]`; wheel diameter options are 075/100/125/140 mm, reductions 12/15/21/26 (actual ratios 11.76/15.45/20.64/25.62), and encoder options E3 incremental or E4 SSI absolute. This is a configurable family, not one exact MPN.
+- Motor supply is **48 VDC**, rated current 5.9 A, peak current 17.7 A for up to 5 seconds (14.6 A for ratio 26).
+- At a 100 mm wheel, rated speeds are 1.6 / 1.2 / 0.9 / 0.7 m/s for ratios 12 / 15 / 21 / 26. Rated/maximum output torques are 4.88/14.64, 6.41/19.23, 8.56/25.68 and 10.63/26.28 Nm respectively.
+- Tire is 30 mm wide Vulkollan, 92 Shore A, with stated 200 kg wheel load capacity; manufacturer notes friction μ >0.25 on dry smooth concrete and warns of slip/wear on smooth steel.
+- Black anodized parts are IP54; operating temperature −15 to +40 °C; non-condensing humidity up to 85%.
+- Motor connector: M12 L-coded; encoder connector: M12 A-coded, 8-pin SSI or 12-pin incremental. Mounting uses four M8 × 1.25 screws, advised thread depth 12–14 mm and 20.8 Nm tightening torque.
+- The manual calls WD42 partly completed machinery and states it must not be commissioned until the complete machine complies with applicable machinery requirements. Product integration and overall-system risk remain the integrator's responsibility.
+
+**Important correction to the earlier preliminary candidate note:** WD42 is a 48 VDC family, not a 24 V motor candidate. Do not pair it with an assumed 24 V architecture. AI HOME's final bus voltage and power architecture remain unfrozen; compatibility is therefore HOLD pending a documented architecture decision.
+
+**What is still missing:** exact configured orderable article number; exact variant dimensional drawing and native CAD/STEP; measured/declared mass for that exact configuration; continuous thermal/duty curve and controller requirements; brake/holding behavior (do not assume a brake); acoustic/efficiency data; current manufacturing site and COO for the exact supplied unit; ownership/control and critical sub-tier/material provenance. The manual does not state product mass in the reviewed text.
+
+**Disposition remains HOLD — research candidate only.** It may be evaluated in a separate architecture study after AI HOME voltage, wheel geometry, speed, torque, load and mass allocations are defined. It is not approved for BOM or Product Assembly. Sources: Nanotec product page and Technical Manual Version 1.1.0, especially sections 4–5.
