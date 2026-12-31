@@ -24,7 +24,6 @@ def _normalise_key(key: str) -> str:
     return "".join(ch for ch in unicodedata.normalize("NFKC", key).casefold() if ch.isalnum())
 
 
-_FORBIDDEN_NORMALISED = frozenset(_normalise_key(key) for key in _FORBIDDEN)
 _FORBIDDEN = frozenset({
     "image", "frame", "frames", "photo", "picture", "audio", "video",
     "password", "token", "credential", "authorization", "secret",
@@ -35,6 +34,8 @@ _FORBIDDEN = frozenset({
     "camera_frame", "audio_data", "video_frame", "raw_media", "birth_date",
     "date_of_birth", "national_id", "id_number",
 })
+
+_FORBIDDEN_NORMALISED = frozenset(_normalise_key(key) for key in _FORBIDDEN)
 
 @dataclass(frozen=True)
 class HistoryVerification:
