@@ -1,6 +1,9 @@
 """Fail-closed contract tests for the AI HOME CAD/BOM release-input gate."""
 import importlib.util
+import json
 from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +33,22 @@ class CADReleaseInputGateTests(unittest.TestCase):
         self.assertTrue(any("subsystem placeholder" in item for item in blockers))
         self.assertTrue(any("manufacturer is unresolved" in item for item in blockers))
         self.assertTrue(any("part_id does not resolve to a BOM part" in item for item in blockers))
+
+    def test_validator_cli_reports_hold_for_current_placeholder_registers(self):
+        run = subprocess.run(
+            [sys.executable, str(VALIDATOR_PATH)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+        report = json.loads(run.stdout)
+        self.assertEqual(report["status"], "HOLD")
+        self.assertEqual(report["bom_rows"], 10)
+        self.assertEqual(report["assembly_instance_rows"], 10)
+        self.assertGreater(report["blocker_count"], 0)
 
     def test_approved_status_alone_cannot_clear_unknown_part_identity(self):
         bom = [{
