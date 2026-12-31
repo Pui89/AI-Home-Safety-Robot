@@ -1,7 +1,7 @@
 # PUI89 AI HOME — Global Design Baseline
 
 **Status:** Engineering concept / EVT design iteration. **Not a manufacturing release.**  
-**Single external envelope:** **270 W × 320 D × 304 H mm**.
+**Single external envelope:** **270 W × 320 D × 304 H mm**. The authoritative numeric source is `cad/AI_HOME_MASTER_ENVELOPE.json` (`AIH-ENV-270-320-304`); this generator reads and checks against that file.
 
 ## Design intent
 Compact home, office and facility patrol/assistance robot for development on hard floors, smooth floors, low-pile carpet and modest indoor transitions. Wet, oily, icy, loose, deep-soft, outdoor and stair environments are not approved operating environments without separate hazard analysis and physical validation.
