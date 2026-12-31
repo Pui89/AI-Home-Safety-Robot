@@ -122,6 +122,28 @@ class VibrationSignalPipelineTests(unittest.TestCase):
         with self.assertRaises(VibrationInputError):
             anti_alias_decimate([0.0] * 64, 256.0, factor=1)
 
+    def test_large_but_representable_constant_samples_have_finite_features(self):
+        features = time_domain_features([1e308, 1e308])
+        self.assertEqual(features["mean"], 1e308)
+        self.assertEqual(features["rms_ac"], 0.0)
+        self.assertTrue(all(math.isfinite(value) for value in features.values()))
+
+    def test_unrepresentable_variance_fails_closed(self):
+        with self.assertRaises(VibrationInputError):
+            time_domain_features([1e200, -1e200])
+
+    def test_fft_rejects_nonfinite_intermediate_spectrum(self):
+        with self.assertRaises(VibrationInputError):
+            dominant_frequencies([1e308, -1e308] + [0.0] * 14, 100.0)
+
+    def test_fir_rejects_nonfinite_output(self):
+        with self.assertRaises(VibrationInputError):
+            apply_fir([1e308, 1e308], [2.0, 0.0, 0.0])
+
+    def test_bandpass_rejects_unrepresentable_sample_rate(self):
+        with self.assertRaises(VibrationInputError):
+            design_bandpass_fir(10 ** 400, 1.0, 2.0)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
