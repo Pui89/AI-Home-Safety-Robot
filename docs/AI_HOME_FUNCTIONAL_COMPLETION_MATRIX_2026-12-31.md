@@ -215,3 +215,20 @@ Latest exact-head CI at commit `61e83a6d4a13e5369e7944443a7e4fb863c62456`: GitHu
 - The immediately preceding exact-head run #407 at `79e6219526fda707b75554d4a282ede1484e2ecc` failed with 8 NameErrors caused by a missing test import. The import was corrected and the complete suite rerun; the failure and correction are retained in the Gap Closure Register.
 - Software retry-backoff edge case now has regression coverage. This does not validate an actual provider, phone, physical storage medium or power-loss recovery.
 - All hardware integration and physical verification rows remain **No / HOLD** until actual approved devices and test evidence exist. Model-validation, privacy data-flow, cryptographic E2E, CAD/BOM/FEA, supplier ZCOR-6 and regulatory review remain HOLD.
+
+
+## Latest functional completion update — 1 January 2027
+
+| Function area | Software status after Fast Track increment 6 | Integration / physical status |
+|---|---|---|
+| Privacy metadata contract | Hardened normalized sensitive-key rejection, flat evidence IDs, bounded values and email-value rejection; strict Boolean camera/microphone control contracts | HOLD — no inspection of live buffers, caches, crash dumps, OS permissions, backups, physical shutter circuit or microphone mute |
+| Event-history persistence | Recursive normalized key checks, email-shaped value rejection, hash-chain verification before append | HOLD — no encryption, fsync guarantee, multi-process locking, physical storage or privileged-attacker tamper resistance |
+| Notification outbox | SQLite queue, idempotency, retry/dead-letter state, explicit item deletion and caller-cutoff retention purge; rollback tests | HOLD — no provider/phone transport or delivery receipts; logical deletion is not secure erasure; real device disk-full/power-loss/permission tests absent |
+| Requirement traceability | Exact test-function references for all 13 requirements; automated existence/resolution audit and pinned dependency-free CI workflow audit | Partial — software mapping verified; independent engineering review and physical evidence remain required |
+
+### Exact-head verification
+
+- Commit: `5251d553b61610e494c8ab06a20113f986ab1afa`.
+- GitHub Actions [#455](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53018018408): **209/209 repository tests PASS**; `python -m compileall -q src pui89_models tools tests` — **PASS**.
+- Failed intermediate runs #434, #439, #443, #448 and #450 remain part of the evidence trail; fixes were applied and the complete suite passed on #455.
+- All other live/physical/model/CAD/supplier/regulatory gates remain HOLD. Overall product status remains **PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE**.
