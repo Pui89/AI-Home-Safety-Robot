@@ -2,7 +2,7 @@
 import unittest
 
 from pui89_home.camera_privacy_interlock import (CameraPrivacyInputs, evaluate_camera_privacy, validate_camera_privacy_inventory)
-from pui89_home.safety_state_model import SafetyInputs, evaluate_safety_inputs
+from pui89_home.safety_state_model import SafetyInputs, evaluate_safety_inputs, arbitrate_safety_command
 
 
 def healthy_safety_inputs(**overrides):
@@ -189,6 +189,39 @@ class CameraPrivacyInterlockTests(unittest.TestCase):
         self.assertTrue(first.capture_allowed)
         self.assertFalse(second.capture_allowed)
         self.assertNotEqual(first.camera_id, second.camera_id)
+
+
+    def test_safety_command_arbitration_priority_and_no_authority(self):
+        base = dict(estop_released=True, watchdog_heartbeat_ok=True,
+                    motor_inhibit_feedback_ok=True, brake_feedback_ok=True,
+                    protective_stop=False, safety_inputs_valid=True,
+                    motion_request_present=True)
+        cases = [
+            ({"estop_released": False, "watchdog_heartbeat_ok": False},
+             "E_STOP_PRIORITY", 1),
+            ({"watchdog_heartbeat_ok": False}, "HARDWARE_FAULT_PRIORITY", 2),
+            ({"protective_stop": True}, "PROTECTIVE_STOP_PRIORITY", 3),
+            ({"safety_inputs_valid": False}, "SAFETY_INPUTS_INVALID", 4),
+            ({"motion_request_present": False}, "NO_MOTION_REQUEST", 5),
+            ({}, "MOTION_REQUEST_HELD_FOR_HARDWARE_REVIEW", 6),
+        ]
+        for changes, state, priority in cases:
+            with self.subTest(changes=changes):
+                result = arbitrate_safety_command(**(base | changes))
+                self.assertEqual(result["state"], state)
+                self.assertEqual(result["priority"], priority)
+                self.assertFalse(result["motion_permitted"])
+                self.assertFalse(result["hardware_override_verified"])
+
+    def test_safety_command_arbitration_unknown_fails_closed(self):
+        result = arbitrate_safety_command(
+            estop_released=True, watchdog_heartbeat_ok=None,
+            motor_inhibit_feedback_ok=True, brake_feedback_ok=True,
+            protective_stop=False, safety_inputs_valid=True,
+            motion_request_present=True)
+        self.assertEqual(result["state"], "HOLD")
+        self.assertIn("unknown_or_invalid:watchdog_heartbeat_ok", result["reasons"])
+        self.assertFalse(result["motion_permitted"])
 
 
 if __name__ == "__main__":
