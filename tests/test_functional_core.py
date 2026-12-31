@@ -132,6 +132,14 @@ class FunctionalCoreTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(ValueError):
                 append_event_record(Path(d)/"events.jsonl",{"image":"raw"})
+
+    def test_event_log_rejects_nested_identity_and_location_before_write(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "events.jsonl"
+            for key in ("email", "location", "resident_id", "coordinates"):
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    append_event_record(path, {"event_id": "e", "metadata": {key: "private"}})
+            self.assertFalse(path.exists())
     def test_event_log_rejects_nan(self):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(ValueError):
