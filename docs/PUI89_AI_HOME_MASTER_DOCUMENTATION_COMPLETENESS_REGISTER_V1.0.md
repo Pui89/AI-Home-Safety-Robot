@@ -88,6 +88,7 @@ GPT cannot physically procure, fabricate, assemble or operate physical test equi
 19. [Manufacturing, Assembly and Inspection Framework V1.0](AI_HOME_REV_X1_MANUFACTURING_ASSEMBLY_AND_INSPECTION_FRAMEWORK_V1.0.md)
 20. [Operating, Maintenance and Service Manual Skeleton V1.0](AI_HOME_REV_X1_OPERATING_MAINTENANCE_SERVICE_MANUAL_SKELETON_V1.0.md)
 21. [Engineering Gap Closure Register — 31 December 2026](AI_HOME_REV_X1_ENGINEERING_GAP_CLOSURE_REGISTER_20261231.md)
+22. [Component & Supplier Provenance Research Dossier — 31 December 2026](AI_HOME_REV_X1_COMPONENT_RESEARCH_CANDIDATES_20261231.md)
 
 ## 5. Documentation closure rules
 
