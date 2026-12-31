@@ -268,3 +268,11 @@ Latest exact-head CI at commit `61e83a6d4a13e5369e7944443a7e4fb863c62456`: GitHu
 - Regression tests cover `e-mail`, full-width `Ｅｍａｉｌ`, full-width face-embedding aliases, and email-shaped nested values.
 - Verification for this increment: pending full unit suite and compileall on the exact final HEAD. No CI PASS is claimed until that run completes.
 - This remains a pure admission contract; it does not implement TLS, certificate verification, cryptographic device identity, sockets, or cross-device replay-state persistence.
+
+
+## 2027-01-01 household-network nested metadata bounds
+
+- Extended nested household-network metadata validation to reject mappings with more than 100 entries and keys longer than 128 characters. This bounds object fan-out and key size before canonical JSON hashing.
+- Added regression coverage for a 101-entry nested mapping and a 129-character nested key; both must be rejected as `payload_contains_sensitive_or_unbounded_nested_value`.
+- CI status at documentation update: exact-head Actions run #560 is queued/pending; no PASS is claimed. The prior #528 run failed on a malformed escaped-newline source line; the source and test-fixture corrections are now committed on this branch.
+- Scope remains software-only. This does not implement transport/TLS, cryptographic peer validation, cross-process replay persistence, or physical hardware validation.
