@@ -143,7 +143,13 @@ def evaluate_power_telemetry(
         reasons.append("cell_undervoltage")
     if any(value > limits.max_cell_voltage_v for value in readings.cell_voltages_v):
         reasons.append("cell_overvoltage")
-    if max(readings.cell_voltages_v) - min(readings.cell_voltages_v) > limits.max_cell_imbalance_v:
+    try:
+        cell_imbalance = max(readings.cell_voltages_v) - min(readings.cell_voltages_v)
+    except (OverflowError, ValueError):
+        return PowerAssessment("HOLD", ("cell_imbalance_out_of_numeric_range",), *denied, "NOT_VERIFIED")
+    if not _finite_number(cell_imbalance):
+        return PowerAssessment("HOLD", ("cell_imbalance_out_of_numeric_range",), *denied, "NOT_VERIFIED")
+    if cell_imbalance > limits.max_cell_imbalance_v:
         reasons.append("cell_imbalance_exceeded")
     if readings.battery_temp_c > limits.max_battery_temp_c:
         reasons.append("battery_overtemperature")
