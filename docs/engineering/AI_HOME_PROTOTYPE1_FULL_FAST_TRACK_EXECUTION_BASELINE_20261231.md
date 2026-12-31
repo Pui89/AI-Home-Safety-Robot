@@ -4,7 +4,7 @@
 **Revision:** 1.4  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest completed regression head:** PR #206, commit `577ef4a979e0a8e646607df91ad2d71963d94653` — 5/5 GitHub Actions workflows successful, 162 unit tests passed, compileall successful  
+**Latest verified engineering-code regression head:** PR #206, commit `577ef4a979e0a8e646607df91ad2d71963d94653` — 5/5 GitHub Actions workflows successful, 163 unit tests passed, compileall successful. Documentation-only follow-up commits are validated separately by exact-head CI.  
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -145,7 +145,7 @@ Not permitted without a separate explicit Founder decision: paid APIs/services, 
 
 | Area | Current evidence | Decision |
 |---|---|---|
-| Repository CI | Last completed exact-head regression: 5/5 workflows; 163 tests; compileall on commit 577ef4a979e0a8e646607df91ad2d71963d94653. Any later commit requires a new exact-head run. | PASS — EXACT HEAD 9e2a403 |
+| Repository CI | Last completed exact-head regression: 5/5 workflows; 163 tests; compileall on commit 577ef4a979e0a8e646607df91ad2d71963d94653. Any later commit requires a new exact-head run. | PASS — LAST VERIFIED CODE HEAD 577ef4a |
 | R04 reference CAD | 20 parts / 190 static pairs; reference-only reproduction | PASS — STATIC REFERENCE ONLY |
 | Vibration | No selected sensor, calibration, baseline or physical test | HOLD |
 | Safety | Requirements/register and software checks; no physical safety chain tests | HOLD |
@@ -206,7 +206,7 @@ The following changed files and all dependent tests must be checked on the exact
 
 ### FT-08 EVT gate
 
-The eight work packages have executable software and controlled design outputs; 5/5 CI workflows and 162 unit tests passed on exact head 577ef4a979e0a8e646607df91ad2d71963d94653, but mandatory physical and supplier evidence remains missing. EVT stays CLOSED. No paid services, purchase, supplier outreach, fabrication, battery assembly, energising or physical test is authorized.
+The eight work packages have executable software and controlled design outputs; 5/5 CI workflows and 163 unit tests passed on exact head 577ef4a979e0a8e646607df91ad2d71963d94653, but mandatory physical and supplier evidence remains missing. EVT stays CLOSED. No paid services, purchase, supplier outreach, fabrication, battery assembly, energising or physical test is authorized.
 
 ### Current evidence classification for this increment
 
@@ -218,7 +218,7 @@ The eight work packages have executable software and controlled design outputs; 
 | Power | Six-domain architecture and protection/thermal requirements | ARCHITECTURE — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Exact pack/BMS/charger and physical electrical/thermal tests |
 | Mechanical | 13-input evidence fields and dynamic-clearance method | PROCESS + GATE SOFTWARE — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Real component inputs, native master CAD and dynamic analysis |
 | BOM | Provenance evidence completeness gate | GATE SOFTWARE — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Authoritative part/lot evidence and human ZCOR-6 review |
-| Regression | Exact-head CI plan and added tests | PENDING | All required workflows on this exact commit |
+| Regression | Exact-head CI plan and added tests | PASS — 5/5 workflows, 163 tests and compileall on verified code head 577ef4a | Any later change requires exact-head revalidation |
 | EVT | Consolidated gate boundary | CLOSED | All mandatory evidence and separate Founder authorization |
 
 **Current decision remains: ENGINEERING HOLD / EVT CLOSED / NOT FOR MANUFACTURE.**
