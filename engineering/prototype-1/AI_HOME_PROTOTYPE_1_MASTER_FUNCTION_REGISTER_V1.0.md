@@ -1,0 +1,157 @@
+# PUI89 AI HOME — Prototype 1 Master Function Register
+
+**Document ID:** AIH-P1-MFR-001  
+**Revision:** 1.0  
+**Issued:** 31 December 2026  
+**Status:** WORKING ENGINEERING REGISTER — NOT FOUNDER-FROZEN; NOT A MANUFACTURING RELEASE  
+**Product:** PUI89 AI HOME — Premium Non-China Prototype 1  
+**Control:** This register is subordinate to the current premium Non-China baseline, safety requirements, camera privacy requirements and founder approvals.
+
+## 1. Binding scope rule
+
+Prototype 1 is to implement **the greatest practical number of planned product functions before the factory design package is closed**. Three is **not** a cap on the number of functions implemented.
+
+If a function cannot be completed for Prototype 1 after documented engineering assessment, it may be deferred only with a recorded reason and evidence. The total number of genuinely infeasible/deferred functions must be **no more than three (3)** at the final factory design-freeze review. A function must not be labelled infeasible merely because it is difficult, not yet designed, not yet sourced, or not yet tested.
+
+The preferred outcome is zero deferred functions. No function may be removed merely to meet cost, schedule, envelope or weight targets if doing so would reduce safety, privacy, reliability, durability or the premium Non-China requirement. Where necessary, revise the architecture, schedule or physical envelope and document the trade-off.
+
+This is a development target and closure rule, not a claim that every function is already implemented or physically feasible.
+
+## 2. Status vocabulary
+
+- **PLANNED — P1:** retain in the Prototype 1 engineering scope; design and test it.
+- **INTEGRATION REQUIRED:** depends on another subsystem or interface; keep in scope until the dependency is resolved.
+- **RESEARCH / FEASIBILITY:** investigate with documented evidence; do not claim as a product capability yet.
+- **HOLD — EVIDENCE:** blocked by missing design, exact part, provenance, safety analysis or test evidence; not a deferral.
+- **DEFERRED — APPROVED:** may be used only after a documented feasibility review and founder approval; counts toward the maximum of three.
+- **OUT OF SCOPE / PROHIBITED:** explicitly prohibited product behaviour or regulated replacement claim; does not count as a deferred planned function because it is not a planned P1 capability.
+
+No row may be marked IMPLEMENTED or VERIFIED until linked to the actual implementation revision and repeatable test evidence.
+
+## 3. Function register
+
+| ID | Function / capability | Prototype 1 target and acceptance evidence | Dependencies / safety boundary | Initial disposition |
+|---|---|---|---|---|
+| MFR-001 | Indoor supervised mobility | Demonstrate controlled movement on defined indoor test surfaces; recorded speed, load and test conditions | Mechanical design, drive, power, safe operating domain | PLANNED — P1 |
+| MFR-002 | Differential/selected drive control | Demonstrate commanded low-speed motion using the final approved drive architecture | Exact drive architecture remains open; no assumption of omnidirectional drive | INTEGRATION REQUIRED |
+| MFR-003 | Obstacle detection | Detect defined obstacle classes within a validated test envelope; log misses and false detections | Sensor placement, lighting, perception validation | PLANNED — P1 |
+| MFR-004 | Obstacle avoidance | Select and execute a safe alternative path in a bounded supervised test area | Must not override stop logic; no unsupervised navigation claim | PLANNED — P1 |
+| MFR-005 | Protective stop on obstacle uncertainty | Stop/hold when obstacle sensing is unavailable, stale or uncertain | Independent deterministic safety control | PLANNED — P1 |
+| MFR-006 | Physical emergency stop | Physical E-stop removes/inhibits hazardous drive energy through a reviewed circuit | Hardware safety chain; independent of AI, app and network | PLANNED — P1 |
+| MFR-007 | Motor disable / restart interlock | Prevent unexpected restart after E-stop, fault or power recovery; deliberate local reset required | Safety controller, drive electronics | PLANNED — P1 |
+| MFR-008 | Localisation / position awareness | Report estimated position/zone with quality and uncertainty; test against ground truth | Environment and sensor feasibility; no unsupported accuracy claim | RESEARCH / FEASIBILITY |
+| MFR-009 | Dock approach and alignment | Approach a dedicated dock under supervised validation and achieve repeatable electrical/mechanical alignment | Dock geometry, navigation, charging safety | INTEGRATION REQUIRED |
+| MFR-010 | Automatic charging initiation | Begin charging only after valid dock/contact and electrical interlocks are confirmed | Battery/BMS/charger qualification; no purchase approved | INTEGRATION REQUIRED |
+| MFR-011 | Charging completion and charge-state reporting | Report charging, complete, unavailable and fault states from validated measurements | Battery telemetry and charger interface | INTEGRATION REQUIRED |
+| MFR-012 | Safe low-battery behaviour | Warn and enter a validated safe state before energy reserve is inadequate for safe stop/recovery | Battery capacity, load and reserve tests | PLANNED — P1 |
+| MFR-013 | Temperature measurement | Display measured temperature, unit, sensor identity, timestamp, quality and provenance | Exact sensor and calibration method TBD | PLANNED — P1 |
+| MFR-014 | Relative-humidity measurement | Display measured RH with quality, timestamp and sensor health | Sensor placement, condensation and calibration | PLANNED — P1 |
+| MFR-015 | Water-leak / water-presence detection | Detect water presence at defined sensor locations and create a traceable event | Sensor coverage and installation limits must be stated | PLANNED — P1 |
+| MFR-016 | Moisture trend monitoring | Track humidity/moisture trends and flag configured changes without diagnosing mould | Sensor stability, baseline and duration | PLANNED — P1 |
+| MFR-017 | Abnormal temperature trend alert | Identify configured rapid/sustained temperature changes as informational warnings | Not smoke/fire detection or certified alarm replacement | PLANNED — P1 |
+| MFR-018 | Environmental change detection | Compare validated environmental observations with a defined baseline and report deviations | Must disclose baseline, confidence and missing data | PLANNED — P1 |
+| MFR-019 | Ambient light measurement | Report illumination level/quality where a verified sensor is included | Do not use as a substitute for camera privacy controls | RESEARCH / FEASIBILITY |
+| MFR-020 | Sound-level/event awareness | If included, detect bounded non-speech sound events or levels without identifying speakers | Separate microphone mute/privacy control; local processing; lawful use review | RESEARCH / FEASIBILITY |
+| MFR-021 | Odour / air-quality proxy sensing | Evaluate specific measurable gases/particles only where exact sensor and calibration evidence exist | Never claim broad “smell detection”, toxic-gas safety or certified air monitoring without proof | RESEARCH / FEASIBILITY |
+| MFR-022 | Visual scene/context analysis | Optional local visual analysis only when owner explicitly enables capture and each camera is physically open | Per-camera shutter and hardware capture inhibit mandatory | INTEGRATION REQUIRED |
+| MFR-023 | Camera physical privacy shutter — one per camera | Each camera has its own opaque, manually operated physical lens cover with visible state; no motorised or remote opening | Independent physical inspection and cycle testing | PLANNED — P1 |
+| MFR-024 | Per-camera hardware capture inhibit | Each camera has its own hardware inhibit; CLOSED/UNKNOWN/FAULT blocks capture regardless of software, AI, network or remote command | Electrical schematic, capture-path test and fault injection | PLANNED — P1 |
+| MFR-025 | Camera shutter fault / unknown-state handling | Jammed, disconnected or uncertain state disables that camera and reports CAMERA STATE UNKNOWN — CAMERA DISABLED | Fail-closed hardware and software behaviour | PLANNED — P1 |
+| MFR-026 | No face recognition / resident identification | No face recognition, identity inference or resident tracking by face | Prohibited capability; test/model and data-flow review | OUT OF SCOPE / PROHIBITED |
+| MFR-027 | Microphone privacy control | Audio capture has an independent physical/electrical mute state; camera shutter is never represented as audio mute | Separate audio capture chain and UI state | PLANNED — P1 if microphone hardware is included; otherwise no microphone |
+| MFR-028 | No persistent indoor image/video by default | Default operation does not persist indoor frames; any exception requires explicit, documented owner enablement and privacy review | Storage/cache/log/crash-dump inspection | PLANNED — P1 |
+| MFR-029 | Sensor health monitoring | Show connected, disconnected, stale, invalid, calibration-unknown and fault states | Sensor contracts and fault injection | PLANNED — P1 |
+| MFR-030 | Observation provenance | Every observation includes sensor/source ID, timestamp, unit, zone, quality and provenance | Shared data schema and validation tests | PLANNED — P1 |
+| MFR-031 | Uncertainty-aware event assessment | Missing, stale, conflicting or low-quality data never becomes a confident “normal/safe” result | Deterministic rules and fault-injection tests | PLANNED — P1 |
+| MFR-032 | Event severity and prioritisation | Rank informational events using documented rules and preserve uncertainty | No unsupported diagnosis or emergency-service claim | PLANNED — P1 |
+| MFR-033 | Evidence-linked explanations | Explain which observations support each alert and distinguish measurement from inference | Report schema and traceability tests | PLANNED — P1 |
+| MFR-034 | Human-reviewed recommendations | Provide recommendations for user review; no AI output directly actuates equipment | No control of locks, breakers, valves, appliances or alarms | PLANNED — P1 |
+| MFR-035 | Local event history | Store permitted event metadata locally with timestamp, source and status; provide retention/deletion controls | Privacy and storage design | PLANNED — P1 |
+| MFR-036 | Alert acknowledgement / dismissal | User can acknowledge or dismiss an event without erasing its audit history | Local UI and event-state model | PLANNED — P1 |
+| MFR-037 | Local status interface | Show device health, sensor state, battery/charging state, privacy state and active alerts | Display/UI hardware and offline operation | PLANNED — P1 |
+| MFR-038 | Local-first/offline operation | Supported sensing, status, event recording and safe stop continue without internet; unavailable features are clearly identified | Compute, storage and local network architecture | PLANNED — P1 |
+| MFR-039 | Remote companion / notifications | Evaluate secure optional notifications/status only; remote access is not required for safety or core local operation | Threat model, authentication, encryption, opt-in and data minimisation | RESEARCH / FEASIBILITY |
+| MFR-040 | Multi-unit household event coordination | Evaluate sharing minimum event metadata between units assigned to separate floors; no raw media sharing by default | Network protocol, offline handling, clock and identity tests | RESEARCH / FEASIBILITY |
+| MFR-041 | Fault logging and recovery | Record sensor/software/power/drive faults and recovery actions without silently discarding evidence | Watchdog, storage integrity and fault-injection tests | PLANNED — P1 |
+| MFR-042 | Secure update and rollback | Define authenticated update, version traceability and safe rollback; no unverified remote update path | Software supply-chain and security review | INTEGRATION REQUIRED |
+| MFR-043 | User permissions and pairing | Deliberate local pairing, owner/operator/read-only roles and revocation if companion connectivity is implemented | Security architecture; avoid account/cloud dependency | RESEARCH / FEASIBILITY |
+| MFR-044 | Maintenance and diagnostics | Provide service status, fault codes, inspection guidance and exportable diagnostic summary | Serviceability and privacy review | PLANNED — P1 |
+| MFR-045 | Calibration / reference status | Record calibration status and measurement uncertainty; flag unknown calibration | Reference instrument and calibration workflow | PLANNED — P1 |
+| MFR-046 | Multi-floor assignment / coverage status | Assign a unit to one floor/zone and never imply an offline/unserved floor is monitored | Household network and area-coverage rules | INTEGRATION REQUIRED |
+| MFR-047 | Data export and deletion | Owner can export permitted event records and delete personal data under a documented retention policy | Local storage and privacy implementation | PLANNED — P1 |
+| MFR-048 | Startup self-check | Run self-checks for sensors, storage, power, safety interlocks and privacy state; report incomplete checks | Must not imply a failed self-check is safe | PLANNED — P1 |
+| MFR-049 | Safe shutdown and recovery | Controlled shutdown and restart with no unexpected motion or capture; preserve fault evidence | Power architecture, watchdog, drive and privacy state | PLANNED — P1 |
+| MFR-050 | Product manual and quick-start support | Provide revision-matched English/Thai instructions, safety guide, maintenance and fault recovery | Final hardware/software revision required | PLANNED — P1 |
+
+## 4. Explicit prohibited claims and functions
+
+The following are not Prototype 1 capabilities and must not be implied by marketing, UI, manuals or factory documents:
+
+- Certified smoke, fire, carbon-monoxide, gas, electrical fault or emergency detection.
+- Replacement or control of certified alarms, breakers, valves, locks or emergency systems.
+- Diagnosis of mould, structural cracks/damage, electrical faults, disease or fire cause.
+- Autonomous intervention, emergency dispatch, unsupervised operation or stair/lift transfer.
+- Face recognition, biometric identification or resident tracking.
+- Remote opening of any camera shutter or software override of hardware capture inhibit.
+- “Waterproof”, “fireproof”, “medical grade”, “certified safe” or whole-home coverage claims without applicable evidence and certification.
+
+These exclusions are safety and product-boundary controls, not a way to disguise an uncompleted planned function as deferred.
+
+## 5. Closure and deferral control
+
+At every design review, record for each row:
+1. implementation status and exact source/CAD/electrical revision;
+2. measurable acceptance criteria and test method;
+3. required fixtures, reference instruments and test conditions;
+4. dependency and interface closure;
+5. evidence links, result, reviewer and date;
+6. residual hazards, limitations and customer-facing wording.
+
+A function may be proposed for **DEFERRED — APPROVED** only when:
+- a written technical assessment explains why it cannot reasonably be completed safely in Prototype 1;
+- alternatives and design changes have been evaluated;
+- the function is not being deferred merely because the design, sourcing or test work is unfinished;
+- the customer/product impact and future implementation path are documented;
+- the Founder approves the deferral in writing.
+
+**Hard closure rule:** the final count of DEFERRED — APPROVED rows must be 0–3. If four or more functions remain infeasible, the design is not ready to close for factory handoff; continue engineering or revise the schedule/architecture. Do not silently relabel functions OUT OF SCOPE.
+
+## 6. Integration gates before factory design closure
+
+- **F-G0 Product scope:** Founder reviews the complete function list, intended operating domain and prohibited claims.
+- **F-G1 Architecture:** each planned function maps to a sensor/actuator/software/human interface and data path.
+- **F-G2 Electrical:** schematic, power tree, protection, connectors, grounding and per-camera hardware inhibit are reviewed together.
+- **F-G3 Mechanical:** approved component envelopes, mounting, service access, thermal paths, shutter geometry and cable routing fit the native CAD assembly.
+- **F-G4 Supply chain:** exact MPN, manufacturer, manufacturing site, actual COO, ownership/control, critical sub-tier and material evidence satisfy ZCOR-6; unknown origin remains HOLD.
+- **F-G5 Software:** source code, interfaces, deterministic safety boundary, privacy behaviour and offline operation are reviewed.
+- **F-G6 Verification:** every retained function has numeric acceptance criteria, test procedure, evidence record and pass/fail rule.
+- **F-G7 Cost and commercial:** cost model, customer demand, factory quote and margin/Stop Gate are reviewed; no payment is authorised by this register.
+- **F-G8 Founder design freeze:** all open risks, assumptions, approved deferrals (maximum three), CAD/electrical/BOM revisions and IP/portability terms are explicitly approved before any manufacturing handoff.
+
+## 7. Commercial and spending controls
+
+This register does not authorise factory engagement, paid engineering, supplier contact, purchase, deposit, fabrication or additional expenditure.
+
+- No factory payment, component purchase or deposit before explicit Founder approval.
+- Circuit and mechanical mounting compatibility must be checked before procurement.
+- PUI89 owns editable CAD, schematics, source code, BOM, test procedures and generated project data; deliverables must be transferable to another factory without rebuild fees or proprietary lock-in.
+- Any change, rework or extra cost requires a written quotation and prior PUI89 approval. No unapproved work or charge.
+- Stop if validated customer demand is insufficient or the fully loaded cost model does not support a viable margin.
+- A 20–30% rework reserve is a planning assumption only; it is not permission to spend.
+
+## 8. Current evidence boundary
+
+At issue date, this is a requirements inventory assembled from the repository's existing product requirements, MVP, sensor, safety, privacy, manual and execution-plan documents. It is not proof that these functions have been implemented, that the hardware architecture is complete, or that all functions are physically feasible.
+
+No function is marked IMPLEMENTED, VERIFIED or DEFERRED — APPROVED in this revision. Exact components, MPNs, manufacturing origins, electrical design, final CAD fit, mass, power, thermal performance and physical test evidence remain open/HOLD where not already verified. The Premium Non-China policy and per-camera privacy requirements remain mandatory.
+
+## 9. Source documents
+
+- `docs/PRODUCT_REQUIREMENTS.md`
+- `docs/MVP_PRODUCT_SPECIFICATION.md`
+- `docs/SENSOR_INTEGRATION_SPECIFICATION.md`
+- `docs/SAFETY_AND_CYBERSECURITY_REQUIREMENTS.md`
+- `docs/AI_HOME_HOME_AWAY_PRIVACY_AND_SENSOR_ARCHITECTURE_V1.0.md`
+- `docs/PRODUCT_MANUAL_AND_REMOTE_COMPANION_STANDARD_V1.md`
+- `engineering/prototype-1/AI_HOME_PROTOTYPE_1_PREMIUM_NON_CHINA_DESIGN_BASELINE_V1.0.md`
+- `engineering/prototype-1/PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv`
