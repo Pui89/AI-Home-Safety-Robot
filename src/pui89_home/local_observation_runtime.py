@@ -222,6 +222,35 @@ class LocalEventLedger:
         if row["status"]!="OPEN": raise ValueError("only OPEN events transition")
         self.db.execute("UPDATE events SET status=? WHERE event_id=?",(action,event_id))
         self._append_audit(event_id,action,at,"user_state_transition"); self.db.commit()
+    def review(self,event_id,decision,*,reviewer,note,at):
+        """Persist an explicit human acknowledge/dismiss decision; never executes actions."""
+        if decision not in {"ACKNOWLEDGED","DISMISSED"} or _time(at) is None:
+            raise ValueError("invalid_review_decision_or_time")
+        if not isinstance(event_id,str) or not event_id.strip():
+            raise ValueError("event_id_required")
+        if not isinstance(reviewer,str) or not reviewer.strip() or len(reviewer)>80:
+            raise ValueError("reviewer_required_or_too_long")
+        if not isinstance(note,str) or not note.strip() or len(note)>512:
+            raise ValueError("review_note_required_or_too_long")
+        row=self.db.execute("SELECT status FROM events WHERE event_id=?",(event_id,)).fetchone()
+        if row is None:
+            raise KeyError(event_id)
+        if row["status"]!="OPEN":
+            raise ValueError("only_OPEN_events_can_be_reviewed")
+        detail=json.dumps({"reviewer":reviewer.strip(),"note":note.strip()},
+                          sort_keys=True,separators=(",",":"),ensure_ascii=False)
+        self.db.execute("UPDATE events SET status=? WHERE event_id=?",(decision,event_id))
+        self._append_audit(event_id,decision,at,detail)
+        self.db.commit()
+
+    def review_queue(self):
+        """Return a minimal metadata-only queue; no media, credentials or execution controls."""
+        return [dict(r) for r in self.db.execute(
+            "SELECT event_id,created_at,zone_id,metric,severity,status "
+            "FROM events WHERE status='OPEN' "
+            "ORDER BY CASE severity WHEN 'WARNING' THEN 0 WHEN 'NOTICE' THEN 1 ELSE 2 END,"
+            "created_at,event_id")]
+
     def list_events(self): return [dict(r) for r in self.db.execute("SELECT * FROM events ORDER BY created_at,event_id")]
     def audit_history(self): return [dict(r) for r in self.db.execute("SELECT * FROM audit ORDER BY seq")]
     def export_json(self): return json.dumps(self.list_events(),sort_keys=True,indent=2,allow_nan=False)
