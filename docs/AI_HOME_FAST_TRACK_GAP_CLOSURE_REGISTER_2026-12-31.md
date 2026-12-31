@@ -116,3 +116,19 @@ Latest exact-head software verification: commit `0cc08ec7d3952c776c3b8d0823eab4f
 - Corrected exact-head commit: `4f2976d506b3eca7ab4005b6188faf42eea325f3`, Actions [#408](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53016517531): **198/198 tests PASS** and `python -m compileall -q src pui89_models tools tests` — **PASS**.
 - Retry backoff implementation uses `math.ldexp` to avoid intermediate exponent overflow when the final delay remains representable; two regression tests cover large valid exponent and saturation.
 - This closes the current exact-head software regression gate only. It does not close live data-flow, device storage fault-injection, hardware, model-validation, integration, CAD/BOM/FEA, supplier ZCOR-6 or regulatory gates. Preserve those as HOLD.
+
+
+## Fast-track increment 6 — adversarial privacy, retention and semantic traceability (1 January 2027)
+
+Implemented on canonical branch `feature/ai-home-functional-core-20261231`:
+- Normalized sensitive metadata key checks using Unicode NFKC, casefolding and separator removal. Expanded aliases to cover phone-number/email-address variants.
+- Event-history metadata rejects nested sensitive aliases and email-shaped values; privacy persistence contracts now require flat bounded evidence-ID strings instead of arbitrary nested objects.
+- SQLite outbox payload validation rejects email-shaped text and non-Boolean authorization/review flags. Added explicit item deletion and caller-defined retention purge by creation cutoff; deletion/purge failures roll back rather than silently succeeding.
+- Requirement traceability now maps every requirement to exact executable test function names and verifies that those functions exist. HOME-REQ-006 is transparently marked as a physical/independent-review-only requirement. The same test audits pinned GitHub Actions, read-only permissions, no pip installation and full compile command.
+
+### Exact-head verification and correction history
+
+- Exact passing commit: `5251d553b61610e494c8ab06a20113f986ab1afa`.
+- GitHub Actions [#455](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53018018408): **209/209 tests PASS**; full `compileall` — **PASS**.
+- Earlier exact-head failures are retained: #434 exposed Boolean-validation ordering; #439/#443 exposed incomplete or premature traceability mapping and the phone-number alias gap; #448 exposed the old table-structure check accidentally applying to the new two-column mapping table; #450 exposed the uniqueness check counting both the original registry and the new mapping table. Each root cause was corrected and the final full suite rerun successfully on #455.
+- This closes only the current software regression gate. Device-level privacy inspection, disk-full/power-loss/filesystem permission fault injection, secure erasure, live transport, model validation, hardware safety, CAD/BOM/FEA, ZCOR-6 and regulatory gates remain HOLD.
