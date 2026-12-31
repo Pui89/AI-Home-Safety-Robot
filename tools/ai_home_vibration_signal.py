@@ -238,7 +238,7 @@ def apply_fir(samples: Iterable[float], coefficients: Sequence[float]) -> tuple[
             output.append(value)
     except (OverflowError, ValueError) as exc:
         raise VibrationInputError("FIR output exceeded numeric range") from exc
-    return tuple(output
+    return tuple(output)
 
 
 def anti_alias_decimate(
