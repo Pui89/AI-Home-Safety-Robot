@@ -15,6 +15,15 @@ _DENIED = {
 }
 
 
+def _finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 def evaluate_estop_feedback(*, estop_channel_a_healthy, estop_channel_b_healthy,
                             estop_actuator_released, feedback_timestamp_valid,
                             feedback_evidence_ref):
@@ -87,7 +96,7 @@ def validate_cable_route_evidence(*, route_id, segments, min_bend_radius_mm,
         return {"state": "HOLD", "reasons": ["route_evidence_missing"], **_DENIED}
     limits = (min_bend_radius_mm, min_edge_clearance_mm, min_service_loop_mm)
     if any(isinstance(v, bool) or not isinstance(v, (int, float))
-           or not math.isfinite(v) or v < 0 for v in limits):
+           or not _finite_number(v) or v < 0 for v in limits):
         return {"state": "HOLD", "reasons": ["routing_acceptance_limits_invalid"], **_DENIED}
     if not isinstance(segments, list) or not segments:
         return {"state": "HOLD", "reasons": ["route_segments_missing"], **_DENIED}
@@ -104,7 +113,7 @@ def validate_cable_route_evidence(*, route_id, segments, min_bend_radius_mm,
         seen.add(sid)
         for key in ("bend_radius_mm", "edge_clearance_mm", "service_loop_mm"):
             value = segment[key]
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not _finite_number(value) or value < 0:
                 return {"state": "HOLD", "reasons": ["route_metric_invalid:" + sid + ":" + key], **_DENIED}
         for key in ("strain_relief_at_start", "strain_relief_at_end", "abrasion_protection"):
             if not isinstance(segment[key], bool):
