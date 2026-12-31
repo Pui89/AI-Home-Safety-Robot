@@ -19,11 +19,13 @@
 
 ## 2. Preliminary packaging envelope
 
-| Parameter | Provisional owner target | Approved CAD envelope |
-|---|---:|---:|
-| Width | 270 mm | HOLD — not defined or verified |
-| Length / depth | 320 mm | HOLD — not defined or verified |
-| Height | 304 mm | HOLD — not defined or verified |
+| Parameter | Single controlled nominal target | Assembly / design-freeze status |
+|---|---:|---|
+| Width | 270 mm | HOLD — native master assembly and fit not verified |
+| Length / depth | 320 mm | HOLD — native master assembly and fit not verified |
+| Height | 304 mm | HOLD — native master assembly and fit not verified |
+
+All reference CAD generators use `cad/AI_HOME_MASTER_ENVELOPE.json` (configuration `AIH-ENV-270-320-304`). This resolves the nominal target discrepancy across reference sets; it does not approve the physical assembly or freeze the design.
 
 The envelope includes wheels, fixed sensor housing, guards and permanent external features. Internal zones are not frozen until a CAD layout and exact component dimensions are available.
 

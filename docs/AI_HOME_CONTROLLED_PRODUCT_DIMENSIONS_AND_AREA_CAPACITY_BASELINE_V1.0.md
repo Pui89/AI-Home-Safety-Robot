@@ -6,6 +6,9 @@
 
 ## 1. Product size and mass
 
+**Single CAD dimension authority:** `cad/AI_HOME_MASTER_ENVELOPE.json`, configuration `AIH-ENV-270-320-304`. Every active/generated AI HOME reference CAD set must use W 270 × D 320 × H 304 mm (X=width, Y=depth, Z=height from floor datum). Do not maintain independent nominal dimensions in individual generators or drawings. Historical measurements remain separately labelled evidence, not alternative targets.
+
+
 | Parameter | Controlled target | Status / interpretation |
 |---|---:|---|
 | Width (W) | 270 mm (27.0 cm) | Nominal design target |
@@ -80,3 +83,7 @@ The 150 m² value is a design-and-validation target, not measured coverage, vali
 150 m² ยังเป็นเป้าหมายวางแผนที่ไม่ได้ทดสอบยืนยัน ไม่ใช่ผลครอบคลุมหรือคำรับประกัน การทดสอบจริง 50/100/150 m² ยัง NOT RUN ความเหมาะสมขึ้นกับพื้นที่เข้าถึงได้ แผนที่ ห้อง สิ่งกีดขวาง มุมมองเซนเซอร์ ตารางทำงาน พลังงาน แท่นชาร์จ และ uptime ห้ามโฆษณาว่ารับประกันหรือพิสูจน์พื้นที่ 150 m² ก่อนมีผลทดสอบจริง
 
 **ข้อความสื่อสารลูกค้าในอนาคต:** “วางแผนติดตั้ง AI HOME แยกตามชั้น: เป้าหมายการออกแบบคือ 1 เครื่องต่อพื้นที่ภายในอาคารที่เข้าถึงได้สูงสุด 150 m² ต่อชั้น ชั้นที่มีพื้นที่มากกว่านี้อาจต้องใช้หลายเครื่อง และบ้านหลายชั้นต้องคำนวณแยกแต่ละชั้น ทั้งนี้ยังไม่ได้ทดสอบยืนยันการครอบคลุมพื้นที่จริง”
+
+## CAD revision identity clarification (2026-12-31)
+
+The R04 / Global Design Baseline reference STEP reproduction reports 270 × 320 × 304 mm for 20 reference solids. This is a separate concept-reference artifact and does **not** supersede or repair the Rev X2 exported STL measurement of 270 × 320 × 262 mm. Keep both records revision-labelled; do not combine their dimensions or infer that either is a complete production assembly. The historical R05 260 × 315 × 334 mm record and separate 35-solid QA record 270 × 314 × 303.93 mm are also not proven to be the same assembly. See [AI HOME CAD Artifact Reconciliation Register v1.0](AI_HOME_CAD_ARTIFACT_RECONCILIATION_REGISTER_V1.0.md) for the controlled evidence identity matrix and intake gates.
