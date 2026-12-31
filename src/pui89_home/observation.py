@@ -35,6 +35,16 @@ class ObservationAssessment:
     execution_authority: bool = False
 
 
+def _finite_number(value: Any) -> bool:
+    """Return False, rather than raising, for integers too large to convert."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 def _aware_datetime(value: Any, field: str) -> datetime:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{field}_missing")
@@ -58,9 +68,7 @@ def assess_observation(
         return ObservationAssessment("HOLD", ("invalid_observation_type",))
     if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
         return ObservationAssessment("HOLD", ("now_timezone_missing",))
-    if (isinstance(max_age_seconds, bool)
-            or not isinstance(max_age_seconds, (int, float))
-            or not isfinite(max_age_seconds) or max_age_seconds < 0):
+    if not _finite_number(max_age_seconds) or max_age_seconds < 0:
         return ObservationAssessment("HOLD", ("max_age_invalid",))
 
     reasons: list[str] = []
@@ -88,14 +96,9 @@ def assess_observation(
         elif (now - observed).total_seconds() > max_age_seconds:
             reasons.append("observation_stale")
 
-    if (isinstance(observation.value, bool)
-            or not isinstance(observation.value, (int, float))
-            or not isfinite(observation.value)):
+    if not _finite_number(observation.value):
         reasons.append("value_not_finite_numeric")
-    if (isinstance(observation.uncertainty, bool)
-            or not isinstance(observation.uncertainty, (int, float))
-            or not isfinite(observation.uncertainty)
-            or observation.uncertainty < 0):
+    if not _finite_number(observation.uncertainty) or observation.uncertainty < 0:
         reasons.append("uncertainty_invalid")
 
     for field in ("sensor_healthy", "calibration_valid", "provenance_verified"):
