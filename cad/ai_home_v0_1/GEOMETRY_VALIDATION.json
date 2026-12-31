@@ -1,22 +1,47 @@
 {
   "document": "PUI89 AI HOME envelope CAD study v0.1",
-  "status": "HOLD_REGENERATION_REQUIRED_AFTER_MASTER_ENVELOPE_ALIGNMENT",
+  "status": "GEOMETRY_SMOKE_TEST_PASS__REFERENCE_ENVELOPE_ONLY",
   "units": "mm",
-  "configuration_id": "AIH-ENV-270-320-304",
   "source_dimensions": "cad/AI_HOME_MASTER_ENVELOPE.json",
+  "configuration_id": "AIH-ENV-270-320-304",
   "expected_bbox_mm": {
     "x_mm": 270,
     "y_mm": 320,
     "z_mm": 304
   },
-  "last_committed_roundtrip_bbox_mm": {
-    "x_mm": 260,
-    "y_mm": 315,
-    "z_mm": 334
+  "step_roundtrip_bbox_mm": {
+    "x_mm": 270,
+    "y_mm": 320,
+    "z_mm": 304
   },
-  "last_committed_step_sha256": "c4d40dd36d48b8da2be7180e240a0c9162a09b9a8b091ebec444fb04d3d6d1ed",
-  "geometry_validity": "The historical 260 x 315 x 334 mm envelope was previously STEP-round-trip validated; the new shared-target geometry has NOT YET BEEN GENERATED AND READ BACK.",
-  "required_action": "Run build_ai_home_envelope.py after the master-envelope change; replace this report only with the measured new STEP round-trip bbox and SHA-256.",
-  "solid_count_expected": 1,
+  "solid_count": 1,
+  "geometry_valid": true,
+  "step_sha256": "aa06aec293faa369ede184d28a9fb37b8f579d00dfda8f179c65a50d8dd94c99",
+  "not_represented": [
+    "chassis",
+    "wheels",
+    "motors",
+    "battery",
+    "BMS",
+    "compute",
+    "sensors",
+    "wiring",
+    "connectors",
+    "fasteners",
+    "guards",
+    "dock"
+  ],
+  "not_verified": [
+    "component fit",
+    "interference",
+    "clearance",
+    "tolerance stack",
+    "mass",
+    "centre of gravity",
+    "stability",
+    "manufacturability",
+    "one-person assembly",
+    "physical safety"
+  ],
   "release": "REFERENCE_ONLY_NOT_FOR_MANUFACTURE"
 }
