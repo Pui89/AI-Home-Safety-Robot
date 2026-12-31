@@ -28,8 +28,10 @@ class RequirementTraceabilityTests(unittest.TestCase):
                                 f"traceability_path_missing:{relative}")
 
     def test_requirement_rows_have_structural_columns(self):
-        rows = [line for line in REGISTER.read_text(encoding="utf-8").splitlines()
-                if line.startswith("| HOME-REQ-")]
+        text = REGISTER.read_text(encoding="utf-8").split(
+            "## Machine-checkable requirement test mapping", 1
+        )[0]
+        rows = [line for line in text.splitlines() if line.startswith("| HOME-REQ-")]
         for row in rows:
             with self.subTest(row=row):
                 self.assertGreaterEqual(len(row.strip("|").split("|")), 4)
