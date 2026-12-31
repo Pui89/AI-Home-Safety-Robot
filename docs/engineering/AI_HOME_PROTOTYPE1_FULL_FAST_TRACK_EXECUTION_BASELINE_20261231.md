@@ -1,10 +1,10 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 2.8  
+**Revision:** 2.9  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest verified source/test head (1 Jan 2027):** PR #206, commit `169ceeb73db6a11a1b83710dbff7b3de0be3b934` — Full Unit Test Suite 594 tests PASS, 95-function software traceability structure audit PASS, compileall PASS, Shared AI Core adapter PASS, Security Audit PASS, Repository Quality Gate PASS, and R04 Reference CAD PASS within its static/reference scope. Controlled Component Input workflow remained PENDING at the time of this document update; therefore exact-head Full Fast Track is not yet 6/6. This is not physical verification or Manufacturing Release.
+**Latest verified source/test head (1 Jan 2027):** PR #206, commit `6fdd813b8c40e1cac68f1257e7a45ca0f04bec92` — Full Fast Track **6/6 GitHub Actions workflows SUCCESS**, Full Unit Test Suite **597 tests PASS**, 95-function software traceability structure audit PASS, compileall PASS, Shared AI Core adapter PASS, Controlled Component Input PASS, Security Audit PASS, Repository Quality Gate PASS, and R04 Reference CAD PASS within its static/reference scope. This is not physical verification or Manufacturing Release.
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -921,22 +921,23 @@ These are static/reference results only. Native FreeCAD product assembly, produc
 ## 29. Local event ledger integrity and export continuation — 1 January 2027
 
 **Canonical PR:** #206 — OPEN / DRAFT / UNMERGED  
-**Source/test head:** `169ceeb73db6a11a1b83710dbff7b3de0be3b934`
+**Source/test head:** `6fdd813b8c40e1cac68f1257e7a45ca0f04bec92`
 
 ### Implemented and tested software changes
 
 - Added SHA-256 chained audit records to the SQLite local event metadata ledger. Each record binds sequence, event ID, action, timestamp, detail and previous-record hash.
 - Added `verify_audit_chain()` to detect record-content changes and broken links.
 - Explicit event deletion verifies the existing chain first and refuses to proceed if it is already invalid; it then anonymises event IDs, reseals the intentionally modified audit history and appends a data-deletion record.
-- Added persistence-across-reopen tests, tampered-record and tampered-link detection tests, deletion-integrity tests and fail-closed refusal of deletion when the audit chain is invalid.
+- Added persistence-across-reopen tests, tampered-record and tampered-link detection tests, deletion-integrity tests, fail-closed refusal of deletion when the audit chain is invalid, and human review queue/decision tests.
 - Added `export_bundle_json()` to export metadata events, audit history and chain status as a versioned JSON bundle. Export is refused when the audit chain is invalid.
+- Added a persistent metadata-only review queue and reviewer/note acknowledgement/dismissal method. Decisions are written to the hash-chained audit history; reviewer names are caller-supplied labels, not authenticated identities.
 - Updated MFR-034/035/036/041/047 traceability to reflect SQLite persistence, audit chaining, review transitions, export and deletion accurately. MFR-035 and MFR-036 are SOFTWARE_CONTRACT_TESTED; MFR-034 and MFR-041 remain PARTIAL; MFR-047 remains SOFTWARE_CONTRACT_TESTED.
 
 **Security limitation:** SHA-256 chaining is tamper-evident only when checked against a trusted checkpoint. It is not tamper-proof; an attacker able to rewrite the entire database can recompute the chain. It is not a signature, secure element, authenticated remote checkpoint, forensic erasure guarantee or product security certification. Legacy audit rows are rehashed on migration but their pre-migration authenticity is explicitly not established.
 
 ### Exact-head CI evidence
 
-- Full Unit Test Suite: **594 tests PASS**, 95-row software traceability structure audit PASS, integrated gate and CAD artifact inventory audits correctly HOLD, compileall PASS.
+- Full Unit Test Suite: **597 tests PASS**, 95-row software traceability structure audit PASS, integrated gate and CAD artifact inventory audits correctly HOLD, compileall PASS.
 - Shared AI Core Adapter: SUCCESS.
 - Security Audit: SUCCESS.
 - Repository Quality Gate: SUCCESS.
