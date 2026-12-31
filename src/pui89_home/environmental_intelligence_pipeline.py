@@ -41,17 +41,23 @@ def _history_with_latest(history, latest, *, schema, metric, unit, zone_id):
     if not isinstance(history, (list, tuple)) or not history or len(history) > 10000:
         raise ValueError("history_missing_or_exceeds_limit")
     points = []
+    previous_timestamp = None
+    # Parse once and require caller history to be strictly chronological. The
+    # trend evaluator sorts input, while the persistence evaluator requires
+    # order; rejecting disorder here keeps both analyses on the same timeline.
+    latest_timestamp = _parse_time(latest["timestamp"])
     for row in history:
         if not isinstance(row, dict) or set(row) != schema:
             raise ValueError("history_schema_invalid")
         if (row.get("metric"), row.get("unit"), row.get("zone_id")) != (metric, unit, zone_id):
             raise ValueError("history_scope_mismatch")
-        _parse_time(row["timestamp"])
+        observed_timestamp = _parse_time(row["timestamp"])
+        if previous_timestamp is not None and observed_timestamp <= previous_timestamp:
+            raise ValueError("history_timestamps_not_strictly_increasing")
+        if observed_timestamp >= latest_timestamp:
+            raise ValueError("history_not_strictly_before_current_snapshot")
         points.append(dict(row))
-    # The current observation must be strictly later than every history point.
-    latest_timestamp = _parse_time(latest["timestamp"])
-    if any(_parse_time(row["timestamp"]) >= latest_timestamp for row in points):
-        raise ValueError("history_not_strictly_before_current_snapshot")
+        previous_timestamp = observed_timestamp
     points.append(latest)
     return points
 
