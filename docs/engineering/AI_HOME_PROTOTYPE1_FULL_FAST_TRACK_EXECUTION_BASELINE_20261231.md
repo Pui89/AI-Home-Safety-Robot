@@ -4,7 +4,7 @@
 **Revision:** 1.4  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest verified engineering-code regression head:** PR #206, commit `577ef4a979e0a8e646607df91ad2d71963d94653` — 5/5 GitHub Actions workflows successful, 163 unit tests passed, compileall successful. Documentation-only follow-up commits are validated separately by exact-head CI.  
+**Latest verified exact PR-head regression (31 Dec 2026):** PR #206, commit `7858a9925df33bf1bfe6a59fc6d9733fbcce141b` — 5/5 GitHub Actions workflows successful, 164 unit tests passed, compileall successful. R04 static reference CAD workflow also completed successfully on this exact head. See Section 11 for run IDs and scope. This is not physical verification or Manufacturing Release.  
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -253,3 +253,29 @@ Official IEC catalogue evidence confirms the portable sealed secondary lithium-c
 - **Decision:** Software/repository CI PASS on the exact head above; reference CAD PASS only within its explicit static/reference scope; engineering HOLD; EVT CLOSED; Manufacturing Release NOT AUTHORIZED.
 
 Any later commit requires a new exact-head regression. Do not transfer PASS from a prior SHA.
+
+
+## 11. Exact-head revalidation and baseline correction — 31 December 2026
+
+This section supersedes the older “latest verified” commit references in Sections 1, 7, 8, 9 and 10 wherever they conflict with the current exact-head result below. Historical entries are retained as history and must not be interpreted as the current head.
+
+**Current PR:** #206 — OPEN / DRAFT / NOT MERGED  
+**Branch:** `engineering/ai-home-prototype1-premium-nonchina-20261231`  
+**Exact verified head:** `7858a9925df33bf1bfe6a59fc6d9733fbcce141b`
+
+**Exact-head GitHub Actions results (all completed successfully):**
+1. Full Unit Test Suite — SUCCESS; **164 tests passed**, compileall passed. [Run 52990375722](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52990375722)
+2. Repository Quality Gate — SUCCESS. [Run 52990375748](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52990375748)
+3. Security Audit — SUCCESS. [Run 52990375839](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52990375839)
+4. Shared AI Core Adapter — SUCCESS. [Run 52990375704](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52990375704)
+5. R04 Reference CAD Reproduction — SUCCESS. [Run 52990375721](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52990375721)
+
+**R04 scope boundary:** 20 reference parts / 190 static pairs / 0 collision pairs / 0 clearance-fail pairs / 3.22 mm minimum non-contact clearance. Rev X1 envelope-only smoke test: one valid solid, 270 × 320 × 304 mm. This does not represent a complete AI HOME assembly and does not prove native FreeCAD assembly integrity, component fit, dynamic clearance, tolerance stack, mass/CoG, strength, thermal performance, electrical safety, mobility or physical safety.
+
+**Additional implementation evidence:** the factory due-diligence contract test now guards against reintroducing GPV into the shortlist, requires Synergy Technology to remain a research-only no-cost/non-binding lead, and checks that ZCOR-6 language is preserved. The test suite passed on this exact head. This is a documentation-policy regression guard, not supplier qualification.
+
+**Current physical evidence:** 37 physical test cases registered; real-prototype physical tests run = **0**; physical PASS = **0**. Tests remain NOT RUN or HOLD pending a real prototype, exact approved components, approved criteria, calibrated equipment, safe fixtures and competent review. CAD input register remains 13/13 HOLD; Premium Non-China BOM remains 28/28 HOLD.
+
+**Current decision:** SOFTWARE / REPOSITORY CI PASS on exact head `7858a9925df33bf1bfe6a59fc6d9733fbcce141b`; R04 PASS — STATIC REFERENCE ONLY; ENGINEERING HOLD; EVT CLOSED; NOT FOR MANUFACTURE; Manufacturing Release NOT AUTHORIZED. No supplier is approved or contacted. No purchase, payment, fabrication, battery assembly, charging, energising or physical EVT is authorized.
+
+Any subsequent commit supersedes this exact-head result and requires a fresh exact-head regression. Never transfer PASS from a prior SHA.
