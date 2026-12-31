@@ -4,7 +4,7 @@
 **Revision:** 1.1  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest completed regression head:** PR #206, commit `0074cb83f1b9f5db9b0dec62397df5b5942e4c94` (the subsequent standards-screen documentation commit requires a fresh exact-head regression)  
+**Latest completed regression head:** PR #206, commit `b1d5699cf4a3d9c1a1f3309a6643887534584aeb` — 5/5 GitHub Actions workflows successful, 140 unit tests passed, compileall successful  
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -91,7 +91,7 @@ For each line, require actual manufacturer, exact MPN/revision, official datashe
 
 Every change to requirements, code, interfaces, CAD scripts, geometry, BOM schema or gate logic triggers impact analysis and the relevant regression. At integration milestones, run the complete available suite on the exact new head. Record commit SHA, workflow/run IDs, job and step conclusions, test counts, generated artifacts and hashes. A cancelled, stale, partial or different-head run cannot be called PASS for the current head.
 
-Latest completed regression before the standards-screen documentation update: PR #206 commit `0074cb83f1b9f5db9b0dec62397df5b5942e4c94` had 5/5 GitHub Actions workflows successful. The Full Unit Test Suite passed 136 tests and compileall; Repository Quality Gate, Security Audit, Shared AI Core Adapter and R04 Reference CAD Reproduction all completed successfully. This is software/repository and reference-CAD evidence only. It does not prove physical safety, privacy, battery, vibration or mechanical performance. Any later commit, including documentation-only changes, requires exact-head regression before being called current PASS.
+Latest completed full regression: PR #206 commit `b1d5699cf4a3d9c1a1f3309a6643887534584aeb` had 5/5 GitHub Actions workflows successful. The Full Unit Test Suite passed 140 tests and compileall; Repository Quality Gate, Security Audit, Shared AI Core Adapter and R04 Reference CAD Reproduction all completed successfully. This is software/repository and reference-CAD evidence only. It does not prove physical safety, privacy, battery, vibration or mechanical performance. Any later commit, including documentation-only changes, requires exact-head regression before being called current PASS.
 
 ### FT-08 — EVT gate
 
@@ -145,7 +145,7 @@ Not permitted without a separate explicit Founder decision: paid APIs/services, 
 
 | Area | Current evidence | Decision |
 |---|---|---|
-| Repository CI | Last completed exact-head regression: 5/5 workflows; 136 tests; compileall on commit 0074cb83f1b9f5db9b0dec62397df5b5942e4c94. Later standards-screen documentation commit requires a new exact-head run. | PASS — LAST VERIFIED HEAD ONLY; CURRENT HEAD RE-RUN REQUIRED |
+| Repository CI | Last completed exact-head regression: 5/5 workflows; 140 tests; compileall on commit b1d5699cf4a3d9c1a1f3309a6643887534584aeb. Any later commit requires a new exact-head run. | PASS — LAST VERIFIED HEAD ONLY; CURRENT HEAD RE-RUN REQUIRED |
 | R04 reference CAD | 20 parts / 190 static pairs; reference-only reproduction | PASS — STATIC REFERENCE ONLY |
 | Vibration | No selected sensor, calibration, baseline or physical test | HOLD |
 | Safety | Requirements/register and software checks; no physical safety chain tests | HOLD |
