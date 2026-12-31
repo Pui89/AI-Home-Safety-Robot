@@ -163,24 +163,26 @@ The following remain mandatory engineering requirements even when they are not c
 
 ## 6. Current verification status
 
-**Exact inspected PR head:** `53781654e9de6eddfcde08eec2af307e2353c049`  
+**Exact verified PR head:** `9eddd08bf5816ec988b50d6ee54bfc36f3c154e1`  
 **Branch:** `engineering/ai-home-evidence-gate-integration-20261231`  
 **Pull request:** [#207 — Integrate AI HOME component evidence and 13-gate release controls](https://github.com/Pui89/AI-Home-Safety-Robot/pull/207) — OPEN / DRAFT / UNMERGED.
 
-Six GitHub Actions workflows were confirmed completed successfully on this exact head:
+Six GitHub Actions workflows completed successfully on this exact head:
 
-1. **AI HOME Full Unit Test Suite:** 152 tests PASS; compileall PASS. [Run 52984603016](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984603016)
-2. **AI HOME Controlled Component Input Package:** 15 tests PASS. The submitted package remains correctly HOLD with 0 component rows, 0 interface rows and 0 evidence rows; the validator reports the expected missing-input blockers. [Run 52984601813](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984601813)
-3. **AI HOME R04 Reference CAD Reproduction:** PASS for reference geometry only: 20 STEP solids, 190 static pairs, 0 volumetric collisions, 0 non-contact clearance failures, 3.22 mm minimum non-contact clearance and 270 × 320 × 304 mm reference envelope; URDF parses. Four drive interfaces remain HOLD, with 25.831 mm motor-to-wheel and 43.382 mm motor-to-chassis gaps per reference pair. [Run 52984601810](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984601810)
-4. **PUI89 Shared AI Core Adapter:** 8 adapter tests + 3 shared-core tests PASS. [Run 52984601790](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984601790)
-5. **PUI89 Security Audit:** SUCCESS for the static repository baseline only; this is not penetration testing or product cybersecurity validation. [Run 52984601821](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984601821)
-6. **PUI89 Repository Quality Gate:** SUCCESS; 0 errors / 0 warnings. [Run 52984603058](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52984603058)
+1. **AI HOME Full Unit Test Suite:** 166 tests PASS; compileall PASS. This includes four new MFR-95 crosswalk contract tests. [Run 52998418441](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418441)
+2. **AI HOME Controlled Component Input Package:** 15 validator tests PASS. The actual package remains correctly HOLD with 0 component rows, 0 interface rows, 0 evidence rows and 3 blockers (no physical components, no primary-source evidence records, no mating-interface records). [Run 52998418472](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418472)
+3. **AI HOME R04 Reference CAD Reproduction:** PASS for reference geometry only: 20 STEP solids, 190 static pairs, 0 volumetric collisions, 0 non-contact clearance failures, 3.22 mm minimum non-contact clearance and 270 × 320 × 304 mm reference envelope; URDF parses. Four drive interfaces remain HOLD; each reference pair has 25.831 mm motor-to-wheel and 43.382 mm motor-to-chassis gaps. [Run 52998418525](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418525)
+4. **PUI89 Shared AI Core Adapter:** 8 adapter tests + 3 shared-core tests PASS. [Run 52998418424](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418424)
+5. **PUI89 Security Audit:** SUCCESS for the static repository baseline only; not penetration testing or product cybersecurity validation. [Run 52998418460](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418460)
+6. **PUI89 Repository Quality Gate:** SUCCESS. [Run 52998418449](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418449)
 
-The integrated 13-gate audit on this head reports **0/13 closed, 6 partial, 7 HOLD/NOT RUN and 13 blockers**. This is the expected fail-closed outcome, not a product release PASS.
+The complete **MFR-001–MFR-095** master inventory now has a separate 95-row CSV traceability register at `engineering/prototype-1/AI_HOME_P1_MFR_95_TRACEABILITY_REGISTER.csv`. Four regression tests verify sequential IDs, exact agreement of function names/acceptance criteria/dependencies with the master source, required source links, and that no function is falsely marked implemented or deferred. The older 31-row F01–F03/platform/privacy coverage CSV remains a focused subregister, not the full 95-function inventory.
 
-The R04 results are limited to reproducible reference geometry and do not establish a complete physical robot assembly, drive connection, dynamic swept-volume clearance, tolerance compliance, material strength or physical safety.
+The integrated 13-gate audit on this head reports **0/13 closed, 6 partial, 7 HOLD/NOT RUN and 13 blockers**. This is the expected fail-closed result, not a product release PASS.
 
-Hardware-dependent tests remain NOT RUN until exact approved hardware, primary-source MPN evidence, calibration references, controlled fixtures and separate safe-test authorisation exist. No previous-head PASS is carried forward as evidence for a changed commit.
+The R04 results are limited to reproducible reference geometry and do not establish a complete physical robot assembly, connected drive, dynamic swept-volume clearance, tolerance compliance, material strength or physical safety. The four drive-interface gaps remain explicit HOLD.
+
+Hardware-dependent tests remain NOT RUN until exact approved hardware, primary-source MPN evidence, calibrated instruments, controlled fixtures and separate safe-test authorisation exist. CI success is not evidence of physical implementation or product certification.
 
 ## 7. Non-negotiable scope and deferral rule
 
