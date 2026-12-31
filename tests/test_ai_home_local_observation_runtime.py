@@ -220,6 +220,30 @@ class LocalRuntimeTests(unittest.TestCase):
  def test_quality_out_of_range_invalid(self):
   self.assertEqual(assess_observation(obs(quality=1.01),now=NOW,max_age_seconds=5).state,"INVALID")
   self.assertEqual(assess_observation(obs(quality=-0.01),now=NOW,max_age_seconds=5).state,"INVALID")
+ def test_ledger_rejects_nested_list_in_optional_text_field(self):
+  db=LocalEventLedger()
+  event={"event_id":"E6","created_at":NOW,"zone_id":"F1","metric":"x","severity":"INFO","description":[{"token":"secret"}]}
+  with self.assertRaisesRegex(ValueError,"description must be a string"):
+   db.add(event)
+  db.close()
+ def test_ledger_rejects_nested_list_in_optional_metadata_field(self):
+  db=LocalEventLedger()
+  event={"event_id":"E7","created_at":NOW,"zone_id":"F1","metric":"x","severity":"INFO","evidence_ref":["private-frame-reference"]}
+  with self.assertRaisesRegex(ValueError,"evidence_ref must be a string"):
+   db.add(event)
+  db.close()
+ def test_ledger_rejects_boolean_as_numeric_quality(self):
+  db=LocalEventLedger()
+  event={"event_id":"E8","created_at":NOW,"zone_id":"F1","metric":"x","severity":"INFO","quality":True}
+  with self.assertRaisesRegex(ValueError,"quality must be finite numeric"):
+   db.add(event)
+  db.close()
+ def test_ledger_rejects_oversized_reason_codes(self):
+  db=LocalEventLedger()
+  event={"event_id":"E9","created_at":NOW,"zone_id":"F1","metric":"x","severity":"INFO","reason_codes":["R"]*65}
+  with self.assertRaisesRegex(ValueError,"reason_codes exceeds"):
+   db.add(event)
+  db.close()
  def test_ledger_rejects_nested_unknown_fields(self):
   db=LocalEventLedger()
   with self.assertRaises(ValueError):
