@@ -97,3 +97,6 @@ The existing `functional_core.append_event_record` now calls `verify_event_histo
 ## Exact-head software verification — 31 December 2026
 
 Commit `601e462f0778682f9acd7962fe7921ded2ee132f` passed GitHub Actions #294: 175/175 repository unit tests and source/tools/models/tests compileall. This closes the latest software regression gate only. All live-integration, physical, AI-model validation, CAD/BOM/FEA, ZCOR-6, privacy data-flow and regulatory gates remain HOLD.
+
+
+Latest exact-head software verification: commit `0cc08ec7d3952c776c3b8d0823eab4fc1c6d0b62` passed GitHub Actions #297 with 178/178 tests and compileall. Structural traceability audit is included; semantic and physical verification remain separate HOLD gates.

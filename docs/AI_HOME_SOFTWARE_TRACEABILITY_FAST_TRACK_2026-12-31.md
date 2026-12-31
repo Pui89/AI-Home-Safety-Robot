@@ -66,3 +66,12 @@ The SQLite outbox now closes every operation-scoped connection, exposes explicit
 ## Machine-checkable traceability structure
 
 Added `tests/test_requirement_traceability.py` to audit the register's structural integrity: all HOME-REQ-001 through HOME-REQ-013 appear exactly once, explicit source/test paths exist, referenced test files contain test methods, and requirement rows retain their expected columns. This is a structural/document consistency audit, not semantic proof that every test fully verifies its requirement; independent engineering review and physical validation remain required.
+
+
+## Latest exact-head verification — 31 December 2026
+
+- Commit: `0cc08ec7d3952c776c3b8d0823eab4fc1c6d0b62`
+- GitHub Actions #297: [AI HOME Full Unit Test Suite](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002979652)
+- Complete suite: **178 tests — PASS**; compileall step: **PASS**.
+- New structural traceability audit checks the 13 requirement IDs, explicit Python path existence, test-file test methods and row structure. It does not establish semantic coverage or replace independent verification.
+- All physical/live/model/supplier/CAD/regulatory gates remain HOLD as documented above.
