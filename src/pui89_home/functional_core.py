@@ -229,14 +229,17 @@ def evaluate_camera_privacy(*, owner_permission: bool, manual_shutter_open: bool
     enabled = (owner_permission is True and manual_shutter_open is True
                and hardware_capture_inhibit_released is True and state_sensor_healthy is True)
     reasons = []
-    if not owner_permission: reasons.append("owner_permission_absent")
+    if owner_permission is not True: reasons.append("owner_permission_absent_or_invalid")
     if manual_shutter_open is not True: reasons.append("manual_shutter_not_confirmed_open")
     if hardware_capture_inhibit_released is not True: reasons.append("hardware_capture_inhibit_not_confirmed_released")
-    if not state_sensor_healthy: reasons.append("shutter_state_sensor_unhealthy")
+    if state_sensor_healthy is not True: reasons.append("shutter_state_sensor_unhealthy")
+    if type(microphone_enabled) is not bool:
+        reasons.append("microphone_control_state_invalid")
+    microphone_is_enabled = microphone_enabled is True
     return {
         "camera_status": (CameraStatus.ENABLED_FOR_LOCAL_TRANSIENT_PROCESSING.value
                           if enabled else CameraStatus.DISABLED.value),
-        "camera_enabled": enabled, "microphone_enabled": bool(microphone_enabled),
+        "camera_enabled": enabled, "microphone_enabled": microphone_is_enabled,
         "microphone_is_separate_control": True, "reasons": tuple(reasons),
         "remote_or_software_shutter_actuation_allowed": False,
         "persistent_recording_allowed_by_this_module": False,
