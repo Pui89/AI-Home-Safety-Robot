@@ -1,7 +1,7 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 2.6  
+**Revision:** 2.7  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
 **Latest verified source/test head (31 Dec 2026):** PR #206, commit `55720480e266da2804c5bd406cd42b6d7e529c7e` — 6/6 GitHub Actions workflows successful, 437 unit tests passed, compileall successful, 95-function software traceability audit and controlled component/provenance regression suites passed within their software-only scope, and R04 reference CAD reproduction passed within its stated static/reference scope. This is not physical verification or Manufacturing Release.
@@ -833,3 +833,23 @@ No supplier contact, RFQ, NDA, CAD/BOM disclosure, purchase, procurement, paymen
 A read-only audit of the current branch files completed **14/14 checks PASS**: 95 rows; ordered MFR-001–MFR-095; 95 matching master rows; names, acceptance criteria, dependencies and initial dispositions match; all methods are populated, labelled as protocols and distinct from acceptance text; all rows remain NOT_VERIFIED / NOT_DECIDED; all source references are present; no more than three approved deferrals are present.
 
 **Execution boundary:** this 14-check audit was executed against the current branch data through the available read-only repository interface. The new Python unittest file has **not yet been executed by GitHub Actions**: no workflow run was returned for the new commit `acadda99f21ed814b726053e9c1e3fc40e609f64`. Therefore do not claim that the new test has passed under Actions or that the full 437-test suite was rerun on this new head. The last complete GitHub Actions result remains the exact source/test head `55720480e266da2804c5bd406cd42b6d7e529c7e`. No product implementation or verification status is changed by adding this traceability file.
+
+
+## 30. Integrate fail-closed observation, privacy and human-review software layers (1 January 2027)
+
+**Integrated into PR #206 branch:** `engineering/ai-home-prototype1-premium-nonchina-20261231`  
+**Current source/test commit before this documentation update:** `531990ee1dd359dc3cb91a11c3d85b8476942f70`  
+**New source/test files copied byte-for-byte from PR #207 head `c30ee2945a177343f3e91e9b95bc28edd994b4b9`:**
+- `src/pui89_home/observation.py` — typed sensor-observation schema, timestamp/freshness, finite-value, uncertainty and declared health/calibration/provenance checks; review eligibility only.
+- `src/pui89_home/privacy.py` — fail-closed per-camera policy; shutter/inhibit/owner state must be explicitly confirmed; never authorizes capture.
+- `src/pui89_home/review_events.py` — evidence-linked in-memory event, severity and human acknowledgement/dismissal; no execution authority.
+- `tests/test_ai_home_software_reference_layers.py` — regression tests for these three reference layers.
+- `docs/AI_HOME_SOFTWARE_REFERENCE_LAYERS_V1.0.md` — function mapping and explicit non-claims.
+
+The five copied files have identical Git blob SHAs on PR #206 and PR #207, so the source/test content is byte-for-byte the same as the validated reference-layer increment. PR #207 exact head `c30ee2945a177343f3e91e9b95bc28edd994b4b9` completed **6/6 Actions workflows SUCCESS**; its Full Unit Test Suite reports **215 tests PASS** (run https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012218978). This is validation of that increment in PR #207's checkout, not a combined-suite run on PR #206.
+
+The PR #206 software traceability map now links these modules/tests for 19 relevant MFR rows: MFR-023–025, 027–028, 029–036, 041, 045, 071, 089–090 and 094. Existing software classification labels remain unchanged; no product function is promoted to IMPLEMENTED or VERIFIED.
+
+**Combined validation boundary:** PR #206's full 437-test suite passed on exact head `55720480e266da2804c5bd406cd42b6d7e529c7e` before these copied source/test files were added. PR #207's 215-test suite passed with the new reference-layer files on its own exact head. The combined PR #206 tree at `531990ee1dd359dc3cb91a11c3d85b8476942f70` has **not yet received a complete GitHub Actions rerun**; no workflow run was returned for the connector-created commits. Do not claim a combined 469-test or 437+32 PASS until the combined tree is actually executed.
+
+These are software-only layers. Physical sensors, calibration, provenance authentication, physical camera shutter, independent hardware capture inhibit, persistent storage, UI, notification delivery, robot motion and safety hardware remain NOT VERIFIED / HOLD.
