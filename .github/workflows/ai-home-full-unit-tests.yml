@@ -9,6 +9,9 @@ on:
       - "tools/**"
       - "tests/**"
       - "cad/ai_home_v0_2/**"
+      - "engineering/one-person-build/**"
+      - "engineering/prototype-1/**"
+      - "docs/engineering/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
   pull_request:
     branches: [main]
@@ -18,6 +21,9 @@ on:
       - "tools/**"
       - "tests/**"
       - "cad/ai_home_v0_2/**"
+      - "engineering/one-person-build/**"
+      - "engineering/prototype-1/**"
+      - "docs/engineering/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
   workflow_dispatch:
 

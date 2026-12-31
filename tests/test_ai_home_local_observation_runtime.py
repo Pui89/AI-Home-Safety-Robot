@@ -1,7 +1,7 @@
 import unittest
 from pui89_home.local_observation_runtime import (
  Observation,EventRule,LocalEventLedger,assess_observation,evaluate_sensor_health,
- compare_independent_observations,evaluate_event_rule,calculate_floor_coverage,
+ compare_independent_observations,evaluate_event_rule,
  transition_notification,evaluate_startup_gate,evaluate_shutdown_state,
  evaluate_watchdog_heartbeat,evaluate_motion_request,evaluate_dock_approach,
  evaluate_unexpected_motion,
@@ -47,15 +47,7 @@ class LocalRuntimeTests(unittest.TestCase):
  def test_export_and_delete(self):
   db=LocalEventLedger(); db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"x","severity":"INFO"})
   self.assertIn("E1",db.export_json()); self.assertEqual(db.delete_all_events(at=NOW),1); self.assertEqual(db.list_events(),[])
-  self.assertEqual(db.audit_history()[-1]["action"],"DATA_DELETION"); db.close()
- def test_floor_coverage_ceil_each_floor(self):
-  r=calculate_floor_coverage([{"floor_id":"F1","accessible_area_m2":100,"accessible":True},{"floor_id":"F2","accessible_area_m2":300,"accessible":True}])
-  self.assertEqual([x["required_robots"] for x in r["floors"]],[1,2]); self.assertEqual(r["required_robots"],3)
- def test_inaccessible_floor_not_covered(self):
-  self.assertEqual(calculate_floor_coverage([{"floor_id":"F1","accessible_area_m2":100,"accessible":False}])["floors"][0]["coverage_state"],"NOT_IN_SCOPE")
- def test_duplicate_floor_id_rejected(self):
-  f={"floor_id":"F1","accessible_area_m2":100,"accessible":True}
-  with self.assertRaises(ValueError): calculate_floor_coverage([f,f])
+  self.assertEqual(db.audit_history()[-1]["action"],"DATA_DELETION"); self.assertTrue(all(x["event_id"] is None for x in db.audit_history())); db.close()
  def test_notification_requires_local_event(self): self.assertEqual(transition_notification("N1","QUEUED","SENT",local_event_recorded=False)["state"],"HOLD")
  def test_notification_order_enforced(self):
   self.assertEqual(transition_notification("N1","QUEUED","SENT",local_event_recorded=True)["state"],"SENT")

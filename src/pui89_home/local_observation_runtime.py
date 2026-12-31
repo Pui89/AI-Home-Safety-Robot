@@ -3,7 +3,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 import json, math, sqlite3
-from typing import Sequence
 
 def _num(x): return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(float(x))
 def _time(x):
@@ -146,22 +145,14 @@ class LocalEventLedger:
     def export_json(self): return json.dumps(self.list_events(),sort_keys=True,indent=2,allow_nan=False)
     def delete_all_events(self,*,at):
         if _time(at) is None: raise ValueError("timezone-aware deletion timestamp required")
-        n=self.db.execute("SELECT COUNT(*) FROM events").fetchone()[0]; self.db.execute("DELETE FROM events")
+        ids=[r[0] for r in self.db.execute("SELECT event_id FROM events")]
+        n=len(ids)
+        if ids:
+            marks=",".join("?" for _ in ids)
+            self.db.execute(f"UPDATE audit SET event_id=NULL WHERE event_id IN ({marks})",ids)
+        self.db.execute("DELETE FROM events")
         self.db.execute("INSERT INTO audit(event_id,action,at,detail) VALUES(NULL,'DATA_DELETION',?,?)",(at,f"deleted_event_count={n}")); self.db.commit(); return n
     def close(self): self.db.close()
-
-def calculate_floor_coverage(floors:Sequence[dict],*,max_area_m2_per_robot=150.0):
-    if not isinstance(floors,(list,tuple)) or not floors or not _num(max_area_m2_per_robot) or max_area_m2_per_robot<=0: raise ValueError("floors and positive area limit required")
-    seen=set(); out=[]
-    for f in floors:
-        if not isinstance(f,dict): raise ValueError("floor must be a mapping")
-        fid,area,accessible=f.get("floor_id"),f.get("accessible_area_m2"),f.get("accessible")
-        if not isinstance(fid,str) or not fid.strip() or fid in seen: raise ValueError("floor IDs must be unique and non-empty")
-        seen.add(fid)
-        if not _num(area) or area<0 or not isinstance(accessible,bool): raise ValueError("invalid floor area/accessibility")
-        count=0 if not accessible or area==0 else math.ceil(float(area)/max_area_m2_per_robot)
-        out.append({"floor_id":fid,"accessible_area_m2":float(area),"accessible":accessible,"required_robots":count,"coverage_state":"COVERED_BY_PLAN" if count else "NOT_IN_SCOPE"})
-    return {"required_robots":sum(x["required_robots"] for x in out),"floors":out,"evidence_class":"PLANNING_ONLY_NOT_PHYSICAL_COVERAGE"}
 
 def transition_notification(notification_id,current_state,requested_state,*,local_event_recorded):
     allowed={"QUEUED":{"SENT","FAILED"},"SENT":{"DELIVERED","FAILED"}}
