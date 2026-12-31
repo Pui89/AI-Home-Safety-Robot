@@ -1,8 +1,8 @@
 # PUI89 AI HOME — Prototype 1 Master Function Register
 
 **Document ID:** AIH-P1-MFR-001  
-**Revision:** 1.1  
-**Issued:** 31 December 2026 (Revision 1.1)  
+**Revision:** 1.2  
+**Issued:** 31 December 2026 (Revision 1.2)  
 **Status:** WORKING ENGINEERING REGISTER — NOT FOUNDER-FROZEN; NOT A MANUFACTURING RELEASE  
 **Product:** PUI89 AI HOME — Premium Non-China Prototype 1  
 **Control:** This register is subordinate to the current premium Non-China baseline, safety requirements, camera privacy requirements and founder approvals.
@@ -108,6 +108,29 @@ No row may be marked IMPLEMENTED or VERIFIED until linked to the actual implemen
 | MFR-074 | Mechanical fastener/structure inspection support | Provide defined inspection points and recordable checks for looseness, cracks, deformation and wear | Inspection interval and limits require engineering validation; no autonomous structural diagnosis | PLANNED — P1 |
 | MFR-075 | Safe manual recovery and transport mode | Provide a documented safe way to move, isolate or recover the robot when disabled without unexpected drive engagement | Physical isolation, brake/drive release strategy and operator instructions | PLANNED — P1 |
 
+| ID | Function / capability | Prototype 1 target and acceptance evidence | Dependencies / safety boundary | Initial disposition |
+|---|---|---|---|---|
+| MFR-076 | Fail-safe braking and holding | On protective stop, power loss or drive fault, prevent unintended coasting/rolling within a validated test domain; record brake/hold state. | Exact brake/drive topology, floor gradient, load and stopping tests; no brake type assumed. | PLANNED — P1 |
+| MFR-077 | Safety-gated power-up and restart | Prevent motion and capture enable until startup checks, safety interlocks and privacy states are valid; require deliberate recovery after a critical fault. | Independent safety controller and hardware interlocks; startup self-check alone is not proof of safety. | PLANNED — P1 |
+| MFR-078 | Localisation-confidence motion inhibit | Inhibit or stop motion when pose/zone confidence is stale, lost or outside validated bounds. | Depends on localisation sensors and independent stop path; no unsupervised navigation claim. | PLANNED — P1 |
+| MFR-079 | Independent safety-command arbitration | Ensure E-stop, protective stop, hardware interlocks and watchdog have priority over every motion request; AI/remote commands cannot override them. | Deterministic safety path and hardware drive inhibit; no model-direct actuator authority. | PLANNED — P1 |
+| MFR-080 | Battery short-circuit and overcurrent protection supervision | Detect/report validated pack and power-path overcurrent/short-circuit fault states and enter the approved electrical safe state. | Independent fuse/BMS/protection design; exact trip limits from approved cells and circuit analysis. | PLANNED — P1 |
+| MFR-081 | Cell imbalance and voltage-limit supervision | Monitor cell-level imbalance and validated over/under-voltage states; inhibit charge/discharge as required by qualified BMS. | Exact cell chemistry, series configuration, BMS and cell datasheets required; no chemistry assumed. | PLANNED — P1 |
+| MFR-082 | Battery thermal fault isolation | On battery temperature or protection fault, independently inhibit charging/discharge as designed and report a latched fault; do not claim fire detection or suppression. | Qualified pack/BMS hardware and thermal hazard analysis; AI inference is not the protection layer. | PLANNED — P1 |
+| MFR-083 | Internal liquid-ingress detection and response | Detect liquid reaching defined internal protected zones and enter a validated electrical safe state where the hardware supports it. | Distinct from room leak sensing; requires enclosure zones, sensor placement and electrical isolation design. | PLANNED — P1 |
+| MFR-084 | Internal condensation-risk monitoring | Identify internal humidity/temperature conditions associated with condensation risk and report uncertainty or inhibit affected operation when validated. | Requires internal RH/temperature placement and environmental chamber validation; no IP rating implied. | PLANNED — P1 |
+| MFR-085 | Charging polarity and contact-fault protection | Detect or prevent reverse polarity, abnormal contact resistance, welded/stuck contacts and out-of-range charge current before/while enabling charge. | Independent electrical protection and fault injection; exact charger/dock topology remains TBD. | PLANNED — P1 |
+| MFR-086 | Dock approach obstruction and alignment recovery | Detect an obstructed or misaligned dock approach, abort safely and report failed docking without repeated unsafe contact attempts. | Depends on dock geometry, navigation confidence, contact sensing and bounded retry rules. | PLANNED — P1 |
+| MFR-087 | Wheel and drivetrain pinch-point guarding | Guard accessible wheels/gears/shafts and verify that moving parts cannot create unacceptable accessible pinch or entanglement hazards. | Mechanical hazard analysis, CAD access review and physical probe/inspection tests; not software-only. | PLANNED — P1 |
+| MFR-088 | Unexpected-motion detection | Detect movement while the system is commanded stationary, charging, faulted or safety-inhibited; latch fault and invoke independent drive isolation. | Requires independent motion feedback and verified power isolation; thresholds from measured tests. | PLANNED — P1 |
+| MFR-089 | Calibration drift and due-status supervision | Track calibration due dates and, where reference checks exist, detect drift beyond approved limits; downgrade data quality when calibration is overdue or unknown. | Reference instruments, sensor-specific drift limits and calibration records required. | PLANNED — P1 |
+| MFR-090 | Cross-sensor disagreement detection | Compare independent relevant observations and expose disagreement, common-mode limitations and uncertainty rather than silently selecting a safe result. | Only valid for genuinely independent/compatible channels; correlation and false agreement risks must be assessed. | PLANNED — P1 |
+| MFR-091 | Local storage integrity and capacity supervision | Detect storage exhaustion, write failures, corruption and incomplete event records; preserve fault state and avoid silently dropping evidence. | Storage endurance, filesystem behaviour, retention and recovery tests required. | PLANNED — P1 |
+| MFR-092 | Secure boot and firmware integrity verification | Verify approved firmware/software integrity before enabling protected functions and fail safely on invalid or unknown image state. | Hardware root-of-trust capability and update chain must be evidenced; no feature claim until selected platform supports it. | PLANNED — P1 |
+| MFR-093 | Authenticated local access and session revocation | Require owner-authorised local access for protected configuration/export and support revocation of paired users or sessions. | Local-first identity/access architecture; cloud account or paid service is not assumed. | PLANNED — P1 |
+| MFR-094 | Notification queue and delivery-state reporting | Distinguish locally recorded alerts from queued, sent, delivered and failed notifications; preserve local alerting when remote delivery is unavailable. | Optional remote companion only; no cloud dependency for core safety or local operation. | PLANNED — P1 |
+| MFR-095 | EMC and electrical-noise health resilience | Maintain defined sensing/control behaviour under the product's validated electromagnetic and electrical-noise environment; detect relevant sensor/control degradation where possible. | Requires EMC design review and applicable immunity/emissions testing; not a claim of certification. | PLANNED — P1 |
+
 ## 4. Explicit prohibited claims and functions
 
 The following are not Prototype 1 capabilities and must not be implied by marketing, UI, manuals or factory documents:
@@ -166,9 +189,9 @@ This register does not authorise factory engagement, paid engineering, supplier 
 
 ## 8. Current evidence boundary
 
-At issue date, this is a requirements inventory assembled from the repository's existing product requirements, MVP, sensor, safety, privacy, manual and execution-plan documents, plus a focused gap review for vibration, stability, edge/drop-off, traction, people/pets, charging and internal health monitoring. It is not proof that these functions have been implemented, that the hardware architecture is complete, or that all functions are physically feasible.
+At issue date, this is a requirements inventory assembled from the repository's existing product requirements, MVP, sensor, safety, privacy, manual and execution-plan documents, plus a system-level gap audit covering vibration, mobility safety, fail-safe control, battery/electrical protection, internal liquid/condensation, charging faults, mechanical guarding, calibration/data integrity, cybersecurity and EMC resilience. It is not proof that these functions have been implemented, that the hardware architecture is complete, or that all functions are physically feasible.
 
-No function is marked IMPLEMENTED, VERIFIED or DEFERRED — APPROVED in this revision. The additional vibration and safety-monitoring functions are requirements only; no vibration sensor, MPN, calibration result, vibration baseline or physical vibration test has been selected or verified. Exact components, MPNs, manufacturing origins, electrical design, final CAD fit, mass, power, thermal performance and physical test evidence remain open/HOLD where not already verified. The Premium Non-China policy and per-camera privacy requirements remain mandatory.
+No function is marked IMPLEMENTED, VERIFIED or DEFERRED — APPROVED in this revision. The additional vibration, safety-monitoring and system-integrity functions are requirements only; no vibration sensor, MPN, calibration result, vibration baseline or physical vibration test has been selected or verified. Exact components, MPNs, manufacturing origins, electrical design, final CAD fit, mass, power, thermal performance and physical test evidence remain open/HOLD where not already verified. The Premium Non-China policy and per-camera privacy requirements remain mandatory.
 
 ## 9. Source documents
 

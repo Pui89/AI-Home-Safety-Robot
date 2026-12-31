@@ -1,0 +1,181 @@
+# AI HOME Prototype 1 — System Gap Audit & Function-to-System Traceability Matrix
+
+**Document ID:** AIH-P1-GAP-TRACE-001  
+**Revision:** 1.0 — 31 December 2026  
+**Baseline:** Function Register Rev 1.2, MFR-001–MFR-095  
+**Status:** WORKING ENGINEERING AUDIT — NOT FOUNDER-FROZEN; NOT A DESIGN FREEZE OR MANUFACTURING RELEASE
+
+## 1. Purpose and audit method
+
+This audit compares the 75-row function register with the product requirements, hardware specification, system architecture, safety/cybersecurity requirements, sensor integration, power/five-sense baseline, offline plan, verification plan, threat model, CAD/factory gap-closure documents and existing tests.
+
+The audit found that several safety and integrity requirements existed in other documents but were not independently represented as functions in the register. Twenty additional function rows (MFR-076–MFR-095) have therefore been added. They are distinct control/verification requirements, not claims that new hardware exists.
+
+This is a repository-level requirements gap audit. It cannot prove completeness against every applicable product-safety standard, market regulation, final circuit, exact sensor, or physical hazard. A qualified safety/EMC review remains necessary after architecture and intended markets are frozen.
+
+## 2. Newly registered gaps (20)
+
+| New ID | Gap now explicitly represented | Why it must be separate | Current evidence boundary |
+|---|---|---|---|
+| MFR-076 | Fail-safe braking and holding | Exact brake/drive topology, floor gradient, load and stopping tests; no brake type assumed. | PLANNED only; design and tests open |
+| MFR-077 | Safety-gated power-up and restart | Independent safety controller and hardware interlocks; startup self-check alone is not proof of safety. | PLANNED only; design and tests open |
+| MFR-078 | Localisation-confidence motion inhibit | Depends on localisation sensors and independent stop path; no unsupervised navigation claim. | PLANNED only; design and tests open |
+| MFR-079 | Independent safety-command arbitration | Deterministic safety path and hardware drive inhibit; no model-direct actuator authority. | PLANNED only; design and tests open |
+| MFR-080 | Battery short-circuit and overcurrent protection supervision | Independent fuse/BMS/protection design; exact trip limits from approved cells and circuit analysis. | PLANNED only; design and tests open |
+| MFR-081 | Cell imbalance and voltage-limit supervision | Exact cell chemistry, series configuration, BMS and cell datasheets required; no chemistry assumed. | PLANNED only; design and tests open |
+| MFR-082 | Battery thermal fault isolation | Qualified pack/BMS hardware and thermal hazard analysis; AI inference is not the protection layer. | PLANNED only; design and tests open |
+| MFR-083 | Internal liquid-ingress detection and response | Distinct from room leak sensing; requires enclosure zones, sensor placement and electrical isolation design. | PLANNED only; design and tests open |
+| MFR-084 | Internal condensation-risk monitoring | Requires internal RH/temperature placement and environmental chamber validation; no IP rating implied. | PLANNED only; design and tests open |
+| MFR-085 | Charging polarity and contact-fault protection | Independent electrical protection and fault injection; exact charger/dock topology remains TBD. | PLANNED only; design and tests open |
+| MFR-086 | Dock approach obstruction and alignment recovery | Depends on dock geometry, navigation confidence, contact sensing and bounded retry rules. | PLANNED only; design and tests open |
+| MFR-087 | Wheel and drivetrain pinch-point guarding | Mechanical hazard analysis, CAD access review and physical probe/inspection tests; not software-only. | PLANNED only; design and tests open |
+| MFR-088 | Unexpected-motion detection | Requires independent motion feedback and verified power isolation; thresholds from measured tests. | PLANNED only; design and tests open |
+| MFR-089 | Calibration drift and due-status supervision | Reference instruments, sensor-specific drift limits and calibration records required. | PLANNED only; design and tests open |
+| MFR-090 | Cross-sensor disagreement detection | Only valid for genuinely independent/compatible channels; correlation and false agreement risks must be assessed. | PLANNED only; design and tests open |
+| MFR-091 | Local storage integrity and capacity supervision | Storage endurance, filesystem behaviour, retention and recovery tests required. | PLANNED only; design and tests open |
+| MFR-092 | Secure boot and firmware integrity verification | Hardware root-of-trust capability and update chain must be evidenced; no feature claim until selected platform supports it. | PLANNED only; design and tests open |
+| MFR-093 | Authenticated local access and session revocation | Local-first identity/access architecture; cloud account or paid service is not assumed. | PLANNED only; design and tests open |
+| MFR-094 | Notification queue and delivery-state reporting | Optional remote companion only; no cloud dependency for core safety or local operation. | PLANNED only; design and tests open |
+| MFR-095 | EMC and electrical-noise health resilience | Requires EMC design review and applicable immunity/emissions testing; not a claim of certification. | PLANNED only; design and tests open |
+
+## 3. Function-to-system traceability matrix
+
+Every function must ultimately link to a controlled requirement, exact system interface, approved BOM line/MPN, CAD/electrical/software revision, numeric acceptance criterion, test procedure, raw evidence and reviewer. The matrix below identifies the primary subsystem and evidence route; it does **not** mean those interfaces or parts are already selected.
+
+| Function ID | Function | Primary system/interface | Required BOM group (all exact MPNs TBD) | Minimum verification route | Status |
+|---|---|---|---|---|---|
+| MFR-001 | Indoor supervised mobility | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-002 | Differential/selected drive control | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-003 | Obstacle detection | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-004 | Obstacle avoidance | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-005 | Protective stop on obstacle uncertainty | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-006 | Physical emergency stop | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-007 | Motor disable / restart interlock | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-008 | Localisation / position awareness | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-009 | Dock approach and alignment | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-010 | Automatic charging initiation | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-011 | Charging completion and charge-state reporting | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-012 | Safe low-battery behaviour | Mobility / drive / docking / protective stop | Drive, wheel, brake, dock, safety controller | Static review + simulation + supervised physical tests | TBD / HOLD |
+| MFR-013 | Temperature measurement | Environmental sensing | Environmental sensor, sensor mount, harness | Contract tests + calibration + controlled bench tests | TBD / HOLD |
+| MFR-014 | Relative-humidity measurement | Environmental sensing | Environmental sensor, sensor mount, harness | Contract tests + calibration + controlled bench tests | TBD / HOLD |
+| MFR-015 | Water-leak / water-presence detection | Environmental sensing | Environmental sensor, sensor mount, harness | Contract tests + calibration + controlled bench tests | TBD / HOLD |
+| MFR-016 | Moisture trend monitoring | Environmental sensing | Environmental sensor, sensor mount, harness | Contract tests + calibration + controlled bench tests | TBD / HOLD |
+| MFR-017 | Abnormal temperature trend alert | Environmental sensing | Environmental sensor, sensor mount, harness | Contract tests + calibration + controlled bench tests | TBD / HOLD |
+| MFR-018 | Environmental change detection | Environmental sensing | Environmental sensor, sensor mount, harness | Contract tests + calibration + controlled bench tests | TBD / HOLD |
+| MFR-019 | Ambient light measurement | Environmental sensing | Environmental sensor, sensor mount, harness | Contract tests + calibration + controlled bench tests | TBD / HOLD |
+| MFR-020 | Sound-level/event awareness | Environmental sensing | Environmental sensor, sensor mount, harness | Contract tests + calibration + controlled bench tests | TBD / HOLD |
+| MFR-021 | Odour / air-quality proxy sensing | Environmental sensing | Environmental sensor, sensor mount, harness | Contract tests + calibration + controlled bench tests | TBD / HOLD |
+| MFR-022 | Visual scene/context analysis | Vision/audio privacy and capture control | Each camera + dedicated shutter + independent capture inhibit; microphone control | Data-flow tests + per-device physical inspection/fault injection | TBD / HOLD |
+| MFR-023 | Camera physical privacy shutter — one per camera | Vision/audio privacy and capture control | Each camera + dedicated shutter + independent capture inhibit; microphone control | Data-flow tests + per-device physical inspection/fault injection | TBD / HOLD |
+| MFR-024 | Per-camera hardware capture inhibit | Vision/audio privacy and capture control | Each camera + dedicated shutter + independent capture inhibit; microphone control | Data-flow tests + per-device physical inspection/fault injection | TBD / HOLD |
+| MFR-025 | Camera shutter fault / unknown-state handling | Vision/audio privacy and capture control | Each camera + dedicated shutter + independent capture inhibit; microphone control | Data-flow tests + per-device physical inspection/fault injection | TBD / HOLD |
+| MFR-026 | No face recognition / resident identification | Vision/audio privacy and capture control | Each camera + dedicated shutter + independent capture inhibit; microphone control | Data-flow tests + per-device physical inspection/fault injection | TBD / HOLD |
+| MFR-027 | Microphone privacy control | Vision/audio privacy and capture control | Each camera + dedicated shutter + independent capture inhibit; microphone control | Data-flow tests + per-device physical inspection/fault injection | TBD / HOLD |
+| MFR-028 | No persistent indoor image/video by default | Vision/audio privacy and capture control | Each camera + dedicated shutter + independent capture inhibit; microphone control | Data-flow tests + per-device physical inspection/fault injection | TBD / HOLD |
+| MFR-029 | Sensor health monitoring | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-030 | Observation provenance | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-031 | Uncertainty-aware event assessment | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-032 | Event severity and prioritisation | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-033 | Evidence-linked explanations | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-034 | Human-reviewed recommendations | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-035 | Local event history | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-036 | Alert acknowledgement / dismissal | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-037 | Local status interface | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-038 | Local-first/offline operation | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-039 | Remote companion / notifications | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-040 | Multi-unit household event coordination | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-041 | Fault logging and recovery | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-042 | Secure update and rollback | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-043 | User permissions and pairing | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-044 | Maintenance and diagnostics | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-045 | Calibration / reference status | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-046 | Multi-floor assignment / coverage status | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-047 | Data export and deletion | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-048 | Startup self-check | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-049 | Safe shutdown and recovery | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-050 | Product manual and quick-start support | Data, event, software, offline, security and service | Compute, MCU, storage, UI, network/security interfaces | Unit/contract/security tests + offline integration | TBD / HOLD |
+| MFR-051 | Robot vibration measurement | Vibration sensing and condition monitoring | IMU / vibration sensor + mounts + drive components | Calibration + reference instrument + motor/load/surface bench tests | TBD / HOLD |
+| MFR-052 | Motor and gearbox vibration condition monitoring | Vibration sensing and condition monitoring | IMU / vibration sensor + mounts + drive components | Calibration + reference instrument + motor/load/surface bench tests | TBD / HOLD |
+| MFR-053 | Wheel, bearing and fastener vibration anomaly monitoring | Vibration sensing and condition monitoring | IMU / vibration sensor + mounts + drive components | Calibration + reference instrument + motor/load/surface bench tests | TBD / HOLD |
+| MFR-054 | Environmental vibration observation | Vibration sensing and condition monitoring | IMU / vibration sensor + mounts + drive components | Calibration + reference instrument + motor/load/surface bench tests | TBD / HOLD |
+| MFR-055 | Tilt, pitch, roll and tip-over risk monitoring | Mobility perception and collision/edge safety | Range/depth sensors, bumper, encoders, drive, wheel guards | Simulation + coverage tests + supervised physical tests | TBD / HOLD |
+| MFR-056 | Cliff, stair-edge and drop-off detection | Mobility perception and collision/edge safety | Range/depth sensors, bumper, encoders, drive, wheel guards | Simulation + coverage tests + supervised physical tests | TBD / HOLD |
+| MFR-057 | Physical bumper/contact detection | Mobility perception and collision/edge safety | Range/depth sensors, bumper, encoders, drive, wheel guards | Simulation + coverage tests + supervised physical tests | TBD / HOLD |
+| MFR-058 | Wheel jam, slip and traction-loss detection | Mobility perception and collision/edge safety | Range/depth sensors, bumper, encoders, drive, wheel guards | Simulation + coverage tests + supervised physical tests | TBD / HOLD |
+| MFR-059 | Person and pet presence awareness | Mobility perception and collision/edge safety | Range/depth sensors, bumper, encoders, drive, wheel guards | Simulation + coverage tests + supervised physical tests | TBD / HOLD |
+| MFR-060 | Threshold, cable and floor-hazard awareness | Mobility perception and collision/edge safety | Range/depth sensors, bumper, encoders, drive, wheel guards | Simulation + coverage tests + supervised physical tests | TBD / HOLD |
+| MFR-061 | Internal electronics temperature monitoring | Power, battery, charging, sensor health and status | Cells/pack/BMS/charger, power rails, thermal sensors, indicators | Electrical analysis + protection fault injection + battery/thermal lab tests | TBD / HOLD |
+| MFR-062 | Battery temperature and pack health monitoring | Power, battery, charging, sensor health and status | Cells/pack/BMS/charger, power rails, thermal sensors, indicators | Electrical analysis + protection fault injection + battery/thermal lab tests | TBD / HOLD |
+| MFR-063 | Power-rail voltage/current monitoring | Power, battery, charging, sensor health and status | Cells/pack/BMS/charger, power rails, thermal sensors, indicators | Electrical analysis + protection fault injection + battery/thermal lab tests | TBD / HOLD |
+| MFR-064 | Charging foreign-object and abnormal-heat protection | Power, battery, charging, sensor health and status | Cells/pack/BMS/charger, power rails, thermal sensors, indicators | Electrical analysis + protection fault injection + battery/thermal lab tests | TBD / HOLD |
+| MFR-065 | Dock connection and charge interlock verification | Power, battery, charging, sensor health and status | Cells/pack/BMS/charger, power rails, thermal sensors, indicators | Electrical analysis + protection fault injection + battery/thermal lab tests | TBD / HOLD |
+| MFR-066 | Sensor obstruction and contamination detection | Power, battery, charging, sensor health and status | Cells/pack/BMS/charger, power rails, thermal sensors, indicators | Electrical analysis + protection fault injection + battery/thermal lab tests | TBD / HOLD |
+| MFR-067 | Enclosure-open / service-state detection | Power, battery, charging, sensor health and status | Cells/pack/BMS/charger, power rails, thermal sensors, indicators | Electrical analysis + protection fault injection + battery/thermal lab tests | TBD / HOLD |
+| MFR-068 | Watchdog and control-heartbeat supervision | Power, battery, charging, sensor health and status | Cells/pack/BMS/charger, power rails, thermal sensors, indicators | Electrical analysis + protection fault injection + battery/thermal lab tests | TBD / HOLD |
+| MFR-069 | Audible/visual status indication | Power, battery, charging, sensor health and status | Cells/pack/BMS/charger, power rails, thermal sensors, indicators | Electrical analysis + protection fault injection + battery/thermal lab tests | TBD / HOLD |
+| MFR-070 | Local map and permitted-zone configuration | Mapping, safe motion, mechanical service and recovery | Compute, localization sensors, harness, fasteners, service interfaces | Simulation + CAD inspection + supervised physical tests | TBD / HOLD |
+| MFR-071 | Sensor-to-sensor time synchronisation | Mapping, safe motion, mechanical service and recovery | Compute, localization sensors, harness, fasteners, service interfaces | Simulation + CAD inspection + supervised physical tests | TBD / HOLD |
+| MFR-072 | Safe motion envelope enforcement | Mapping, safe motion, mechanical service and recovery | Compute, localization sensors, harness, fasteners, service interfaces | Simulation + CAD inspection + supervised physical tests | TBD / HOLD |
+| MFR-073 | Cable routing and entanglement protection | Mapping, safe motion, mechanical service and recovery | Compute, localization sensors, harness, fasteners, service interfaces | Simulation + CAD inspection + supervised physical tests | TBD / HOLD |
+| MFR-074 | Mechanical fastener/structure inspection support | Mapping, safe motion, mechanical service and recovery | Compute, localization sensors, harness, fasteners, service interfaces | Simulation + CAD inspection + supervised physical tests | TBD / HOLD |
+| MFR-075 | Safe manual recovery and transport mode | Mapping, safe motion, mechanical service and recovery | Compute, localization sensors, harness, fasteners, service interfaces | Simulation + CAD inspection + supervised physical tests | TBD / HOLD |
+| MFR-076 | Fail-safe braking and holding | Independent drive safety chain | Brake, motor power isolation, safety MCU, watchdog | Schematic review + fault injection + E-stop/stop-distance physical tests | TBD / HOLD |
+| MFR-077 | Safety-gated power-up and restart | Independent drive safety chain | Brake, motor power isolation, safety MCU, watchdog | Schematic review + fault injection + E-stop/stop-distance physical tests | TBD / HOLD |
+| MFR-078 | Localisation-confidence motion inhibit | Independent drive safety chain | Brake, motor power isolation, safety MCU, watchdog | Schematic review + fault injection + E-stop/stop-distance physical tests | TBD / HOLD |
+| MFR-079 | Independent safety-command arbitration | Independent drive safety chain | Brake, motor power isolation, safety MCU, watchdog | Schematic review + fault injection + E-stop/stop-distance physical tests | TBD / HOLD |
+| MFR-080 | Battery short-circuit and overcurrent protection supervision | Battery electrical and thermal protection | Cells, BMS, fuse, contactors, pack enclosure, thermal sensors | Datasheet review + electrical fault tests + qualified battery lab | TBD / HOLD |
+| MFR-081 | Cell imbalance and voltage-limit supervision | Battery electrical and thermal protection | Cells, BMS, fuse, contactors, pack enclosure, thermal sensors | Datasheet review + electrical fault tests + qualified battery lab | TBD / HOLD |
+| MFR-082 | Battery thermal fault isolation | Battery electrical and thermal protection | Cells, BMS, fuse, contactors, pack enclosure, thermal sensors | Datasheet review + electrical fault tests + qualified battery lab | TBD / HOLD |
+| MFR-083 | Internal liquid-ingress detection and response | Enclosure environmental protection | Internal liquid/condensation sensors, seals, enclosure, isolation | Ingress/condensation chamber tests + safe-state verification | TBD / HOLD |
+| MFR-084 | Internal condensation-risk monitoring | Enclosure environmental protection | Internal liquid/condensation sensors, seals, enclosure, isolation | Ingress/condensation chamber tests + safe-state verification | TBD / HOLD |
+| MFR-085 | Charging polarity and contact-fault protection | Docking and charge electrical safety | Dock contacts, alignment sensors, charger, BMS, protection | Misalignment/reverse-polarity/contact-fault bench tests | TBD / HOLD |
+| MFR-086 | Dock approach obstruction and alignment recovery | Docking and charge electrical safety | Dock contacts, alignment sensors, charger, BMS, protection | Misalignment/reverse-polarity/contact-fault bench tests | TBD / HOLD |
+| MFR-087 | Wheel and drivetrain pinch-point guarding | Mechanical guarding and motion integrity | Wheel/gear guards, encoders, brake, drive isolation | CAD access review + probe/entrapment and unexpected-motion tests | TBD / HOLD |
+| MFR-088 | Unexpected-motion detection | Mechanical guarding and motion integrity | Wheel/gear guards, encoders, brake, drive isolation | CAD access review + probe/entrapment and unexpected-motion tests | TBD / HOLD |
+| MFR-089 | Calibration drift and due-status supervision | Measurement quality and sensor fusion | Sensor registry, reference instruments, calibration records | Calibration drift and cross-sensor fault-injection tests | TBD / HOLD |
+| MFR-090 | Cross-sensor disagreement detection | Measurement quality and sensor fusion | Sensor registry, reference instruments, calibration records | Calibration drift and cross-sensor fault-injection tests | TBD / HOLD |
+| MFR-091 | Local storage integrity and capacity supervision | Local data integrity | Storage, filesystem, event log, retention controls | Capacity exhaustion, power-loss, corruption and recovery tests | TBD / HOLD |
+| MFR-092 | Secure boot and firmware integrity verification | Platform boot and firmware trust | Compute/MCU boot chain, secure storage, firmware | Platform capability review + tamper/rollback tests | TBD / HOLD |
+| MFR-093 | Authenticated local access and session revocation | Local identity and access control | Local UI, pairing/authentication, credential/session store | Threat review + access-control and revocation tests | TBD / HOLD |
+| MFR-094 | Notification queue and delivery-state reporting | Notification transport state | Local event queue, optional companion interface | Offline/queue/retry/delivery-state tests; local alerts independent | TBD / HOLD |
+| MFR-095 | EMC and electrical-noise health resilience | EMC and electrical-noise resilience | PCB, harness, grounding, shielding, sensors, radio | EMC design review + applicable immunity/emissions laboratory tests | TBD / HOLD |
+
+## 4. Cross-cutting design controls not counted as separate user functions
+
+The following remain mandatory engineering requirements even when they are not counted as an additional user-facing function:
+- Physical E-stop, independent drive power inhibit, brake/hold response, restart interlock and safety-command priority.
+- Per-camera dedicated manual opaque shutter and independent hardware capture inhibit; CLOSED/UNKNOWN/FAULT must block capture and downstream image use.
+- Separate physical/electrical microphone mute if any microphone is fitted.
+- No face recognition, no certified-alarm replacement, no AI-direct hazardous actuation, no unverified remote shutter control.
+- Non-China origin/control evidence for every component, material, production input and critical sub-tier; unknown evidence = HOLD.
+- Complete native CAD, drawings, ICD, wiring, BOM, mass/CoG, thermal, FEA, EMC, environmental and serviceability closure.
+- Human authority, local-first operation, offline-safe behaviour, data minimisation and no unsupported safety claims.
+
+## 5. Verification campaign — run everything that is executable, do not fake physical tests
+
+| Level | What can be run now | What it establishes | What it cannot establish |
+|---|---|---|---|
+| T0 | Requirements consistency, IDs, links, schemas, static security/workflow review | Repository/document contracts | Runtime, physical safety or sensor performance |
+| T1 | Dependency-free Python unit/contract tests, compileall, adapter tests | Tested software behaviour for covered cases | Sensor accuracy, calibration or mechanical safety |
+| T2 | Reproducible reference CAD and available simulations | Only the exact reference geometry/model and assumptions tested | Full approved robot assembly, dynamic tolerance/swept volume or physical performance |
+| T3 | Sensor calibration, motor/gearbox vibration, battery/charger, EMC and fault-injection bench tests | Exact selected hardware under recorded bench conditions | Whole-home performance or certification |
+| T4 | Supervised mobility, edge/drop-off, person/pet, braking, ingress, durability and coverage tests | Performance only in the documented controlled environment | Universal reliability, unattended safety or certification |
+
+## 6. Current verification status
+
+- Current inspected head before this audit: `71570b592d4ae07febc5b7e4682856aaa4067528`.
+- On that exact head, five PR workflows were found completed successfully: Full Unit Test Suite, R04 Reference CAD Reproduction, Shared AI Core Adapter, Security Audit and Repository Quality Gate.
+- The previous Full Unit Test Suite reported 82 passing tests and compileall success.
+- The R04 workflow is a reference-only 20-part/190-pair static geometry check plus envelope smoke test; it is not complete product CAD.
+- After this audit commit, all workflows must be checked again against the new exact head. Do not carry forward prior PASS results to a changed commit.
+- Hardware-dependent tests remain NOT RUN until approved hardware, exact MPNs, calibration references, controlled fixtures and safe test authorisation exist.
+
+## 7. Non-negotiable scope and deferral rule
+
+Prototype 1 must implement the greatest practical number of planned functions. The maximum of three applies only to functions formally deferred after technical assessment and explicit Founder approval. A missing design, MPN, integration or test is HOLD, not an approved deferral. If more than three functions remain genuinely infeasible, factory design closure must not proceed.
+
+## 8. Current conclusion
+
+**Requirements inventory: 95 functions registered. System-level gap audit: 20 additional requirements added. Software/repository status: to be rerun on the post-audit commit. Engineering and physical status: HOLD. NOT READY FOR EVT. NOT FOR MANUFACTURE.**
+
+No component purchase, supplier commitment, factory payment, deposit, fabrication or manufacturing release is authorised by this document.

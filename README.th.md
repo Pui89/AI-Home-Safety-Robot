@@ -401,5 +401,6 @@ AI HOME ออกแบบสำหรับพื้นที่ภายใน
 - [มาตรฐานการออกแบบต้นแบบแรก Premium Non-China](engineering/prototype-1/AI_HOME_PROTOTYPE_1_PREMIUM_NON_CHINA_DESIGN_BASELINE_V1.0.md)
 - [ทะเบียน BOM ต้นแบบแรก Premium Non-China](engineering/prototype-1/PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv)
 - [ทะเบียนฟังก์ชันหลัก Prototype 1 — ทำให้ได้มากที่สุด และเลื่อนได้ไม่เกิน 3 ฟังก์ชันเมื่อมีหลักฐาน](engineering/prototype-1/AI_HOME_PROTOTYPE_1_MASTER_FUNCTION_REGISTER_V1.0.md)
+- [รายงานตรวจช่องว่างและตารางเชื่อมโยงฟังก์ชันกับระบบ Prototype 1 ทั้ง 95 รายการ](engineering/prototype-1/AI_HOME_PROTOTYPE_1_GAP_AUDIT_AND_TRACEABILITY_MATRIX_V1.0.md) — เชื่อมโยงระบบ กลุ่ม BOM และหลักฐานทดสอบ โดยยังไม่ถือเป็นหลักฐานว่าฟังก์ชันทำงานจริง
 
 เอกสารนี้เป็นอำนาจกำหนดทิศทางวัสดุและการจัดหาของต้นแบบแรก ไม่ได้หมายความว่า BOM ผู้ผลิต CAD หรือหุ่นยนต์จริงเสร็จแล้ว ทุกรายการยัง HOLD จนกว่าจะมีหลักฐานและอนุมัติ และยังไม่อนุญาตให้ซื้อหรือผลิต

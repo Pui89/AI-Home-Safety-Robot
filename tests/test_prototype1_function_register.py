@@ -14,7 +14,7 @@ class Prototype1FunctionRegisterTests(unittest.TestCase):
 
     def test_function_ids_are_unique_and_sequential(self):
         ids = re.findall(r"^\| (MFR-\d{3}) \|", self.text, flags=re.MULTILINE)
-        expected = [f"MFR-{number:03d}" for number in range(1, 76)]
+        expected = [f"MFR-{number:03d}" for number in range(1, 96)]
         self.assertEqual(ids, expected)
         self.assertEqual(len(ids), len(set(ids)))
 
@@ -42,6 +42,34 @@ class Prototype1FunctionRegisterTests(unittest.TestCase):
             "MFR-068 | Watchdog and control-heartbeat supervision",
         ):
             self.assertIn(phrase, self.text)
+
+    def test_additional_system_safety_and_integrity_gaps_are_present(self):
+        for phrase in (
+            "MFR-076 | Fail-safe braking and holding",
+            "MFR-077 | Safety-gated power-up and restart",
+            "MFR-078 | Localisation-confidence motion inhibit",
+            "MFR-079 | Independent safety-command arbitration",
+            "MFR-080 | Battery short-circuit and overcurrent protection supervision",
+            "MFR-081 | Cell imbalance and voltage-limit supervision",
+            "MFR-082 | Battery thermal fault isolation",
+            "MFR-083 | Internal liquid-ingress detection and response",
+            "MFR-084 | Internal condensation-risk monitoring",
+            "MFR-085 | Charging polarity and contact-fault protection",
+            "MFR-086 | Dock approach obstruction and alignment recovery",
+            "MFR-087 | Wheel and drivetrain pinch-point guarding",
+            "MFR-088 | Unexpected-motion detection",
+            "MFR-089 | Calibration drift and due-status supervision",
+            "MFR-090 | Cross-sensor disagreement detection",
+            "MFR-091 | Local storage integrity and capacity supervision",
+            "MFR-092 | Secure boot and firmware integrity verification",
+            "MFR-093 | Authenticated local access and session revocation",
+            "MFR-094 | Notification queue and delivery-state reporting",
+            "MFR-095 | EMC and electrical-noise health resilience",
+        ):
+            self.assertIn(phrase, self.text)
+
+    def test_gap_matrix_is_linked(self):
+        self.assertIn("AI_HOME_PROTOTYPE_1_GAP_AUDIT_AND_TRACEABILITY_MATRIX_V1.0.md", self.text)
 
     def test_deferred_function_limit_is_not_an_implementation_cap(self):
         self.assertIn("greatest practical number of planned product functions", self.text)

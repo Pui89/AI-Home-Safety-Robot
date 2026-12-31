@@ -1160,4 +1160,6 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - [Prototype 1 Premium Non-China BOM Register](engineering/prototype-1/PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv)
 - [Prototype 1 Master Function Register — maximize implemented functions; no more than three approved deferrals](engineering/prototype-1/AI_HOME_PROTOTYPE_1_MASTER_FUNCTION_REGISTER_V1.0.md)
 
+- [Prototype 1 Gap Audit & Function-to-System Traceability Matrix](engineering/prototype-1/AI_HOME_PROTOTYPE_1_GAP_AUDIT_AND_TRACEABILITY_MATRIX_V1.0.md) — maps all 95 functions to subsystem interfaces, BOM groups and verification evidence; requirements only, not implementation proof.
+
 This baseline is design authority for Prototype 1 material/sourcing decisions. It does not claim that the BOM, supplier selection, CAD geometry or physical prototype is complete. All lines remain HOLD until evidenced and approved. No purchase or manufacturing is authorized.
