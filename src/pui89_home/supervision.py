@@ -212,6 +212,8 @@ def assess_startup_self_check(checks: dict[str, bool]) -> SupervisionAssessment:
     for name, result in checks.items():
         if not isinstance(name, str) or not name.strip():
             failures.append("self_check_name_invalid")
+        elif name not in REQUIRED_SOFTWARE_STARTUP_CHECKS:
+            failures.append(f"self_check_unknown:{name}")
         if result is not True:
             failures.append(f"self_check_not_passed:{name}")
     if failures:
