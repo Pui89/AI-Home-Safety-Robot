@@ -76,7 +76,7 @@ def evaluate_delivery_attempt(
     if consumed >= policy.max_attempts:
         return DeliveryDecision(DeliveryState.DEAD_LETTER, None, consumed, "retry_limit_reached")
     return DeliveryDecision(
-        DeliveryState.RETRY_WAIT, policy.delay_for_attempt(consumed + 1),
+        DeliveryState.RETRY_WAIT, policy.delay_for_attempt(consumed),
         consumed, "no_delivery_receipt_retry_scheduled"
     )
 

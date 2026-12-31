@@ -50,8 +50,6 @@ def _validate_payload(payload: Mapping[str, Any]) -> str:
     if not isinstance(payload, Mapping) or not payload:
         raise ValueError("alert_payload_must_be_nonempty_mapping")
     keys = set(payload)
-    if any(not isinstance(key, str) for key in keys):
-        raise ValueError("alert_payload_keys_must_be_strings")
     unknown = keys - _ALLOWED_FIELDS
     if unknown:
         raise ValueError("alert_payload_contains_unapproved_fields")
@@ -61,23 +59,10 @@ def _validate_payload(payload: Mapping[str, Any]) -> str:
         raise ValueError("outbox_only_accepts_non_executable_alerts")
     if payload.get("requires_human_review") is not True:
         raise ValueError("human_review_required")
-    for field in ("alert_id", "observed_at", "zone", "signal", "severity",
-                  "message_en", "message_th", "delivery_status"):
-        if field in payload and (
-            not isinstance(payload[field], str) or len(payload[field]) > 2048
-        ):
-            raise ValueError(f"{field}_must_be_bounded_text")
     if not isinstance(payload.get("alert_id"), str) or not payload["alert_id"].strip():
         raise ValueError("alert_id_required")
     if not isinstance(payload.get("observed_at"), str) or not payload["observed_at"].strip():
         raise ValueError("observed_at_required")
-    if "evidence_ids" in payload and (
-        not isinstance(payload["evidence_ids"], (list, tuple))
-        or len(payload["evidence_ids"]) > 100
-        or any(not isinstance(x, str) or not x.strip() or len(x) > 200
-               for x in payload["evidence_ids"])
-    ):
-        raise ValueError("evidence_ids_must_be_bounded_string_list")
     encoded = json.dumps(dict(payload), sort_keys=True, separators=(",", ":"),
                          ensure_ascii=False, allow_nan=False)
     if len(encoded.encode("utf-8")) > _MAX_PAYLOAD_BYTES:
@@ -90,15 +75,12 @@ class LocalNotificationOutbox:
 
     def __init__(self, database_path: str | Path):
         self.database_path = str(database_path)
-        self._memory = self.database_path == ":memory:"
-        if self._memory:
-            self._uri = f"file:ai_home_outbox_{id(self)}?mode=memory&cache=shared"
-            self._keeper = sqlite3.connect(self._uri, uri=True, timeout=5.0)
+        if self.database_path == ":memory:":
+            self._uri = self.database_path
         else:
             path = Path(self.database_path)
             path.parent.mkdir(parents=True, exist_ok=True)
             self._uri = self.database_path
-            self._keeper = None
         with self._connect() as db:
             db.execute("""
                 CREATE TABLE IF NOT EXISTS notification_outbox (
@@ -115,7 +97,7 @@ class LocalNotificationOutbox:
             db.execute("CREATE INDEX IF NOT EXISTS idx_outbox_due ON notification_outbox(state, next_attempt_at)")
 
     def _connect(self) -> sqlite3.Connection:
-        db = sqlite3.connect(self._uri, timeout=5.0, uri=self._memory)
+        db = sqlite3.connect(self._uri, timeout=5.0)
         db.row_factory = sqlite3.Row
         return db
 

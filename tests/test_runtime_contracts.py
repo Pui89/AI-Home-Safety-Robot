@@ -24,6 +24,7 @@ class DeliveryContractTests(unittest.TestCase):
         r = evaluate_delivery_attempt(1, transport_available=True, receipt_received=False)
         self.assertEqual(r.state, DeliveryState.RETRY_WAIT)
         self.assertEqual(r.attempts_consumed, 2)
+        self.assertEqual(r.retry_after_seconds, 10.0)
 
     def test_retry_limit_dead_letters(self):
         r = evaluate_delivery_attempt(4, transport_available=True, receipt_received=False,
