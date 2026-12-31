@@ -259,3 +259,12 @@ Latest exact-head CI at commit `61e83a6d4a13e5369e7944443a7e4fb863c62456`: GitHu
 - Added regression tests proving corrupted states cannot be converted to DELIVERED even when a caller supplies a positive receipt, and oversized keys are rejected.
 - Verification for this increment: pending exact-HEAD full unit suite and compileall. Earlier Actions #505 succeeded on the previous HEAD only; do not extend that PASS to these changes.
 - This remains a local SQLite contract only; no provider delivery, encrypted storage, process-level concurrency/fault-injection proof, or physical device validation is claimed.
+
+
+## 2027-01-01 household-network privacy normalization hardening
+
+- Nested household-network metadata keys are now normalized with Unicode NFKC, case-folding and alphanumeric filtering before sensitive-key matching. This closes separator and full-width Unicode alias bypasses in nested keys.
+- Nested string values that match the email-address pattern are rejected, complementing the existing length/type/depth bounds.
+- Regression tests cover `e-mail`, full-width `Ｅｍａｉｌ`, full-width face-embedding aliases, and email-shaped nested values.
+- Verification for this increment: pending full unit suite and compileall on the exact final HEAD. No CI PASS is claimed until that run completes.
+- This remains a pure admission contract; it does not implement TLS, certificate verification, cryptographic device identity, sockets, or cross-device replay-state persistence.
