@@ -51,7 +51,8 @@ jobs:
         run: python cad/r04_reproduction/build_ai_home_r04.py
 
       - name: Validate generated URDF XML
-        run: python -c "import xml.etree.ElementTree as ET; ET.parse('cad/r04_reproduction/ros2_description/urdf/ai_home_r04.urdf'); print('PASS: generated URDF XML parses')"
+        run: |
+          python -c "import xml.etree.ElementTree as ET; ET.parse('cad/r04_reproduction/ros2_description/urdf/ai_home_r04.urdf'); print('PASS: generated URDF XML parses')"
 
       - name: Reproduce static 190-pair audit
         run: python cad/r04_reproduction/tools/pairwise_clearance_audit.py
