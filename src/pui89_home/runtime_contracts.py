@@ -39,7 +39,9 @@ class RetryPolicy:
         saturation_attempt = max(1, math.ceil(math.log2(self.max_delay_seconds) - math.log2(self.base_delay_seconds)) + 1)
         if attempt_number >= saturation_attempt:
             return self.max_delay_seconds
-        return min(self.base_delay_seconds * (2 ** (attempt_number - 1)), self.max_delay_seconds)
+        # Scale the base float directly. Building 2**n first can overflow even
+        # when a very small base delay would keep the final product in range.
+        return math.ldexp(self.base_delay_seconds, attempt_number - 1)
 
 
 @dataclass(frozen=True)

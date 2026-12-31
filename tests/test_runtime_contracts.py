@@ -1,4 +1,5 @@
 """Tests for AI HOME runtime delivery, navigation and battery contracts."""
+import math
 import unittest
 
 from pui89_home.runtime_contracts import (
@@ -44,6 +45,16 @@ class DeliveryContractTests(unittest.TestCase):
     def test_extreme_attempt_number_saturates_without_huge_exponent(self):
         p = RetryPolicy(max_attempts=8, base_delay_seconds=2, max_delay_seconds=10)
         self.assertEqual(p.delay_for_attempt(10**9), 10)
+
+    def test_tiny_base_delay_with_large_valid_exponent_does_not_overflow(self):
+        p = RetryPolicy(base_delay_seconds=1e-300, max_delay_seconds=1e300)
+        actual = p.delay_for_attempt(1500)
+        self.assertTrue(math.isfinite(actual))
+        self.assertEqual(actual, math.ldexp(1e-300, 1499))
+
+    def test_tiny_base_delay_saturates_at_maximum(self):
+        p = RetryPolicy(base_delay_seconds=1e-300, max_delay_seconds=1e300)
+        self.assertEqual(p.delay_for_attempt(2000), 1e300)
 
     def test_invalid_retry_policy_object_rejected(self):
         with self.assertRaisesRegex(ValueError, "retry_policy_invalid"):
