@@ -55,6 +55,24 @@ class HFVisionAdapterTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 hf_vision.detect_objects(None, ["", "  "])
 
+    def test_download_flag_requires_literal_boolean(self):
+        with self.assertRaisesRegex(ValueError, "allow_download_must_be_boolean"):
+            hf_vision._local_only("yes")
+
+    def test_threshold_requires_finite_non_boolean_number(self):
+        with patch.dict("sys.modules", {"torch": None}):
+            for threshold in (True, float("nan"), "0.5", 10 ** 10000):
+                with self.subTest(threshold_type=type(threshold).__name__), self.assertRaises(ValueError):
+                    hf_vision.detect_objects(None, ["person"], threshold=threshold)
+
+    def test_labels_are_bounded_strings_and_image_shape_is_checked(self):
+        with patch.dict("sys.modules", {"torch": None}):
+            for labels in ("person", ["x" * 129], [f"class-{i}" for i in range(101)]):
+                with self.subTest(labels_type=type(labels).__name__), self.assertRaises(ValueError):
+                    hf_vision.detect_objects(None, labels)
+            with self.assertRaisesRegex(ValueError, "image_size_invalid"):
+                hf_vision.detect_objects(None, ["person"])
+
     def test_adapter_keeps_outputs_as_reviewable_proposals(self):
         source = Path(hf_vision.__file__).read_text(encoding="utf-8")
         self.assertIn("MODEL_PROPOSAL_REQUIRES_REVIEW", source)

@@ -296,3 +296,13 @@ Latest exact-head CI at commit `61e83a6d4a13e5369e7944443a7e4fb863c62456`: GitHu
 - Added regression tests for integer/string substitutes in safety action/evidence flags and oversized audio class-score mappings/labels.
 - Verification: included in the same consolidated exact-head CI run as the cross-module metadata/timestamp changes; no PASS is claimed before workflow completion.
 - No validated audio model, live microphone, physical safety circuit, actuator, motor, or certified alarm is implemented by these software contracts.
+
+
+## 2027-01-01 strict perception and local model-adapter input validation
+
+- Indoor perception now rejects invalid frame objects into an explicit SAFE_HOLD result, requires literal Boolean camera availability, validates bounded frame identifiers, rejects Boolean/non-numeric timing and localization values, and bounds detections to 100 candidates.
+- Candidate detections now require the expected data type, bounded non-empty label/source strings, four finite non-Boolean normalized box coordinates, finite non-Boolean confidence, and a valid optional distance. Invalid candidates fail closed to SAFE_HOLD.
+- The opt-in local vision adapter now requires a literal Boolean download flag, finite non-Boolean threshold in [0,1], 1–100 bounded non-empty text labels, and a valid positive integer image size before importing the model runtime.
+- Added regression tests for malformed frames, truthy non-Boolean camera state, Boolean numeric fields, invalid detections, oversized detection collections, malformed thresholds, label bounds, download flag type and image shape.
+- Verification: these changes are included in the consolidated full CI run; no PASS is claimed until the exact-head workflow completes.
+- The model adapter remains opt-in and local-cache-only by default. No model weights are downloaded, no hosted inference is used, and no model accuracy or safety capability is claimed. Physical perception, localization, calibration, and obstacle-distance validation remain HOLD.

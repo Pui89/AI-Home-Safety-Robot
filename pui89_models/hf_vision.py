@@ -16,8 +16,19 @@ DEPTH_MODEL_ID = "Intel/dpt-hybrid-midas"
 
 
 def _local_only(allow_download: bool) -> bool:
+    if type(allow_download) is not bool:
+        raise ValueError("allow_download_must_be_boolean")
     env_allows = os.environ.get("PUI89_ALLOW_MODEL_DOWNLOAD", "").strip() == "1"
     return not (allow_download or env_allows)
+
+
+def _finite_number(value: object) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
 
 
 def load_owlv2(*, allow_download: bool = False):
@@ -51,11 +62,24 @@ def detect_objects(image, labels: Iterable[str], *, threshold: float = 0.15,
 
     Results are observations, not verified identities or safety decisions.
     """
-    if not 0.0 <= threshold <= 1.0:
-        raise ValueError("threshold must be between 0 and 1")
-    labels = [str(label).strip() for label in labels if str(label).strip()]
-    if not labels:
-        raise ValueError("provide at least one non-empty text label")
+    if not _finite_number(threshold) or not 0.0 <= threshold <= 1.0:
+        raise ValueError("threshold must be a finite number between 0 and 1")
+    if isinstance(labels, (str, bytes)):
+        raise ValueError("labels_must_be_a_bounded_iterable_of_strings")
+    try:
+        label_items = list(islice(iter(labels), 101))
+    except TypeError as exc:
+        raise ValueError("labels_must_be_a_bounded_iterable_of_strings") from exc
+    if len(label_items) > 100 or any(
+        not isinstance(label, str) or not label.strip() or len(label) > 128
+        for label in label_items
+    ):
+        raise ValueError("labels_must_be_1_to_100_bounded_nonempty_strings")
+    labels = [label.strip() for label in label_items]
+    size = getattr(image, "size", None)
+    if (not isinstance(size, tuple) or len(size) != 2
+            or any(type(dimension) is not int or dimension <= 0 for dimension in size)):
+        raise ValueError("image_size_invalid")
 
     import torch
 

@@ -78,11 +78,22 @@ _OBSTACLE_LABELS = frozenset({
 })
 _PERSON_LABELS = frozenset({"person", "human"})
 
+def _finite_number(value: object) -> bool:
+    return (not isinstance(value, bool) and isinstance(value, (int, float))
+            and isfinite(value))
+
+
 def _valid_detection(detection: Detection) -> bool:
-    if not detection.label or not detection.source or len(detection.bbox_xyxy) != 4:
+    if not isinstance(detection, Detection):
+        return False
+    if (not isinstance(detection.label, str) or not detection.label.strip()
+            or len(detection.label) > 128 or not isinstance(detection.source, str)
+            or not detection.source.strip() or len(detection.source) > 128):
+        return False
+    if not isinstance(detection.bbox_xyxy, (tuple, list)) or len(detection.bbox_xyxy) != 4:
         return False
     values = (*detection.bbox_xyxy, detection.confidence)
-    if not all(isfinite(v) for v in values):
+    if not all(_finite_number(v) for v in values):
         return False
     x1, y1, x2, y2 = detection.bbox_xyxy
     if not (0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1):
@@ -90,7 +101,7 @@ def _valid_detection(detection: Detection) -> bool:
     if not 0 <= detection.confidence <= 1:
         return False
     if detection.distance_m is not None and (
-        not isfinite(detection.distance_m) or detection.distance_m < 0
+        not _finite_number(detection.distance_m) or detection.distance_m < 0
     ):
         return False
     return True
@@ -106,11 +117,17 @@ def build_indoor_world_state(
     Bounding-box size is never converted into physical distance. Invalid,
     stale or unavailable critical input results in SAFE_HOLD, not a safe claim.
     """
+    if not isinstance(frame, IndoorFrame):
+        return PerceptionResult(
+            WorldState("", "", "UNCERTAIN", 0, (), 0, None, (), ("frame_metadata_invalid",)),
+            ActionProposal(ProposalKind.SAFE_HOLD, "Frame metadata is invalid."),
+            (FailureReport("INVALID_FRAME", "Frame metadata is invalid."),),
+        )
     failures: list[FailureReport] = []
     uncertainty: list[str] = []
     thresholds = (confidence_threshold, stale_after_seconds,
                   near_obstacle_distance_m, minimum_localization_confidence)
-    if not all(isfinite(v) for v in thresholds):
+    if not all(_finite_number(v) for v in thresholds):
         raise ValueError("thresholds must be finite numbers")
     if not 0 <= confidence_threshold <= 1:
         raise ValueError("confidence_threshold must be between 0 and 1")
@@ -120,11 +137,21 @@ def build_indoor_world_state(
         raise ValueError("minimum_localization_confidence must be between 0 and 1")
 
     critical_failure = False
-    if not frame.camera_available:
+    if type(frame.camera_available) is not bool:
+        failures.append(FailureReport("INVALID_CAMERA_STATE", "Camera availability must be a literal Boolean."))
+        uncertainty.append("camera_state_invalid")
+        critical_failure = True
+    elif not frame.camera_available:
         failures.append(FailureReport("CAMERA_UNAVAILABLE", "Camera input is unavailable."))
         uncertainty.append("camera_unavailable")
         critical_failure = True
-    if not isfinite(frame.frame_age_seconds) or frame.frame_age_seconds < 0:
+    if (not isinstance(frame.timestamp, str) or not frame.timestamp.strip()
+            or len(frame.timestamp) > 64 or not isinstance(frame.frame_id, str)
+            or not frame.frame_id.strip() or len(frame.frame_id) > 128):
+        failures.append(FailureReport("INVALID_FRAME_IDENTITY", "Frame timestamp or identifier is invalid."))
+        uncertainty.append("frame_identity_invalid")
+        critical_failure = True
+    if not _finite_number(frame.frame_age_seconds) or frame.frame_age_seconds < 0:
         failures.append(FailureReport("INVALID_FRAME_AGE", "Frame age is invalid."))
         uncertainty.append("frame_freshness_unknown")
         critical_failure = True
@@ -132,15 +159,22 @@ def build_indoor_world_state(
         failures.append(FailureReport("STALE_FRAME", "Frame is older than the allowed freshness limit."))
         uncertainty.append("stale_visual_evidence")
         critical_failure = True
-    if (not isfinite(frame.localization_confidence)
+    if (not _finite_number(frame.localization_confidence)
             or not 0 <= frame.localization_confidence <= 1
             or frame.localization_confidence < minimum_localization_confidence):
         failures.append(FailureReport("LOCALIZATION_UNCERTAIN", "Localization confidence is invalid or below the minimum."))
         uncertainty.append("localization_uncertain")
         critical_failure = True
 
+    detections = frame.detections
+    if not isinstance(detections, (tuple, list)) or len(detections) > 100:
+        failures.append(FailureReport("INVALID_DETECTION_COLLECTION", "Detections must be a list or tuple of at most 100 candidates."))
+        uncertainty.append("detection_collection_invalid")
+        critical_failure = True
+        detections = ()
+
     valid: list[Detection] = []
-    for detection in frame.detections:
+    for detection in detections:
         if not _valid_detection(detection):
             failures.append(FailureReport("INVALID_DETECTION", "A candidate detection failed schema validation."))
             uncertainty.append("invalid_detection_present")
@@ -171,7 +205,8 @@ def build_indoor_world_state(
         proposal = ActionProposal(ProposalKind.CONTINUE_MONITORING, "No supported obstacle proposal was received; continue observation only.")
 
     state = WorldState(
-        timestamp=frame.timestamp, frame_id=frame.frame_id,
+        timestamp=frame.timestamp if isinstance(frame.timestamp, str) else "",
+        frame_id=frame.frame_id if isinstance(frame.frame_id, str) else "",
         status="UNCERTAIN" if critical_failure or uncertainty else "OBSERVED_NOT_VERIFIED_SAFE",
         people_count=people, object_labels=tuple(sorted({d.label for d in valid})),
         obstacle_count=len(obstacles), nearest_obstacle_distance_m=nearest,

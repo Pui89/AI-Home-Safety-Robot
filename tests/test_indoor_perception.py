@@ -47,6 +47,32 @@ class IndoorPerceptionTests(unittest.TestCase):
         self.assertEqual(result.world_state.people_count, 1)
         self.assertNotIn("identity", str(result.to_dict()).lower())
 
+    def test_invalid_frame_object_fails_closed(self):
+        result = build_indoor_world_state(None)
+        self.assertEqual(result.proposal.kind, ProposalKind.SAFE_HOLD)
+        self.assertIn("INVALID_FRAME", {failure.code for failure in result.failures})
+
+    def test_non_boolean_camera_state_fails_closed(self):
+        result = build_indoor_world_state(self.frame(camera_available="false"))
+        self.assertEqual(result.proposal.kind, ProposalKind.SAFE_HOLD)
+        self.assertIn("INVALID_CAMERA_STATE", {failure.code for failure in result.failures})
+
+    def test_boolean_frame_age_and_invalid_detection_types_fail_closed(self):
+        for frame in (self.frame(frame_age_seconds=True), self.frame(detections=(None,))):
+            with self.subTest(frame=frame):
+                result = build_indoor_world_state(frame)
+                self.assertEqual(result.proposal.kind, ProposalKind.SAFE_HOLD)
+
+    def test_detection_collection_size_is_bounded(self):
+        items = tuple(Detection("chair", 0.9, (0.1, 0.1, 0.2, 0.2), 1.5) for _ in range(101))
+        result = build_indoor_world_state(self.frame(detections=items))
+        self.assertEqual(result.proposal.kind, ProposalKind.SAFE_HOLD)
+        self.assertIn("INVALID_DETECTION_COLLECTION", {failure.code for failure in result.failures})
+
+    def test_boolean_thresholds_are_rejected(self):
+        with self.assertRaises(ValueError):
+            build_indoor_world_state(self.frame(), confidence_threshold=True)
+
     def test_invalid_bbox_is_rejected_and_holds(self):
         item = Detection("chair", 0.9, (0.8, 0.2, 0.1, 0.9), 1.5, "test_adapter")
         result = build_indoor_world_state(self.frame(detections=(item,)))
