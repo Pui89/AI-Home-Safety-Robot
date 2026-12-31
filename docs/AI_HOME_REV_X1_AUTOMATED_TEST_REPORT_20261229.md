@@ -1,13 +1,13 @@
 # AI HOME Rev X1 — Automated Test Report
 
 **Last evidence review:** 31 December 2026  
-**Latest completed Full Fast Track:** GitHub Actions Run #43  
-**Commit tested:** `79f1bb65269607fcef5280a8e6d159d918c52b10`  
+**Latest completed Full Fast Track:** GitHub Actions Run #45  
+**Commit tested:** `06a6145eb02e18d84a0c444ee5f53d44fddf03ef`  
 **Release state:** HOLD_NOT_FOR_MANUFACTURE
 
-## Full Fast Track result — Run #43
+## Full Fast Track result — Run #45
 
-<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52938800607>
+<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52939221524>
 
 All three jobs completed successfully:
 
@@ -17,11 +17,11 @@ All three jobs completed successfully:
 | CadQuery envelope and evidence-gated assembly tests | 21 passed |
 | **Automated tests total** | **76 passed** |
 | Reference drawing XML/content validation | PASS separately |
-| Repository hygiene audit | 0 errors; 2 duplicate-image warnings |
-| Security baseline audit | PASS; no high-confidence secret patterns found; 3 unpinned-action warnings |
-| Native FreeCAD macro execution | PASS; HOLD document generated and uploaded |
+| Repository hygiene audit | PASS — 0 errors, 0 warnings |
+| Security baseline audit | PASS — no high-confidence secret patterns; no unpinned-action warnings |
+| Native FreeCAD macro execution | PASS — HOLD document generated and uploaded |
 
-Native FreeCAD artifact: <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52938800607/artifacts/18318384361>
+Native FreeCAD artifact: <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52939221524/artifacts/18319751125>
 
 The native macro report records:
 - `native_freecad_macro_executed = true`
@@ -31,9 +31,9 @@ The native macro report records:
 
 The saved `.FCStd` is a native FreeCAD HOLD reference document containing the owner-target envelope and an empty verified-components group. It is not a populated robot assembly. The artifact was uploaded by CI; reopening the saved document in a separate FreeCAD session has not been verified.
 
-## Warning remediation in progress
+## Warning closure
 
-Run #43 repository hygiene audit found the same 4D concept image repeated in both English and Thai README files. The security baseline identified unpinned action references in the Full Fast Track, daily progress and Shared AI Core smoke workflows. The duplicate README sections have been removed and action references have been pinned to verified upstream commit SHAs. A fresh Full Fast Track run must verify warning closure; do not mark the warnings closed before that run completes.
+Run #43 identified duplicate image references in the English and Thai README files and unpinned GitHub Actions references. The duplicate sections were removed, and all action references reported by the security audit were pinned to verified upstream commit SHAs. Run #45 verifies closure: repository hygiene and security baseline jobs both completed successfully, with zero reported warnings from either audit.
 
 ## Important limitations — still not passed
 
@@ -48,8 +48,8 @@ Run #43 repository hygiene audit found the same 4D concept image repeated in bot
 
 ## Release decision
 
-**PASS:** Run #43 software/repository/CAD pipeline checks listed above.  
-**HOLD:** warning closure pending Run #44; product engineering completeness, component qualification, native populated assembly, physical safety/performance verification, supplier eligibility and manufacturing release.
+**PASS:** Run #45 full software/repository/CAD pipeline and warning-remediation checks.  
+**HOLD:** product engineering completeness, component qualification, native populated assembly, physical safety/performance verification, supplier eligibility and manufacturing release.
 
 This report is evidence of software and CAD-pipeline execution only. It is not a product validation report, physical safety certification or manufacturing approval.
 
