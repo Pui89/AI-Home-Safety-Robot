@@ -78,7 +78,7 @@ class Prototype1FunctionRegisterTests(unittest.TestCase):
                    if lines[i].startswith("## 4. "))
         rows = []
         for line in lines[start:end]:
-            match = re.match(r"^\\|\\s*(MFR-\\d{3})\\s*\\|(.+)\\|$", line)
+            match = re.match(r"^\|\s*(MFR-\d{3})\s*\|(.+)\|$", line)
             if match:
                 cells = [cell.strip() for cell in match.group(2).split("|")]
                 rows.append((match.group(1), cells))
@@ -102,7 +102,7 @@ class Prototype1FunctionRegisterTests(unittest.TestCase):
         master = {
             function_id: name.strip()
             for function_id, name in re.findall(
-                r"^\\|\\s*(MFR-\\d{3})\\s*\\|\\s*([^|]+)\\|",
+                r"^\|\s*(MFR-\d{3})\s*\|\s*([^|]+)\|",
                 self.text, flags=re.MULTILINE
             )
         }
