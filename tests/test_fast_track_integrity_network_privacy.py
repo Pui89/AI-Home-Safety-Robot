@@ -43,6 +43,13 @@ class EventHistoryTests(unittest.TestCase):
  def test_corrupt_sqlite_outbox_fails_closed(self):
   db=Path(self.tmp.name)/"broken.sqlite"; db.write_bytes(b"not a sqlite database")
   with self.assertRaises(Exception): LocalNotificationOutbox(db)
+ def test_normalized_sensitive_key_alias_rejected(self):
+  for key in ("e-mail", "PHONE_NUMBER", "ＦａｃｅＥｍｂｅｄｄｉｎｇ"):
+   with self.subTest(key=key), self.assertRaisesRegex(ValueError, "sensitive_payload_key_rejected"):
+    append_verified_event(self.path, {"event_id":"e1", "meta":{key:"private"}})
+ def test_email_shaped_metadata_value_rejected(self):
+  with self.assertRaisesRegex(ValueError, "sensitive_payload_value_rejected"):
+   append_verified_event(self.path, {"event_id":"e1", "note":"contact user@example.com"})
 
 class HouseholdNetworkTests(unittest.TestCase):
  def setUp(self):
@@ -107,6 +114,13 @@ class PrivacyContractTests(unittest.TestCase):
  def test_nested_sensitive_data_rejected(self):
   for key in ("email","location","resident_id","coordinates"):
    self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False,"evidence_ids":[{key:"x"}]})[0])
+ def test_evidence_ids_must_be_flat_identifiers(self):
+  for values in ([{"note":"private"}], ["x"*129], ["bad value"]):
+   with self.subTest(values=values):
+    self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False,"evidence_ids":values})[0])
+ def test_sensitive_key_alias_and_email_value_rejected(self):
+  self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False,"e-mail":"x"})[0])
+  self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False,"zone":"user@example.com"})[0])
  def test_raw_media_or_unknown_field_rejected(self):
   for k in ("image","audio","email","location"):
    with self.subTest(k=k): self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False,k:"x"})[0])
