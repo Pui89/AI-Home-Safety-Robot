@@ -11,6 +11,16 @@ from enum import Enum
 import math
 
 
+def _finite_number(value: object) -> bool:
+    """Finite numeric check that safely rejects huge integers and booleans."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 class DeliveryState(str, Enum):
     QUEUED_OFFLINE = "QUEUED_OFFLINE"
     RETRY_WAIT = "RETRY_WAIT"
@@ -28,7 +38,7 @@ class RetryPolicy:
         if isinstance(self.max_attempts, bool) or not isinstance(self.max_attempts, int) or self.max_attempts < 1:
             raise ValueError("max_attempts_must_be_positive_integer")
         values = (self.base_delay_seconds, self.max_delay_seconds)
-        if any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(float(x)) or x <= 0 for x in values):
+        if any(isinstance(x, bool) or not isinstance(x, (int, float)) or not _finite_number(x) or x <= 0 for x in values):
             raise ValueError("retry_delays_must_be_positive_finite")
         if self.max_delay_seconds < self.base_delay_seconds:
             raise ValueError("max_delay_must_be_gte_base_delay")
@@ -154,7 +164,7 @@ class BatteryLimits:
             self.minimum_temperature_c, self.maximum_temperature_c,
             self.maximum_charge_current_a, self.minimum_soc_pct, self.maximum_soc_pct,
         )
-        if any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(float(x)) for x in values):
+        if any(isinstance(x, bool) or not isinstance(x, (int, float)) or not _finite_number(x) for x in values):
             raise ValueError("battery_limits_must_be_finite_numbers")
         if self.minimum_voltage_v >= self.maximum_voltage_v:
             raise ValueError("invalid_voltage_limits")
@@ -200,7 +210,7 @@ def evaluate_charge_gate(
         telemetry.state_of_charge_pct, telemetry.observed_age_seconds,
         maximum_observation_age_seconds,
     )
-    if any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(float(x)) for x in numeric):
+    if any(isinstance(x, bool) or not isinstance(x, (int, float)) or not _finite_number(x) for x in numeric):
         return ChargeGateDecision(False, ("battery_numeric_evidence_invalid",))
     if any(type(x) is not bool for x in (telemetry.bms_fault, telemetry.dock_present, telemetry.charger_interlock_ok)):
         return ChargeGateDecision(False, ("battery_boolean_evidence_invalid",))
