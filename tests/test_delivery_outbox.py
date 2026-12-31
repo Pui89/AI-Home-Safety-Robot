@@ -2,6 +2,7 @@
 import sqlite3
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from pui89_home.delivery_outbox import LocalNotificationOutbox
@@ -166,9 +167,17 @@ class LocalNotificationOutboxTests(unittest.TestCase):
             managed.get("managed")
 
     def test_failed_initialization_closes_memory_keeper(self):
-        bad = LocalNotificationOutbox.__new__(LocalNotificationOutbox)
-        with self.assertRaises(RuntimeError):
-            LocalNotificationOutbox.__init__(bad, self.db)
+        keeper = sqlite3.connect(":memory:")
+        instance = LocalNotificationOutbox.__new__(LocalNotificationOutbox)
+        with patch.object(LocalNotificationOutbox, "_connect",
+                          side_effect=RuntimeError("injected_init_failure")):
+            with self.assertRaisesRegex(RuntimeError, "injected_init_failure"):
+                LocalNotificationOutbox.__init__(instance, ":memory:")
+        self.assertIsNone(instance._keeper)
+        self.assertTrue(instance._closed)
+        with self.assertRaises(sqlite3.ProgrammingError):
+            keeper.execute("SELECT 1")
+        keeper.close()
 
 
     def test_failed_storage_write_rolls_back_and_can_retry(self):
