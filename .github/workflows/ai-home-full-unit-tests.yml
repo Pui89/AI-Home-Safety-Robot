@@ -8,6 +8,7 @@ on:
       - "pui89_models/**"
       - "tools/**"
       - "tests/**"
+      - "cad/ai_home_v0_2/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
   pull_request:
     branches: [main]
@@ -16,6 +17,7 @@ on:
       - "pui89_models/**"
       - "tools/**"
       - "tests/**"
+      - "cad/ai_home_v0_2/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
   workflow_dispatch:
 
@@ -46,6 +48,48 @@ jobs:
         env:
           PYTHONPATH: src:pui89_models
         run: python -m unittest discover -s tests -v
+
+      - name: Audit integrated engineering gates (HOLD is expected until objective evidence closes them)
+        run: |
+          python -m py_compile engineering/one-person-build/audit_integrated_release_gates.py
+          set +e
+          python engineering/one-person-build/audit_integrated_release_gates.py > integrated-engineering-gate-audit.json
+          audit_status=$?
+          set -e
+          cat integrated-engineering-gate-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("integrated-engineering-gate-audit.json").read_text(encoding="utf-8"))
+          assert report["gate_count"] == 13, report
+          assert report["closed_gate_count"] == 0, report
+          assert report["partial_gate_count"] == 6, report
+          assert report["blocker_count"] > 0, report
+          assert report["status"] == "HOLD", report
+          print("PASS: 13-gate audit correctly reports 0 closed, 6 partial, 7 open/NOT RUN; HOLD is expected.")
+          PY
+          if [ "$audit_status" -ne 2 ]; then
+            echo "Expected engineering gate audit HOLD exit code 2; got $audit_status"
+            exit 1
+          fi
+
+      - name: Audit CAD release artifact inventory (HOLD is expected until source files exist)
+        run: |
+          python -m py_compile cad/ai_home_v0_2/audit_cad_release_artifacts.py
+          set +e
+          python cad/ai_home_v0_2/audit_cad_release_artifacts.py > cad-release-artifact-inventory.json
+          audit_status=$?
+          set -e
+          cat cad-release-artifact-inventory.json
+          if [ "$audit_status" -ne 0 ] && [ "$audit_status" -ne 2 ]; then
+            echo "Unexpected CAD artifact inventory exit code: $audit_status"
+            exit 1
+          fi
+          if [ "$audit_status" -eq 2 ]; then
+            echo "::warning::CAD release artifact inventory is HOLD; missing source artifacts are explicitly listed."
+          else
+            echo "::notice::All required file categories are present; technical validation and release approval are still required."
+          fi
 
       - name: Compile AI HOME source, tools, models and tests
         run: python -m compileall -q src pui89_models tools tests
