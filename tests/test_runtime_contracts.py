@@ -56,6 +56,11 @@ class DeliveryContractTests(unittest.TestCase):
         p = RetryPolicy(base_delay_seconds=1e-300, max_delay_seconds=1e300)
         self.assertEqual(p.delay_for_attempt(2000), 1e300)
 
+    def test_unrepresentably_large_retry_delays_fail_closed(self):
+        huge = 10 ** 10000
+        with self.assertRaisesRegex(ValueError, "retry_delays_must_be_positive_finite"):
+            RetryPolicy(base_delay_seconds=huge, max_delay_seconds=huge)
+
     def test_invalid_retry_policy_object_rejected(self):
         with self.assertRaisesRegex(ValueError, "retry_policy_invalid"):
             evaluate_delivery_attempt(0, transport_available=False,
@@ -148,6 +153,14 @@ class BatteryContractTests(unittest.TestCase):
                 x = self.good().__dict__.copy()
                 x[key] = False
                 self.assertFalse(evaluate_charge_gate(BatteryTelemetry(**x), limits=self.limits()).ready_for_independent_interlock)
+
+    def test_unrepresentably_large_battery_values_fail_closed(self):
+        huge = 10 ** 10000
+        limits = BatteryLimits(10, 20, 0, 50, 5)
+        telemetry = BatteryTelemetry(huge, 25, 1, 50, 1, "NORMAL", False, True, True)
+        result = evaluate_charge_gate(telemetry, limits=limits)
+        self.assertFalse(result.ready_for_independent_interlock)
+        self.assertIn("battery_numeric_evidence_invalid", result.reasons)
 
     def test_invalid_limits_rejected(self):
         with self.assertRaises(ValueError):
