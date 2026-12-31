@@ -36,6 +36,8 @@ def compute_differential_drive_kinematics(*, linear_velocity_m_s,
         return {"state": "HOLD", "reasons": ["drive_geometry_or_limit_not_positive"], **_DENIED}
     left = (linear_velocity_m_s - angular_velocity_rad_s * track_width_m / 2.0) / wheel_radius_m
     right = (linear_velocity_m_s + angular_velocity_rad_s * track_width_m / 2.0) / wheel_radius_m
+    if not _finite_number(left) or not _finite_number(right):
+        return {"state": "HOLD", "reasons": ["calculated_wheel_speed_out_of_numeric_range"], **_DENIED}
     if max(abs(left), abs(right)) > max_wheel_speed_rad_s:
         return {"state": "HOLD", "reasons": ["calculated_wheel_speed_exceeds_supplied_limit"], **_DENIED}
     return {
