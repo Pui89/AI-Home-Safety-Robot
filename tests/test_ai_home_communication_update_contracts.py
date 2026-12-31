@@ -243,6 +243,27 @@ class CommunicationUpdateContractTests(unittest.TestCase):
             boot_slot_configuration_known=True)
         self.assertEqual(result["state"], "HOLD")
 
+    def test_rollback_plan_rejects_unicode_and_out_of_range_components(self):
+        for version in ("1.١.0", "2147483648.0", "99999999999.0"):
+            result = validate_rollback_plan(
+                current_version="2.0.0", rollback_version=version,
+                last_known_good_version=version, rollback_payload_sha256="a" * 64,
+                recovery_evidence_ref="recovery", rollback_test_evidence_ref="test",
+                boot_slot_configuration_known=True,
+            )
+            self.assertEqual(result["state"], "HOLD")
+
+    def test_update_preflight_rejects_out_of_range_integer_component(self):
+        payload = b"actual"
+        manifest = self.manifest(payload)
+        manifest["version"] = "2147483648.0"
+        result = verify_update_package_preflight(
+            manifest=manifest, payload=payload, current_version="1.0.0",
+            target_hardware_id="AIH-X1-001",
+        )
+        self.assertEqual(result["state"], "HOLD")
+        self.assertIn("version_component_out_of_numeric_range", result["reasons"])
+
     def test_rollback_plan_rejects_non_older_target(self):
         r = validate_rollback_plan(current_version="1.1.0", rollback_version="1.2.0",
             last_known_good_version="1.2.0", rollback_payload_sha256="a" * 64,
