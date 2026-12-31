@@ -100,3 +100,10 @@ Commit `601e462f0778682f9acd7962fe7921ded2ee132f` passed GitHub Actions #294: 17
 
 
 Latest exact-head software verification: commit `0cc08ec7d3952c776c3b8d0823eab4fc1c6d0b62` passed GitHub Actions #297 with 178/178 tests and compileall. Structural traceability audit is included; semantic and physical verification remain separate HOLD gates.
+
+
+## Exact-head verification — 1 January 2027
+
+- Commit `61e83a6d4a13e5369e7944443a7e4fb863c62456`, GitHub Actions [#348](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012373975): **187 tests — PASS** and compileall — **PASS**.
+- Added recursive nested privacy checks to the event-history append path and expanded sensitive metadata deny-lists across event history, household-network and privacy contracts.
+- Follow-on review continues; this exact-head verification does not imply physical or live-system validation.
