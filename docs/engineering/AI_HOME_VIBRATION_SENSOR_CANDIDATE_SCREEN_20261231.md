@@ -101,7 +101,7 @@ If the manufacturer or supply chain cannot provide adequate evidence without a p
 - Analog Devices, ADXL355 official product page: https://www.analog.com/en/products/adxl355.html
 - Analog Devices, ADXL354/ADXL355 Rev. D datasheet: https://www.analog.com/media/en/technical-documentation/data-sheets/adxl354_adxl355.pdf
 - Analog Devices, MEMS accelerometer selection guidance: https://www.analog.com/en/resources/analog-dialogue/articles/choosing-the-most-suitable-mems-accelerometer-for-this-application-part-1.html
-- Analog Devices, Thailand manufacturing facility announcement: https://www.analog.com/en/newsroom/press-releases/2026/3-19-2026-adi-strengthens-manufacturing-resilience-thailand-facility.html
+- Analog Devices, Thailand manufacturing facility announcement: https://www.analog.com/en/newsroom/press-releases/2026/3-19-2026-adi-strengthens-global-manufacturing-resilience-thailand-facility.html
 - Analog Devices FY2026 Form 10-K: https://www.sec.gov/Archives/edgar/data/6281/000000628126000089/adi-20261031.htm
 - STMicroelectronics IIS3DWB official product page: https://www.st.com/en/mems-and-sensors/iis3dwb.html
 - STMicroelectronics IIS3DWBTR Rev. 8 datasheet: https://www.st.com/resource/en/datasheet/iis3dwb.pdf
