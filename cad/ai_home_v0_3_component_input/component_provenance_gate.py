@@ -10,7 +10,10 @@ class ProvenanceGateError(ValueError):
 
 def prohibited_origin(value):
     tokens = re.sub(r"[^a-z0-9]+", " ", str(value).strip().lower()).split()
-    prohibited = {"china", "prc", "chn", "cn", "hk", "hkg", "mo", "mac", "macao", "macau"}
+    # Include adjectival forms as well as country/territory codes. Ownership and
+    # sub-tier records are free text, so screening only exact country tokens would
+    # miss descriptions such as "Chinese-controlled" or "Chinese-owned".
+    prohibited = {"china", "chinese", "prc", "chn", "cn", "hk", "hkg", "mo", "mac", "macao", "macau"}
     return any(token in prohibited for token in tokens) or any(
         tokens[index:index + 2] == ["hong", "kong"] for index in range(max(0, len(tokens) - 1))
     )
