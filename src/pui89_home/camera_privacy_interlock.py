@@ -86,7 +86,7 @@ def validate_camera_privacy_inventory(records):
         if any(not isinstance(value, str) or not value.strip() for value in values):
             return {"state": "HOLD", "reason": "camera_shutter_inhibit_id_missing",
                     "camera_count": len(records), "hardware_verified": False}
-        normalized.append(tuple(value.strip() for value in values))
+        normalized.append(tuple(value.strip().casefold() for value in values))
     for column, label in enumerate(("camera_id", "shutter_id", "inhibit_id")):
         values = [record[column] for record in normalized]
         if len(set(values)) != len(values):

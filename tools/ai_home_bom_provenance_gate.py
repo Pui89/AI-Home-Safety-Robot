@@ -86,7 +86,7 @@ def _read_rows(path: Path) -> list[dict[str, str]]:
 
 def audit_bom_provenance(path: str | Path) -> dict:
     rows = _read_rows(Path(path))
-    ids = [row.get("line_id", "").strip() for row in rows]
+    ids = [row.get("line_id", "").strip().casefold() for row in rows]
     duplicate_ids = len(ids) != len(set(ids)) or any(not item for item in ids)
     results = []
 
@@ -107,7 +107,7 @@ def audit_bom_provenance(path: str | Path) -> dict:
             if _prohibited_control_or_site(row.get(field, "")):
                 prohibited_fields.append(field)
 
-        raw_id = row.get("line_id", "").strip()
+        raw_id = row.get("line_id", "").strip().casefold()
         duplicate_line_id = not raw_id or ids.count(raw_id) > 1
         if prohibited_fields:
             disposition = "REJECT_PROHIBITED_ORIGIN_OR_CONTROL"

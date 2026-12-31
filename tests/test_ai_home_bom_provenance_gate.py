@@ -86,6 +86,15 @@ class BomProvenanceGateTests(unittest.TestCase):
         self.assertTrue(result["duplicate_or_missing_line_ids"])
         self.assertEqual(result["hold_count"], 2)
 
+    def test_duplicate_line_ids_ignore_case_and_whitespace(self):
+        first = self._complete_row()
+        second = self._complete_row()
+        second["line_id"] = " p1-x "
+        result = audit_bom_provenance(self._write([first, second]))
+        self.assertTrue(result["duplicate_or_missing_line_ids"])
+        self.assertEqual(result["hold_count"], 2)
+        self.assertEqual(result["human_review_count"], 0)
+
     def test_malformed_schema_is_rejected(self):
         with self.assertRaises(BomInputError):
             audit_bom_provenance(self._write([self._complete_row()], fields=("line_id", "manufacturer")))

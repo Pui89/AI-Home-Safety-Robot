@@ -175,6 +175,19 @@ class CameraPrivacyInterlockTests(unittest.TestCase):
         self.assertEqual(result["camera_count"], 2)
         self.assertFalse(result["hardware_verified"])
 
+    def test_inventory_rejects_case_and_whitespace_identity_aliases(self):
+        valid = [
+            {"camera_id": "CAM-001", "shutter_id": "SHUT-001", "inhibit_id": "INH-001"},
+            {"camera_id": "CAM-002", "shutter_id": "SHUT-002", "inhibit_id": "INH-002"},
+        ]
+        for field in ("camera_id", "shutter_id", "inhibit_id"):
+            with self.subTest(field=field):
+                alias = dict(valid[1])
+                alias[field] = " " + valid[0][field].lower() + " "
+                result = validate_camera_privacy_inventory([valid[0], alias])
+                self.assertEqual(result["state"], "HOLD")
+                self.assertEqual(result["reason"], "duplicate_" + field)
+
     def test_missing_or_duplicate_camera_privacy_inventory_fails_closed(self):
         self.assertEqual(validate_camera_privacy_inventory([])["state"], "HOLD")
         duplicate = [
