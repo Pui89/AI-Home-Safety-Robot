@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse, hashlib, json, math, re
 import cadquery as cq
-from component_provenance_gate import verify_component_evidence
+from component_provenance_gate import verify_component_evidence, ProvenanceGateError
 from cadquery import exporters, importers
 
 ROOT=Path(__file__).resolve().parent
@@ -79,7 +79,10 @@ def validate_component(item,base,allow_test_fixtures=False):
     if any(isinstance(tr[k],bool) or not isinstance(tr[k],(int,float)) for k in ("x","y","z","rx","ry","rz")): raise GateError(f"{item['id']}: transform values must be numeric")
     v=[float(tr[k]) for k in ("x","y","z","rx","ry","rz")]
     if not all(math.isfinite(x) for x in v): raise GateError(f"{item['id']}: invalid transform value")
-    evidence=verify_component_evidence(item,base,allow_test_fixtures)
+    try:
+        evidence=verify_component_evidence(item,base,allow_test_fixtures)
+    except ProvenanceGateError as exc:
+        raise GateError(str(exc)) from exc
     f=_safe_component_path(item["step_file"],base)
     if not f.is_file(): raise GateError(f"{item['id']}: STEP file missing")
     if sha256(f).lower()!=str(item["step_sha256"]).lower(): raise GateError(f"{item['id']}: STEP SHA-256 mismatch")
