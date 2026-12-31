@@ -150,6 +150,22 @@ class LocalNotificationOutboxTests(unittest.TestCase):
         self.assertEqual(item.attempts, 0)
         self.assertEqual(item.state, DeliveryState.QUEUED_OFFLINE)
 
+    def test_corrupt_unknown_state_fails_closed_without_mutation(self):
+        self.outbox.enqueue("corrupt-state", alert(), now_epoch=100)
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE notification_outbox SET state='UNKNOWN_STATE' WHERE idempotency_key='corrupt-state'")
+        with self.assertRaisesRegex(RuntimeError, "outbox_state_invalid_fail_closed"):
+            self.outbox.record_attempt("corrupt-state", now_epoch=100,
+                transport_available=True, receipt_received=True)
+        with sqlite3.connect(self.db) as db:
+            state = db.execute("SELECT state FROM notification_outbox WHERE idempotency_key='corrupt-state'").fetchone()[0]
+        self.assertEqual(state, "UNKNOWN_STATE")
+
+    def test_record_attempt_rejects_oversized_idempotency_key(self):
+        with self.assertRaisesRegex(ValueError, "idempotency_key_required_and_limited"):
+            self.outbox.record_attempt("k" * 201, now_epoch=100,
+                transport_available=True, receipt_received=False)
+
     def test_unknown_item_rejected(self):
         with self.assertRaises(KeyError):
             self.outbox.get("missing")
