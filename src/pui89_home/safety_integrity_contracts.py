@@ -108,9 +108,12 @@ def validate_cable_route_evidence(*, route_id, segments, min_bend_radius_mm,
         if not isinstance(segment, dict) or set(segment) != required:
             return {"state": "HOLD", "reasons": ["route_segment_schema_invalid"], **_DENIED}
         sid = segment["segment_id"]
-        if not isinstance(sid, str) or not sid.strip() or sid in seen:
+        if not isinstance(sid, str) or not sid.strip():
             return {"state": "HOLD", "reasons": ["route_segment_id_missing_or_duplicate"], **_DENIED}
-        seen.add(sid)
+        canonical_sid = sid.strip().casefold()
+        if canonical_sid in seen:
+            return {"state": "HOLD", "reasons": ["route_segment_id_missing_or_duplicate"], **_DENIED}
+        seen.add(canonical_sid)
         for key in ("bend_radius_mm", "edge_clearance_mm", "service_loop_mm"):
             value = segment[key]
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not _finite_number(value) or value < 0:
@@ -172,7 +175,8 @@ def evaluate_emc_resilience_telemetry(*, baseline, observed, evidence_ref):
         return {"state": "HOLD", "reasons": ["emc_telemetry_evidence_missing"], **_DENIED}
     for label, record in (("baseline", baseline), ("observed", observed)):
         for key, value in record.items():
-            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            if (isinstance(value, bool) or not isinstance(value, int)
+                    or value < 0 or value > 9_223_372_036_854_775_807):
                 return {"state": "HOLD", "reasons": [label + "_counter_invalid:" + key], **_DENIED}
     deltas = {key: observed[key] - baseline[key] for key in required}
     if any(value < 0 for value in deltas.values()):
