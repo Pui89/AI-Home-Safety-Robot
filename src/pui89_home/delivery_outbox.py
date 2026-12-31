@@ -10,6 +10,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 import json
 import math
+import re
 from pathlib import Path
 import sqlite3
 from typing import Any, Iterator, Mapping
@@ -33,6 +34,7 @@ _FORBIDDEN_KEYS = frozenset({
     "date_of_birth", "national_id", "id_number",
 })
 _MAX_PAYLOAD_BYTES = 16_384
+_EMAIL_PATTERN = re.compile(r"(?i)(?<![A-Z0-9._%+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}(?![A-Z0-9.-])")
 
 
 @dataclass(frozen=True)
@@ -68,10 +70,16 @@ def _validate_payload(payload: Mapping[str, Any]) -> str:
         raise ValueError("human_review_required")
     for field in ("alert_id", "observed_at", "zone", "signal", "severity",
                   "message_en", "message_th", "delivery_status"):
-        if field in payload and (
-            not isinstance(payload[field], str) or len(payload[field]) > 2048
-        ):
-            raise ValueError(f"{field}_must_be_bounded_text")
+        if field in payload:
+            value = payload[field]
+            if not isinstance(value, str) or len(value) > 2048:
+                raise ValueError(f"{field}_must_be_bounded_text")
+            if _EMAIL_PATTERN.search(value):
+                raise ValueError("sensitive_payload_value_rejected")
+    if type(payload.get("execution_authorized")) is not bool:
+        raise ValueError("execution_authorized_must_be_boolean")
+    if type(payload.get("requires_human_review")) is not bool:
+        raise ValueError("requires_human_review_must_be_boolean")
     if not isinstance(payload.get("alert_id"), str) or not payload["alert_id"].strip():
         raise ValueError("alert_id_required")
     if not isinstance(payload.get("observed_at"), str) or not payload["observed_at"].strip():
@@ -254,6 +262,29 @@ class LocalNotificationOutbox:
         if row is None:
             raise KeyError("outbox_item_not_found")
         return self._row(row)
+
+    def delete(self, idempotency_key: str) -> bool:
+        """Delete one queued or terminal item; return False when it did not exist."""
+        if not isinstance(idempotency_key, str) or not idempotency_key.strip():
+            raise ValueError("idempotency_key_required")
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            cursor = db.execute(
+                "DELETE FROM notification_outbox WHERE idempotency_key=?",
+                (idempotency_key,),
+            )
+            return cursor.rowcount == 1
+
+    def purge_created_before(self, *, cutoff_epoch: int) -> int:
+        """Explicitly purge every state created before caller-supplied retention cutoff."""
+        cutoff = _validate_epoch(cutoff_epoch, "cutoff_epoch")
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            cursor = db.execute(
+                "DELETE FROM notification_outbox WHERE created_at < ?",
+                (cutoff,),
+            )
+            return cursor.rowcount
 
     @staticmethod
     def _row(row: sqlite3.Row) -> OutboxItem:
