@@ -261,7 +261,7 @@ class ComponentProvenanceIntegrationTests(unittest.TestCase):
             root = Path(tmp)
             self.make_package(root)
             rows = read_csv(root / "evidence_register.csv")
-            next(x for x in rows if x["evidence_type"] == "beneficial_ownership")["beneficial_owner_chain_json"] = json.dumps(["Chinese-controlled parent"])
+            next(x for x in rows if x["evidence_type"] == "beneficial_ownership")["beneficial_owner_chain_json"] = json.dumps([{"legal_entity":"Chinese-controlled parent","jurisdiction":"Japan","ownership_percent":100.0,"control_basis":"voting control","evidence_reference":"TEST-OWNER-CHINESE"}])
             write_csv(root / "evidence_register.csv", rows)
             result = self.run_audit(root)
             self.assertTrue(any("China/Hong Kong/Macao ownership/control detected" in item for item in result["blockers"]))
