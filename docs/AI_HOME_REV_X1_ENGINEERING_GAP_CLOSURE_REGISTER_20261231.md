@@ -50,7 +50,7 @@ A passing software workflow cannot close G-01 through G-11.
 
 ## Current disposition
 
-**Software/CAD automation:** Full Fast Track Run #48 passed (81 automated tests); CHN country-code hardening is included and tested.  
+**Software/CAD automation:** Full Fast Track Run #50 passed (83 automated tests); China/PRC and PRC-controlled territory origin-code hardening is included and tested.  
 **Component research coverage:** expanded with exact official-source candidates; all remain RESEARCH_ONLY / HOLD. No item is added to the manifest.
 **Product engineering:** HOLD.  
 **Factory qualification:** HOLD.  
