@@ -37,7 +37,7 @@ class EventHistoryTests(unittest.TestCase):
   append_event_record(self.path,{"event_id":"one"})
   lines=self.path.read_text().splitlines()
   entry=json.loads(lines[0]); entry["record"]["event_id"]="tampered"; lines[0]=json.dumps(entry)
-  self.path.write_text("\\n".join(lines)+"\\n")
+  self.path.write_text("\n".join(lines)+"\n")
   with self.assertRaisesRegex(ValueError,"event_history_integrity_failure"):
    append_event_record(self.path,{"event_id":"two"})
  def test_corrupt_sqlite_outbox_fails_closed(self):
