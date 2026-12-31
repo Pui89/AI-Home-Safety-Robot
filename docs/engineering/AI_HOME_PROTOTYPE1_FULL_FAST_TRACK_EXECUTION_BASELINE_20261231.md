@@ -483,3 +483,85 @@ The offline local runtime has **30 focused contract tests** within the 293-test 
 **PRODUCT ENGINEERING: HOLD. ZCOR-6 / FACTORY QUALIFICATION: HOLD. PHYSICAL EVT: NOT RUN / NOT AUTHORIZED. MANUFACTURING RELEASE: NOT AUTHORIZED.**
 
 No supplier contact, RFQ, purchase, payment, CAD disclosure, fabrication, battery assembly, charging, energising or powered movement is authorized. Any later code/CAD/test change requires a new exact-head regression; do not transfer PASS from this commit.
+
+
+## 16. Final exact-head integrated Fast Track — full 95-function audit (31 December 2026)
+
+**Canonical PR:** #206 — OPEN / DRAFT / NOT MERGED  
+**Canonical branch:** \`engineering/ai-home-prototype1-premium-nonchina-20261231\`  
+**Exact code/test head validated:** \`52795953d40c7f492739fc3396f19193d83dd0fa\`  
+**PR #206 current head after this evidence-only document update:** documentation-only child of the exact tested code/test head above.  
+**Temporary validation PR #208:** closed after evidence capture.
+
+### Exact-head CI result — 6/6 SUCCESS
+
+| Workflow | Result | Run |
+|---|---|---|
+| AI HOME Full Unit Test Suite | SUCCESS — **312 tests PASS**, compileall PASS, both 95-function audits executed | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002650000 |
+| AI HOME Controlled Component Input Package | SUCCESS — 15 legacy contract + 19 provenance integration tests; empty production template remains HOLD | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002649998 |
+| PUI89 Security Audit | SUCCESS — static baseline only, not penetration testing | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002650127 |
+| PUI89 Automated Repository Quality Gate | SUCCESS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002649996 |
+| PUI89 AI HOME Shared AI Core v0.1 Adapter | SUCCESS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002649959 |
+| AI HOME R04 Reference CAD Reproduction | SUCCESS — reference STEP/URDF reproduction and static geometry checks | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002650086 |
+
+### Full 95-function software traceability
+
+The software traceability register contains all **95/95 master function IDs**. CI runs both audits:
+
+- Master coverage audit: \`PASS_TRACEABILITY_STRUCTURE_ONLY\`; 95 master rows, 95 coverage rows, 95 covered IDs, **0 deferred, 0 implemented, 0 test PASS**.
+- Software traceability audit: \`PASS_TRACEABILITY_STRUCTURE_ONLY\`; 95 master rows, 95 traceability rows, 95 covered IDs, 0 structural blockers.
+- Software status distribution: **51 NOT_IMPLEMENTED; 25 PARTIAL_SOFTWARE_CONTRACT_TESTED; 17 SOFTWARE_CONTRACT_TESTED; 1 ADAPTER_CONTRACT_ONLY; 1 PROHIBITED_CAPABILITY_GUARD_TESTED**.
+
+The status categories refer to software evidence only. The 95-row Master Function Coverage Register remains **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product implementations / 0 product test PASS**. Zero approved deferrals does not mean the maximum-three-deferral objective is achieved: 51 functions remain NOT_IMPLEMENTED and every product function remains unverified.
+
+Important boundaries:
+- MFR-079 safety-command arbitration is **PARTIAL**: deterministic software priority rules exist, but no independent safety controller, physical E-stop/watchdog precedence or drive-isolation authority is proven.
+- MFR-041 event logging/recovery, MFR-071 sensor clock synchronisation, MFR-078 localization-confidence inhibit and MFR-090 cross-sensor disagreement are **PARTIAL** software contracts only.
+- MFR-094 is a local notification-state machine contract; no production UI, remote transport or delivery receipt is implemented.
+- The 95-row audit checks master ID/name, allowed status, boundary/next-action fields and referenced file existence. It does not authenticate evidence, prove every symbol/test mapping, or demonstrate complete product/hardware function.
+
+### Software safety, privacy and local-operation contracts
+
+The offline software contracts cover observation validity/freshness/quality, sensor-health state, configured event rules, local event/audit history, metadata-only storage, startup/shutdown state checks, watchdog heartbeat, motion-request limits, dock-state proposals, unexpected-motion fault state, safety-command priority proposals and local notification state.
+
+- Sensor quality is constrained to [0,1].
+- Event ledger accepts an explicit metadata allowlist and rejects unknown/nested/binary payloads; deletion de-identifies retained audit rows.
+- Startup/shutdown/watchdog/motion/dock/safety arbitration functions never grant motor, camera-capture, charging or drive-isolation authority.
+- The separate floor-capacity planner applies the accessible-area rule as a software calculation only; it does not establish physical robot coverage or actual floor accessibility.
+
+These are software contract tests, not physical sensor acquisition, calibration certificates, clock synchronisation, independent sensor architecture, hardware watchdog, E-stop, braking, dock motion, charge control, storage endurance/power-fail, production UI or notification transport verification. No face-recognition capability is authorized; the prohibited-capability guard is not a complete end-to-end camera/model/data-flow audit.
+
+### Component provenance — production evidence gate
+
+Each production component requires five distinct evidence groups bound to exact component ID, manufacturer and MPN: manufacturer datasheet; manufacturer STEP/STP; lot/site-specific COO; structured legal-entity/beneficial-owner/control and sub-tier provenance; and separate PUI89 Founder approval with reference and UTC timestamp.
+
+The gate checks package-local file hashes, valid HTTPS host, exact MPN/manufacturer/subject, COO and manufacturing-site matching, explicit test_fixture_only boolean, STEP/PDF file types and prohibited China/PRC/Hong Kong/Macao origin/control indicators. Beneficial-owner entries require jurisdiction, ownership percentage or control basis and evidence reference; sub-tier entries require entity, jurisdiction, material/service and evidence reference.
+
+Synthetic fixtures are allowed only in test-only audit mode and rejected by the production CLI. Hashes prove byte integrity only; they do not authenticate issuers or prove the truth of supplier claims. Human primary-source review remains mandatory. Production intake remains empty: **0 real components / 0 real interfaces / 0 production evidence rows; HOLD**.
+
+### Exact-head R04 reference-CAD results
+
+- Rebuilt 20 reference solids and parsed generated URDF XML.
+- Static pairwise audit: **190 pairs; 0 collision pairs; 0 clearance-fail pairs; 3.22 mm minimum non-contact reference clearance** against the configured 3.00 mm threshold.
+- Envelope-only reference STEP: one valid solid, bounding box **270 × 320 × 304 mm**.
+- Drive audit: **4/4 interfaces OPEN / UNVERIFIED**; motor-to-wheel gap **25.831 mm** and motor-to-chassis gap **43.382 mm** for each reference drive pair. Shafts, gears, bearings, mounts, retention and load paths remain unmodeled.
+- This is not a populated robot master assembly, drivetrain fit, tolerance-stack closure, FEA, verified mass/CoG, physical test or manufacturing drawing release.
+
+### Remaining not-passed / HOLD inventory
+
+- Integrated engineering release: **13 gates / 0 CLOSED / 6 PARTIAL / 7 HOLD or NOT RUN / 13 blockers**.
+- Production CAD release artifact inventory: **0/7** required categories.
+- CAD input closure register: **13/13 HOLD**.
+- Premium Non-China BOM: **28/28 HOLD**.
+- Physical verification: **37 planned cases / 0 run / 0 physical PASS**.
+- Master Function Coverage Register: **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product implementations / 0 product test PASS**.
+- Production component intake: empty; no approved MPN/lot/COO/ownership evidence and no Founder-approved production component records.
+- Product engineering HOLD; EVT CLOSED / NOT READY; ZCOR-6 and factory qualification HOLD; Manufacturing Release NOT AUTHORIZED.
+
+### Final disposition for exact tested code/test head
+
+**SOFTWARE / REPOSITORY / REFERENCE-CAD AUTOMATION: PASS** on \`52795953d40c7f492739fc3396f19193d83dd0fa\` — 6/6 workflows successful, 312 tests passed, compileall and both 95-function structural audits passed.
+
+**PRODUCT ENGINEERING: HOLD. FACTORY/ZCOR-6 QUALIFICATION: HOLD. PHYSICAL EVT: NOT RUN / NOT AUTHORIZED. MANUFACTURING RELEASE: NOT AUTHORIZED.**
+
+No supplier contact, RFQ, purchase, payment, CAD disclosure, fabrication, battery assembly, charging, energising or powered movement is authorized. Any later code/CAD/test change requires a new exact-head regression; do not transfer PASS from this commit.
