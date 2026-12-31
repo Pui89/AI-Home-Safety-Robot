@@ -10,13 +10,14 @@ This is an explicit software integration boundary. It is not a sensor driver, ha
 
 1. `build_environmental_snapshot(...)` validates caller-supplied observations, required channels, evidence references, calibration state, freshness, zone and time alignment.
 2. `assess_snapshot_for_local_runtime(...)` rejects any snapshot that is not in the ready state.
-3. The caller must supply a numeric `quality_scores` entry for every observed kind. The categorical sensor-contract value `GOOD` is deliberately not converted to a numeric confidence score.
-4. Each channel becomes a local runtime `Observation` and is passed to `assess_observation` for age, quality and metadata checks.
-5. The aggregate result is `LOCAL_RUNTIME_OBSERVATIONS_VALID` only when every channel is valid; otherwise the aggregate is `HOLD`.
+3. The caller must supply a numeric `quality_scores` entry and an explicit `sensor_states` entry for every observed kind. The categorical sensor-contract value `GOOD` is deliberately not converted to a numeric confidence score, and sensor health is never assumed from calibration metadata.
+4. Every supplied sensor state must be exactly `HEALTHY`; any missing, unknown or fault state produces `HOLD`.
+5. Each channel becomes a local runtime `Observation` and is passed to `assess_observation` for age, quality and metadata checks.
+6. The aggregate result is `LOCAL_RUNTIME_OBSERVATIONS_VALID` only when every channel is valid; otherwise the aggregate is `HOLD`.
 
 ## Explicit boundaries
 
-- Quality scores and independence-group labels are caller-supplied assertions, not independently established facts.
+- Quality scores, sensor-health states and independence-group labels are caller-supplied assertions, not independently established facts.
 - The bridge maps accepted calibration metadata to the runtime contract; it does not prove that a calibration certificate exists or remains valid.
 - Water-presence booleans are represented as numeric 1.0/0.0 in the generic runtime observation value. The source kind and unit remain attached, so downstream logic must retain the metric semantics.
 - No microphone/audio content, camera frames, faces, raw sensor payloads, or actuation commands are created by this bridge.
