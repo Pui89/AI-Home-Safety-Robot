@@ -44,13 +44,13 @@ Parallel work is allowed only where dependencies are independent (for example, r
 
 ## Software evidence — separate from engineering gates
 
-The latest Full Fast Track Run #51 on tested head `7f2434b88292550ab7fa808df4b3515a2fb18291` completed all three jobs successfully: 83 automated tests (58 repository Python + 25 CadQuery), reference drawing validation, repository hygiene/security checks, native FreeCAD HOLD generation and independent second-process reopen. The reopen evidence explicitly reported zero verified components. The code guard rejects China/PRC/CN/CHN and PRC-controlled territory codes HK/HKG/Hong Kong/MO/MAC/Macao/Macau in both CadQuery and native FreeCAD. Evidence: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52983983027 ; artifact: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52983983027/artifacts/18336353981.
+The latest Full Fast Track Run #57 on tested head `1d6e4285aa02e37ad60add3df56074301cca0499` completed all three jobs successfully: 93 automated tests (69 repository Python + 24 CadQuery), reference drawing validation, repository hygiene/security checks, native FreeCAD HOLD generation and independent second-process reopen. The reopen evidence explicitly reported zero verified components. CadQuery and FreeCAD now share a strict provenance gate requiring exact-MPN datasheet and STEP evidence, lot/site-specific COO, beneficial ownership/control chain and separate PUI89 Founder approval metadata. Test-only fixtures are rejected by production paths. Evidence: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52986430550 ; artifact: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52986430550/artifacts/18338088331.
 
 A passing software workflow cannot close G-01 through G-11.
 
 ## Current disposition
 
-**Software/CAD automation:** Full Fast Track Run #51 passed (83 automated tests); China/PRC and PRC-controlled territory origin-code hardening is included and tested.  
+**Software/CAD automation:** Full Fast Track Run #57 passed (93 automated tests); the shared provenance gate, China/PRC and PRC-controlled territory origin-code rejection, native FreeCAD generation and second-process reopen are tested.  
 **Component research coverage:** expanded with exact official-source candidates; all remain RESEARCH_ONLY / HOLD. No item is added to the manifest.
 **Product engineering:** HOLD.  
 **Factory qualification:** HOLD.  
@@ -64,3 +64,6 @@ This register is a controlled gap list, not a manufacturing package, supplier in
 Commit `5eb69f5cc9047d9b2b51b4d5432397a87b79c4fc` adds the shared evidence gate and regression coverage. The gate now requires manufacturer datasheet + exact STEP source + lot/site-specific COO + beneficial ownership/control chain + explicit PUI89 Founder approval. Evidence metadata must identify HTTPS source, issuer, evidence type, date, manufacturer and exact MPN; file hashes are verified. Synthetic fixtures can only be used through an explicit test-only option and are never accepted by production paths.
 
 **Important limitation:** SHA-256 proves bytes have not changed since the recorded digest; it does not authenticate the issuer or establish the truth of a document. Human verification of source authority, currentness, site/lot linkage and legal ownership is still required. No components were added to the manifest.
+
+
+Run #57 software evidence: 69 repository Python tests + 24 CadQuery tests = 93 PASS; repository audit 154 files / 0 errors / 0 warnings; lightweight security baseline PASS; native FreeCAD reopen PASS in a second process. Artifact: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52986430550/artifacts/18338088331. The empty manifest remains unchanged and verified component count remains 0.

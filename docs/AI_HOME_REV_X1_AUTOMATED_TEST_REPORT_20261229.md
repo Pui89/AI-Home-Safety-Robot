@@ -1,28 +1,28 @@
 # AI HOME Rev X1 — Automated Test Report
 
 **Last evidence review:** 31 December 2026  
-**Latest completed Full Fast Track:** GitHub Actions Run #51  
-**Tested head:** `7f2434b88292550ab7fa808df4b3515a2fb18291` (includes origin-guard code commit `ba04a3a831af8ada7aeee74d5408972aa5cbe066`)  
+**Latest completed Full Fast Track:** GitHub Actions Run #57  
+**Tested head:** `1d6e4285aa02e37ad60add3df56074301cca0499`  
 **Release state:** HOLD_NOT_FOR_MANUFACTURE
 
-## Full Fast Track result — Run #51
+## Full Fast Track result — Run #57
 
-<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52983983027>
+<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52986430550>
 
 All three jobs completed successfully:
 
 | Test group | Executed result |
 |---|---:|
-| All repository Python unit tests, including FreeCAD reopen contract tests | 58 passed |
-| CadQuery envelope and evidence-gated assembly tests, including CHN/HK/HKG/Hong Kong/MO/MAC/Macao/Macau origin rejection | 25 passed |
-| **Automated tests total** | **83 passed** |
+| All repository Python unit tests, including provenance-gate and FreeCAD contract tests | 69 passed |
+| CadQuery envelope and evidence-gated assembly tests | 24 passed |
+| **Automated tests total** | **93 passed** |
 | Reference drawing XML/content validation | PASS |
-| Repository hygiene audit | PASS — 149 files scanned, 0 errors, 0 warnings |
+| Repository hygiene audit | PASS — 154 files scanned, 0 errors, 0 warnings |
 | Security baseline audit | PASS — no high-confidence secret patterns or workflow-hardening warnings |
 | Native FreeCAD macro execution | PASS — HOLD document generated |
 | Independent second-process FCStd reopen | PASS — saved file reopened and structure/dimensions/release state verified |
 
-Native FreeCAD artifact: <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52983983027/artifacts/18336353981>
+Native FreeCAD artifact: <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52986430550/artifacts/18338088331>
 
 The independent reopen report records:
 - `reopen_verification_passed = true`
@@ -34,17 +34,24 @@ The independent reopen report records:
 - `manufacturing_approved = false`
 - `release = HOLD_NOT_FOR_MANUFACTURE`
 
-A second FreeCAD process reopened the saved native document and checked its document groups, reference envelope, and HOLD properties. It remains an envelope-only document with no approved real vendor components. It is not a populated robot assembly.
+The saved document remains an envelope-only HOLD document with no approved real vendor components. It is not a populated robot assembly.
 
-## Origin-guard hardening and test correction
+## Strict component provenance gate
 
-The Non-China origin guard now rejects:
-- Mainland China names/codes: China, PRC, CN, CHN
-- PRC-controlled territories: Hong Kong, HK, HKG, Macau, Macao, MO, MAC
+CadQuery and native FreeCAD now use the same dependency-free module, `cad/ai_home_rev_x1_cad_v0_2/component_provenance_gate.py`. Production import requires:
+- Exact manufacturer + MPN-linked datasheet evidence.
+- Exact manufacturer + MPN-linked STEP source evidence.
+- Lot/site-specific COO evidence including country, manufacturing site and lot/serial.
+- Legal entity and beneficial owner/control chain evidence with an as-of date.
+- Separate Founder approval record identifying PUI89 Founder, approval reference and UTC timestamp.
 
-The CadQuery and native FreeCAD guards use the same rule. Regression coverage tests the text and ISO-style variants.
+Each evidence record includes HTTPS source URL, issuer, evidence type, document date, manufacturer, exact MPN and SHA-256 of the local evidence file. Synthetic test fixtures are explicitly marked and can only be accepted by a test-only option; production CadQuery and FreeCAD paths set this option to false.
 
-Intermediate Run #50 (<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52983824413>) completed the native FreeCAD generation and independent reopen job successfully, but the CadQuery test job failed because a new static test assertion expected a different source-code spelling than the implemented list-based ISO-code check. This was a test assertion mismatch, not a failing origin-guard behavior. The assertion was corrected in commit `7f2434b88292550ab7fa808df4b3515a2fb18291`; Run #51 then passed all 83 automated tests and all three workflow jobs. The failed intermediate run is retained as evidence and is not hidden.
+**Integrity limitation:** SHA-256 confirms file bytes match the recorded digest; it does not authenticate the issuer or prove document truth. Human verification of source authority, currentness, site/lot linkage and ownership remains mandatory. No candidate has been approved, and the manifest remains empty.
+
+## Intermediate test failures and corrections
+
+Runs #52–#56 exposed defects while integrating the shared gate: test-module import path, legacy static macro assertions, fixture metadata not matching the test component, and conversion of provenance-gate exceptions into the established CAD `GateError` contract. These were corrected in subsequent commits. Run #57 is the latest full run and passed all 93 automated tests and all three jobs. Intermediate failed runs remain visible in GitHub Actions and are not hidden.
 
 ## Component research progress — separate from engineering approval
 
@@ -65,7 +72,7 @@ These candidates remain RESEARCH_ONLY / HOLD. No candidate has been promoted to 
 
 ## Release decision
 
-**PASS:** Run #51 software/repository/CAD pipeline, 83 automated tests, reference drawing check, hygiene/security checks and independent native FCStd reopen verification.  
+**PASS:** Run #57 software/repository/CAD pipeline, 93 automated tests, shared component provenance gate, reference drawing check, hygiene/security checks and independent native FCStd reopen verification.  
 **RESEARCH PROGRESS ONLY:** exact component candidate discovery and public ownership/provenance review expanded; no approved BOM lines.  
 **HOLD:** product engineering completeness, component qualification, populated native assembly, physical safety/performance verification, supplier eligibility and manufacturing release.
 
