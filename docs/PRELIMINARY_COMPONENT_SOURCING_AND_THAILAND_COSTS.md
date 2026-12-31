@@ -135,3 +135,15 @@ Manufacturer source: https://www.advantelec.com/lithium-ion-homepage-1
 6. Unknown, contradictory or unverified origin/control remains HOLD under PUI89's ZCOR-6 rule. No substitution or procurement is allowed.
 
 This supplement is a research update only; it does not change the product baseline, approve a supplier, authorise spending or close any engineering gate.
+
+
+## 8. Prototype 1 sourcing decision superseding preliminary low-cost research — 31 December 2026
+
+**Binding direction:** Prototype 1 shall use premium engineering-grade materials and components from the first build. This section supersedes any reading of the earlier public price snapshot or candidate list as a recommendation or approved Prototype 1 BOM. The price table is historical market research only.
+
+- DFRobot FIT0186: confirmed China-origin example; REJECT and do not reconsider for Prototype 1.
+- Raspberry Pi 5, Raspberry Pi Camera Module 3, ST evaluation board, Sha Yang Ye IG32E-100K and all other earlier candidates: NOT APPROVED. Their exact supplied-unit manufacturing site, lot COO, ownership/control and relevant sub-tier provenance were not established by the price snapshot. Keep HOLD unless the complete evidence and engineering qualification are later reviewed; do not treat them as selected prototype parts.
+- Hennkwell PK30V / One Motion OM42P motor families and Advantelec battery engineering: research candidates only, not selected. Exact orderable configuration, manufacturing site, COO, ownership/sub-tier and full technical package remain outstanding.
+- Any China-origin material, component, cell, PCB, cable, fastener, tool, equipment or manufacturing input is REJECT. Unknown/contradictory origin/control is HOLD.
+
+Use the controlled [Prototype 1 Premium Non-China Design Baseline](../engineering/prototype-1/AI_HOME_PROTOTYPE_1_PREMIUM_NON_CHINA_DESIGN_BASELINE_V1.0.md) and [Prototype 1 Premium Non-China BOM Register](../engineering/prototype-1/PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv) as the authoritative re-baseline. No catalogue price is an approved BOM value. No purchase, supplier contact or fabrication is authorized by this research update.
