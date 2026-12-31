@@ -38,7 +38,12 @@ _ALLOWED = frozenset({"alert_id", "observed_at", "zone", "signal", "severity",
                       "message_en", "message_th"})
 _FORBIDDEN = frozenset({"image", "frame", "audio", "video", "password", "token",
                         "credential", "secret", "face_embedding", "resident_name",
-                        "person_name", "email", "phone", "address", "precise_location"})
+                        "person_name", "email", "phone", "address", "precise_location",
+    "location", "coordinates", "gps", "resident_id", "person_id", "user_id",
+    "device_owner", "photo", "picture", "biometric_template", "recording",
+    "camera_frame", "audio_data", "video_frame", "raw_media", "birth_date",
+    "date_of_birth", "national_id", "id_number",
+})
 
 def _valid_metadata(value: Any, depth: int = 0) -> bool:
     """Bound nested network metadata and reject sensitive fields at every depth."""
