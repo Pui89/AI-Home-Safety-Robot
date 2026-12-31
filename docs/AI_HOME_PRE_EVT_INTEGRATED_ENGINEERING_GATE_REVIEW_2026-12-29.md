@@ -7,6 +7,8 @@
 
 ## 1. Current roadmap position
 
+**Active preparation constraint:** Phase 1 is zero-cost internal preparation only. No factory/supplier/lab contact, capability or price inquiry, RFQ, NDA, CAD disclosure, purchase, paid design, prototype fabrication or EVT is authorized. Prototype 1 is limited to three core functions defined in `docs/engineering/AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md`.
+
 The project is in **Pre-EVT: Rev X1 integrated engineering baseline closure, with partial Rev X2 mechanical development**. A Rev X2 file label is a revision identifier, not proof that Rev X1 is closed or Rev X2 has passed design verification.
 
 | Roadmap gate | Current disposition | Evidence / remaining closure |
