@@ -7,6 +7,7 @@ from pui89_home.functional_core import (
     build_human_alert, evaluate_camera_privacy, evaluate_observations,
     validate_observation,
 )
+from pui89_home.event_rules import evaluate_contact_event
 
 NOW = "2026-12-31T12:00:00+00:00"
 UNITS = {"water_leak":"boolean","smoke_alarm":"boolean","co_alarm":"boolean",
