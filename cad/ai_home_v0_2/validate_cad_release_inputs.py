@@ -17,14 +17,20 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 BOM_REQUIRED = {
-    "line_id", "part_id", "description", "part_class", "quantity_per_parent",
-    "manufacturer", "manufacturer_part_number", "material_grade",
-    "manufacturing_process", "mass_each_g", "actual_country_of_origin",
-    "manufacturing_site", "ownership_screen", "source_evidence_url", "sha256", "status",
+    "line_id", "part_id", "revision", "description", "part_class", "subsystem",
+    "make_or_buy", "manufacturer", "manufacturer_part_number", "material_grade",
+    "manufacturing_process", "quantity_per_parent", "unit", "assembly_parent",
+    "drawing_id", "cad_file", "interface_reference", "mass_each_g", "mass_source",
+    "tolerance_reference", "finish", "commercial_use_rights",
+    "actual_country_of_origin", "manufacturing_site", "ownership_screen",
+    "source_evidence_url", "sha256", "inspection_method", "criticality", "status",
 }
 INSTANCE_REQUIRED = {
-    "instance_id", "assembly_id", "part_id", "instance_quantity",
-    "installation_location", "orientation_or_datum", "source_cad_ref", "status",
+    "instance_id", "assembly_id", "parent_instance_id", "part_id", "revision",
+    "instance_quantity", "installation_location", "orientation_or_datum",
+    "fastener_group_id", "tool_access_check", "cable_or_fluid_interface",
+    "assembly_step", "inspection_checkpoint", "service_removal_path",
+    "source_cad_ref", "status", "notes",
 }
 UNKNOWN = {"", "TBD", "UNKNOWN", "N/A", "NOT VERIFIED", "HOLD", "NONE"}
 CHINA_ORIGIN = {
@@ -160,10 +166,48 @@ def audit(bom_rows, instance_rows):
                 blockers.append(f"{tag}: {field} is unresolved")
         try:
             qty = float(value(row, "instance_quantity"))
-            if qty <= 0 or not qty.is_integer():
+            if not math.isfinite(qty) or qty <= 0 or not qty.is_integer():
                 raise ValueError
         except ValueError:
-            blockers.append(f"{tag}: instance_quantity is not a positive integer")
+            blockers.append(f"{tag}: instance_quantity is not a positive finite integer")
+
+        cad_ref = value(row, "source_cad_ref")
+        cad_path = Path(cad_ref)
+        if (not is_unknown(cad_ref) and
+                (cad_path.is_absolute() or ".." in cad_path.parts)):
+            blockers.append(f"{tag}: source_cad_ref must be a repository-relative path without traversal")
+
+    # A non-root parent must resolve to an instance in this same register.
+    # This checks hierarchy integrity only; it does not prove assembly fit.
+    instance_by_id = {
+        value(row, "instance_id"): row
+        for row in instance_rows
+        if not is_unknown(value(row, "instance_id"))
+    }
+    root_markers = {"", "ROOT", "NONE", "N/A"}
+    parent_map = {}
+    for line, row in enumerate(instance_rows, start=2):
+        iid = value(row, "instance_id")
+        parent = value(row, "parent_instance_id")
+        if parent.upper() not in root_markers and parent not in instance_by_id:
+            blockers.append(
+                f"Instance row {line} ({iid or '?'}): parent_instance_id does not resolve to an instance"
+            )
+        if iid and parent == iid:
+            blockers.append(f"Instance row {line} ({iid}): instance cannot be its own parent")
+        if iid and parent.upper() not in root_markers:
+            parent_map[iid] = parent
+
+    # Detect cycles without assuming a particular assembly depth.
+    for start in parent_map:
+        seen = set()
+        current = start
+        while current in parent_map:
+            if current in seen:
+                blockers.append(f"Assembly instance hierarchy contains a parent cycle involving {current}")
+                break
+            seen.add(current)
+            current = parent_map[current]
 
     return blockers
 
