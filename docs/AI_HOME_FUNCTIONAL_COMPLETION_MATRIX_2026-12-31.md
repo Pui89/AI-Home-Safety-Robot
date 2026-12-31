@@ -132,3 +132,29 @@ Added:
 | Physical shutter / hardware capture inhibit | No change; software gate only | HOLD — no physical verification |
 
 **Gate remains:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE. No hardware PASS, model validation, full-suite PASS, CI PASS, EVT, DVT, PVT or manufacturing release is claimed. The six subsystems remain 0/6 integration-verified and 0/6 physically verified.
+
+
+## Fast-track increment 3 — delivery, navigation and battery contracts (31 December 2026)
+
+Added on this feature branch:
+- `src/pui89_home/runtime_contracts.py`: notification delivery state/retry contract (including offline queue state and bounded exponential backoff), navigation fail-safe readiness gate, and battery/BMS/charging precondition gate.
+- `tests/test_runtime_contracts.py`: deterministic standard-library tests for success, failure, invalid evidence and fail-closed paths.
+
+Important scope boundary:
+- Delivery logic does not persist a queue, contact a provider, send SMS/push, or receive real delivery receipts. It defines the state/retry contract only; provider integration remains HOLD.
+- Navigation logic never authorizes a motor command. Any missing/stale sensor, localization, obstacle, E-stop, independent motor-disable, battery, communications or operator-enable evidence forces SAFE_HOLD. A positive software result is only READY_FOR_HUMAN_ENABLE.
+- Battery logic requires explicit engineering limits and checks telemetry freshness, BMS state/fault, voltage, temperature, current, SOC, dock and charger interlock. It never enables charging. Exact pack/BMS/charger MPN, manufacturer limits, provenance and physical validation remain required.
+
+### Test execution plan
+
+The dependency-free full-suite workflow now also runs on pushes to this feature branch, in addition to main, pull requests to main and manual dispatch. This repository is public and the workflow uses GitHub-hosted standard Ubuntu runners. The workflow result for the resulting commit is the required full-suite evidence; until that run completes successfully, this increment is **IMPLEMENTED — TEST PENDING**, not PASS.
+
+### Updated status
+
+| Area | Software contract | Live integration | Physical verification |
+|---|---|---|---|
+| Notification/offline delivery | Implemented state and retry contract | No transport, persistence or delivery receipt | Not applicable until hardware/app integration |
+| Navigation safety | Implemented fail-closed readiness gate | No localization/controller/motor adapter | No E-stop, motor-disable or stopping-distance test |
+| Battery/BMS/charging | Implemented explicit-limit validation gate | No approved pack/BMS/charger or live telemetry | No charging, thermal, current or abuse tests |
+
+The overall gate remains **PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE**. No hardware PASS or manufacturing authorization is claimed.

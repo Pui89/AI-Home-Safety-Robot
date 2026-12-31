@@ -2,7 +2,7 @@ name: AI HOME Full Unit Test Suite
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/ai-home-functional-core-20261231]
     paths:
       - "src/**"
       - "pui89_models/**"
