@@ -1,0 +1,138 @@
+"""Strict evidence gate for AI HOME component provenance and Founder approval."""
+from __future__ import annotations
+from datetime import date, datetime, timedelta
+from pathlib import Path
+import hashlib
+import re
+
+class ProvenanceGateError(ValueError):
+    pass
+
+def prohibited_origin(value):
+    tokens = re.sub(r"[^a-z0-9]+", " ", str(value).strip().lower()).split()
+    # Include adjectival forms as well as country/territory codes. Ownership and
+    # sub-tier records are free text, so screening only exact country tokens would
+    # miss descriptions such as "Chinese-controlled" or "Chinese-owned".
+    prohibited = {"china", "chinese", "prc", "chn", "cn", "hk", "hkg", "mo", "mac", "macao", "macau"}
+    return any(token in prohibited for token in tokens) or any(
+        tokens[index:index + 2] == ["hong", "kong"] for index in range(max(0, len(tokens) - 1))
+    )
+
+def _require(condition, message):
+    if not condition:
+        raise ProvenanceGateError(message)
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+def _inside(base, raw, label):
+    root = Path(base).resolve()
+    relative = Path(str(raw))
+    _require(not relative.is_absolute() and ".." not in relative.parts,
+             label + ": path must remain inside component-input package")
+    path = (root / relative).resolve()
+    _require(path.is_relative_to(root), label + ": path escapes package directory")
+    _require(path.is_file(), label + ": evidence file missing")
+    return path
+
+def _valid_date(value, label):
+    try:
+        date.fromisoformat(str(value))
+    except (TypeError, ValueError):
+        raise ProvenanceGateError(label + ": date must be YYYY-MM-DD")
+
+def _valid_utc(value, label):
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        raise ProvenanceGateError(label + ": approved_at_utc must be ISO-8601")
+    _require(parsed.tzinfo is not None and parsed.utcoffset() == timedelta(0),
+             label + ": approved_at_utc must include an explicit UTC timezone")
+
+def verify_evidence_record(record, base, kind, component, allow_test_fixtures=False):
+    label = f"{component.get('id', 'unnamed')} {kind}"
+    required = {"file", "sha256", "source_url", "issuer", "evidence_type", "document_date",
+                "manufacturer", "mpn", "subject", "test_fixture_only"}
+    _require(isinstance(record, dict), label + ": evidence record must be an object")
+    _require(required.issubset(record),
+             label + ": missing evidence metadata: " + ", ".join(sorted(required - set(record))))
+    _require(record["evidence_type"] == kind, label + ": wrong evidence type")
+    _require(record["manufacturer"] == component.get("manufacturer"), label + ": manufacturer mismatch")
+    _require(record["mpn"] == component.get("mpn"), label + ": exact MPN mismatch")
+    _require(record["subject"] == component.get("id"), label + ": subject must match exact component_id")
+    _require(isinstance(record["issuer"], str) and record["issuer"].strip(), label + ": issuer missing")
+    _require(isinstance(record["source_url"], str) and record["source_url"].startswith("https://")
+             and not any(char.isspace() for char in record["source_url"]),
+             label + ": HTTPS source URL required")
+    _valid_date(record["document_date"], label + " document_date")
+    _require(isinstance(record.get("test_fixture_only"), bool), label + ": test_fixture_only must be boolean")
+    fixture = record["test_fixture_only"]
+    if fixture:
+        _require(allow_test_fixtures, label + ": TEST_FIXTURE_ONLY evidence cannot enter production")
+        _require(record["issuer"] == "PUI89 TEST FIXTURE", label + ": invalid test fixture issuer")
+    else:
+        _require(record["issuer"] != "PUI89 TEST FIXTURE", label + ": test fixture issuer cannot be production evidence")
+    suffixes = {".step", ".stp"} if kind == "manufacturer_step" else ({".pdf", ".pdfa"} if kind == "manufacturer_datasheet" else None)
+    if kind == "lot_country_of_origin":
+        for key in ("country_of_origin", "manufacturing_site", "lot_or_serial"):
+            _require(isinstance(record.get(key), str) and record[key].strip(), label + ": " + key + " required")
+        _require(record["country_of_origin"] == component.get("country_of_origin"), label + ": COO evidence does not match declared component COO")
+        _require(not prohibited_origin(record["country_of_origin"]), label + ": prohibited China/Hong Kong/Macao origin")
+        _require(not prohibited_origin(record["manufacturing_site"]), label + ": prohibited China/Hong Kong/Macao manufacturing site")
+    elif kind == "beneficial_ownership":
+        _require(record.get("legal_entity") == component.get("manufacturer"), label + ": legal entity does not match manufacturer")
+        owner = record.get("beneficial_owner_chain")
+        subtier = record.get("subtier_provenance_chain")
+        _require(isinstance(owner, list) and bool(owner) and all(isinstance(x, str) and x.strip() for x in owner),
+                 label + ": beneficial owner/control chain incomplete")
+        _require(isinstance(subtier, list) and bool(subtier) and all(isinstance(x, str) and x.strip() for x in subtier),
+                 label + ": sub-tier provenance chain incomplete")
+        _valid_date(record.get("as_of_date", ""), label + " ownership as_of_date")
+        _require(not any(prohibited_origin(x) for x in owner), label + ": China/Hong Kong/Macao ownership/control detected")
+        _require(not any(prohibited_origin(x) for x in subtier), label + ": China/Hong Kong/Macao sub-tier provenance detected")
+    elif kind == "founder_approval":
+        if fixture:
+            _require(record.get("approved_by") == "PUI89 TEST FIXTURE", label + ": test fixture must not impersonate Founder approval")
+            _require(str(record.get("approval_reference", "")).startswith("TEST-ONLY-"),
+                     label + ": test fixture approval reference must be explicitly non-authoritative")
+        else:
+            _require(record.get("approved_by") == "PUI89 Founder", label + ": approval must identify PUI89 Founder")
+            _require(isinstance(record.get("approval_reference"), str) and record["approval_reference"].strip(),
+                     label + ": Founder approval reference required")
+        _valid_utc(record.get("approved_at_utc", ""), label)
+    else:
+        _require(kind in {"manufacturer_datasheet", "manufacturer_step"}, label + ": unsupported provenance evidence type")
+    digest = record["sha256"]
+    _require(isinstance(digest, str) and re.fullmatch(r"[0-9a-fA-F]{64}", digest) is not None,
+             label + ": SHA-256 must be 64 hexadecimal characters")
+    path = _inside(base, record["file"], label)
+    if suffixes is not None:
+        _require(path.suffix.lower() in suffixes, label + ": file extension does not match evidence type")
+    actual = _sha256(path)
+    _require(actual.lower() == digest.lower(), label + ": evidence SHA-256 mismatch")
+    return {"file": str(record["file"]), "sha256": actual, "source_url": record["source_url"],
+            "issuer": record["issuer"], "evidence_type": kind, "document_date": record["document_date"],
+            "test_fixture_only": fixture}
+
+def verify_component_evidence(component, base, allow_test_fixtures=False):
+    required = ("datasheet_evidence", "step_evidence", "origin_evidence", "ownership_evidence", "approval_evidence")
+    missing = [key for key in required if not component.get(key)]
+    _require(not missing, f"{component.get('id', 'unnamed')}: missing required evidence groups: " + ", ".join(missing))
+    origins = component["origin_evidence"]
+    _require(isinstance(origins, list) and bool(origins), f"{component.get('id', 'unnamed')}: COO evidence list empty")
+    verified = {
+        "datasheet_evidence": verify_evidence_record(component["datasheet_evidence"], base, "manufacturer_datasheet", component, allow_test_fixtures),
+        "step_evidence": verify_evidence_record(component["step_evidence"], base, "manufacturer_step", component, allow_test_fixtures),
+        "origin_evidence": [verify_evidence_record(item, base, "lot_country_of_origin", component, allow_test_fixtures) for item in origins],
+        "ownership_evidence": verify_evidence_record(component["ownership_evidence"], base, "beneficial_ownership", component, allow_test_fixtures),
+        "approval_evidence": verify_evidence_record(component["approval_evidence"], base, "founder_approval", component, allow_test_fixtures),
+    }
+    flags = [verified["datasheet_evidence"]["test_fixture_only"], verified["step_evidence"]["test_fixture_only"],
+             *[item["test_fixture_only"] for item in verified["origin_evidence"]],
+             verified["ownership_evidence"]["test_fixture_only"], verified["approval_evidence"]["test_fixture_only"]]
+    _require(len(set(flags)) == 1, f"{component.get('id', 'unnamed')}: mixed production and test-fixture provenance evidence")
+    return {**verified, "test_fixture_only": flags[0], "required_evidence_group_count": 5}

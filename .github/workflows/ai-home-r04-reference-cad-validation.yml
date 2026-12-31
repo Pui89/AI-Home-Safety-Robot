@@ -1,0 +1,116 @@
+name: AI HOME R04 Reference CAD Reproduction
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "cad/AI_HOME_MASTER_ENVELOPE.json"
+      - "cad/ai_home_v0_1/**"
+      - "cad/r04_reproduction/**"
+      - "cad/ai_home_rev_x1_reference/**"
+      - "tests/test_ai_home_master_envelope_contract.py"
+      - "tests/test_ai_home_time_sync.py"
+      - "tools/drive_interface_contract.py"
+      - "tests/test_r04_drive_interface_gap.py"
+      - ".github/workflows/ai-home-r04-reference-cad-validation.yml"
+  push:
+    branches: [main, engineering/ai-home-factory-gap-closure-20261231]
+    paths:
+      - "cad/AI_HOME_MASTER_ENVELOPE.json"
+      - "cad/ai_home_v0_1/**"
+      - "tests/test_ai_home_master_envelope_contract.py"
+      - "tests/test_ai_home_time_sync.py"
+      - "cad/r04_reproduction/**"
+      - "cad/ai_home_rev_x1_reference/**"
+      - "tools/drive_interface_contract.py"
+      - "tests/test_r04_drive_interface_gap.py"
+      - ".github/workflows/ai-home-r04-reference-cad-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-home-r04-reference-cad-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  reproduce-reference-cad:
+    name: Reproduce reference STEP and static pairwise audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+
+      - name: Install CadQuery
+        run: python -m pip install --disable-pip-version-check "cadquery==2.8.0"
+
+      - name: Compile CAD scripts
+        run: |
+          python -m py_compile cad/ai_home_v0_1/build_ai_home_envelope.py
+          python -m py_compile cad/r04_reproduction/build_ai_home_r04.py
+          python -m py_compile cad/r04_reproduction/tools/pairwise_clearance_audit.py
+          python -m py_compile cad/r04_reproduction/tools/drive_interface_gap_audit.py
+          python -m py_compile tools/drive_interface_contract.py
+          python -m py_compile tests/test_r04_drive_interface_gap.py
+          python -m py_compile tests/test_ai_home_master_envelope_contract.py
+          python -m py_compile cad/ai_home_rev_x1_reference/build_ai_home_rev_x1_reference.py
+
+      - name: Verify one shared AI HOME envelope contract
+        run: python -m unittest discover -s tests -p "test_ai_home_master_envelope_contract.py" -v
+
+      - name: Rebuild legacy v0.1 envelope-only STEP against the shared target
+        run: python cad/ai_home_v0_1/build_ai_home_envelope.py
+
+      - name: Rebuild R04 reference STEP parts and assembly
+        run: python cad/r04_reproduction/build_ai_home_r04.py
+
+      - name: Validate generated URDF XML
+        run: |
+          python -c "import xml.etree.ElementTree as ET; ET.parse('cad/r04_reproduction/ros2_description/urdf/ai_home_r04.urdf'); print('PASS: generated URDF XML parses')"
+
+      - name: Reproduce static 190-pair audit
+        run: python cad/r04_reproduction/tools/pairwise_clearance_audit.py
+
+      - name: Audit four mechanical drive interfaces (reference envelopes only)
+        run: python cad/r04_reproduction/tools/drive_interface_gap_audit.py
+
+      - name: Assert reference-only geometry report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("cad/r04_reproduction/reports/AI_HOME_GLOBAL_PAIRWISE_CLEARANCE_AUDIT.json")
+          r = json.loads(p.read_text(encoding="utf-8"))
+          assert r["part_count"] == 20, r["part_count"]
+          assert r["pair_count"] == 190, r["pair_count"]
+          assert r["collision_pairs"] == 0, r["collision_pairs"]
+          assert r["clearance_fail_pairs"] == 0, r["clearance_fail_pairs"]
+          assert r["bbox_actual_mm"] == [270.0, 320.0, 304.0], r["bbox_actual_mm"]
+          assert r["pairwise_status"] == "PASS", r["pairwise_status"]
+          assert r["minimum_noncontact_clearance_mm"] >= 3.0
+          assert "Static B-rep" in r["scope"]
+          assert r["limitations"], "Reference geometry limitations must remain explicit"
+          d = json.loads(Path("cad/r04_reproduction/reports/DRIVE_INTERFACE_GAP_AUDIT.json").read_text(encoding="utf-8"))
+          assert d["drive_pairs_checked"] == 4, d["drive_pairs_checked"]
+          assert d["open_or_unverified_drive_pairs"] == 4, d["open_or_unverified_drive_pairs"]
+          assert d["overall_status"] == "HOLD_MECHANICAL_DRIVE_INTERFACE_NOT_MODELED", d["overall_status"]
+          assert d["power_or_motion_authorization"] == "NOT_AUTHORIZED"
+          print("PASS: static reference geometry reproduced; four disconnected drive interfaces correctly remain HOLD")
+          PY
+
+      - name: Run drive-interface contract regression tests
+        run: python -m unittest discover -s tests -p "test_r04_drive_interface_gap.py" -v
+
+      - name: Rebuild Rev X1 envelope-only STEP and run its geometry smoke test
+        run: |
+          python cad/ai_home_rev_x1_reference/build_ai_home_rev_x1_reference.py
+          python -m unittest discover -s cad/ai_home_rev_x1_reference -p "test_geometry.py" -v

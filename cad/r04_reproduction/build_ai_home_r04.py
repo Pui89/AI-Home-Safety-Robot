@@ -4,6 +4,9 @@ import cadquery as cq
 from cadquery import Vector
 
 ROOT=Path(__file__).resolve().parent
+CONFIG=json.loads((ROOT.parent/'AI_HOME_MASTER_ENVELOPE.json').read_text(encoding='utf-8'))
+ENV=CONFIG['external_envelope']
+TARGET_W=float(ENV['width_x_mm']); TARGET_D=float(ENV['depth_y_mm']); TARGET_H=float(ENV['height_z_mm'])
 PARTS=ROOT/'cad/parts'; STEPS=ROOT/'cad/step'; REPORTS=ROOT/'reports'
 for p in (PARTS,STEPS,REPORTS): p.mkdir(parents=True,exist_ok=True)
 
@@ -16,7 +19,7 @@ def rounded_box(x,y,z,h,r=8,center=(0,0,0)):
     return w
 
 def chassis():
-    # 230 x 275 x 8 structural plate; z=58..66
+    # 180 x 110 x 8 simplified reference plate; z=58..66 (not a production chassis).
     return rounded_box(180,110,8,8,10,(0,0,58)).val()
 
 def lower_tray():
@@ -118,12 +121,13 @@ allbox=compound.BoundingBox()
 report={
  'release':'R04 preliminary compact four-wheel indoor CAD',
  'units':'mm',
- 'target_envelope_mm':{'width':270,'depth':320,'height':304},
+ 'configuration_id':CONFIG['configuration_id'],
+ 'target_envelope_mm':{'width':TARGET_W,'depth':TARGET_D,'height':TARGET_H},
  'actual_geometry_bbox_mm':{'width':round(allbox.xlen,2),'depth':round(allbox.ylen,2),'height':round(allbox.zlen,2),
                             'xmin':round(allbox.xmin,2),'xmax':round(allbox.xmax,2),'ymin':round(allbox.ymin,2),'ymax':round(allbox.ymax,2),'zmin':round(allbox.zmin,2),'zmax':round(allbox.zmax,2)},
  'part_count':len(parts), 'individual_step_exports':len(parts),
  'geometry_scope':'Concept geometry and reference envelopes only',
- 'checks':{'STEP_export':'PASS','exact_envelope_match':'PASS' if all(round(v,2)==t for v,t in [(allbox.xlen,270),(allbox.ylen,320),(allbox.zlen,304)]) else 'FAIL',
+ 'checks':{'STEP_export':'PASS','exact_envelope_match':'PASS' if all(round(v,2)==t for v,t in [(allbox.xlen,TARGET_W),(allbox.ylen,TARGET_D),(allbox.zlen,TARGET_H)]) else 'FAIL',
            'collision_clearance':'PENDING_SEPARATE_PAIRWISE_AUDIT','mass_properties':'NOT VERIFIED','structural_analysis':'NOT TESTED','traction_braking_stability':'NOT TESTED','COO':'NOT VERIFIED','manufacturing_release':'NOT APPROVED'},
  'mass_target_kg':[4,6], 'maximum_design_ceiling_kg':10, 'payload':'TBD after structural, traction, braking and stability calculations',
  'mobility':'four independent drive concept; 80 mm wheels; compliant suspension required but not modelled; surface capability NOT VERIFIED'
@@ -136,5 +140,9 @@ urdf='''<?xml version="1.0"?>\n<robot name="pui89_ai_home_r04">\n  <link name="b
 for i,(x,y) in enumerate([(-.120,-.100),(.120,-.100),(-.120,.100),(.120,.100)],1):
     urdf+=f'''  <link name="wheel_{i}_link"><visual><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></visual><collision><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></collision><inertial><mass value="0.20"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/></inertial></link>\n  <joint name="wheel_{i}_joint" type="continuous"><parent link="base_link"/><child link="wheel_{i}_link"/><origin xyz="{x} {y} 0.040"/><axis xyz="1 0 0"/></joint>\n'''
 urdf+='</robot>\n'
-(ROOT/'ros2_description/urdf/ai_home_r04.urdf').write_text(urdf)
+urdf_path=ROOT/'ros2_description/urdf/ai_home_r04.urdf'
+urdf_path.parent.mkdir(parents=True,exist_ok=True)
+urdf_path.write_text(urdf,encoding='utf-8')
+if report['checks']['exact_envelope_match'] != 'PASS':
+    raise RuntimeError(f"R04 geometry does not match shared envelope {CONFIG['configuration_id']}: {report['actual_geometry_bbox_mm']}")
 print(json.dumps(report,indent=2))

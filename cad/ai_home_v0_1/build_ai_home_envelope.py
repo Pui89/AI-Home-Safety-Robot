@@ -8,11 +8,12 @@ import cadquery as cq
 from cadquery import exporters, importers
 
 OUT = Path(__file__).resolve().parent
-# Reported R05 reference bounding dimensions; within the current product envelope.
-# These are not evidence of the missing R05 source CAD or an approved physical design.
-WIDTH_X = 260.0
-DEPTH_Y = 315.0
-HEIGHT_Z = 334.0
+# Read the one controlled AI HOME envelope; never keep local dimension overrides.
+CONFIG = json.loads((OUT.parent / "AI_HOME_MASTER_ENVELOPE.json").read_text(encoding="utf-8"))
+ENV = CONFIG["external_envelope"]
+WIDTH_X = float(ENV["width_x_mm"])
+DEPTH_Y = float(ENV["depth_y_mm"])
+HEIGHT_Z = float(ENV["height_z_mm"])
 
 # Single solid is intentionally an outer envelope reference, not a manufactured part.
 envelope = cq.Workplane("XY").box(WIDTH_X, DEPTH_Y, HEIGHT_Z, centered=(True, True, False))
@@ -40,7 +41,8 @@ report = {
   "document": "PUI89 AI HOME envelope CAD study v0.1",
   "status": "GEOMETRY_SMOKE_TEST_PASS__REFERENCE_ENVELOPE_ONLY",
   "units": "mm",
-  "source_dimensions": "reported R05 reference bbox; not source native CAD",
+  "source_dimensions": "cad/AI_HOME_MASTER_ENVELOPE.json",
+  "configuration_id": CONFIG["configuration_id"],
   "expected_bbox_mm": expected,
   "step_roundtrip_bbox_mm": measured,
   "solid_count": len(solids),

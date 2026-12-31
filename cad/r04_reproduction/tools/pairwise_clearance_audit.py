@@ -62,7 +62,7 @@ report = {
  'collisions':collisions,'clearance_failures':fails,'pair_results':pairs
 }
 OUT.parent.mkdir(exist_ok=True)
-OUT.write_text(json.dumps(report,indent=2)+'\\n')
+OUT.write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({k:report[k] for k in ['part_count','pair_count','minimum_noncontact_clearance_mm','required_noncontact_clearance_mm','intended_contact_pairs','collision_pairs','clearance_fail_pairs','bbox_actual_mm','bbox_delta_mm','pairwise_status']},indent=2))
 if report['pairwise_status']!='PASS':
     raise SystemExit('FAIL_HOLD: collision, clearance or envelope gate failed')

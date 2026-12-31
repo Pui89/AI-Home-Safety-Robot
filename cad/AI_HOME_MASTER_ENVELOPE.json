@@ -1,0 +1,24 @@
+{
+  "configuration_id": "AIH-ENV-270-320-304",
+  "revision": "ENV-001",
+  "status": "PROVISIONAL_OWNER_TARGET_NOT_FROZEN_NOT_PHYSICALLY_VALIDATED",
+  "units": "mm",
+  "axis_convention": {
+    "X": "width, centered about X=0",
+    "Y": "depth, centered about Y=0",
+    "Z": "height, floor datum at Z=0"
+  },
+  "external_envelope": {
+    "width_x_mm": 270.0,
+    "depth_y_mm": 320.0,
+    "height_z_mm": 304.0
+  },
+  "mass": {
+    "target_min_kg": 4.0,
+    "target_max_kg": 6.0,
+    "maximum_design_ceiling_kg": 10.0,
+    "status": "TARGET_NOT_MEASURED"
+  },
+  "authority": "This file is the single dimensional source for all AI HOME CAD reference generators and dimensional documentation. No CAD set may silently override these nominal external dimensions.",
+  "release_boundary": "Reference-envelope consistency only; not a complete assembly, manufacturing design, physical validation, or design freeze."
+}

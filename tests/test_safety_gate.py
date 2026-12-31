@@ -92,6 +92,31 @@ class SafetyGateTests(unittest.TestCase):
         )
         self.assertIn(decision, (Decision.HOLD, Decision.BLOCKED, Decision.REVIEW_REQUIRED))
 
+    def test_truthy_non_boolean_evidence_cannot_reach_review(self):
+        for field in ("source_present", "timestamp_present", "provenance_present",
+                      "sensor_healthy", "evidence_fresh", "evidence_consistent",
+                      "uncertainty_resolved"):
+            with self.subTest(field=field):
+                values = GOOD_EVIDENCE.__dict__.copy()
+                values[field] = "false"
+                decision, reasons = evaluate_proposal(
+                    EvidenceStatus(**values), ActionRequest(category="report")
+                )
+                self.assertEqual(decision, Decision.HOLD)
+                self.assertIn(f"{field}_invalid", reasons)
+
+    def test_truthy_non_boolean_policy_flags_fail_closed(self):
+        decision, reasons = evaluate_proposal(
+            GOOD_EVIDENCE, ActionRequest(category="report", execution_requested="false")
+        )
+        self.assertEqual(decision, Decision.BLOCKED)
+        self.assertIn("execution_flag_invalid", reasons)
+        decision, reasons = evaluate_proposal(
+            GOOD_EVIDENCE, ActionRequest(category="report", human_review_required=1)
+        )
+        self.assertEqual(decision, Decision.HOLD)
+        self.assertIn("human_review_required", reasons)
+
 
 if __name__ == "__main__":
     unittest.main()

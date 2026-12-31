@@ -9,7 +9,11 @@ import cadquery as cq
 from cadquery import exporters, importers
 
 OUT = Path(__file__).resolve().parent
-WIDTH_X_MM, DEPTH_Y_MM, HEIGHT_Z_MM = 270.0, 320.0, 304.0
+CONFIG = json.loads((OUT.parent / "AI_HOME_MASTER_ENVELOPE.json").read_text(encoding="utf-8"))
+ENV = CONFIG["external_envelope"]
+WIDTH_X_MM = float(ENV["width_x_mm"])
+DEPTH_Y_MM = float(ENV["depth_y_mm"])
+HEIGHT_Z_MM = float(ENV["height_z_mm"])
 STATUS = "PROVISIONAL_OWNER_TARGET_REFERENCE_ONLY_NOT_VALIDATED_NOT_FOR_MANUFACTURE"
 model = cq.Workplane("XY").box(WIDTH_X_MM, DEPTH_Y_MM, HEIGHT_Z_MM, centered=(True, True, False))
 model.val().label = "AI_HOME_REV_X1_PROVISIONAL_ENVELOPE_REFERENCE_ONLY"
@@ -37,6 +41,7 @@ report = {
     "units": "mm",
     "coordinate_system": {"X": "width centred at 0", "Y": "depth centred at 0", "Z": "height from floor datum Z=0"},
     "provisional_owner_target_mm": expected,
+    "configuration_id": CONFIG["configuration_id"],
     "step_roundtrip_bbox_mm": measured,
     "solid_count": len(solids),
     "geometry_valid": solid.isValid(),

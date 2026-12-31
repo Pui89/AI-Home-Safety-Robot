@@ -63,26 +63,34 @@ def evaluate_proposal(
     if category in RESTRICTED_ACTION_CATEGORIES:
         return Decision.BLOCKED, ("restricted_action_category",)
 
+    # Reject truthy strings/integers: only explicit booleans are valid policy inputs.
+    if type(action.execution_requested) is not bool:
+        return Decision.BLOCKED, ("execution_flag_invalid",)
     if action.execution_requested:
         return Decision.BLOCKED, ("execution_not_authorised",)
 
-    if not action.human_review_required:
+    if type(action.human_review_required) is not bool or not action.human_review_required:
         return Decision.HOLD, ("human_review_required",)
 
     if not isinstance(evidence, EvidenceStatus):
         return Decision.HOLD, ("invalid_evidence_status",)
 
     checks = (
-        ("source_missing", evidence.source_present),
-        ("timestamp_missing", evidence.timestamp_present),
-        ("provenance_missing", evidence.provenance_present),
-        ("sensor_unhealthy", evidence.sensor_healthy),
-        ("evidence_stale", evidence.evidence_fresh),
-        ("evidence_conflicting", evidence.evidence_consistent),
-        ("uncertainty_unresolved", evidence.uncertainty_resolved),
+        ("source_present", "source_missing", evidence.source_present),
+        ("timestamp_present", "timestamp_missing", evidence.timestamp_present),
+        ("provenance_present", "provenance_missing", evidence.provenance_present),
+        ("sensor_healthy", "sensor_unhealthy", evidence.sensor_healthy),
+        ("evidence_fresh", "evidence_stale", evidence.evidence_fresh),
+        ("evidence_consistent", "evidence_conflicting", evidence.evidence_consistent),
+        ("uncertainty_resolved", "uncertainty_unresolved", evidence.uncertainty_resolved),
     )
-    failures = tuple(reason for reason, passed in checks if not passed)
+    failures = []
+    for field, failure_reason, value in checks:
+        if type(value) is not bool:
+            failures.append(f"{field}_invalid")
+        elif not value:
+            failures.append(failure_reason)
     if failures:
-        return Decision.HOLD, failures
+        return Decision.HOLD, tuple(failures)
 
     return Decision.REVIEW_REQUIRED, ("human_decision_required",)
