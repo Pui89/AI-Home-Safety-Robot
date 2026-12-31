@@ -1,10 +1,10 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 1.0  
+**Revision:** 1.1  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Repository baseline inspected:** PR #206, head `f3131c53f619864d8c2eca30921e5cbf09c9ecaf`  
+**Latest completed regression head:** PR #206, commit `0074cb83f1b9f5db9b0dec62397df5b5942e4c94` (the subsequent standards-screen documentation commit requires a fresh exact-head regression)  
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -48,7 +48,7 @@ All eight packages start in parallel. A dependency blocks only the affected outp
 - Candidate features include RMS, peak, crest factor, kurtosis, band-limited energy and spectral peaks. No threshold or diagnosis is accepted until supported by reference measurements and controlled validation.
 - Synthetic signals are for software correctness and fault handling only; they cannot establish real sensor sensitivity or anomaly-detection performance.
 
-**Current blockers:** no approved sensor MPN or Non-China provenance; no datasheet-based sampling/range/noise decision; no calibration; no commissioned baseline; no reference instrument comparison; no motor/gearbox/wheel/bearing bench test; no environmental vibration trial. All four vibration functions MFR-051–MFR-054 remain HOLD/PLANNED/FEASIBILITY as recorded in the function register.
+**Current blockers:** no approved sensor MPN or Non-China provenance; no datasheet-based sampling/range/noise decision; no calibration; no commissioned baseline; no reference instrument comparison; no motor/gearbox/wheel/bearing bench test; no environmental vibration trial. All four vibration functions MFR-051–MFR-054 remain HOLD/PLANNED/FEASIBILITY as recorded in the function register. A public-source candidate comparison covers ADXL355BEZ, IIS3DWBTR and PCB Piezotronics 354C03; all are research candidates only and remain ZCOR-6 HOLD.
 
 ### FT-02 — Safety
 
@@ -56,7 +56,7 @@ Cover at minimum: physical E-stop, motor/drive energy inhibit, fail-safe brake/h
 
 **Design rule:** AI, perception, application, voice, network and cloud cannot override a deterministic hardware safety path. Unknown, stale, invalid, contradictory or uncalibrated safety input must transition to the defined safe state, not be interpreted as SAFE.
 
-**Current blockers:** no physical E-stop chain or measured stop performance; no selected brake/drive topology; no physical tip-over/cliff/bumper/slip/jam coverage tests; no hardware watchdog/drive-inhibit proof; no supervised safety bench. Simulated state machines and fault injection can close software defects only.
+**Current blockers:** no physical E-stop chain or measured stop performance; no selected brake/drive topology; no physical tip-over/cliff/bumper/slip/jam coverage tests; no hardware watchdog/drive-inhibit proof; no supervised safety bench. A software-only fail-closed state model and invalid reset/latch tests now exist; they never issue motor-enable authority. Simulated state machines and fault injection can close software defects only.
 
 ### FT-03 — Privacy
 
@@ -65,7 +65,7 @@ For every image-capable camera, enforce one-to-one identity:
 
 CLOSED, UNKNOWN, FAULT, startup and disagreement must fail closed. Each shutter is opened only by deliberate local manual action. Software, AI, voice, application, automation, remote operator and network must not open it or bypass the hardware inhibit. Inhibited frames must not enter inference, buffers, recording, storage, transmission or remote viewing.
 
-**Current blockers:** camera MPN inventory and count not frozen; no native per-camera shutter subassemblies; no hardware inhibit schematic or selected switch/relay/enable topology; no harness/interface geometry; no physical occlusion, capture-path measurement, fault injection, reboot or override tests. Existing privacy documents are mandatory requirements, not implementation evidence.
+**Current blockers:** camera MPN inventory and count not frozen; no native per-camera shutter subassemblies; no hardware inhibit schematic or selected switch/relay/enable topology; no harness/interface geometry; no physical occlusion, capture-path measurement, fault injection, reboot or override tests. Existing privacy documents are mandatory requirements, not implementation evidence. A software-only per-camera evaluator and adversarial invalid-state tests now exist; they do not implement or verify physical shutters, hardware capture inhibit or frame-path isolation.
 
 ### FT-04 — Power, battery and thermal
 
@@ -91,7 +91,7 @@ For each line, require actual manufacturer, exact MPN/revision, official datashe
 
 Every change to requirements, code, interfaces, CAD scripts, geometry, BOM schema or gate logic triggers impact analysis and the relevant regression. At integration milestones, run the complete available suite on the exact new head. Record commit SHA, workflow/run IDs, job and step conclusions, test counts, generated artifacts and hashes. A cancelled, stale, partial or different-head run cannot be called PASS for the current head.
 
-Current inspected baseline: PR #206 head `f3131c53f619864d8c2eca30921e5cbf09c9ecaf` had 5/5 GitHub workflows successful, 84 unit tests successful, compile check successful, and R04 reference CAD reproduction successful. This is the repository baseline only. It does not prove the newly defined fast-track packages are implemented or hardware validated.
+Latest completed regression before the standards-screen documentation update: PR #206 commit `0074cb83f1b9f5db9b0dec62397df5b5942e4c94` had 5/5 GitHub Actions workflows successful. The Full Unit Test Suite passed 136 tests and compileall; Repository Quality Gate, Security Audit, Shared AI Core Adapter and R04 Reference CAD Reproduction all completed successfully. This is software/repository and reference-CAD evidence only. It does not prove physical safety, privacy, battery, vibration or mechanical performance. Any later commit, including documentation-only changes, requires exact-head regression before being called current PASS.
 
 ### FT-08 — EVT gate
 
@@ -145,7 +145,7 @@ Not permitted without a separate explicit Founder decision: paid APIs/services, 
 
 | Area | Current evidence | Decision |
 |---|---|---|
-| Repository CI | 5/5 workflows and 84 tests passed on inspected PR head | PASS — SOFTWARE BASELINE |
+| Repository CI | Last completed exact-head regression: 5/5 workflows; 136 tests; compileall on commit 0074cb83f1b9f5db9b0dec62397df5b5942e4c94. Later standards-screen documentation commit requires a new exact-head run. | PASS — LAST VERIFIED HEAD ONLY; CURRENT HEAD RE-RUN REQUIRED |
 | R04 reference CAD | 20 parts / 190 static pairs; reference-only reproduction | PASS — STATIC REFERENCE ONLY |
 | Vibration | No selected sensor, calibration, baseline or physical test | HOLD |
 | Safety | Requirements/register and software checks; no physical safety chain tests | HOLD |
