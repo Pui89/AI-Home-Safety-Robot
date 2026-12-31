@@ -1,7 +1,7 @@
 # AI HOME Software Traceability and Fast-Track Increment — 31 December 2026
 
 **Branch:** `feature/ai-home-functional-core-20261231`  
-**Inspected baseline:** `c1c2b74b55a70da942bc417fea93a0a5a368eefc`  
+**Implemented commit:** `${parent}`  
 **Product gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE
 
 ## New software-only implementation
@@ -42,3 +42,8 @@
 ## Product gate
 
 Camera/microphone live drivers, validated fall/audio models, real provider notifications, door/window adapters, validated crack/moisture vision, child/pet risk-zone system, authenticated multi-robot E2E, navigation/motor/E-stop, docking/BMS/charging, physical privacy shutter, native CAD/BOM/FEA, ZCOR-6 and regulatory review remain HOLD. No Prototype 1 build, EVT, DVT, PVT or Manufacturing Release is authorized.
+
+
+## Exact verification
+
+The complete repository command `python -m unittest discover -s tests -v` ran **171 tests — PASS** on commit `1b58d7a1912ab57c27fa9f82495b2ef2147ddb67` in GitHub Actions [run #259](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52997560511). The subsequent full `compileall` command also passed. This is not a hardware or live-network validation.

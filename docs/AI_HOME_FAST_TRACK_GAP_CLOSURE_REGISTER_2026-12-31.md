@@ -63,7 +63,7 @@ Software-only items may be closed only with exact-commit tests and review. Hardw
 ## Latest verification record — 31 December 2026
 
 - Commit: `c1c2b74b55a70da942bc417fea93a0a5a368eefc`
-- Full suite: **142/142 PASS** (GitHub Actions #240).
+- Historical full suite: **142/142 PASS** (GitHub Actions #240 on its own exact commit).
 - Compileall: **PASS**.
 - No provider delivery, sensor, camera, microphone, navigation, motor, charger, BMS or physical shutter integration is implied by this result.
 
@@ -71,3 +71,11 @@ Software-only items may be closed only with exact-commit tests and review. Hardw
 ## Fast-track increment 5 — integrity, network and privacy software contracts
 
 Added full event-history verification before append, household-network admission/replay/idempotency contracts, strict independent camera/microphone permission contracts and adversarial tests. The exact resulting branch commit and CI run will be recorded after Actions completes. These are software-only checks; the limitations in `docs/AI_HOME_SOFTWARE_TRACEABILITY_FAST_TRACK_2026-12-31.md` remain binding.
+
+
+## Latest exact-head verification — 31 December 2026
+
+- Commit: `1b58d7a1912ab57c27fa9f82495b2ef2147ddb67`.
+- GitHub Actions [run #259](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52997560511): **171 tests — PASS**; compileall — **PASS**.
+- The run checked out the exact commit above. The full repository suite and compilation both completed successfully.
+- This is software-only evidence. All live integration, physical verification, model validation, ZCOR-6, CAD/BOM/FEA and regulatory gates remain HOLD.

@@ -191,3 +191,13 @@ This is software regression evidence only. Live delivery, camera/microphone, mod
 ## Fast-track increment 5 — software-only integrity/privacy/network contracts
 
 See `docs/AI_HOME_SOFTWARE_TRACEABILITY_FAST_TRACK_2026-12-31.md` for requirement-to-test mapping and limits. No live network, sensor, camera, microphone or physical privacy-control integration is claimed.
+
+
+## Exact latest full regression — 31 December 2026
+
+- Exact source commit: `1b58d7a1912ab57c27fa9f82495b2ef2147ddb67`.
+- GitHub Actions [run #259](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52997560511).
+- Full repository suite: **171/171 PASS**.
+- `python -m compileall -q src pui89_models tools tests`: **PASS**.
+- The additional 29 tests cover event-history integrity, household-network admission/replay, privacy controls and corrupt SQLite fail-closed behavior.
+- No live integration or physical verification is implied.
