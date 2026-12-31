@@ -52,10 +52,18 @@ def evaluate_environmental_trend(observations, *, metric, unit, zone_id,
         return {"state":"HOLD","reasons":["observation_window_or_gap_insufficient"],**denied}
     x=[(p[0]-points[0][0]).total_seconds()/3600 for p in points]
     y=[p[1] for p in points]
-    xmean=math.fsum(x)/len(x); ymean=math.fsum(y)/len(y)
-    denominator=math.fsum((v-xmean)**2 for v in x)
+    try:
+        xmean=math.fsum(x)/len(x); ymean=math.fsum(y)/len(y)
+        x_terms=[(v-xmean)**2 for v in x]
+        numerator_terms=[(x[i]-xmean)*(y[i]-ymean) for i in range(len(x))]
+        denominator=math.fsum(x_terms)
+        numerator=math.fsum(numerator_terms)
+        slope=numerator/denominator if denominator>0 else float("nan")
+    except (OverflowError, ValueError, ZeroDivisionError):
+        return {"state":"HOLD","reasons":["trend_computation_out_of_numeric_range"],**denied}
+    if not all(_finite_number(v) for v in (xmean,ymean,denominator,numerator,slope)) or not all(_finite_number(v) for v in x_terms+numerator_terms):
+        return {"state":"HOLD","reasons":["trend_computation_out_of_numeric_range"],**denied}
     if denominator<=0: return {"state":"HOLD","reasons":["trend_time_variance_zero"],**denied}
-    slope=math.fsum((x[i]-xmean)*(y[i]-ymean) for i in range(len(x)))/denominator
     state="TREND_LIMIT_EXCEEDED" if abs(slope)>limit else "WITHIN_CONFIGURED_TREND_LIMIT"
     return {"state":state,"metric":metric,"unit":unit,"zone_id":zone_id,
             "slope_per_hour":slope,"configured_absolute_limit_per_hour":limit,
