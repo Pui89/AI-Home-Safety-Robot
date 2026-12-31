@@ -12,7 +12,12 @@ class CaptureDecision:
 
 _FORBIDDEN = frozenset({"image", "frame", "frames", "audio", "video", "face",
     "face_embedding", "biometric", "resident_name", "person_name", "email",
-    "phone", "address", "precise_location", "password", "token", "credential", "secret"})
+    "phone", "address", "precise_location", "password", "token", "credential", "secret",
+    "location", "coordinates", "gps", "resident_id", "person_id", "user_id",
+    "device_owner", "photo", "picture", "biometric_template", "recording",
+    "camera_frame", "audio_data", "video_frame", "raw_media", "birth_date",
+    "date_of_birth", "national_id", "id_number",
+})
 _ALLOWED = frozenset({"event_id", "observed_at", "zone", "signal", "severity",
     "evidence_ids", "requires_human_review", "execution_authorized"})
 
