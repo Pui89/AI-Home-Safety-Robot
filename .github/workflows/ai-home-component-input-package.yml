@@ -7,6 +7,7 @@ on:
       - "cad/ai_home_v0_3_component_input/**"
       - "tests/test_component_input_package.py"
       - "tests/test_component_provenance_gate.py"
+      - "tests/test_component_input_readiness_audit.py"
       - ".github/workflows/ai-home-component-input-package.yml"
   pull_request:
     branches: [main]
@@ -49,3 +50,4 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_component_input_package.py -v
           python -m unittest discover -s tests -p test_component_provenance_gate.py -v
+          python -m unittest discover -s tests -p test_component_input_readiness_audit.py -v
