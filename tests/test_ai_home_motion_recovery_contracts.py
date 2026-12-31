@@ -184,5 +184,12 @@ class MotionRecoveryContractTests(unittest.TestCase):
         self.assertEqual(r["state"], "HOLD")
 
 
+    def test_finite_inputs_with_overflowing_derived_speed_hold(self):
+        result = compute_differential_drive_kinematics(
+            linear_velocity_m_s=1.7e308, angular_velocity_rad_s=0.0,
+            wheel_radius_m=1e-308, track_width_m=0.3, max_wheel_speed_rad_s=10.0,
+        )
+        self.assertEqual(result["state"], "HOLD")
+
 if __name__ == "__main__":
     unittest.main()
