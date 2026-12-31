@@ -28,7 +28,8 @@ The current product constraints (approximately 6 kg target, 10 kg ceiling, 270 �
 
 Official site: https://www.fullstackrobotic.com/  
 Published address: 14 m.2 Soi, Bearing 48/1, Sukhumvit 107, Samrong-Nua, Samut Prakan 10270, Thailand.  
-Published contact: rachot@fullstackrobotic.com; 085-810-9572.
+Published contact: rachot@fullstackrobotic.com; 085-810-9572.  
+Public registry aggregator lookup lead: FULLSTACK ROBOTICS COMPANY LIMITED, registration no. 0115539002139. Treat this as a lookup key only; obtain current DBD affidavit, shareholder list and director/authority records directly from the Department of Business Development.
 
 **Publicly stated fit:** custom AMR/AGV design/build, ROBONAVS-AMR controller, navigation software, installation, commissioning and support. Its site describes conveyor, tugger, payload, stacker, omni and custom robot configurations. This is directly relevant to mobile-robot system integration.
 
@@ -40,7 +41,8 @@ Published contact: rachot@fullstackrobotic.com; 085-810-9572.
 
 Official site: https://gmr.co.th/  
 Published headquarters: Group Maker Co., Ltd., 9 Soi Romklao 17 Yaek 1, Khlong Sam Prawet, Lat Krabang, Bangkok 10520, Thailand.  
-Published contact: info@gmr.co.th; +66 81 593 5599.
+Published contact: info@gmr.co.th; +66 81 593 5599.  
+Public registry aggregator lookup lead: GROUP MAKER COMPANY LIMITED, registration no. 0105558180411. Treat this as a lookup key only; obtain current DBD affidavit, shareholder list and director/authority records directly from the Department of Business Development.
 
 **Publicly stated fit:** the official site lists industrial AMR/AGV products and a service-delivery robot named BUTLER. It claims in-house hardware, embedded firmware, PCB design and fleet-software architecture, and describes engineering consultation, system architecture, in-house R&D/production, PoC and service.
 
@@ -52,7 +54,8 @@ Published contact: info@gmr.co.th; +66 81 593 5599.
 
 Official site: https://www.thaicmcenter.com/  
 Published address: 99/9 Moo 1, Chiang Rak Noi, Sam Khok, Pathum Thani 12160, Thailand.  
-Published contacts: sales@thaicmcenter.com; chaipon@mwi.co.th; +66 98 956 2628.
+Published contacts: sales@thaicmcenter.com; chaipon@mwi.co.th; +66 98 956 2628.  
+Public registry aggregator lookup lead: MAXWELL INNOVATION COMPANY LIMITED, registration no. 0135552011529. A third-party business directory reports 95 million THB registered capital and Thai shareholders; neither is accepted as primary ownership/control evidence. Obtain current DBD affidavit, shareholder list, ultimate beneficial ownership and control-right records directly.
 
 **Publicly stated fit:** its current official website explicitly offers contract manufacturing from a customer-owned design, drawings and BOM, including fabrication, module/complete machine assembly, machine engineering, metrology, FAT/validation, delivery and lifecycle support. It describes an engineering/manufacturing base in Pathum Thani and machine OEM repeat-build programs.
 
@@ -74,9 +77,10 @@ Publicly described scope includes automation equipment design/build, build-to-pr
 
 **Disposition: SECONDARY MANUFACTURING ALTERNATIVE — HOLD.** Not the first choice for a mobile-robot product prime until exact legal ownership, scope and supplier transparency are evidenced.
 
-### 4.2 NKE — Thai automation-system integrator
+### 4.2 Nippon Kikai Engineering — Thai automation-system integrator
 
-Official site: https://www.nipponkikai.com/automation?lang=en
+Official site: https://www.nipponkikai.com/automation?lang=en  
+Public registry aggregator lookup lead: NIPPON KIKAI ENGINEERING CO., LTD., registration no. 0105546050739. The public registry aggregator describes machinery/automation equipment design, manufacture and assembly and lists a Nakhon Ratchasima branch. Verify the legal entity and all ownership records directly with DBD.
 
 The company publicly describes Thai mechanical/electrical/software design, 3D simulation, custom machine build/trial, installation and after-sales support, with branches including Nakhon Ratchasima.
 
@@ -92,7 +96,8 @@ The company publicly describes itself as a Thailand industrial robot-arm and OEM
 
 ### 4.4 UniBot / UNICAL WORKS — Thai robot and automation manufacturer
 
-Official site: https://unical-robot.com/about/
+Official site: https://unical-robot.com/about/  
+Public registry aggregator lookup lead: UNICAL WORKS CO., LTD., registration no. 0205542003492. The company website lists Unical Works as the contact/legal entity. Verify current DBD company affidavit and shareholders directly.
 
 The company describes a Chonburi-based robot/automation manufacturer, a joint effort between Unical and Pasho, with automation and CNC machining experience. Its listed products/case studies are industrial robot and automation solutions.
 
