@@ -348,15 +348,15 @@ Use the current main branch as the source of truth. PUI89 + GPT first close the 
 **Screening date:** 31 December 2026  
 **Status:** Candidate leads only; no audit, site visit, quotation, capability confirmation, ownership clearance or supplier approval has occurred. Do not describe any candidate as selected or approved.
 
-### 13.1 First candidate to invite for capability screening: GPV Thailand
+### 13.1 First candidate for no-cost capability due diligence: Synergy Technology
 
-**Why it is the strongest publicly evidenced integrated manufacturing lead:** GPV publicly describes two nearby Thailand facilities: GPV Electronics TH (PCBA, cable/wire harness, box-build, NPI and functional testing) and GPV Mechanics TH (metal/sheet-metal fabrication, machining, welding, painting and assembly). GPV states its Thailand operation includes specialized mechatronic solutions and box-build. Official site details:
-- Electronics: 834 Moo 4, Bangpoo Industrial Estate, Soi 11–12, Sukhumvit Road, Preaksa, Mueang Samut Prakan 10280; +66 2 709 2550; gpv@gpv-group.com.
-- Mechanics: 854 Moo 2, North Bangpoo Industrial Estate, Soi 9A, Preaksa Mai, Mueang Samut Prakan 10280; shared main contact +66 2 709 2550.
-- Official capability/location page: https://gpv-group.com/locations/gpv-thailand/
-- GPV describes its broader engineering offer as design, mechanics, cable harness, mechatronics, box-build, test development and prototyping: https://gpv-group.com/faq/
+**Status:** first research lead for a no-cost, non-binding capability screen only. The exact legal entity, relevant Thai operating site, current engineering/manufacturing scope, ownership/control, group manufacturing footprint and project-specific supply-chain controls must be independently verified before any shortlist advancement. The name alone is not sufficient evidence of capability, ownership, Non-China compliance or suitability.
 
-**Critical PUI89 condition:** GPV is headquartered in Denmark and is majority owned by Danish Schouw & Co. (80%), but its group manufacturing footprint includes China as well as Thailand. This is not evidence that a proposed AI HOME build would be China-origin; it is a supply-chain risk that must be explicitly controlled. GPV may proceed to capability screening only if it provides a written project-specific commitment that all AI HOME manufacturing operations, parts, materials, sub-tier suppliers and data handling will comply with PUI89's non-China origin/control requirements, with manufacturing-site and COO evidence per BOM line. Any China-origin or China-controlled input, undisclosed sub-tier or unverifiable COO means reject/HOLD. No assumption of approval from Danish parent ownership alone.
+Initial screen must establish whether the proposed Thai team can act as one accountable prime contractor for source intake, mechanical/mechatronic integration, editable CAD/DFM review, prototype process planning, assembly traceability and physical-test coordination. Request anonymized sample deliverables and a written in-house / subcontracted / unavailable matrix. Identify every proposed subcontractor and actual work site.
+
+**Mandatory ZCOR-6 gate:** require exact manufacturer/MPN, actual manufacturing site and COO, ownership/control and sub-tier evidence for every proposed component, material, process and production input. Unknown, conflicting or unverifiable origin/control remains HOLD; China-origin or China-controlled inputs are rejected. No Thai assembly, reseller address or parent-company nationality may be treated as proof of component origin.
+
+This is due diligence, not selection or appointment. No contact, NDA, CAD disclosure, paid enquiry, quotation commitment, purchase or fabrication is implied. Proceed only with a no-cost public-information/capability screen unless the Founder separately authorizes otherwise.
 
 ### 13.2 Prototype engineering alternative: DMIC Lab / DMIC Solution Engineering
 
@@ -393,7 +393,7 @@ Forth publicly offers R&D product design, prototype delivery, PCBA, box-build, N
 
 ### 13.6 Recommended evaluation order — not a final award
 
-1. **GPV Thailand:** first integrated prime-contractor capability screen, conditional on written Thailand-only project execution and complete no-China supply-chain traceability.
+1. **Synergy Technology:** first no-cost capability due-diligence lead; verify exact legal entity, Thai site, integrated prime capability and complete ZCOR-6 evidence before any advancement.
 2. **DMIC Lab:** parallel prototype-engineering feasibility screen for one-off device development, CAD, electronics/software and rapid iteration.
 3. **Benchmark Korat:** regional option for electronics/automation/test engineering close to PUI89's Korat region; verify one-off product prototype support.
 4. **Forth EMS:** alternative electronics/NPI/box-build and test partner; verify mechanical prime capability.
@@ -444,7 +444,7 @@ No overall privacy PASS is permitted unless every installed camera passes. A mis
 
 ### 14.3 Factory fallback and specialist coverage
 
-No single factory is presumed to cover every discipline. The preferred arrangement is one accountable Thai prime contractor plus named specialists and independent laboratories for gaps. GPV Thailand is the first integrated capability-screen candidate only, subject to project-specific Thailand execution and complete non-China supply-chain proof. DMIC Lab is a parallel one-off prototype engineering candidate. Benchmark Korat, Forth EMS and Fullstack Robotics remain specialist/alternative leads, not approved providers. If the prime cannot perform a work package in-house, it must identify the subcontractor, scope, site, competence, accreditation (where applicable), data/IP flow and price separately. If no qualified provider can be verified, the affected gate remains HOLD; do not lower the acceptance criterion or silently accept a partial service.
+No single factory is presumed to cover every discipline. The preferred arrangement is one accountable Thai prime contractor plus named specialists and independent laboratories for gaps. Synergy Technology is the first no-cost capability due-diligence lead only; its legal entity, site, capability, ownership/control and supply-chain evidence remain to be verified. No factory is selected or approved. DMIC Lab is a parallel one-off prototype engineering candidate. Benchmark Korat, Forth EMS and Fullstack Robotics remain specialist/alternative leads, not approved providers. If the prime cannot perform a work package in-house, it must identify the subcontractor, scope, site, competence, accreditation (where applicable), data/IP flow and price separately. If no qualified provider can be verified, the affected gate remains HOLD; do not lower the acceptance criterion or silently accept a partial service.
 
 
 
