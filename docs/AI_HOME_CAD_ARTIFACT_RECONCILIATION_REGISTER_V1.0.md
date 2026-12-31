@@ -72,3 +72,8 @@ After intake: hash and inventory → open/recompute native master → enumerate 
 | Design Freeze / Manufacturing Release | NOT APPROVED |
 
 **Final disposition: PRE-EVT / ENGINEERING HOLD / NOT FOR MANUFACTURE.**
+
+
+## Outstanding dimensional exception — explicit hold
+
+The Rev X2 exported STL record remains an **outstanding dimensional exception**: its recorded height is 262 mm against the provisional 304 mm owner target (42 mm short). The historical 3.13 mm discrepancy remains unassigned to an axis and exact source artifact. Neither value is silently corrected, scaled, padded or promoted to approved geometry. Closure requires the authoritative native source, exact STEP read-back and controlled measurement evidence.
