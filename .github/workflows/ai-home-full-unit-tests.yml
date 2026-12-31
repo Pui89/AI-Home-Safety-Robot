@@ -10,6 +10,7 @@ on:
       - "tests/**"
       - "docs/AI_HOME_FUNCTIONAL_COMPLETION_MATRIX_2026-12-31.md"
       - "docs/AI_HOME_FAST_TRACK_GAP_CLOSURE_REGISTER_2026-12-31.md"
+      - "docs/AI_HOME_SOFTWARE_TRACEABILITY_FAST_TRACK_2026-12-31.md"
       - ".github/workflows/ai-home-full-unit-tests.yml"
   pull_request:
     branches: [main]
@@ -20,6 +21,7 @@ on:
       - "tests/**"
       - "docs/AI_HOME_FUNCTIONAL_COMPLETION_MATRIX_2026-12-31.md"
       - "docs/AI_HOME_FAST_TRACK_GAP_CLOSURE_REGISTER_2026-12-31.md"
+      - "docs/AI_HOME_SOFTWARE_TRACEABILITY_FAST_TRACK_2026-12-31.md"
       - ".github/workflows/ai-home-full-unit-tests.yml"
   workflow_dispatch:
 
