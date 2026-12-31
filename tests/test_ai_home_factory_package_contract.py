@@ -102,6 +102,26 @@ class FactoryPackageContractTests(unittest.TestCase):
         ):
             self.assertIn(phrase, self.text)
 
+    def test_factory_shortlist_includes_distinct_mechanical_and_robotics_specialists(self):
+        for phrase in (
+            "EMT Prototype / East Made Technology",
+            "Simathai Automation Co., Ltd.",
+            "CT Asia Robotics Co., Ltd.",
+            "Nippon Kikai Engineering (NKE)",
+            "Recommended practical supplier architecture",
+            "Accountable prime candidate — Synergy Technology Co., Ltd.",
+            "Mechanical prototype candidate — EMT Prototype",
+            "Fallback if Synergy cannot accept prime accountability",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, self.text)
+
+    def test_factory_candidates_remain_unapproved_and_non_china_gate_is_preserved(self):
+        self.assertIn("none has been contacted, audited, quoted, appointed or approved", self.text)
+        self.assertIn("no China-origin/control", self.text)
+        self.assertIn("Any answer not evidenced remains HOLD", self.text)
+        self.assertIn("customer ownership of all native CAD, drawings, source, tooling and test data", self.text)
+
     def test_r04_static_clearance_is_not_rev_x1_dynamic_or_manufacturing_validation(self):
         self.assertIn("R04 20-part/190-pair result as a static reference-only screen", self.text)
         self.assertIn("HOLD / NOT RUN", self.text)
