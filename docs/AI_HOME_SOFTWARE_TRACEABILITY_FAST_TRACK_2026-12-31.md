@@ -83,3 +83,11 @@ Added `tests/test_requirement_traceability.py` to audit the register's structura
 - GitHub Actions [run #348](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012373975): full repository suite **187 tests — PASS**; `python -m compileall -q src pui89_models tools tests` — **PASS**.
 - The exact-head run checked out the commit above. The added recursive event-history privacy gate, expanded privacy denylist and regression tests are covered by this run.
 - This is software-only evidence. No physical device, cryptographic transport, model, supplier, CAD, regulatory or manufacturing gate is promoted.
+
+
+## Latest exact-head regression evidence — 1 January 2027
+
+- Verified commit: `4f2976d506b3eca7ab4005b6188faf42eea325f3`.
+- Actions [#408](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53016517531): **198 tests — PASS**; compileall — **PASS**.
+- Actions #407 failed on 8 NameErrors because the functional-core test module did not import the contact-event contract it tested. The import was added and the full suite rerun successfully; see the Gap Closure Register for the failure/fix record.
+- The structural traceability test remains structural only; it does not prove semantic adequacy of every test. Independent engineering review and physical validation remain required.
