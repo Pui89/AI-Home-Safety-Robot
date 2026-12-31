@@ -15,6 +15,8 @@ Engineering workstreams are to run in parallel across CAD/DFMA, fabrication, ele
 
 **Current evidence boundary:** R05 reference geometry reports 28 parts and a 260 × 315 × 334 mm envelope, but the geometry is not a manufacturing release. The report records no verified manufacturer parts and no verified non-China-origin parts. Procurement remains HOLD; no physical prototype, approved supplier or passed mobility/safety validation is claimed.
 
+**Prototype 1 material direction (31 December 2026):** replace any earlier China-origin/low-grade material proposal with premium, production-grade materials and components subject to documented Non-China origin, manufacturing-site and ownership/control checks. No China-origin or China-controlled input is permitted. Exact grades and evidence requirements are defined in the [Prototype 1 Premium Materials & Non-China Supply Standard](docs/AI_HOME_PROTOTYPE_1_PREMIUM_MATERIALS_NON_CHINA_STANDARD_V1.0.md). The specification is not an approved BOM; all sourcing and procurement remain HOLD.
+
 - [AI HOME First Physical Product Parallel Execution Plan](docs/AI_HOME_FIRST_PRODUCT_PARALLEL_EXECUTION_PLAN_V1.0.md)
 - [Thai Build-Team & Manufacturer Screening Standard](docs/AI_HOME_BUILD_TEAM_AND_MANUFACTURER_SCREENING_V1.0.md)
 - [Parallel execution tracker](docs/AI_HOME_PARALLEL_EXECUTION_TRACKER_V1.0.csv)
