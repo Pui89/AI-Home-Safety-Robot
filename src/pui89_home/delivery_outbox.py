@@ -26,7 +26,11 @@ _ALLOWED_FIELDS = frozenset({
 _FORBIDDEN_KEYS = frozenset({
     "image", "frame", "audio", "video", "password", "token", "credential",
     "authorization", "secret", "face_embedding", "address", "phone",
-    "email", "resident_name", "person_name",
+    "email", "resident_name", "person_name", "location", "coordinates",
+    "gps", "resident_id", "person_id", "user_id", "device_owner",
+    "photo", "picture", "biometric", "recording", "camera_frame",
+    "audio_data", "video_frame", "raw_media", "birth_date",
+    "date_of_birth", "national_id", "id_number",
 })
 _MAX_PAYLOAD_BYTES = 16_384
 
@@ -92,6 +96,7 @@ class LocalNotificationOutbox:
     def __init__(self, database_path: str | Path):
         self.database_path = str(database_path)
         self._memory = self.database_path == ":memory:"
+        self._closed = False
         if self._memory:
             self._uri = f"file:ai_home_outbox_{id(self)}?mode=memory&cache=shared"
             self._keeper = sqlite3.connect(self._uri, uri=True, timeout=5.0)
@@ -126,11 +131,17 @@ class LocalNotificationOutbox:
                 if not required.issubset(columns):
                     raise RuntimeError("outbox_schema_invalid")
         except (sqlite3.DatabaseError, OSError) as exc:
+            self.close()
             raise RuntimeError("outbox_storage_integrity_check_failed") from exc
+        except BaseException:
+            self.close()
+            raise
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
         """Yield one short-lived connection and always close it after the unit of work."""
+        if self._closed:
+            raise RuntimeError("outbox_closed")
         db = sqlite3.connect(self._uri, timeout=5.0, uri=self._memory)
         db.row_factory = sqlite3.Row
         try:
@@ -147,8 +158,11 @@ class LocalNotificationOutbox:
         if self._keeper is not None:
             self._keeper.close()
             self._keeper = None
+        self._closed = True
 
     def __enter__(self) -> "LocalNotificationOutbox":
+        if self._closed:
+            raise RuntimeError("outbox_closed")
         return self
 
     def __exit__(self, exc_type: Any, exc: Any, traceback: Any) -> None:
