@@ -7,7 +7,7 @@
 
 ## 1. Current roadmap position
 
-**Active preparation constraint:** Phase 1 is zero-cost internal preparation only. No factory/supplier/lab contact, capability or price inquiry, RFQ, NDA, CAD disclosure, purchase, paid design, prototype fabrication or EVT is authorized. Prototype 1 is limited to three core functions defined in `docs/engineering/AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md`.
+**Active preparation constraint:** Phase 1 is zero-cost internal preparation only. No factory/supplier/lab contact, capability or price inquiry, RFQ, NDA, CAD disclosure, purchase, paid design, prototype fabrication or EVT is authorized. Prototype 1 must maximize implementation of the complete 95-function master register; no more than three functions may be formally deferred after evidence-based feasibility review and Founder approval. The three F01–F03 entries are capability groups, not a function cap. See `engineering/prototype-1/AI_HOME_PROTOTYPE_1_MASTER_FUNCTION_REGISTER_V1.0.md`.
 
 The project is in **Pre-EVT: Rev X1 integrated engineering baseline closure, with partial Rev X2 mechanical development**. A Rev X2 file label is a revision identifier, not proof that Rev X1 is closed or Rev X2 has passed design verification.
 
@@ -105,12 +105,11 @@ Plan one robot per accessible indoor floor for up to 150 m² per robot per floor
 
 ## Software verification update — 29 December 2026
 
-- AI HOME main commit after PR #192: `b5d07e17f5a21f550f43fe1f485490cdd140fd40`.
-- The complete checked-in AI HOME Python unit suite executed on GitHub Actions: **44/44 tests PASS**.
-- `python -m compileall -q src pui89_models tools tests`: **PASS**.
-- Repository quality audit and security baseline: **PASS**.
+- Latest inspected PR #207 head: `ffef27c7999c03be51ead57c86c1a50426a92c34`.
+- Six PR workflows completed successfully on that exact head: full unit suite, repository quality, security, controlled component input, shared AI core adapter and R04 reference CAD reproduction.
+- The R04 workflow regenerated and checked the common 270 × 320 × 304 mm envelope for the reference CAD sets. This does not close native assembly, exact component fit, physical safety or manufacturing gates.
 - The full unit-test workflow is now retained in `.github/workflows/ai-home-full-unit-tests.yml` and runs on relevant pull requests and main pushes.
 
 **Interpretation:** These are software-source verification results only. They do not verify FreeCAD native geometry, component fit, BOM identity, non-China COO, ownership, mass/CoG, stability, drive/braking, battery, electrical, thermal, sensors, privacy shutter, ROS 2/Gazebo model fidelity, area coverage or any physical safety function.
 
-**Gate decision unchanged:** PRE-EVT / NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE. The 13 CAD inputs remain HOLD; the BOM and assembly instance registers still contain 10 subsystem placeholders each; no item is APPROVED/RELEASED; the Rev X2 42 mm height discrepancy remains open; physical EVT remains NOT STARTED.
+**Gate decision unchanged:** PRE-EVT / NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE. The 13 integrated release gates remain open (0 closed; 6 partial; 7 HOLD/NOT RUN); the BOM and assembly instance registers still contain 10 subsystem placeholders each; no item is APPROVED/RELEASED; the Rev X2 42 mm height discrepancy remains open; physical EVT remains NOT STARTED.
