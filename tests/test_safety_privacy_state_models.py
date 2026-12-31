@@ -1,26 +1,17 @@
 """Synthetic contract tests for software-only safety and privacy state models."""
 import unittest
 
-from pui89_home.camera_privacy_interlock import (
-    CameraPrivacyInputs,
-    evaluate_camera_privacy,
-)
+from pui89_home.camera_privacy_interlock import CameraPrivacyInputs, evaluate_camera_privacy
 from pui89_home.safety_state_model import SafetyInputs, evaluate_safety_inputs
 
 
 def healthy_safety_inputs(**overrides):
     values = dict(
-        estop_released=True,
-        motor_inhibit_feedback_ok=True,
-        watchdog_heartbeat_ok=True,
-        brake_feedback_ok=True,
-        cliff_clear=True,
-        bumper_clear=True,
-        tilt_safe=True,
-        wheel_motion_consistent=True,
-        localization_confident=True,
-        sensors_fresh=True,
-        service_cover_closed=True,
+        estop_released=True, motor_inhibit_feedback_ok=True,
+        watchdog_heartbeat_ok=True, brake_feedback_ok=True,
+        cliff_clear=True, bumper_clear=True, tilt_safe=True,
+        wheel_motion_consistent=True, localization_confident=True,
+        sensors_fresh=True, service_cover_closed=True,
     )
     values.update(overrides)
     return SafetyInputs(**values)
@@ -28,12 +19,9 @@ def healthy_safety_inputs(**overrides):
 
 def open_camera_inputs(**overrides):
     values = dict(
-        camera_id="CAM-001",
-        shutter_state="OPEN",
-        hardware_capture_inhibit_asserted=False,
-        startup_complete=True,
-        sensor_state="HEALTHY",
-        owner_capture_permission=True,
+        camera_id="CAM-001", shutter_state="OPEN",
+        hardware_capture_inhibit_asserted=False, startup_complete=True,
+        sensor_state="HEALTHY", owner_capture_permission=True,
         remote_open_command=False,
     )
     values.update(overrides)
@@ -56,6 +44,18 @@ class SafetyStateModelTests(unittest.TestCase):
     def test_prior_fault_requires_manual_reset(self):
         result = evaluate_safety_inputs(healthy_safety_inputs(), prior_fault_latched=True)
         self.assertEqual(result.state, "RESTART_LATCHED")
+
+    def test_invalid_reset_and_latch_flags_fail_closed(self):
+        for kwargs in (
+            {"manual_reset_confirmed": 1},
+            {"manual_reset_confirmed": "yes"},
+            {"prior_fault_latched": None},
+        ):
+            with self.subTest(kwargs=kwargs):
+                result = evaluate_safety_inputs(healthy_safety_inputs(), **kwargs)
+                self.assertEqual(result.state, "HOLD")
+                self.assertFalse(result.motor_enable_command)
+                self.assertFalse(result.execution_authority)
 
     def test_estop_has_priority(self):
         result = evaluate_safety_inputs(healthy_safety_inputs(estop_released=False), manual_reset_confirmed=True)
@@ -129,6 +129,20 @@ class CameraPrivacyInterlockTests(unittest.TestCase):
         result = evaluate_camera_privacy(open_camera_inputs(remote_open_command=True))
         self.assertEqual(result.state, "REMOTE_COMMAND_REJECTED")
         self.assertFalse(result.capture_allowed)
+
+    def test_invalid_remote_command_state_fails_closed(self):
+        for value in (None, 0, "false"):
+            with self.subTest(value=value):
+                result = evaluate_camera_privacy(open_camera_inputs(remote_open_command=value))
+                self.assertEqual(result.state, "HOLD")
+                self.assertFalse(result.capture_allowed)
+
+    def test_invalid_shutter_and_sensor_types_fail_closed(self):
+        for overrides in ({"shutter_state": None}, {"sensor_state": None}, {"sensor_state": True}):
+            with self.subTest(overrides=overrides):
+                result = evaluate_camera_privacy(open_camera_inputs(**overrides))
+                self.assertEqual(result.state, "HOLD")
+                self.assertFalse(result.capture_allowed)
 
     def test_missing_camera_id_fails_closed(self):
         result = evaluate_camera_privacy(open_camera_inputs(camera_id=" "))
