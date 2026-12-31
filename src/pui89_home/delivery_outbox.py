@@ -240,6 +240,8 @@ class LocalNotificationOutbox:
             ).fetchone()
             if row is None:
                 raise KeyError("outbox_item_not_found")
+            if now < row["next_attempt_at"]:
+                raise ValueError("delivery_attempt_not_due")
             if row["state"] == DeliveryState.DELIVERED.value:
                 return DeliveryDecision(DeliveryState.DELIVERED, None, row["attempts"],
                                         "already_delivered", True)
