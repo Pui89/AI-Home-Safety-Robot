@@ -1,10 +1,10 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 2.4  
+**Revision:** 2.5  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest verified source/test head (31 Dec 2026):** PR #206, commit `d9ea92603a2280999fd8b8524a4198706a083592` — 6/6 GitHub Actions workflows successful, 412 unit tests passed, compileall successful, 95-function structural traceability audit PASS, and R04 reference CAD reproduction PASS within its stated static/reference scope. This is not physical verification or Manufacturing Release.
+**Latest verified source/test head (31 Dec 2026):** PR #206, commit `55720480e266da2804c5bd406cd42b6d7e529c7e` — 6/6 GitHub Actions workflows successful, 437 unit tests passed, compileall successful, 95-function software traceability audit and controlled component/provenance regression suites passed within their software-only scope, and R04 reference CAD reproduction passed within its stated static/reference scope. This is not physical verification or Manufacturing Release.
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -784,3 +784,37 @@ The 95-row software traceability map currently records **19 SOFTWARE_CONTRACT_TE
 - ZCOR-6 and factory qualification HOLD; no supplier contact, RFQ, procurement, payment, CAD disclosure, fabrication, charging, energising or powered movement authorized.
 
 **Disposition:** Software/repository/static reference-CAD automation PASS within tested scope. Product engineering HOLD; Master Function Verification HOLD; component qualification HOLD; EVT CLOSED / NOT AUTHORIZED; Manufacturing Release NOT AUTHORIZED.
+
+
+## 28. Full Fast Track verification — exact PR #206 head 55720480 (31 December 2026)
+
+**Canonical PR:** #206 — OPEN / DRAFT / UNMERGED  
+**Branch:** `engineering/ai-home-prototype1-premium-nonchina-20261231`  
+**Exact source/test head:** `55720480e266da2804c5bd406cd42b6d7e529c7e`  
+**Full Fast Track:** 6/6 GitHub Actions workflows SUCCESS on this exact head.
+
+| Workflow | Exact result | Run |
+|---|---|---|
+| AI HOME Full Unit Test Suite | **SUCCESS — 437 tests PASS; compileall PASS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53008189188 |
+| AI HOME Controlled Component Input Package | **SUCCESS — 15 package-contract + 19 provenance integration tests PASS; empty production intake remains HOLD** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53008189380 |
+| PUI89 Security Audit | **SUCCESS — limited static repository baseline only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53008189139 |
+| PUI89 Automated Repository Quality Gate | **SUCCESS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53008189239 |
+| AI HOME R04 Reference CAD Reproduction | **SUCCESS — static/reference geometry only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53008189240 |
+| PUI89 AI HOME Shared AI Core v0.1 Adapter | **SUCCESS — adapter contract scope only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53008189175 |
+
+### Exact-head software-function disposition
+
+The 95-row software traceability register classifies **19 SOFTWARE_CONTRACT_TESTED, 49 PARTIAL_SOFTWARE_CONTRACT_TESTED, 25 NOT_IMPLEMENTED, 1 ADAPTER_CONTRACT_ONLY, and 1 PROHIBITED_CAPABILITY_GUARD_TESTED**. This is code/test traceability only. The Master Function Register remains **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product implementations / 0 approved deferrals**. No function may be marked product-verified solely from unit or contract tests.
+
+### Current not-passed inventory
+
+- Integrated engineering release: **13 gates / 0 CLOSED / 6 PARTIAL / 7 HOLD or NOT RUN / 13 blockers**.
+- Production CAD artifact inventory: **0/7 categories** — native FreeCAD master assembly, controlled STEP exports, mesh exports, editable production 2D drawings, controlled drawing PDFs, KiCad schematic and KiCad PCB.
+- Physical verification: **37 planned tests / 0 run / 0 physical PASS**.
+- Component/provenance intake: **0 real component rows / 0 interface rows / 0 primary-source evidence rows**; the fail-closed validator tests pass, but production intake remains HOLD.
+- Four drive interfaces remain unverified; no approved MPN/COO/manufacturing-site/ownership/sub-tier dossiers; no qualified battery/BMS/charger; no physical E-stop, motor inhibit, per-camera shutter/hardware capture inhibit, FEA, electrical/thermal validation, physical EVT or manufacturing release.
+- R04 static geometry is reference-only and does not establish a complete product assembly, dynamic swept-volume/tolerance clearance, structural strength, mass/CoG, safety or manufacturability.
+
+**Disposition:** software/repository CI PASS within exact tested scope; component/provenance validator PASS for synthetic regression fixtures only; R04 reference CAD PASS — STATIC / REFERENCE ONLY; engineering HOLD; Master Function Verification HOLD; EVT CLOSED / NOT AUTHORIZED; NOT FOR MANUFACTURE.
+
+No supplier contact, RFQ, NDA, CAD/BOM disclosure, purchase, procurement, payment, fabrication, charging, energising, powered movement or EVT is authorized. PR #206 remains OPEN / DRAFT / UNMERGED.
