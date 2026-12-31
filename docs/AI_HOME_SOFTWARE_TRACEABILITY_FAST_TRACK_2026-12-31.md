@@ -61,3 +61,8 @@ The SQLite outbox now closes every operation-scoped connection, exposes explicit
 - Complete test suite: **175 tests — PASS** (`Ran 175 tests`, `OK`).
 - `python -m compileall -q src pui89_models tools tests`: **PASS** (workflow step completed successfully).
 - This verifies software behavior on this exact commit only. No hardware, live network, model, physical safety, regulatory, supplier or manufacturing gate is promoted.
+
+
+## Machine-checkable traceability structure
+
+Added `tests/test_requirement_traceability.py` to audit the register's structural integrity: all HOME-REQ-001 through HOME-REQ-013 appear exactly once, explicit source/test paths exist, referenced test files contain test methods, and requirement rows retain their expected columns. This is a structural/document consistency audit, not semantic proof that every test fully verifies its requirement; independent engineering review and physical validation remain required.
