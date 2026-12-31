@@ -6,12 +6,18 @@ on:
       - "pui89_models/**"
       - "tests/test_hf_vision_adapter.py"
       - "tests/test_shared_core_v01.py"
+      - "tests/test_ai_home_shared_core_integration_matrix.py"
+      - "tools/audit_ai_home_shared_core_integration_matrix.py"
+      - "docs/AI_HOME_SHARED_CORE_95_FUNCTION_INTEGRATION_MATRIX_V0.1.csv"
       - ".github/workflows/pui89-home-contract-smoke.yml"
   pull_request:
     paths:
       - "pui89_models/**"
       - "tests/test_hf_vision_adapter.py"
       - "tests/test_shared_core_v01.py"
+      - "tests/test_ai_home_shared_core_integration_matrix.py"
+      - "tools/audit_ai_home_shared_core_integration_matrix.py"
+      - "docs/AI_HOME_SHARED_CORE_95_FUNCTION_INTEGRATION_MATRIX_V0.1.csv"
       - ".github/workflows/pui89-home-contract-smoke.yml"
   workflow_dispatch:
 permissions:
@@ -31,11 +37,12 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
-      - name: Run existing dependency-free vision adapter tests
+      - name: Run dependency-free adapter and matrix tests
         env:
           PYTHONPATH: pui89_models
-        run: python -m unittest discover -s tests -p "test_hf_vision_adapter.py" -v
-      - name: Check AI HOME mapping against Shared AI Core v0.1
-        env:
-          PYTHONPATH: pui89_models
-        run: python -m unittest discover -s tests -p "test_shared_core_v01.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_hf_vision_adapter.py" -v
+          python -m unittest discover -s tests -p "test_shared_core_v01.py" -v
+          python -m unittest discover -s tests -p "test_ai_home_shared_core_integration_matrix.py" -v
+      - name: Audit all 95 function mappings without promoting verification
+        run: python tools/audit_ai_home_shared_core_integration_matrix.py
