@@ -91,6 +91,24 @@ class CommunicationUpdateContractTests(unittest.TestCase):
             now=NOW, max_age_seconds=10)
         self.assertEqual(r["state"], "HOLD")
 
+    def test_multi_unit_merge_rejects_case_and_whitespace_aliases(self):
+        variants = [
+            [self.event("unit-a", "evt-1", 1, "2027-01-01T00:00:00Z"),
+             self.event(" UNIT-A ", "evt-2", 1, "2027-01-01T00:00:00Z")],
+            [self.event("unit-a", "evt-1", 1, "2027-01-01T00:00:00Z"),
+             self.event("unit-b", " EVT-1 ", 1, "2027-01-01T00:00:00Z")],
+            [self.event("unit-a", "evt-1", 1, "2027-01-01T00:00:00Z"),
+             self.event("unit-b", "EVT-1", 2, "2027-01-01T00:00:00Z")],
+        ]
+        for events in variants:
+            with self.subTest(events=events):
+                result = reconcile_multi_unit_events(
+                    events=events, unit_registry_verified=True,
+                    now=NOW, max_age_seconds=10,
+                )
+                self.assertEqual(result["state"], "HOLD")
+                self.assertIn("duplicate_event_id_or_unit_sequence", result["reasons"])
+
     def test_multi_unit_merge_rejects_stale_event(self):
         r = reconcile_multi_unit_events(events=[self.event("a", "e", 1, "2026-12-31T23:00:00Z")],
             unit_registry_verified=True, now=NOW, max_age_seconds=10)
