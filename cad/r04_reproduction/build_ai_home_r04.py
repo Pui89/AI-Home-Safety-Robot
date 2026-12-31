@@ -4,6 +4,12 @@ import cadquery as cq
 from cadquery import Vector
 
 ROOT=Path(__file__).resolve().parent
+MASTER_ENVELOPE_PATH = ROOT.parent / 'AI_HOME_MASTER_ENVELOPE.json'
+MASTER_ENVELOPE = json.loads(MASTER_ENVELOPE_PATH.read_text(encoding='utf-8'))
+ENVELOPE = MASTER_ENVELOPE['external_envelope']
+WIDTH_MM = float(ENVELOPE['width_x_mm'])
+DEPTH_MM = float(ENVELOPE['depth_y_mm'])
+HEIGHT_MM = float(ENVELOPE['height_z_mm'])
 PARTS=ROOT/'cad/parts'; STEPS=ROOT/'cad/step'; REPORTS=ROOT/'reports'
 for p in (PARTS,STEPS,REPORTS): p.mkdir(parents=True,exist_ok=True)
 
@@ -48,15 +54,17 @@ def body_shell():
     return outer.cut(inner).val()
 
 def top_cover():
-    return rounded_box(244,285,8,8,18,(0,0,284)).val() # z 284..292
+    return rounded_box(244,285,8,8,18,(0,0,HEIGHT_MM-20)).val() # top cover occupies the 8 mm band below the E-stop cap
 
 def bumper_rails():
     # four perimeter rails define exact outer width=270 and depth=320 mm.
     parts=[]
-    parts.append(rounded_box(262,8,18,18,3,(0,-156,275)).val())
-    parts.append(rounded_box(262,8,18,18,3,(0,156,275)).val())
-    parts.append(rounded_box(8,298,18,18,3,(-131,0,275)).val())
-    parts.append(rounded_box(8,298,18,18,3,(131,0,275)).val())
+    half_w, half_d = WIDTH_MM / 2.0, DEPTH_MM / 2.0
+    rail_z = HEIGHT_MM - 29.0
+    parts.append(rounded_box(WIDTH_MM-8,8,18,18,3,(0,-half_d+4,rail_z)).val())
+    parts.append(rounded_box(WIDTH_MM-8,8,18,18,3,(0,half_d-4,rail_z)).val())
+    parts.append(rounded_box(8,DEPTH_MM-22,18,18,3,(-half_w+4,0,rail_z)).val())
+    parts.append(rounded_box(8,DEPTH_MM-22,18,18,3,(half_w-4,0,rail_z)).val())
     return parts
 
 def sensor_bar():
@@ -70,8 +78,8 @@ def sensor_bar():
 
 def estop():
     # low-profile E-stop reference cap at rear top, within envelope
-    collar=cq.Workplane('XY').workplane(offset=292).center(0,120).circle(13).extrude(6)
-    cap=cq.Workplane('XY').workplane(offset=298).center(0,120).circle(16).extrude(6)
+    collar=cq.Workplane('XY').workplane(offset=HEIGHT_MM-12).center(0,120).circle(13).extrude(6)
+    cap=cq.Workplane('XY').workplane(offset=HEIGHT_MM-6).center(0,120).circle(16).extrude(6)
     return collar.union(cap).val()
 
 parts={
@@ -118,12 +126,12 @@ allbox=compound.BoundingBox()
 report={
  'release':'R04 preliminary compact four-wheel indoor CAD',
  'units':'mm',
- 'target_envelope_mm':{'width':270,'depth':320,'height':304},
+ 'target_envelope_mm':{'width':WIDTH_MM,'depth':DEPTH_MM,'height':HEIGHT_MM},
  'actual_geometry_bbox_mm':{'width':round(allbox.xlen,2),'depth':round(allbox.ylen,2),'height':round(allbox.zlen,2),
                             'xmin':round(allbox.xmin,2),'xmax':round(allbox.xmax,2),'ymin':round(allbox.ymin,2),'ymax':round(allbox.ymax,2),'zmin':round(allbox.zmin,2),'zmax':round(allbox.zmax,2)},
  'part_count':len(parts), 'individual_step_exports':len(parts),
  'geometry_scope':'Concept geometry and reference envelopes only',
- 'checks':{'STEP_export':'PASS','exact_envelope_match':'PASS' if all(round(v,2)==t for v,t in [(allbox.xlen,270),(allbox.ylen,320),(allbox.zlen,304)]) else 'FAIL',
+ 'checks':{'STEP_export':'PASS','exact_envelope_match':'PASS' if all(round(v,2)==t for v,t in [(allbox.xlen,WIDTH_MM),(allbox.ylen,DEPTH_MM),(allbox.zlen,HEIGHT_MM)]) else 'FAIL',
            'collision_clearance':'PENDING_SEPARATE_PAIRWISE_AUDIT','mass_properties':'NOT VERIFIED','structural_analysis':'NOT TESTED','traction_braking_stability':'NOT TESTED','COO':'NOT VERIFIED','manufacturing_release':'NOT APPROVED'},
  'mass_target_kg':[4,6], 'maximum_design_ceiling_kg':10, 'payload':'TBD after structural, traction, braking and stability calculations',
  'mobility':'four independent drive concept; 80 mm wheels; compliant suspension required but not modelled; surface capability NOT VERIFIED'

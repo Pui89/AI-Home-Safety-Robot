@@ -207,11 +207,16 @@ def assess_startup_self_check(checks: dict[str, bool]) -> SupervisionAssessment:
         return SupervisionAssessment("HOLD", ("self_check_results_missing",))
     failures = [
         f"self_check_missing:{name}"
-        for name in sorted(REQUIRED_SOFTWARE_STARTUP_CHECKS - set(checks))
+        for name in sorted(REQUIRED_SOFTWARE_STARTUP_CHECKS - {
+            name for name in checks if isinstance(name, str)
+        })
     ]
     for name, result in checks.items():
         if not isinstance(name, str) or not name.strip():
             failures.append("self_check_name_invalid")
+            continue
+        if name not in REQUIRED_SOFTWARE_STARTUP_CHECKS:
+            failures.append(f"self_check_unknown:{name}")
         if result is not True:
             failures.append(f"self_check_not_passed:{name}")
     if failures:
