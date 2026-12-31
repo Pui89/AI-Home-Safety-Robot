@@ -39,18 +39,20 @@ class P1FunctionRegisterTests(unittest.TestCase):
         self.assertLessEqual(len(deferred), 3)
         for row in deferred:
             with self.subTest(function_id=row["function_id"]):
-                self.assertTrue(row["dependency_or_limit"].strip())
-                self.assertIn("Founder", row["notes"])
+                self.assertEqual(row["implementation_status"], "DEFERRED")
+                self.assertTrue(row["deferral_reason"].strip())
+                self.assertTrue(row["founder_approval_ref"].strip())
 
-    def test_implemented_status_requires_evidence(self):
+    def test_status_values_are_controlled_and_implemented_requires_evidence(self):
         for row in self.rows:
             with self.subTest(function_id=row["function_id"]):
                 self.assertIn(row["implementation_status"], ALLOWED_STATUS)
+                self.assertIn(row["deferral_status"], ALLOWED_DEFERRAL)
                 if row["implementation_status"] == "IMPLEMENTED":
-                    self.assertTrue(row.get("evidence_ref", "").strip())
+                    self.assertTrue(row["evidence_ref"].strip())
 
     def test_phase_one_register_does_not_claim_unverified_functions_as_pass(self):
-        self.assertTrue(all(row["implementation_status"] != "IMPLEMENTED" for row in self.rows))
+        self.assertTrue(all(row["implementation_status"] == "NOT_VERIFIED" for row in self.rows))
         self.assertTrue(all(row["deferral_status"] == "NOT_DECIDED" for row in self.rows))
 
 
