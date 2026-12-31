@@ -3,6 +3,11 @@ from __future__ import annotations
 from datetime import datetime
 import math
 
+def _finite_number(value):
+    if isinstance(value,bool) or not isinstance(value,(int,float)): return False
+    try: return math.isfinite(float(value))
+    except (OverflowError,TypeError,ValueError): return False
+
 def _time(value):
     if not isinstance(value,str) or not value: return None
     try: d=datetime.fromisoformat(value.replace("Z","+00:00"))
@@ -20,7 +25,7 @@ def evaluate_environmental_trend(observations, *, metric, unit, zone_id,
     if isinstance(minimum_samples,bool) or not isinstance(minimum_samples,int) or minimum_samples<3:
         return {"state":"HOLD","reasons":["minimum_sample_count_invalid"],**denied}
     limits=(minimum_duration_seconds,maximum_gap_seconds,maximum_absolute_slope_per_hour,minimum_quality)
-    if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in limits):
+    if any(not _finite_number(v) for v in limits):
         return {"state":"HOLD","reasons":["trend_limit_invalid"],**denied}
     duration,gap,limit,quality=map(float,limits)
     if duration<=0 or gap<=0 or limit<0 or not 0<=quality<=1:
@@ -33,8 +38,8 @@ def evaluate_environmental_trend(observations, *, metric, unit, zone_id,
             return {"state":"HOLD","reasons":["observation_schema_invalid"],**denied}
         t=_time(item["timestamp"]); value=item["value"]; q=item["quality"]
         if (t is None or item["metric"]!=metric or item["unit"]!=unit or item["zone_id"]!=zone_id
-            or isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value)
-            or isinstance(q,bool) or not isinstance(q,(int,float)) or not math.isfinite(q)
+            or not _finite_number(value)
+            or not _finite_number(q)
             or not 0<=q<=1 or q<quality or not isinstance(item["evidence_ref"],str) or not item["evidence_ref"].strip()):
             return {"state":"HOLD","reasons":["observation_invalid_or_low_quality"],**denied}
         points.append((t,float(value),item["evidence_ref"]))
