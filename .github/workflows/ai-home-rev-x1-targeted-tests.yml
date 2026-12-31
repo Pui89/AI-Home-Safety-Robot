@@ -1,51 +1,74 @@
-name: AI HOME Rev X1 Targeted Tests
+name: AI HOME Rev X1 Full Fast Track
 on:
   workflow_dispatch:
   push:
     branches:
       - feat/ai-home-rev-x1-freecad-native-foundation
+    paths:
+      - ".github/workflows/ai-home-rev-x1-targeted-tests.yml"
+      - ".github/scripts/**"
+      - "engineering/**"
+      - "cad/**"
+      - "tests/**"
+      - "src/**"
+      - "pui89_models/**"
   pull_request:
     branches:
       - main
     paths:
-      - "engineering/calculators/**"
-      - "cad/ai_home_rev_x1_freecad/**"
-      - "cad/ai_home_rev_x1_cad_v0_2/**"
-      - "cad/ai_home_rev_x1_reference/**"
-      - "tests/test_rev_x1_*.py"
       - ".github/workflows/ai-home-rev-x1-targeted-tests.yml"
+      - ".github/scripts/**"
+      - "engineering/**"
+      - "cad/**"
+      - "tests/**"
+      - "src/**"
+      - "pui89_models/**"
 permissions:
   contents: read
 jobs:
-  rev-x1-unit-tests:
+  repository-quality-security:
+    name: Read-only repository quality and security audits
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run repository hygiene audit
+        run: |
+          python3 .github/scripts/pui89_automation_audit.py \
+            --root . \
+            --json-out "$RUNNER_TEMP/pui89-repository-audit.json" \
+            --summary "$GITHUB_STEP_SUMMARY"
+      - name: Run read-only repository security baseline
+        run: python3 .github/scripts/pui89_security_audit.py
+
+  rev-x1-full-regression:
+    name: Full repository and Rev X1 regression suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: Run Rev X1 preliminary calculation tests
-        run: python -m unittest discover -s tests -p "test_rev_x1_preliminary_calcs.py" -v
-      - name: Run FreeCAD macro contract tests
-        run: python -m unittest discover -s tests -p "test_rev_x1_freecad_macro_contract.py" -v
-      - name: Run reference drawing test
-        run: python -c "import runpy; runpy.run_path('tests/test_rev_x1_reference_drawing.py')['test_reference_drawing_is_well_formed_and_explicitly_non_release']()"
-      - name: Install CadQuery for full CAD regression tests
-        run: python -m pip install --disable-pip-version-check "cadquery==2.8.0"
-      - name: Run CadQuery envelope and evidence-gated assembly tests
-        run: cd cad/ai_home_rev_x1_cad_v0_2 && python -m unittest -v test_ai_home_rev_x1_cad.py
-      - name: Install OpenSCAD and mesh inspection dependency
+      - name: Install pinned CAD and mesh test dependencies
         run: |
+          python -m pip install --disable-pip-version-check "cadquery==2.8.0" trimesh networkx
           sudo apt-get update
           sudo apt-get install -y openscad xvfb
-          python -m pip install --disable-pip-version-check trimesh networkx
-      - name: Run OpenSCAD mesh validation
+      - name: Run all repository Python unit tests
         env:
+          PYTHONPATH: src:pui89_models:.
           QT_QPA_PLATFORM: offscreen
-        run: xvfb-run -a python -m unittest discover -s tests -p "test_rev_x1_openscad_mesh.py" -v
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Run CadQuery envelope and evidence-gated assembly tests
+        run: cd cad/ai_home_rev_x1_cad_v0_2 && python -m unittest -v test_ai_home_rev_x1_cad.py
+      - name: Run reference drawing validation
+        run: python -c "import runpy; runpy.run_path('tests/test_rev_x1_reference_drawing.py')['test_reference_drawing_is_well_formed_and_explicitly_non_release']()"
 
   native-freecad-execution:
+    name: Native FreeCAD macro execution and HOLD evidence
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     steps:
@@ -54,7 +77,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y freecad xvfb
-      - name: Execute the native FreeCAD macro in a virtual display
+      - name: Execute native FreeCAD macro
         run: |
           mkdir -p cad/ai_home_rev_x1_cad_v0_2/output
           rm -f cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd
@@ -72,7 +95,7 @@ jobs:
           assert data["verified_component_count"] == 0
           print(json.dumps(data, indent=2))
           PY
-      - name: Upload native FreeCAD evidence
+      - name: Upload native FreeCAD HOLD evidence
         uses: actions/upload-artifact@v6
         with:
           name: ai-home-rev-x1-native-freecad-hold-evidence

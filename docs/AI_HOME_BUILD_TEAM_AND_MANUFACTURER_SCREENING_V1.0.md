@@ -1,4 +1,4 @@
-# PUI89 AI HOME — Physical Prototype Builder Screening Standard V1.1
+# PUI89 AI HOME — Physical Prototype Builder Screening Standard V1.2
 
 **Purpose:** Screen a factory/workshop and hands-on personnel only for the physical construction of one AI HOME prototype. GPT/PUI89 owns all product engineering and documentation; the selected factory is not hired to design the product.
 
@@ -76,7 +76,19 @@ Evidence reviewed:
 
 **Disposition: PRIORITY A — SCREENING CANDIDATE ONLY / HOLD.**
 
-### Priority B — NKE (Nippon Kikai Engineering): Thai system-integrator alternative
+### Priority B — ANCA Manufacturing Solutions (Rayong): high-capacity precision fabrication and assembly alternative
+
+ANCA's official Thailand manufacturing profile states that its Rayong operation has 9,000 m² across five facilities and 180+ staff, with CNC machining (3/4/5 axis), sheet-metal fabrication, welding, assembly/integration, ISO 9001 processes, 3D scanning and inspection. The same page describes Australian principals controlling the Thai manufacturing operation. These public claims make ANCA a strong alternative for precision fabrication and mechanical integration. The public profile does not yet establish that it can act as a one-off mobile robot prime builder with all required battery/electrical/harness integration, nor does the management statement substitute for legal beneficial-ownership evidence.
+
+Evidence reviewed:
+- Official company profile and capabilities: https://manufacturing.anca.com/about/
+- Official capability pages: https://manufacturing.anca.com/
+
+**Unresolved hard gates:** exact Thai contracting entity and shareholder/beneficial-control documents; parent and strategic-partner structure; manufacturing-site/subcontractor map; current ISO certificate and scope; COO for materials, machines, tooling and all purchased inputs; mobile robot/consumer electromechanical prototype references; harness/PCBA/battery integration and calibrated safety-test capability; willingness to build one prototype under PUI89 design authority with no substitution.
+
+**Disposition: PRIORITY B — STRONG FABRICATION/ASSEMBLY ALTERNATIVE / HOLD.**
+
+### Priority C — NKE (Nippon Kikai Engineering): Thai system-integrator alternative
 
 NKE's public automation page describes a Thai system integrator, custom/special-purpose machine design and build, trials using customer parts, after-sales support and branches including Nakhon Ratchasima. This may be useful for a Thai engineering/build partner and local physical support. Publicly described work is mainly industrial automation/custom machinery; suitability for a small mobile indoor service robot, contract prototype assembly, battery/electrical integration and traceability still needs direct evidence.
 
@@ -85,7 +97,17 @@ Evidence reviewed:
 
 **Unresolved hard gates:** legal entity and beneficial ownership evidence; build-site and subcontractor map; Non-China material/equipment/tooling/supply-chain declarations; ISO certificate scope; mobile robot/electromechanical prototype references; exact inspection and safety-test capabilities; one-unit contract-build willingness and commercial terms.
 
-**Disposition: PRIORITY B — SCREENING CANDIDATE ONLY / HOLD.**
+**Disposition: PRIORITY C — SCREENING CANDIDATE ONLY / HOLD.**
+
+### Additional desk-screen note — EVERCON Group (Rayong)
+
+EVERCON publicly lists metal fabrication, welding, surface finishing, mechanical assembly, control-panel assembly, wiring/cabling design and assembly, testing/QA and engineering support. Its public address and telephone details match those shown on AIR-QC's contact page. The legal, ownership or operating relationship between the two names has not been established; do not count EVERCON as an independent prime candidate until the legal entities, ownership, site and shared operations are clarified.
+
+Evidence reviewed:
+- https://evercon.co.th/
+- https://air-qc.co.th/contact-us/
+
+**Disposition: ADDITIONAL CAPABILITY LEAD — RELATIONSHIP / INDEPENDENCE UNVERIFIED / HOLD.**
 
 ### Specialist / sub-tier candidates (not prime contractor recommendations)
 
@@ -94,6 +116,6 @@ Evidence reviewed:
 
 ### Screening decision and next gate
 
-No factory is selected or passed. If a single prime contractor must be evaluated first, AIR-QC is the strongest apparent one-roof capability match from the public evidence reviewed; NKE is the Thai system-integrator alternative. Neither is currently eligible for award under PUI89's Non-China rule because ownership/control and complete supply-chain evidence have not been verified. The screening order is a research prioritisation, not a final quality ranking.
+No factory is selected or passed. AIR-QC remains the first one-roof electromechanical integration candidate; ANCA is the strongest additional public-evidence lead for precision fabrication, welding, assembly and QC; NKE is a Thai system-integrator alternative with a Nakhon Ratchasima branch. EVERCON is not counted as an independent candidate pending clarification of its same-listed Rayong address/telephone relationship with AIR-QC. These are capability-based screening priorities, not a quality ranking or supplier approval. No candidate is eligible for award under PUI89's Non-China rule until legal ownership/control, manufacturing sites, subcontractors and item-level origin evidence are verified.
 
 Before any contact or RFQ, GPT/PUI89 must prepare a non-confidential capability questionnaire and a scope-limited one-prototype build specification. Founder approval is required before external contact or sharing any controlled CAD. Any candidate failing a hard gate is rejected or kept HOLD; do not weaken the Non-China policy to obtain a factory.

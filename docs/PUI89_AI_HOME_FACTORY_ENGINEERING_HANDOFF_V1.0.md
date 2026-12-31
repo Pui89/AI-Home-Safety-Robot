@@ -2,7 +2,8 @@
 
 **Document ID:** P89-AIHOME-ENG-HO-001  
 **Controlled file:** `docs/PUI89_AI_HOME_FACTORY_ENGINEERING_HANDOFF_V1.0.md` (existing single source of truth; updated in place)  
-**Version:** 1.4  
+**Version:** 1.5
+**Last revised:** 31 December 2026  
 **Issued:** 29 December 2026  
 **Status:** GPT engineering/documentation execution baseline; physical prototype build remains HOLD  
 **Product:** PUI89 AI HOME — AI Home Assistant Robot
@@ -92,7 +93,7 @@ See [GPT-authored CAD increment 0.2](../cad/ai_home_rev_x1_cad_v0_2/README.md), 
 
 ### 3.2 Software and AI evidence boundary
 
-GitHub Actions Run #40 (31 December 2026, commit `2b336f655911f69573891c8b5d462d20ec4056ac`) completed successfully: 15 preliminary-calculation tests, 7 FreeCAD macro contract tests, 21 CadQuery/evidence-gate tests and 1 OpenSCAD mesh test passed (44 automated tests total); the reference drawing check also passed separately. Native FreeCAD macro execution generated a HOLD document with `verified_component_count=0` and `manufacturing_approved=false`. This is software/CAD-pipeline evidence only; it does not establish a complete product assembly, physical hardware, AI model accuracy, sensor performance, safety or manufacturing readiness. Run: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52826067309
+GitHub Actions Run #42 (commit `2626c3261dc99826323188bb31bcd0a3af20f57f`) completed successfully: 16 preliminary-calculation tests, 7 FreeCAD macro contract tests, 21 CadQuery/evidence-gate tests and 1 OpenSCAD mesh test passed (45 automated tests total); the reference drawing check also passed separately. The native FreeCAD macro executed and generated `AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd` plus its JSON report; the report states `verified_component_count=0`, `manufacturing_approved=false` and `release=HOLD_NOT_FOR_MANUFACTURE`. Artifact: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52827048524/artifacts/18272691504. Run #42 is the targeted CAD regression baseline, not yet the expanded full-repository fast-track run. It does not establish a complete product assembly, physical hardware, AI model accuracy, sensor performance, safety or manufacturing readiness. Run: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52827048524
 
 Shared AI Core model candidates remain subject to provenance/licence review. No unapproved model weights or inference results are represented as validated. Camera/sensor selection, compute, antenna/radio, motor/gearbox/wheel configuration and installed component locations remain GPT/PUI89 engineering decisions supported by official evidence and written approval.
 
@@ -275,11 +276,13 @@ PUI89 is an independent founder-led initiative. This document does not represent
 **Current build decision: HOLD.** No external sending, supplier contact, purchase, procurement, fabrication, assembly or physical testing is authorised until the relevant written approvals are issued. The factory's only future role is to build the one physical prototype from the complete GPT/PUI89-approved release package.
 
 
-## 11. Factory candidate desk-screen status — 31 December 2026
+## 11. Factory candidate desk-screen status — updated 31 December 2026
 
-Public capability research identifies AIR-QC Co., Ltd. (Rayong) as the first candidate for a one-prime-contractor capability screen because its public scope spans mechanical design, prototyping, metal fabrication, CNC machining, mechanical assembly, electrical integration, automation and testing. NKE is a Thai system-integrator alternative with custom-machine design/build and a Nakhon Ratchasima branch. These are screening leads only, not approved suppliers or selected factories.
+The best current prime-contractor lead remains AIR-QC Co., Ltd. (Rayong) for apparent one-roof mechanical/electrical/automation integration. ANCA Manufacturing Solutions (Rayong) is a strong additional lead for precision fabrication, welding, assembly and QC. NKE is a Thai system-integrator alternative with a Nakhon Ratchasima branch. EVERCON publicly lists a matching Rayong address and telephone to AIR-QC; its legal/operating relationship is unverified, so it is not counted as an independent candidate. This is a research prioritisation only.
 
 - AIR-QC: https://air-qc.co.th/about-us/ ; https://www.air-qc.co.th/our-services ; https://www.air-qc.co.th/manufacturing-process
+- ANCA Manufacturing Solutions: https://manufacturing.anca.com/about/
 - NKE: https://www.nipponkikai.com/automation?lang=en
+- EVERCON: https://evercon.co.th/
 
-No ownership, beneficial control, complete Non-China supply chain, current certificate scope, actual prototype capability, quotation or willingness to accept PUI89's build-only contract boundary has been verified. No supplier has passed the hard gates. Do not contact, disclose controlled files, request quotations, purchase or authorise fabrication until the Founder explicitly approves the next external step. AIR-QC is the first desk-screen candidate, not a factory selection.
+No ownership/beneficial-control evidence, complete Non-China supply chain, current certificate scope, actual mobile-robot prototype capability, one-unit contract terms or willingness to accept PUI89's build-only boundary has been verified. No supplier has passed the hard gates. If a prime cannot cover every specialist process, it may propose disclosed and separately screened sub-tier builders; the prime remains accountable for physical quality and traceability. This does not permit the factory to take over product design or select/substitute parts. Do not contact, disclose controlled files, request quotations, purchase or authorise fabrication until the Founder explicitly approves the next external step.
