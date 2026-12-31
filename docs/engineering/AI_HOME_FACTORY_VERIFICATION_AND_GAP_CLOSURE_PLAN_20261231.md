@@ -446,3 +446,17 @@ These are additional specialist routes to cover gaps that a single prime contrac
 
 A prime contractor may not claim that the project is fully verified merely because it coordinates a laboratory. Each test report must identify the exact sample configuration, test method, acceptance criteria, instruments, calibration status, raw results, deviations and responsible reviewer. If no provider confirms the required scope, preserve HOLD and record the gap; do not relax the requirement.
 
+
+
+### 15.2 FEA and thermal-analysis specialists
+
+The remaining FEA gap can be addressed through a qualified analysis provider once the native CAD, material properties, load cases, joint/contact definitions and duty cycle are controlled. These are engineering-service candidates, not accredited product-safety laboratories:
+
+| Provider | Public capability | Proposed AI HOME scope | Required qualification before appointment |
+|---|---|---|---|
+| **NSTDA NFED — Fabrication and Engineering Service Division** | Official NSTDA service page lists structural strength/fatigue life, CFD, heat transfer and vibration analysis, plus engineering prototype services. | First FEA/CAE capability enquiry; ask whether they can handle small mobile-robot chassis, wheel mounts, camera/shutter brackets, thermal/electrical enclosure interfaces and prototype iteration. | Named professional engineer/analyst, relevant product case studies, solver/version, mesh convergence, material-data provenance, boundary conditions, validation/correlation plan and itemized scope. https://www.nstda.or.th/nfed/product-design-and-development/ |
+| **Design Through Simulation Co., Ltd. (DTSim)** | Publicly offers outsourced CAE services and engineering consulting using finite-element expertise. | Independent structural/thermal simulation option if NFED cannot cover the exact scope or schedule. | Verify the actual analyst and solver, deliverables, validation evidence, peer review and ownership of native model/report. https://www.dtsim.com/new/services/ |
+| **NRP / NRP Engineering Simulation** | Publicly lists structural/mechanical integrity, nonlinear contact/material behavior, fatigue/fracture and design verification services; located in Pathum Thani. | Focused mechanical FEA and contact/fatigue review after actual component interfaces are available. | Confirm the legal entity, analyst credentials, relevant small-robot/product references, solver/model validation, scope, price and IP/data handling. https://www.nrp.co.th/ |
+
+**FEA acceptance is not a software screenshot.** Require the controlled CAD revision and hash, material certificate/datasheet, mesh statistics and convergence study, loads/constraints/contact assumptions, solver settings/version, stress/strain/displacement/factor-of-safety outputs, sensitivity checks, limitations, independent engineering review and correlation against a suitable physical test. No provider is selected and no FEA has been performed.
+
