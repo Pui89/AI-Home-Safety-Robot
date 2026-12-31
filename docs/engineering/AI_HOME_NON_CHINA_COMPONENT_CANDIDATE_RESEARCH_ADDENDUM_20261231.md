@@ -109,3 +109,24 @@ Sources: https://electrocraft.com/products/wheel-drives/mpw52/ ; https://electro
 | ElectroCraft MPW52-300V24 | Family model specified; exact suffix/configuration not confirmed in reviewed source | 1.25 kg motor+gearbox without wheel; wheel-inclusive mass absent | Same unresolved multi-country manufacturing network | HOLD; technical comparison only |
 
 No supplier contact, email, inquiry, sample request, RFQ, CAD request or purchase has been made. No candidate is approved or added to the physical BOM. This public research does not close G05 or G07 and does not authorise a drive architecture decision.
+
+
+## 6.4 Additional official manufacturing-footprint screen — 31 December 2026
+
+This section records company-level manufacturing-footprint evidence discovered in official manufacturer sources. It is **not** product-level COO evidence. A company having a non-China headquarters, a non-China production site, or a global quality system does not prove where a particular MPN or subcomponent was made.
+
+| Candidate | Official public footprint evidence | ZCOR-6 consequence |
+|---|---|---|
+| FAULHABER 3216.R0095 | FAULHABER identifies development/production locations in Germany, Switzerland, USA, Romania and Hungary, and separately lists FAULHABER Drive System Technology (Taicang) Co., Ltd. in China. The Schönaich site is a documented production location; the Hungary and Romania sites also describe production activities. | **HOLD.** This establishes a multi-country group footprint that includes China. It does not establish the factory or COO of configured part 3216.R0095, nor the origin of its motor, gearhead, encoder, brake or sub-tier parts. Do not treat German headquarters or a European sales channel as product COO. Exact MPN-to-site and upstream provenance remain mandatory. |
+| PowerTech Systems PowerBrick 12V-7.5Ah Pro | PowerTech Systems states it is a French company and that most manufacturing takes place in France; it also describes an extensive supplier network. | **HOLD.** A majority-France manufacturing statement is not a product-specific declaration and does not identify the cell maker, cell COO, BMS origin, sub-tier materials or the actual assembly site for this exact pack revision. |
+| Sensirion SHT41-AD1F | Sensirion's official 2024 sustainability report states that sensor wafers are processed in Stäfa and that higher-value modules are further processed in facilities in Hungary, China, South Korea and Switzerland. Sensirion's official careers page identifies Shanghai as one of its global manufacturing centres. | **HOLD; China-manufactured variants are excluded.** The public sources prove a China manufacturing footprint within the group but do not identify the production route for SHT41-AD1F. Do not assume Switzerland or Hungary COO from the corporate headquarters or sensor design origin. Require exact lot/product manufacturing site and wafer/package/sub-tier provenance. |
+| OMRON D6T-44L-06 | OMRON's 2012 D6T release names OMRON Switch & Devices Corporation as the production plant. OMRON's 2023 official production-site table identifies its Kurayoshi, Tottori site as producing sensors and modules. OMRON also discloses other overseas manufacturing entities, including an electronic-components operation in Shenzhen. | **HOLD pending exact product-route confirmation.** Japanese production capability is documented, but the reviewed sources do not explicitly tie current D6T-44L-06 lots to the Kurayoshi site or identify all MEMS/ASIC/sub-tier origins. A group-wide footprint cannot be used to infer the MPN's COO. |
+
+### Official sources reviewed
+
+- FAULHABER company profile and manufacturing locations: https://www.faulhaber.com/en/about-us/company/company-profile/ ; https://www.faulhaber.com/en/about-us/locations/ ; https://www.faulhaber.com/en/about-us/locations/dr-fritz-faulhaber-gmbh-co-kg-de/ ; https://www.faulhaber.com/en/about-us/locations/faulhaber-motors-hungaria-kft-hu/ ; https://www.faulhaber.com/en/motion/faulhaber-motors-romania-srl-extends-production-location/
+- PowerTech Systems company and manufacturing statement: https://www.powertechsystems.eu/about-us/
+- Sensirion official manufacturing footprint: https://sensirion.com/career/locations/china ; https://sensirion.com/media/media/file/911D6C8A/67FFA6AE/Sustainability_Report_2024.pdf
+- OMRON D6T production-plant statement and production footprint: https://www.omron.com/global/en/news/2012/06/e0627.html ; https://www.omron.com/global/en/news/2023/05/c0511.html ; https://www.omron.com/global/en/assets/file/ir/irlib/annual_securities_report_2023e.pdf
+
+**Disposition:** no change to candidate approval status and no BOM additions. These findings narrow the evidence gap but do not close G05 or G07. No supplier has been contacted; no inquiry, quote, sample request, RFQ, CAD request or purchase has been made.
