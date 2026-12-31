@@ -179,10 +179,15 @@ The outbox is local storage only. It does not send push/SMS, has no provider ada
 
 ### Exact-head full regression evidence
 
-- Source commit: `dd6d378a1a89105873e2bcd6824ee2bad3500b9d`
-- GitHub Actions run: [AI HOME Full Unit Test Suite #240](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996567018)
+- Source commit: `c1c2b74b55a70da942bc417fea93a0a5a368eefc`
+- GitHub Actions run: [AI HOME Full Unit Test Suite #254](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996709675)
 - Full repository suite: **142/142 PASS**.
 - Compile step: `python -m compileall -q src pui89_models tools tests` — **PASS**.
 - The first run of the new outbox exposed one retry-backoff off-by-one defect (139/140 passed). The defect was corrected; the corrected exact-head run #240 passed all 142 tests. The earlier failing run is retained as evidence of the fix process, not hidden.
 
 This is software regression evidence only. Live delivery, camera/microphone, model validation, network integration, motor/charging hardware, physical privacy controls, supplier provenance and product certification remain separate HOLD gates.
+
+
+## Fast-track increment 5 — software-only integrity/privacy/network contracts
+
+See `docs/AI_HOME_SOFTWARE_TRACEABILITY_FAST_TRACK_2026-12-31.md` for requirement-to-test mapping and limits. No live network, sensor, camera, microphone or physical privacy-control integration is claimed.

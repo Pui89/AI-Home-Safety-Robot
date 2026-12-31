@@ -38,7 +38,7 @@ The dependency-free full-suite workflow runs:
 followed by:
 `python -m compileall -q src pui89_models tools tests`.
 
-The new outbox was tested on exact source commit `dd6d378a1a89105873e2bcd6824ee2bad3500b9d`: GitHub Actions run [#240](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996567018) passed **142/142 full repository tests**, followed by successful compileall. An initial run exposed a retry-delay off-by-one defect; it was fixed and the corrected exact-head run passed.
+The new outbox was tested on exact source commit `c1c2b74b55a70da942bc417fea93a0a5a368eefc`: GitHub Actions run [#254](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996709675) passed **142/142 full repository tests**, followed by successful compileall. An initial run exposed a retry-delay off-by-one defect; it was fixed and the corrected exact-head run passed.
 
 ## Remaining release blockers — no software-only substitution
 
@@ -62,7 +62,12 @@ Software-only items may be closed only with exact-commit tests and review. Hardw
 
 ## Latest verification record — 31 December 2026
 
-- Commit: `dd6d378a1a89105873e2bcd6824ee2bad3500b9d`
+- Commit: `c1c2b74b55a70da942bc417fea93a0a5a368eefc`
 - Full suite: **142/142 PASS** (GitHub Actions #240).
 - Compileall: **PASS**.
 - No provider delivery, sensor, camera, microphone, navigation, motor, charger, BMS or physical shutter integration is implied by this result.
+
+
+## Fast-track increment 5 — integrity, network and privacy software contracts
+
+Added full event-history verification before append, household-network admission/replay/idempotency contracts, strict independent camera/microphone permission contracts and adversarial tests. The exact resulting branch commit and CI run will be recorded after Actions completes. These are software-only checks; the limitations in `docs/AI_HOME_SOFTWARE_TRACEABILITY_FAST_TRACK_2026-12-31.md` remain binding.

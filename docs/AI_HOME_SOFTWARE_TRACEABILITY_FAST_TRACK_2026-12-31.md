@@ -1,0 +1,44 @@
+# AI HOME Software Traceability and Fast-Track Increment — 31 December 2026
+
+**Branch:** `feature/ai-home-functional-core-20261231`  
+**Inspected baseline:** `c1c2b74b55a70da942bc417fea93a0a5a368eefc`  
+**Product gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE
+
+## New software-only implementation
+
+| Area | Module | Tests | Coverage | Boundary |
+|---|---|---|---|---|
+| Event history integrity | `src/pui89_home/event_history.py` | `tests/test_fast_track_integrity_network_privacy.py` | Verify every JSONL record from GENESIS, chain/hash/schema checks, duplicate JSON key rejection, partial-line detection, recursive media/identity rejection, refuse append after corruption | Hash chain is not tamper-proof against full rewrite by privileged attacker; single writer; no fsync/encryption |
+| Household network admission | `src/pui89_home/network_contracts.py` | same | TLS 1.3/authenticated peer evidence, trusted-device fingerprint match, TTL/clock skew, replay sequence, duplicate/conflict handling, allowlist, human review/no actuation | No sockets, TLS stack, cryptographic validation, device enrollment, key rotation or E2E multi-robot |
+| Privacy contracts | `src/pui89_home/privacy_contracts.py` | same | Strict bool physical camera/mic gates, independent microphone mute, nested sensitive-field rejection, metadata-only persistence | No inspection of live buffers, caches, crash dumps, OS permissions, backups, encryption, retention or deletion |
+| Fault recovery | event history + existing SQLite outbox | same + `test_delivery_outbox.py` | Corrupt history blocks append; corrupt SQLite database fails closed by raising | No actual power-loss, disk-full, filesystem permission, multiprocess or power-cut test |
+
+## Requirement-to-test traceability
+
+| Requirement | Software evidence | Test evidence | Gate |
+|---|---|---|---|
+| HOME-REQ-001 | `functional_core.py` | `test_functional_core.py` | Partial; live provenance/calibration HOLD |
+| HOME-REQ-002 | `functional_core.py`, `event_rules.py` | `test_functional_core.py`, `test_event_rules.py` | Partial; live fault injection HOLD |
+| HOME-REQ-003 | `functional_core.py`, `event_rules.py` | corresponding tests | Partial; UI evidence-link audit open |
+| HOME-REQ-004 | `runtime_contracts.py`, `network_contracts.py` | `test_runtime_contracts.py`, new fast-track tests | Partial; interface/hardware separation audit open |
+| HOME-REQ-005 | `runtime_contracts.py` | `test_runtime_contracts.py` | HOLD; motor/E-stop hardware absent |
+| HOME-REQ-006 | product boundary documentation | documentation review | HOLD; independent wiring/architecture inspection absent |
+| HOME-REQ-007 | `privacy_contracts.py`, `event_history.py`, `delivery_outbox.py` | new fast-track tests, `test_delivery_outbox.py` | Partial; real device data-flow/security review absent |
+| HOME-REQ-008 | pinned workflow actions | full CI workflow | HOLD; model/asset/licence/COO inventory absent |
+| HOME-REQ-009 | `functional_core.py`, `event_rules.py` | corresponding tests | HOLD; ground-truth datasets and model metrics absent |
+| HOME-REQ-010 | outbox, event history, network contracts | outbox + new fast-track tests | Partial; physical storage/network fault injection absent |
+| HOME-REQ-011 | `privacy_contracts.py` | new fast-track tests | HOLD; physical shutter and independent circuit untested |
+| HOME-REQ-012 | privacy, history and outbox allowlists | privacy/history/outbox tests | Partial; buffers, caches, dumps and backups not inspected |
+| HOME-REQ-013 | independent camera/mic gates | new fast-track tests | Partial; physical controls and UI integration absent |
+
+## Full fast-track policy
+
+1. Continue only on the canonical feature branch after checking its current head.
+2. Implement deterministic software contracts where no hardware is required.
+3. Run the full repository test suite and compileall on the exact resulting commit.
+4. Fix every regression and rerun the full suite on the corrected exact head.
+5. Do not promote software contracts to integration, physical, model-validation, supplier, CAD, regulatory or manufacturing PASS.
+
+## Product gate
+
+Camera/microphone live drivers, validated fall/audio models, real provider notifications, door/window adapters, validated crack/moisture vision, child/pet risk-zone system, authenticated multi-robot E2E, navigation/motor/E-stop, docking/BMS/charging, physical privacy shutter, native CAD/BOM/FEA, ZCOR-6 and regulatory review remain HOLD. No Prototype 1 build, EVT, DVT, PVT or Manufacturing Release is authorized.

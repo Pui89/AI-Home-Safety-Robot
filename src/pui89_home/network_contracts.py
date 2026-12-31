@@ -1,0 +1,93 @@
+"""Pure household-network admission contracts; no sockets or cryptography."""
+from __future__ import annotations
+from dataclasses import dataclass
+from enum import Enum
+from hashlib import sha256
+import json
+from typing import Any, Mapping
+
+class NetworkDecision(str, Enum):
+    ACCEPTED_FOR_LOCAL_REVIEW = "ACCEPTED_FOR_LOCAL_REVIEW"
+    DUPLICATE_IGNORED = "DUPLICATE_IGNORED"
+    REJECTED = "REJECTED"
+
+@dataclass(frozen=True)
+class HouseholdMessage:
+    device_id: str
+    message_id: str
+    sequence: int
+    issued_at_epoch: int
+    expires_at_epoch: int
+    payload: Mapping[str, Any]
+
+@dataclass(frozen=True)
+class TransportEvidence:
+    tls_version: str
+    peer_authenticated: bool
+    certificate_fingerprint: str
+
+@dataclass(frozen=True)
+class NetworkResult:
+    decision: NetworkDecision
+    reason: str
+    payload_digest: str | None = None
+
+_ALLOWED = frozenset({"alert_id", "observed_at", "zone", "signal", "severity",
+                      "requires_human_review", "execution_authorized", "evidence_ids",
+                      "message_en", "message_th"})
+_FORBIDDEN = frozenset({"image", "frame", "audio", "video", "password", "token",
+                        "credential", "secret", "face_embedding", "resident_name",
+                        "person_name", "email", "phone", "address", "precise_location"})
+
+def _digest(payload: Mapping[str, Any]) -> str:
+    raw = json.dumps(dict(payload), sort_keys=True, separators=(",", ":"),
+                     ensure_ascii=False, allow_nan=False).encode("utf-8")
+    return sha256(raw).hexdigest()
+
+def evaluate_household_message(message: HouseholdMessage, transport: TransportEvidence, *,
+    trusted_devices: Mapping[str, str], last_sequence_by_device: Mapping[str, int],
+    seen_message_digests: Mapping[str, str], now_epoch: int,
+    max_clock_skew_seconds: int = 60, max_message_ttl_seconds: int = 300) -> NetworkResult:
+    def reject(reason: str) -> NetworkResult:
+        return NetworkResult(NetworkDecision.REJECTED, reason)
+    if not isinstance(message, HouseholdMessage) or not isinstance(transport, TransportEvidence):
+        return reject("message_or_transport_evidence_invalid")
+    if transport.tls_version != "TLS1.3" or transport.peer_authenticated is not True:
+        return reject("authenticated_tls13_required")
+    if not trusted_devices.get(message.device_id) or transport.certificate_fingerprint != trusted_devices[message.device_id]:
+        return reject("device_not_trusted")
+    if not isinstance(message.message_id, str) or not message.message_id.strip() or len(message.message_id) > 200:
+        return reject("message_id_invalid")
+    for value in (message.sequence, message.issued_at_epoch, message.expires_at_epoch, now_epoch):
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            return reject("time_or_sequence_invalid")
+    if message.sequence < 1:
+        return reject("sequence_invalid")
+    if message.expires_at_epoch <= now_epoch:
+        return reject("message_expired")
+    if message.issued_at_epoch > now_epoch + max_clock_skew_seconds:
+        return reject("message_from_future")
+    if message.expires_at_epoch <= message.issued_at_epoch or message.expires_at_epoch - message.issued_at_epoch > max_message_ttl_seconds:
+        return reject("message_ttl_invalid")
+    if not isinstance(message.payload, Mapping) or not message.payload:
+        return reject("payload_invalid")
+    keys = set(message.payload)
+    if any(not isinstance(k, str) for k in keys) or keys - _ALLOWED:
+        return reject("payload_field_not_allowed")
+    if any(k.casefold() in _FORBIDDEN for k in keys):
+        return reject("sensitive_payload_rejected")
+    if message.payload.get("requires_human_review") is not True:
+        return reject("human_review_required")
+    if message.payload.get("execution_authorized") is not False:
+        return reject("execution_must_remain_unauthorized")
+    try:
+        digest = _digest(message.payload)
+    except (TypeError, ValueError):
+        return reject("payload_not_canonical_json")
+    prior = seen_message_digests.get(message.message_id)
+    if prior is not None:
+        return NetworkResult(NetworkDecision.DUPLICATE_IGNORED, "duplicate_message", digest) if prior == digest else reject("message_id_payload_conflict")
+    last = last_sequence_by_device.get(message.device_id, 0)
+    if isinstance(last, bool) or not isinstance(last, int) or message.sequence <= last:
+        return reject("replayed_or_out_of_order_sequence")
+    return NetworkResult(NetworkDecision.ACCEPTED_FOR_LOCAL_REVIEW, "admission_contract_satisfied", digest)

@@ -1,0 +1,87 @@
+import json, tempfile, unittest
+from pathlib import Path
+from pui89_home.event_history import append_verified_event, verify_event_history
+from pui89_home.network_contracts import HouseholdMessage, TransportEvidence, NetworkDecision, evaluate_household_message
+from pui89_home.privacy_contracts import evaluate_capture_controls, validate_persisted_event
+from pui89_home.delivery_outbox import LocalNotificationOutbox
+
+class EventHistoryTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup); self.path=Path(self.tmp.name)/"e.jsonl"
+ def test_missing_file_genesis(self): self.assertTrue(verify_event_history(self.path).valid)
+ def test_append_and_verify_chain(self):
+  append_verified_event(self.path,{"event_id":"1"}); append_verified_event(self.path,{"event_id":"2"})
+  r=verify_event_history(self.path); self.assertTrue(r.valid); self.assertEqual(r.records_verified,2)
+ def test_tamper_detected(self):
+  append_verified_event(self.path,{"event_id":"1"}); x=json.loads(self.path.read_text()); x["record"]["event_id"]="x"; self.path.write_text(json.dumps(x)+"\n")
+  self.assertEqual(verify_event_history(self.path).error_code,"event_record_hash_mismatch")
+ def test_broken_link_detected(self):
+  append_verified_event(self.path,{"event_id":"1"}); append_verified_event(self.path,{"event_id":"2"})
+  lines=self.path.read_text().splitlines(); x=json.loads(lines[1]); x["previous_hash"]="0"*64; lines[1]=json.dumps(x); self.path.write_text("\n".join(lines)+"\n")
+  self.assertEqual(verify_event_history(self.path).error_code,"event_chain_link_mismatch")
+ def test_corrupt_history_cannot_be_extended(self):
+  append_verified_event(self.path,{"event_id":"1"}); self.path.write_text("bad\n")
+  with self.assertRaisesRegex(ValueError,"event_history_integrity_failure"): append_verified_event(self.path,{"event_id":"2"})
+ def test_duplicate_json_key_rejected(self):
+  self.path.write_text('{"previous_hash":"GENESIS","previous_hash":"GENESIS","record":{},"record_hash":"x"}\n')
+  self.assertEqual(verify_event_history(self.path).error_code,"duplicate_json_key")
+ def test_blank_partial_line_rejected(self):
+  self.path.write_text("\n"); self.assertEqual(verify_event_history(self.path).error_code,"blank_or_partial_line")
+ def test_nested_private_fields_rejected(self):
+  for key in ("image","audio","face_embedding","email","precise_location"):
+   with self.subTest(key=key), self.assertRaises(ValueError): append_verified_event(self.path,{"event_id":"1","meta":{key:"x"}})
+ def test_nan_rejected(self):
+  with self.assertRaises(ValueError): append_verified_event(self.path,{"event_id":"1","score":float("nan")})
+ def test_corrupt_sqlite_outbox_fails_closed(self):
+  db=Path(self.tmp.name)/"broken.sqlite"; db.write_bytes(b"not a sqlite database")
+  with self.assertRaises(Exception): LocalNotificationOutbox(db)
+
+class HouseholdNetworkTests(unittest.TestCase):
+ def setUp(self):
+  self.msg=HouseholdMessage("r1","m1",1,100,160,{"alert_id":"a","requires_human_review":True,"execution_authorized":False})
+  self.transport=TransportEvidence("TLS1.3",True,"cert1")
+  self.kw=dict(trusted_devices={"r1":"cert1"},last_sequence_by_device={},seen_message_digests={},now_epoch=120)
+ def runcheck(self,msg=None,transport=None,**kw):
+  args=dict(self.kw); args.update(kw); return evaluate_household_message(msg or self.msg,transport or self.transport,**args)
+ def test_valid_message_review_only(self): self.assertEqual(self.runcheck().decision,NetworkDecision.ACCEPTED_FOR_LOCAL_REVIEW)
+ def test_tls12_rejected(self): self.assertEqual(self.runcheck(transport=TransportEvidence("TLS1.2",True,"cert1")).decision,NetworkDecision.REJECTED)
+ def test_untrusted_device_rejected(self): self.assertEqual(self.runcheck(transport=TransportEvidence("TLS1.3",True,"bad")).reason,"device_not_trusted")
+ def test_expired_message_rejected(self): self.assertEqual(self.runcheck(HouseholdMessage("r1","x",1,50,100,self.msg.payload)).reason,"message_expired")
+ def test_future_message_rejected(self): self.assertEqual(self.runcheck(HouseholdMessage("r1","x",1,500,550,self.msg.payload)).reason,"message_from_future")
+ def test_ttl_rejected(self): self.assertEqual(self.runcheck(HouseholdMessage("r1","x",1,100,500,self.msg.payload)).reason,"message_ttl_invalid")
+ def test_replay_rejected(self): self.assertEqual(self.runcheck(last_sequence_by_device={"r1":1}).reason,"replayed_or_out_of_order_sequence")
+ def test_duplicate_idempotent(self):
+  d=self.runcheck().payload_digest
+  self.assertEqual(self.runcheck(seen_message_digests={"m1":d}).decision,NetworkDecision.DUPLICATE_IGNORED)
+ def test_conflicting_message_id_rejected(self): self.assertEqual(self.runcheck(seen_message_digests={"m1":"bad"}).reason,"message_id_payload_conflict")
+ def test_media_field_rejected(self):
+  m=HouseholdMessage("r1","x",2,100,160,{**self.msg.payload,"image":"x"})
+  self.assertEqual(self.runcheck(m).decision,NetworkDecision.REJECTED)
+ def test_actuation_payload_rejected(self):
+  m=HouseholdMessage("r1","x",2,100,160,{**self.msg.payload,"execution_authorized":True})
+  self.assertEqual(self.runcheck(m).reason,"execution_must_remain_unauthorized")
+
+class PrivacyContractTests(unittest.TestCase):
+ def controls(self,**kw):
+  d=dict(owner_permission=True,manual_shutter_open=True,hardware_capture_inhibit_released=True,shutter_sensor_healthy=True,microphone_owner_permission=False,physical_microphone_mute_released=False,microphone_mute_sensor_healthy=True); d.update(kw)
+  return evaluate_capture_controls(**d)
+ def test_camera_all_gates_required(self):
+  self.assertTrue(self.controls().camera_enabled)
+  for k,v in (("owner_permission",False),("manual_shutter_open",False),("hardware_capture_inhibit_released",False),("shutter_sensor_healthy",False)):
+   with self.subTest(k=k): self.assertFalse(self.controls(**{k:v}).camera_enabled)
+ def test_unknown_physical_state_fails_closed(self): self.assertFalse(self.controls(manual_shutter_open=None).camera_enabled)
+ def test_truthy_nonbool_fails_closed(self): self.assertFalse(self.controls(shutter_sensor_healthy=1).camera_enabled)
+ def test_microphone_separate_gate(self):
+  self.assertFalse(self.controls().microphone_enabled)
+  self.assertTrue(self.controls(microphone_owner_permission=True,physical_microphone_mute_released=True).microphone_enabled)
+ def test_metadata_only_event(self):
+  self.assertTrue(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False})[0])
+ def test_nested_sensitive_data_rejected(self):
+  self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False,"evidence_ids":[{"email":"x"}]})[0])
+ def test_raw_media_or_unknown_field_rejected(self):
+  for k in ("image","audio","email","location"):
+   with self.subTest(k=k): self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False,k:"x"})[0])
+ def test_execution_authorization_rejected(self):
+  self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":True})[0])
+
+if __name__ == "__main__": unittest.main()
