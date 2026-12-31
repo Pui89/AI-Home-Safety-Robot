@@ -181,22 +181,19 @@ def evaluate_environmental_intelligence(
                 "state": "HOLD", "reasons": ["event_history_invalid_or_not_before_snapshot"]
             }
 
-    analyses = list(trend_results.values()) + list(event_results.values())
     allowed_trend_states = {"TREND_LIMIT_EXCEEDED", "WITHIN_CONFIGURED_TREND_LIMIT"}
     allowed_event_states = {
         "WITHIN_CONFIGURED_THRESHOLD_NOT_SAFETY",
         "PENDING_CONFIRMATION",
         "PERSISTENT_DEVIATION_CANDIDATE",
     }
-    complete = bool(analyses) and all(
-        isinstance(item, dict)
-        and item.get("state") in (
-            allowed_trend_states if key in trend_results else allowed_event_states
-        )
-        for key, item in (
-            [(key, value) for key, value in trend_results.items()]
-            + [(key, value) for key, value in event_results.items()]
-        )
+    analysis_items = (
+        [(value, allowed_trend_states) for value in trend_results.values()]
+        + [(value, allowed_event_states) for value in event_results.values()]
+    )
+    complete = bool(analysis_items) and all(
+        isinstance(item, dict) and item.get("state") in allowed_states
+        for item, allowed_states in analysis_items
     )
     return {
         "state": "ENVIRONMENTAL_INTELLIGENCE_EVALUATED" if complete else "PARTIAL_HOLD_ANALYSIS_INCOMPLETE",

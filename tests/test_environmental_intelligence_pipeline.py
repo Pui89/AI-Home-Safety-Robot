@@ -1,6 +1,6 @@
 import unittest
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta
 from unittest.mock import patch
 
 from pui89_home.environmental_intelligence_pipeline import evaluate_environmental_intelligence
@@ -73,7 +73,7 @@ class PipelineTests(unittest.TestCase):
              patch("pui89_home.environmental_intelligence_pipeline.evaluate_environmental_trend", return_value={"state":"WITHIN_CONFIGURED_TREND_LIMIT"}) as trend, \
              patch("pui89_home.environmental_intelligence_pipeline.evaluate_persistent_deviation", return_value={"state":"PENDING_CONFIRMATION"}):
             result = evaluate_environmental_intelligence(self.snapshot, **self.kw)
-        self.assertEqual(result["trend_results"]["temperature_c"]["state"], "OK")
+        self.assertEqual(result["trend_results"]["temperature_c"]["state"], "WITHIN_CONFIGURED_TREND_LIMIT")
         self.assertEqual(len(trend.call_args.args[0]), 3)
 
     def test_rejects_unordered_history_before_both_analyses(self):
