@@ -8,7 +8,7 @@ on:
       - "cad/ai_home_rev_x1_reference/**"
       - ".github/workflows/ai-home-r04-reference-cad-validation.yml"
   push:
-    branches: [main]
+    branches: [main, engineering/ai-home-factory-gap-closure-20261231]
     paths:
       - "cad/r04_reproduction/**"
       - "cad/ai_home_rev_x1_reference/**"
