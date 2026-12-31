@@ -177,6 +177,17 @@ class LocalRuntimeTests(unittest.TestCase):
   finally:
    os.remove(path)
 
+ def test_notification_result_rejects_unhashable_or_non_string_state(self):
+  db=LocalObservationLedger()
+  db.record_event(event_id="E1",created_at=NOW,zone_id="Z1",metric="temperature",severity="WARNING",status="OPEN",payload={"value":30})
+  db.enqueue_notification("N1","E1","LOCAL_REVIEW",at=NOW)
+  db.mark_notification_attempt("N1",at=NOW)
+  for invalid in ([], {}, 1, None):
+   with self.subTest(invalid=invalid):
+    with self.assertRaisesRegex(ValueError,"notification_result_or_timestamp_invalid"):
+     db.report_notification_result("N1",invalid,at=NOW)
+  db.close()
+
  def test_notification_delivery_requires_attempt_and_transport_evidence(self):
   db=LocalEventLedger()
   db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"water","severity":"WARNING"})

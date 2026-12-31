@@ -301,7 +301,7 @@ class LocalEventLedger:
 
     def report_notification_result(self,notification_id,result,*,at,transport_ref="",error_code=""):
         """Persist a caller-reported transport result; no transport or delivery is implemented here."""
-        if result not in {"DELIVERED","FAILED"} or not isinstance(notification_id,str) or not notification_id.strip() or _time(at) is None:
+        if not isinstance(result,str) or result not in {"DELIVERED","FAILED"} or not isinstance(notification_id,str) or not notification_id.strip() or _time(at) is None:
             raise ValueError("notification_result_or_timestamp_invalid")
         if not isinstance(transport_ref,str) or not isinstance(error_code,str) or len(transport_ref)>160 or len(error_code)>80:
             raise ValueError("notification_result_metadata_invalid")
