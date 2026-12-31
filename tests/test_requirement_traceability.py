@@ -45,7 +45,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
         self.assertEqual(len(ids), len(EXPECTED_IDS))
         for row in mapping_rows:
             req_id = row.split("|", 2)[1].strip()
-            mapping = row.strip("|").split("|")[2].strip()
+            mapping = row.strip("|").split("|")[1].strip()
             with self.subTest(requirement=req_id):
                 if mapping.startswith("NO_AUTOMATED_TEST"):
                     self.assertIn("physical", mapping.lower())
@@ -56,7 +56,7 @@ class RequirementTraceabilityTests(unittest.TestCase):
                     path = ROOT / relative
                     self.assertTrue(path.is_file(), f"test_path_missing:{relative}")
                     source = path.read_text(encoding="utf-8")
-                    self.assertRegex(source, rf"^\s*def {re.escape(test_name)}\(")
+                    self.assertIsNotNone(re.search(rf"^\s*def {re.escape(test_name)}\(", source, re.MULTILINE), f"test_function_missing:{relative}::{test_name}")
 
     def test_ci_workflow_is_pinned_and_dependency_free(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
