@@ -132,3 +132,12 @@ Implemented on canonical branch `feature/ai-home-functional-core-20261231`:
 - GitHub Actions [#455](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53018018408): **209/209 tests PASS**; full `compileall` — **PASS**.
 - Earlier exact-head failures are retained: #434 exposed Boolean-validation ordering; #439/#443 exposed incomplete or premature traceability mapping and the phone-number alias gap; #448 exposed the old table-structure check accidentally applying to the new two-column mapping table; #450 exposed the uniqueness check counting both the original registry and the new mapping table. Each root cause was corrected and the final full suite rerun successfully on #455.
 - This closes only the current software regression gate. Device-level privacy inspection, disk-full/power-loss/filesystem permission fault injection, secure erasure, live transport, model validation, hardware safety, CAD/BOM/FEA, ZCOR-6 and regulatory gates remain HOLD.
+
+
+## Exact-head robustness increment — 1 January 2027
+
+- Baseline verified before this increment: commit `6cdb9c6a869d2bf20869bcf68034c555e123933c`, GitHub Actions [#460](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53018219709): **209/209 tests PASS** and full source/tools/models/tests `compileall` PASS.
+- New review finding: converting arbitrarily large Python integers to float could raise `OverflowError` at numeric validation boundaries instead of returning a fail-closed invalid-evidence result.
+- Implemented safe finite-number guards in functional core, event rules and runtime contracts; added regression tests for observation values, policy/threshold values, motion values/thresholds, retry delays and battery telemetry.
+- This increment is implemented but **NOT YET CI-VERIFIED** until a full test and compile run succeeds on its resulting exact commit. Do not treat the new tests as PASS before that run.
+- Physical, live-integration, model-validation, CAD/BOM/FEA, supplier ZCOR-6 and regulatory gates remain HOLD. Overall release remains PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE.
