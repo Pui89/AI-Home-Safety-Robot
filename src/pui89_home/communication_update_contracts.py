@@ -144,7 +144,7 @@ def reconcile_multi_unit_events(*, events, unit_registry_verified, now,
 
 def _version_tuple(value):
     """Parse bounded numeric version components without unbounded int conversion."""
-    if not isinstance(value, str) or not re.fullmatch(r"\\d+(?:\\.\\d+){1,3}", value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d+(?:\.\d+){1,3}", value):
         return None
     parts = value.split(".")
     if any(len(part) > 10 for part in parts):
