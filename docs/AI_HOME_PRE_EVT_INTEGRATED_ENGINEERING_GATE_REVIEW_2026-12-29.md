@@ -56,6 +56,23 @@ The project is in **Pre-EVT: Rev X1 integrated engineering baseline closure, wit
 5. `docs/VERIFICATION_AND_VALIDATION_PLAN.md` is a planned test strategy, not executed product validation.
 6. The area coverage verification plan lists all 50/100/150 m² trials as NOT RUN.
 
+
+### Latest release-artifact inventory (GitHub Actions audit)
+
+The latest completed release-artifact inventory on the previously verified PR head reports **zero files** in each of these required release categories:
+
+- Native FreeCAD master assembly (.FCStd)
+- Controlled STEP release exports
+- Per-part mesh exports
+- Editable 2D drawings
+- Controlled 2D drawing PDFs
+- KiCad schematic
+- KiCad PCB
+
+The three regenerated reference envelope sets are not substitutes for these missing release artifacts. The R04 reference set contains 20 conceptual solids, while the Rev X1 and v0.1 smoke tests are single envelope solids. None establishes a complete physical robot assembly.
+
+The integrated release audit remains **13 gates / 0 closed / 6 partial / 7 HOLD or NOT RUN**, with 13 blockers. The audit itself validates register completeness and evidence-reference syntax; it does not independently fetch evidence or execute FEA, electrical, supplier, safety or physical tests.
+
 These are repository-snapshot findings. They do not prove that files do not exist outside the inspected repository or branches.
 
 ## 4. Critical path to EVT readiness
