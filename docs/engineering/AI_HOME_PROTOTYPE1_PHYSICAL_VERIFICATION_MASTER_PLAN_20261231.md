@@ -80,12 +80,12 @@ Each test record must contain Test ID; linked MFR/hazard/safety-function IDs; pr
 - ISO 12100: machinery risk assessment/risk reduction framework.
 - ISO 13482: candidate personal-care robot standard; product classification and scope must be confirmed.
 - ISO 13850 / ISO 13849-1 / IEC 60204-1: candidate E-stop, safety-related control and machinery electrical standards; applicability and required performance levels need competent review.
-- IEC 62133-2: candidate portable sealed secondary lithium battery safety standard; includes mechanical vibration/shock test provisions. Confirm product/battery classification.
-- IEC 62619: candidate industrial lithium battery safety standard; not assumed interchangeable with IEC 62133-2.
+- IEC 62137-2: candidate portable sealed secondary lithium battery safety standard; includes mechanical vibration/shock test provisions. Confirm product/battery classification.
+- IEC 62619: candidate industrial lithium battery safety standard; not assumed interchangeable with IEC 62137-2.
 - IEC 61000-4-2 / -4-3 / -4-4 / -4-5 / -4-6: distinct EMC immunity methods (ESD, radiated RF, EFT/burst, surge, conducted RF). Select applicable tests/levels after final ports, environment and markets are classified.
 
 Official public scope references:
-- IEC 62133-2: https://webstore.iec.ch/en/publication/70017
+- IEC 62137-2: https://webstore.iec.ch/en/publication/70017
 - IEC 61000-4-2: https://webstore.iec.ch/en/publication/68954
 - IEC 61000-4-3: https://webstore.iec.ch/en/publication/59849
 - IEC 61000-4-4: https://webstore.iec.ch/en/publication/4222
@@ -94,7 +94,7 @@ These public pages are scope references, not full standards or a compliance opin
 
 ## 6. Initial execution result
 
-- Physical test cases registered: 33.
+- Physical test cases registered: 37.
 - Physical tests run on a real AI HOME prototype: **0**.
 - Physical PASS: **0**.
 - Physical FAIL: **0** (no physical test executed; this is not a passing result).

@@ -14,9 +14,9 @@ class PhysicalVerificationPlanTests(unittest.TestCase):
         cls.rows = [line for line in cls.text.splitlines()
                     if re.match(r"^\| PV-[A-Z]+-\d{3} \|", line)]
 
-    def test_33_unique_physical_tests_registered(self):
+    def test_37_unique_physical_tests_registered(self):
         ids = [re.match(r"^\| (PV-[A-Z]+-\d{3}) \|", row).group(1) for row in self.rows]
-        self.assertEqual(len(ids), 33)
+        self.assertEqual(len(ids), 37)
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_all_hardware_domains_covered(self):
