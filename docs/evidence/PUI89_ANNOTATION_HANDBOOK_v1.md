@@ -1,1 +1,0 @@
-# AI HOME — Annotation Handbook v1.0
