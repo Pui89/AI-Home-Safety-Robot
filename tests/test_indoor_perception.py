@@ -66,3 +66,23 @@ class IndoorPerceptionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_cable_candidate_requires_human_review(self):
+        frame = IndoorFrame(timestamp="2026-12-31T12:00:00+00:00", frame_id="cable-1",
+                            camera_available=True, frame_age_seconds=0.1,
+                            localization_confidence=0.9,
+                            detections=(Detection("cable", 0.9, (0.1, 0.1, 0.3, 0.3), distance_m=2.0),))
+        result = build_indoor_world_state(frame)
+        self.assertEqual(result.world_state.obstacle_count, 1)
+        self.assertEqual(result.proposal.kind, ProposalKind.REQUEST_HUMAN_REVIEW)
+        self.assertFalse(result.proposal.execution_authority)
+
+    def test_spill_candidate_requires_human_review(self):
+        frame = IndoorFrame(timestamp="2026-12-31T12:00:00+00:00", frame_id="spill-1",
+                            camera_available=True, frame_age_seconds=0.1,
+                            localization_confidence=0.9,
+                            detections=(Detection("spill", 0.9, (0.1, 0.1, 0.3, 0.3), distance_m=2.0),))
+        result = build_indoor_world_state(frame)
+        self.assertEqual(result.world_state.obstacle_count, 1)
+        self.assertEqual(result.proposal.kind, ProposalKind.REQUEST_HUMAN_REVIEW)
+        self.assertFalse(result.proposal.execution_authority)
