@@ -163,18 +163,18 @@ The following remain mandatory engineering requirements even when they are not c
 
 ## 6. Current verification status
 
-**Exact verified PR head:** `9eddd08bf5816ec988b50d6ee54bfc36f3c154e1`  
+**Exact verified PR head:** `6add0e5eb8a79838cf16653a2e99481c8a420ca7`  
 **Branch:** `engineering/ai-home-evidence-gate-integration-20261231`  
 **Pull request:** [#207 — Integrate AI HOME component evidence and 13-gate release controls](https://github.com/Pui89/AI-Home-Safety-Robot/pull/207) — OPEN / DRAFT / UNMERGED.
 
 Six GitHub Actions workflows completed successfully on this exact head:
 
-1. **AI HOME Full Unit Test Suite:** 166 tests PASS; compileall PASS. This includes four new MFR-95 crosswalk contract tests. [Run 52998418441](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418441)
-2. **AI HOME Controlled Component Input Package:** 15 validator tests PASS. The actual package remains correctly HOLD with 0 component rows, 0 interface rows, 0 evidence rows and 3 blockers (no physical components, no primary-source evidence records, no mating-interface records). [Run 52998418472](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418472)
-3. **AI HOME R04 Reference CAD Reproduction:** PASS for reference geometry only: 20 STEP solids, 190 static pairs, 0 volumetric collisions, 0 non-contact clearance failures, 3.22 mm minimum non-contact clearance and 270 × 320 × 304 mm reference envelope; URDF parses. Four drive interfaces remain HOLD; each reference pair has 25.831 mm motor-to-wheel and 43.382 mm motor-to-chassis gaps. [Run 52998418525](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418525)
-4. **PUI89 Shared AI Core Adapter:** 8 adapter tests + 3 shared-core tests PASS. [Run 52998418424](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418424)
-5. **PUI89 Security Audit:** SUCCESS for the static repository baseline only; not penetration testing or product cybersecurity validation. [Run 52998418460](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418460)
-6. **PUI89 Repository Quality Gate:** SUCCESS. [Run 52998418449](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998418449)
+1. **AI HOME Full Unit Test Suite:** 166 tests PASS; compileall PASS. This includes four new MFR-95 crosswalk contract tests. [Run 52998800633](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800633)
+2. **AI HOME Controlled Component Input Package:** 15 validator tests PASS. The actual package remains correctly HOLD with 0 component rows, 0 interface rows, 0 evidence rows and 3 blockers (no physical components, no primary-source evidence records, no mating-interface records). [Run 52998800617](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800617)
+3. **AI HOME R04 Reference CAD Reproduction:** PASS for reference geometry only: 20 STEP solids, 190 static pairs, 0 volumetric collisions, 0 non-contact clearance failures, 3.22 mm minimum non-contact clearance and 270 × 320 × 304 mm reference envelope; URDF parses. Four drive interfaces remain HOLD; each reference pair has 25.831 mm motor-to-wheel and 43.382 mm motor-to-chassis gaps. [Run 52998800649](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800649)
+4. **PUI89 Shared AI Core Adapter:** 8 adapter tests + 3 shared-core tests PASS. [Run 52998800678](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800678)
+5. **PUI89 Security Audit:** SUCCESS for the static repository baseline only; not penetration testing or product cybersecurity validation. [Run 52998800623](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800623)
+6. **PUI89 Repository Quality Gate:** SUCCESS. [Run 52998800700](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800700)
 
 The complete **MFR-001–MFR-095** master inventory now has a separate 95-row CSV traceability register at `engineering/prototype-1/AI_HOME_P1_MFR_95_TRACEABILITY_REGISTER.csv`. Four regression tests verify sequential IDs, exact agreement of function names/acceptance criteria/dependencies with the master source, required source links, and that no function is falsely marked implemented or deferred. The older 31-row F01–F03/platform/privacy coverage CSV remains a focused subregister, not the full 95-function inventory.
 
