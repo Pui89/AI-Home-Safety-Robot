@@ -90,7 +90,7 @@ class ComponentInputPackageTests(unittest.TestCase):
             "component_b_id": "CMP-002", "interface_type": "TEST FIXTURE ONLY",
             "datum_definition": "TEST DATUM ONLY",
             "dimensions_tolerance_json": json.dumps({"pitch_mm": 10, "tolerance_mm": 0.1}),
-            "evidence_ids": "EV-001", "status": "SUBMITTED_FOR_REVIEW",
+            "evidence_ids": "EV-IF-001", "status": "SUBMITTED_FOR_REVIEW",
         }])
 
     def test_empty_template_returns_hold_not_pass(self):
@@ -121,6 +121,18 @@ class ComponentInputPackageTests(unittest.TestCase):
             self.assertEqual(report["status"], "READY_FOR_INDEPENDENT_ENGINEERING_REVIEW")
             self.assertEqual(report["blocker_count"], 0)
             self.assertIn("not an engineering PASS", report["limitations"][0])
+
+    def test_duplicate_exact_manufacturer_mpn_revision_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            rows = read_component_rows(root)
+            second = dict(rows[0])
+            second.update({"component_id": "CMP-002", "part_id": "PART-002",
+                           "evidence_ids": "EV-002"})
+            write_csv(root / "component_register.csv", [rows[0], second])
+            report = VALIDATOR.audit(root)
+            self.assertTrue(any("duplicate manufacturer + MPN + revision" in item for item in report["blockers"]))
 
     def test_component_cannot_reference_another_components_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
