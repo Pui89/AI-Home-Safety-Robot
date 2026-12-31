@@ -79,7 +79,8 @@ def _valid_limits(limits: PowerLimits) -> bool:
     if limits.max_cell_imbalance_v < 0:
         return False
     return (
-        limits.evidence_status in ("APPROVED", "SYNTHETIC_TEST_ONLY")
+        isinstance(limits.evidence_status, str)
+        and limits.evidence_status in ("APPROVED", "SYNTHETIC_TEST_ONLY")
         and isinstance(limits.evidence_ref, str)
         and bool(limits.evidence_ref.strip())
     )
@@ -127,6 +128,8 @@ def evaluate_power_telemetry(
         reasons.append("current_sign_invalid")
     if readings.charge_current_a > 0 and readings.discharge_current_a > 0:
         reasons.append("charge_and_discharge_current_conflict")
+    if readings.charge_current_a > 0 and not readings.charger_connected:
+        reasons.append("charging_current_without_charger_connection")
     if readings.pack_voltage_v < limits.min_pack_voltage_v:
         reasons.append("pack_undervoltage")
     if readings.pack_voltage_v > limits.max_pack_voltage_v:
