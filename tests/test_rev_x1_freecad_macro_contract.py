@@ -33,18 +33,22 @@ class RevX1MacroContractTests(unittest.TestCase):
         self.assertIn('"assembly_constraints":"NOT CREATED', self.source)
         self.assertIn('reference.addObject(envelope)', self.source)
 
-    def test_vendor_import_requires_traceability_and_origin_evidence(self):
+    def test_vendor_import_requires_complete_shared_provenance_evidence(self):
+        gate_path=MACRO.parents[1] / "ai_home_rev_x1_cad_v0_2" / "component_provenance_gate.py"
+        gate=gate_path.read_text(encoding="utf-8")
         for token in (
             '"manufacturer"', '"mpn"', '"country_of_origin"', '"step_sha256"',
-            '"datasheet_evidence"', '"origin_evidence"', '"ownership_evidence"', '"release_status"',
+            '"datasheet_evidence"', '"step_evidence"', '"origin_evidence"',
+            '"ownership_evidence"', '"approval_evidence"', '"release_status"',
             '"transform_mm_deg"', '"APPROVED_FOR_CAD_ASSEMBLY"',
-            '"china"', '"prc"', '"cn"',
         ):
             self.assertIn(token, self.source)
+        self.assertIn("verify_component_evidence(item,CAD_DIR,allow_test_fixtures=False)", self.compact)
         self.assertIn("digest.lower()==str(item[\"step_sha256\"]).lower()", self.compact)
-        self.assertIn("verify_evidence(item[\"datasheet_evidence\"]", self.compact)
-        self.assertIn("verify_evidence(item[\"ownership_evidence\"]", self.compact)
-        self.assertIn("len(item[\"origin_evidence\"])>0", self.compact)
+        for token in ("manufacturer_datasheet","manufacturer_step","lot_country_of_origin",
+                      "beneficial_ownership","founder_approval","PUI89 Founder",
+                      "manufacturing_site","lot_or_serial","beneficial_owner_chain"):
+            self.assertIn(token, gate)
 
     def test_vendor_path_and_transform_are_hardened(self):
         self.assertIn("os.path.commonpath", self.source)
@@ -53,9 +57,11 @@ class RevX1MacroContractTests(unittest.TestCase):
         self.assertIn("Duplicate component id", self.source)
 
     def test_country_of_origin_variants_are_rejected(self):
-        self.assertIn("def prohibited_origin(value):", self.source)
-        self.assertIn('"china" in normalized', self.source)
-        self.assertIn('"prc" in normalized', self.source)
+        gate=(MACRO.parents[1] / "ai_home_rev_x1_cad_v0_2" / "component_provenance_gate.py").read_text(encoding="utf-8")
+        self.assertIn("def prohibited_origin(value):", gate)
+        self.assertIn('"china" in n', gate)
+        self.assertIn('"prc" in n', gate)
+        self.assertIn('"chn" in n', gate)
 
 
 if __name__ == "__main__":
