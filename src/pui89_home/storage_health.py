@@ -116,6 +116,12 @@ def inspect_local_storage(
             connection.close()
 
         after = {name: _file_snapshot(path) for name, path in sidecars.items()}
+    except FileNotFoundError:
+        return {
+            "state": "HOLD",
+            "reasons": ["database_missing_or_not_a_regular_file"],
+            **denied,
+        }
     except (OSError, sqlite3.Error, ValueError, TypeError, RuntimeError) as exc:
         reason = (
             "storage_sidecar_not_regular_file"
