@@ -159,7 +159,7 @@ The mapping below names executable test functions rather than relying on generic
 - Nested household-network metadata keys are now normalized with Unicode NFKC, case-folding and alphanumeric filtering before sensitive-key matching. This closes separator and full-width Unicode alias bypasses in nested keys.
 - Nested string values that match the email-address pattern are rejected, complementing the existing length/type/depth bounds.
 - Regression tests cover `e-mail`, full-width `Ｅｍａｉｌ`, full-width face-embedding aliases, and email-shaped nested values.
-- Verification for this increment: pending full unit suite and compileall on the exact final HEAD. No CI PASS is claimed until that run completes.
+- Verification: this increment is included in the subsequent Actions #560 code/test run, which passed 222 unit tests and compileall on code/test commit `7a14db8605ed3ac9e8fef67eb1e713e35908a682`; see the following nested metadata bounds section for the exact verification boundary.
 - This remains a pure admission contract; it does not implement TLS, certificate verification, cryptographic device identity, sockets, or cross-device replay-state persistence.
 
 
