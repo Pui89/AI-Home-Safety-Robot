@@ -77,7 +77,8 @@ Status meanings:
 - maxon EC-i 30 539477: https://www.maxongroup.com/maxon/view/product/motor/ecmotor/EC-i/539477
 - maxon GP 32 HD 526091: https://www.maxongroup.com/maxon/view/product/gear/planetary/gp32/526091
 - maxon ownership and production-site statement (2026): https://www.maxongroup.com/en-us/news-and-events/news/new-chair-of-the-board-of-directors-and-stable-fiscal-year-at-maxon-301718
-- Bosch parent ownership structure: https://www.bosch.com/company/\n- TI global manufacturing / assembly-test sites: https://www.ti.com/en-us/about-ti/worldwide-manufacturing/assembly-test
+- Bosch parent ownership structure: https://www.bosch.com/company/
+- TI global manufacturing / assembly-test sites: https://www.ti.com/en-us/about-ti/worldwide-manufacturing/assembly-test
 
 ### Mobility / caster
 - Blickle LEX-POEV 80XR-SG (611061): https://www.blickle.com/product/lex-poev-80xr-sg-611061
