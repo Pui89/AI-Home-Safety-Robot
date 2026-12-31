@@ -34,7 +34,7 @@ class FullFastTrackExecutionBaselineTests(unittest.TestCase):
         self.assertIn("EVT CLOSED / ENGINEERING HOLD / NOT FOR MANUFACTURE", self.text)
 
     def test_non_china_and_zero_cost_controls_are_binding(self):
-        self.assertIn("Unknown or conflicting provenance = HOLD or reject", self.text)
+        self.assertIn("Unknown/conflicting provenance = HOLD or reject", self.text)
         self.assertIn("paid APIs/services", self.text)
         self.assertIn("Do not initiate supplier outreach", self.text)
 
