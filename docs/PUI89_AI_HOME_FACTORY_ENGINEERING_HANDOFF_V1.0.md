@@ -1,9 +1,9 @@
 # PUI89 AI HOME — Factory Engineering Feasibility & Handoff
 
-**ID:** PUI89-HOME-FACTORY-001 | **Version:** 1.0 | **Status:** PRELIMINARY — FEASIBILITY / ENGINEERING RFQ ONLY
+**ID:** PUI89-HOME-FACTORY-001 | **Version:** 1.1 | **Status:** INTERNAL PREPARATION ONLY — NOT FOR DISTRIBUTION / NO RFQ / NO EXTERNAL CONTACT
 
-## 1. Factory request
-Assess a compact four-wheel indoor home-assistant robot for owner-authorised home-condition awareness. Return mechanical/electrical architecture, open questions, non-binding engineering/prototype/tooling/test quotation and schedule. Not a production release.
+## 1. Internal preparation scope — not a factory request
+This file is an internal working outline only. Phase 1 is governed by `docs/engineering/AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md`: zero new cost, no factory/supplier/lab contact, no quotation enquiry, no NDA, no CAD disclosure, no purchases, no paid design, no prototype work and no EVT. Do not distribute this file. Any later external use requires a separate Founder-approved phase change.
 
 ## 2. Known product envelope (targets, not released tolerances)
 - Provisional owner target: W 270 mm × D 320 mm × H 304 mm; not validated/frozen and not approved for manufacture. Historical R05: W 260 × D 315 × H 334 mm; reference-only.
@@ -26,7 +26,7 @@ AI HOME is an additional awareness layer, not a replacement for certified smoke,
 ## 4. Inputs to freeze
 Measure doorways, corridors, furniture clearance, floor transitions, rugs, cables, thresholds and turning space. Define wheel diameter/material, traction, floor marking, noise, braking and stopping distance. Calculate complete mass/CoG, wheel loads, tip stability, payload position and retention. Specify enclosure material, impact/cleaning/thermal/ventilation needs, battery runtime and charge conditions, sensor FOV/blind zones/calibration, connector retention, service access, alert meanings, accessibility and offline fallback.
 
-## 5. Factory deliverables
+## 5. Internal PUI89 + GPT deliverables before any factory release
 1. Dimensioned industrial design and full native CAD assembly; STEP and dimensioned PDF/DXF.
 2. Chassis strength, wheel load and tip-stability calculations.
 3. Wheel/motor/gearbox selection with exact MPN, torque/speed/duty and thermal datasheets.
@@ -38,14 +38,16 @@ Measure doorways, corridors, furniture clearance, floor transitions, rugs, cable
 9. Safe-state, stop and communications-loss behaviour.
 10. Prototype plan, quote, verification matrix and service/spares proposal.
 
+A future prime contractor's deliverables are DFM/DFA findings, manufacturing process/fixture proposals, as-built records, inspection data, controlled test raw data and complete editable handover. It must not replace PUI89's master CAD or make unapproved design substitutions.
+
 ## 6. Verification
 Bench-test electrical protection, charging, battery temperature, compute thermal limits, emergency stop and link-loss. Then test unloaded mobility, floor transitions, turning, stopping, contact/obstacle response, tip resistance, payload retention, noise, runtime, cleaning, sensor coverage, privacy controls and alert delivery. Establish acceptance limits before testing and preserve raw results.
 
 ## 7. China-free procurement
 No China-origin materials, wheels, motors, cells, PCBs, sensors, cables, fasteners, tooling, machines or production inputs. Record actual manufacturer, origin, manufacturing site, MPN and sub-tier evidence for every line. Unknown origin = HOLD / NOT VERIFIED. No substitutions without written approval.
 
-## 8. RFQ and release
-Return design options, assumptions/questions, CAD/drawing scope, BOM maturity, NRE, prototype quantity/price, tooling, testing, schedule, warranty/service and origin evidence. **Allowed now:** feasibility and engineering-services RFQ. **Not allowed:** production BOM release, unattended operation or certified life-safety claims. Prototype gate requires approved use cases/ODD, CAD, mass/stability analysis, selected component evidence, safety review and test plan.
+## 8. External contact and release gate
+**NOT ALLOWED DURING PHASE 1:** factory/supplier/lab contact, capability or price enquiry, RFQ, NDA, data-room access, CAD/BOM/source disclosure, quotation, paid engineering, purchase, deposit, contract, fabrication, battery assembly, charging, energising, powered movement or EVT. Prepare questions and documents internally only. A later phase may request a non-binding capability screen only after explicit Founder approval. Prototype gate requires approved P1 functions/ODD, native CAD, mass/stability analysis, selected component evidence, safety review, test plan and separate build authorization.
 
 **Thai:** AI HOME เป็นหุ่นยนต์ 4 ล้อสำหรับภายในอาคาร ขนาดในเอกสารเป็นเป้าหมายเบื้องต้น ต้องยืนยันด้วย CAD และการเลือกชิ้นส่วน ห้ามใช้ face ID และห้ามอ้างว่าทดแทนอุปกรณ์ตรวจจับควัน ไฟ หรือก๊าซที่ได้รับการรับรอง
 

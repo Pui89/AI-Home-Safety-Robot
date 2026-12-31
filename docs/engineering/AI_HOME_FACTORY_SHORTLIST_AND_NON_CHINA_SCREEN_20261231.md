@@ -7,6 +7,8 @@
 
 ## 1. Decision and procurement boundary
 
+**Phase 1 restriction:** the active Zero-Cost Preparation phase prohibits all factory/supplier/lab contact, including information or price enquiries. This shortlist is internal desk research only and must not be distributed or used to initiate outreach. A later non-confidential capability screen requires a separate explicit Founder-approved phase change.
+
 The current evidence does not justify declaring any supplier fully qualified. Public websites establish only advertised capabilities. They do not prove available capacity, exact worksite, product-specific competence, actual beneficial ownership/control, subcontractors, non-China material/component origin, security controls, insurance, price or willingness to accept single-prime accountability.
 
 **Recommended sourcing structure for capability screening:**

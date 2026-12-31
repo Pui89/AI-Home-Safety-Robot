@@ -10,6 +10,8 @@
 
 ## 1. Purpose and decision
 
+**Active Phase 1 boundary:** `docs/engineering/AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md` governs current work. No factory/supplier/lab contact, capability/price inquiry, RFQ, NDA, CAD disclosure, purchases, paid engineering, prototype fabrication or EVT is authorized. All factory documents and shortlist entries remain internal preparation only.
+
 This package converts unresolved engineering items into a controlled factory work scope. It is intended for evaluation of one capable Thai prime contractor with mechanical design, CAD, mechatronics integration, prototype fabrication and test coordination capability. The prime contractor may propose qualified specialist subcontractors or accredited laboratories for work outside its own capability.
 
 The factory is not authorized by this document to buy parts, fabricate hardware, energize a prototype, conduct powered-motion tests, commit PUI89 to a fee, or represent the product as certified. Any paid engagement requires a separate approved scope, quotation, schedule, risk allocation and written founder authorization. No deposit or production payment is implied.

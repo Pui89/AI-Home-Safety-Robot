@@ -7,7 +7,7 @@
 
 ## 1. Binding execution decision
 
-PUI89 will pursue **one accountable prime contractor** to engineer and deliver the complete AI HOME prototype as one integrated engagement. The prime may subcontract specialist work, but remains fully accountable to PUI89 for every interface, subcontractor, supplier, schedule, quality record, safety case, origin declaration, test and final handover.
+PUI89 will pursue **one accountable manufacturing and physical-validation prime contractor** to build, integrate, inspect, test and hand over the approved AI HOME prototype as one integrated engagement. PUI89 + GPT retain product design authority and prepare the product design package before any factory release. The prime may subcontract specialist work, but remains fully accountable to PUI89 for every interface, subcontractor, supplier, schedule, quality record, safety case, origin declaration, test and final handover.
 
 This supersedes recruiting separate individual technicians or contracting separate disciplines for the first prototype. Practical capability remains an evaluation criterion for the prime and its named team; it does not create separate PUI89 engagements.
 
@@ -16,20 +16,18 @@ This supersedes recruiting separate individual technicians or contracting separa
 ## 2. Contract objective and integrated scope
 
 Deliver one supervised, indoor AI HOME engineering prototype with evidence-backed design, integration, verification and handover. The prime's scope includes:
-1. requirements clarification, operating design domain and controlled baseline;
-2. system architecture and interface-control documents;
-3. mechanical design, native CAD, drawings, tolerances, materials and DFMA;
-4. electrical architecture, schematics, PCB/harness design and power protection;
-5. battery, BMS, charging and thermal engineering;
-6. drivetrain, wheels, motors, drivers, braking and stopping design;
-7. embedded control, deterministic safety functions and fault handling;
-8. local compute, sensors, privacy controls and AI/perception integration;
-9. Non-China supplier identification and evidence-backed BOM development;
-10. fabrication planning, prototype fabrication, assembly and integration;
-11. firmware/software integration, calibration and configuration management;
-12. verification planning, controlled tests, corrective action and retesting;
-13. service, maintenance, recovery, spares and technical documentation;
-14. complete handover of editable source files, native CAD, firmware/software, test data and build records.
+1. controlled source intake, revision/hash verification and missing-input report;
+2. DFM/DFA review of PUI89-released native CAD, drawings, ICD and assembly definitions;
+3. manufacturing-process planning, tooling/fixture proposals and capability disclosure;
+4. supply-chain execution against the PUI89-approved BOM and Non-China evidence rules;
+5. fabrication, assembly, wiring/PCBA integration and inspection within the approved scope;
+6. named specialist/laboratory coordination for work not performed in-house;
+7. controlled bench and supervised physical verification only after separate Founder authorization;
+8. as-built BOM, serial/lot traceability, inspection records, test raw data, NCR/corrective action and retest;
+9. maintenance, recovery, spares and service documentation;
+10. complete handover of all editable as-built records, tooling data, test data and manufacturing documentation.
+
+**PUI89 + GPT product-design deliverables before factory release:** requirements/ODD, product/system architecture, six ICDs, native FreeCAD master CAD, STEP/STL/DXF/PDF drawings, exploded assembly, editable BOM/MPN/COO evidence, electrical architecture/schematics/PCB source, wiring definitions, firmware/software source, safety/privacy/cybersecurity requirements, verification plan and acceptance criteria. The factory may review and propose changes but does not own or independently alter these product design sources.
 
 The prime is the single point of responsibility. PUI89 may approve named critical subcontractors and supply-chain sources. The prime may not transfer accountability to a subcontractor.
 
@@ -37,7 +35,7 @@ The prime is the single point of responsibility. PUI89 may approve named critica
 
 PUI89 retains requirements, design authority, approval rights, final acceptance authority and contractually defined IP rights. The contractor may not silently reinterpret or relax requirements.
 
-Current targets (not manufacturing tolerances or released dimensions):
+Current targets (not manufacturing tolerances or released dimensions). Prototype 1 is limited to the three functions and zero-cost Phase 1 rules in `docs/engineering/AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md`; no external contact or RFQ is authorized during Phase 1:
 - width 250–280 mm; depth 300–330 mm; height 300–350 mm;
 - complete mass target 4–6 kg including battery and all installed hardware;
 - complete mass ceiling 10 kg;
@@ -109,7 +107,7 @@ AI must not override E-stop, hardware inhibit, speed limits or deterministic pro
 
 ## 8. Prime-contractor qualification
 
-Evaluate one integrated prime, not disconnected discipline quotations. Require evidence of end-to-end prototype delivery; mechanical CAD/DFMA and fabrication; electrical, battery and embedded safety; robotics/mechatronics integration; AI/sensor integration with privacy/offline constraints; quality, test and configuration management; Non-China ownership/supply-chain traceability; cost transparency, serviceability and handover.
+Evaluate one integrated manufacturing/physical-validation prime, not disconnected discipline quotations. Require evidence of end-to-end prototype build delivery; native CAD intake and DFM/DFA (not ownership of PUI89's master design); mechanical fabrication; electrical/PCBA/harness integration; battery and embedded-safety build competence; robotics/mechatronics integration; quality, test and configuration management; Non-China ownership/supply-chain traceability; cost transparency, serviceability and complete editable handover. PUI89 + GPT retain product architecture and design authority.
 
 Require named project lead and accountable technical leads, organisation chart, legal entity/worksite evidence, completed-project evidence, capability/equipment list, named subcontractors, quality/test samples, safety competence, references where available and a redacted handover sample. Degrees are not substitutes for demonstrated capability.
 
