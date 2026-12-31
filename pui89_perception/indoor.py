@@ -79,8 +79,12 @@ _OBSTACLE_LABELS = frozenset({
 _PERSON_LABELS = frozenset({"person", "human"})
 
 def _finite_number(value: object) -> bool:
-    return (not isinstance(value, bool) and isinstance(value, (int, float))
-            and isfinite(value))
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
 
 
 def _valid_detection(detection: Detection) -> bool:

@@ -73,6 +73,12 @@ class IndoorPerceptionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_indoor_world_state(self.frame(), confidence_threshold=True)
 
+    def test_unrepresentably_large_numeric_evidence_fails_closed(self):
+        result = build_indoor_world_state(self.frame(frame_age_seconds=10 ** 10000))
+        self.assertEqual(result.proposal.kind, ProposalKind.SAFE_HOLD)
+        with self.assertRaises(ValueError):
+            build_indoor_world_state(self.frame(), confidence_threshold=10 ** 10000)
+
     def test_invalid_bbox_is_rejected_and_holds(self):
         item = Detection("chair", 0.9, (0.8, 0.2, 0.1, 0.9), 1.5, "test_adapter")
         result = build_indoor_world_state(self.frame(detections=(item,)))
