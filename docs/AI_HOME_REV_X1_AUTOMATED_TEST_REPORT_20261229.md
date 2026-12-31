@@ -1,39 +1,44 @@
 # AI HOME Rev X1 — Automated Test Report
 
 **Last evidence review:** 31 December 2026  
-**Latest completed Full Fast Track:** GitHub Actions Run #45  
-**Commit tested:** `06a6145eb02e18d84a0c444ee5f53d44fddf03ef`  
+**Latest completed Full Fast Track:** GitHub Actions Run #46  
+**Commit tested:** `7f02e9b68a5e75bc09f1bf7bcec759877753ebb8`  
 **Release state:** HOLD_NOT_FOR_MANUFACTURE
 
-## Full Fast Track result — Run #45
+## Full Fast Track result — Run #46
 
-<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52939221524>
+<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52946162197>
 
 All three jobs completed successfully:
 
 | Test group | Executed result |
 |---|---:|
-| All repository Python unit tests (safety gate, perception, AI adapter/shared-core contracts, Rev X1) | 55 passed |
+| All repository Python unit tests, including new FreeCAD reopen contract tests | 58 passed |
 | CadQuery envelope and evidence-gated assembly tests | 21 passed |
-| **Automated tests total** | **76 passed** |
+| **Automated tests total** | **79 passed** |
 | Reference drawing XML/content validation | PASS separately |
-| Repository hygiene audit | PASS — 0 errors, 0 warnings |
-| Security baseline audit | PASS — no high-confidence secret patterns; no unpinned-action warnings |
-| Native FreeCAD macro execution | PASS — HOLD document generated and uploaded |
+| Repository hygiene audit | PASS — 149 files scanned, 0 errors, 0 warnings |
+| Security baseline audit | PASS — no high-confidence secret patterns or workflow-hardening warnings |
+| Native FreeCAD macro execution | PASS — HOLD document generated |
+| Independent second-process FCStd reopen | PASS — saved file reopened and structure/dimensions/release state verified |
 
-Native FreeCAD artifact: <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52939221524/artifacts/18319751125>
+Native FreeCAD artifact: <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52946162197/artifacts/18322400885>
 
-The native macro report records:
-- `native_freecad_macro_executed = true`
+The independent reopen report records:
+- `reopen_verification_passed = true`
+- `verified_in_separate_freecad_process = true`
+- `document_object_count = 4`
+- `component_group_object_count = 0`
 - `verified_component_count = 0`
+- `reference_envelope_mm = 270 × 320 × 304`
 - `manufacturing_approved = false`
 - `release = HOLD_NOT_FOR_MANUFACTURE`
 
-The saved `.FCStd` is a native FreeCAD HOLD reference document containing the owner-target envelope and an empty verified-components group. It is not a populated robot assembly. The artifact was uploaded by CI; reopening the saved document in a separate FreeCAD session has not been verified.
+A second FreeCAD process reopened the saved native document and checked its document groups, reference envelope, and HOLD properties. It remains an envelope-only document with no approved real vendor components. It is not a populated robot assembly.
 
 ## Warning closure
 
-Run #43 identified duplicate image references in the English and Thai README files and unpinned GitHub Actions references. The duplicate sections were removed, and all action references reported by the security audit were pinned to verified upstream commit SHAs. Run #45 verifies closure: repository hygiene and security baseline jobs both completed successfully, with zero reported warnings from either audit.
+The duplicate README image sections were removed and GitHub Actions references were pinned to verified upstream commit SHAs. Run #46 confirms repository hygiene at zero errors and zero warnings and the lightweight security baseline with no high-confidence secret patterns or workflow-hardening warnings. These are limited static checks, not a complete penetration test, malware scan or proof of repository security.
 
 ## Important limitations — still not passed
 
@@ -48,8 +53,8 @@ Run #43 identified duplicate image references in the English and Thai README fil
 
 ## Release decision
 
-**PASS:** Run #45 full software/repository/CAD pipeline and warning-remediation checks.  
-**HOLD:** product engineering completeness, component qualification, native populated assembly, physical safety/performance verification, supplier eligibility and manufacturing release.
+**PASS:** Run #46 software/repository/CAD pipeline, 79 automated tests, reference drawing check, hygiene/security checks and independent native FCStd reopen verification.  
+**HOLD:** product engineering completeness, component qualification, populated native assembly, physical safety/performance verification, supplier eligibility and manufacturing release.
 
 This report is evidence of software and CAD-pipeline execution only. It is not a product validation report, physical safety certification or manufacturing approval.
 
