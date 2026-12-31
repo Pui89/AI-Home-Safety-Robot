@@ -7,6 +7,9 @@
 Four-wheel indoor home safety robot; no face ID. Provisional owner target W 270 × D 320 × H 304 mm (not validated/frozen; not approved for manufacture); historical R05 W 260 × D 315 × H 334 mm is reference-only. Complete mass target 4–6 kg; design ceiling 10 kg; payload TBD. See GEO-DCN-001.
 
 ## CAD authority
+
+- The only nominal external envelope for all AI HOME CAD sets is controlled by `cad/AI_HOME_MASTER_ENVELOPE.json`, configuration `AIH-ENV-270-320-304`: **W 270 × D 320 × H 304 mm**. CAD generators and reports must read this file; local hard-coded nominal overrides are prohibited. Historical measurements remain revision-labelled evidence, never alternate active targets.
+
 - FreeCAD native `.FCStd` is the mechanical master with linked dependencies and controlled revision.
 - STEP AP242 is an exchange derivative from the same reviewed revision, never the sole design authority.
 - CadQuery supports parametric geometry, repeatable STEP import/export and geometry checks.
