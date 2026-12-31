@@ -29,7 +29,7 @@ class EventHistoryTests(unittest.TestCase):
  def test_blank_partial_line_rejected(self):
   self.path.write_text("\n"); self.assertEqual(verify_event_history(self.path).error_code,"blank_or_partial_line")
  def test_nested_private_fields_rejected(self):
-  for key in ("image","audio","face_embedding","email","precise_location"):
+  for key in ("image","audio","face_embedding","email","precise_location","location","resident_id"):
    with self.subTest(key=key), self.assertRaises(ValueError): append_verified_event(self.path,{"event_id":"1","meta":{key:"x"}})
  def test_nan_rejected(self):
   with self.assertRaises(ValueError): append_verified_event(self.path,{"event_id":"1","score":float("nan")})
@@ -70,9 +70,10 @@ class HouseholdNetworkTests(unittest.TestCase):
   self.assertEqual(self.runcheck(m).reason,"execution_must_remain_unauthorized")
 
  def test_nested_sensitive_payload_field_rejected(self):
-  payload={**self.msg.payload,"evidence_ids":[{"Email":"private@example.invalid"}]}
-  msg=HouseholdMessage("r1","nested",2,100,160,payload)
-  self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
+  for key in ("Email","location","resident_id","coordinates"):
+   payload={**self.msg.payload,"evidence_ids":[{key:"private"}]}
+   msg=HouseholdMessage("r1","nested-"+key,2,100,160,payload)
+   self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
  def test_nested_unbounded_payload_rejected(self):
   payload={**self.msg.payload,"evidence_ids":["x"*1025]}
   msg=HouseholdMessage("r1","large",2,100,160,payload)
@@ -104,7 +105,8 @@ class PrivacyContractTests(unittest.TestCase):
  def test_metadata_only_event(self):
   self.assertTrue(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False})[0])
  def test_nested_sensitive_data_rejected(self):
-  self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False,"evidence_ids":[{"email":"x"}]})[0])
+  for key in ("email","location","resident_id","coordinates"):
+   self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False,"evidence_ids":[{key:"x"}]})[0])
  def test_raw_media_or_unknown_field_rejected(self):
   for k in ("image","audio","email","location"):
    with self.subTest(k=k): self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False,k:"x"})[0])
