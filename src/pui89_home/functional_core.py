@@ -97,6 +97,10 @@ def validate_observation(observation: Observation, *, now: str,
     """Validate provenance, units, numeric safety, time and health; fail closed."""
     if not isinstance(observation, Observation):
         return False, "observation_type_invalid"
+    for policy_value in (max_age_seconds, allowed_future_skew_seconds):
+        if (isinstance(policy_value, bool) or not isinstance(policy_value, (int, float))
+                or not math.isfinite(float(policy_value)) or policy_value < 0):
+            return False, "observation_validation_policy_invalid"
     required = (observation.observation_id, observation.sensor_id,
                 observation.signal_name, observation.zone, observation.source_type)
     if any(not isinstance(v, str) or not v.strip() for v in required):
@@ -165,6 +169,13 @@ def evaluate_observations(
     Numeric thresholds run only when explicitly supplied by reviewed config.
     Smoke/CO/gas values are device alerts, never certified alarm determinations.
     """
+    if configured_thresholds is not None and not isinstance(configured_thresholds, Mapping):
+        raise ValueError("configured_thresholds_must_be_mapping")
+    if (isinstance(corroboration_window_seconds, bool)
+            or not isinstance(corroboration_window_seconds, (int, float))
+            or not math.isfinite(float(corroboration_window_seconds))
+            or corroboration_window_seconds < 0):
+        raise ValueError("corroboration_window_must_be_nonnegative_finite")
     thresholds = dict(configured_thresholds or {})
     for key, threshold in thresholds.items():
         if key not in {"temperature_c", "relative_humidity_pct", "vibration_rms", "battery_temperature_c"}:
