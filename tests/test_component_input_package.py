@@ -108,6 +108,7 @@ class ComponentInputPackageTests(unittest.TestCase):
             rows = read_component_rows(root)
             second = dict(rows[0])
             second.update({"component_id": "CMP-002", "part_id": "PART-002",
+                           "manufacturer_part_number": "TEST-MPN-2",
                            "evidence_ids": "EV-002",
                            "native_cad_path": "cad/native/part.FCStd",
                            "step_path": "cad/neutral/part.step"})
@@ -118,7 +119,7 @@ class ComponentInputPackageTests(unittest.TestCase):
             interface_rows[0]["evidence_ids"] = "EV-IF-001"
             write_csv(root / "interface_register.csv", interface_rows)
             report = VALIDATOR.audit(root)
-            self.assertEqual(report["status"], "READY_FOR_INDEPENDENT_ENGINEERING_REVIEW")
+            self.assertEqual(report["status"], "READY_FOR_INDEPENDENT_ENGINEERING_REVIEW", report["blockers"])
             self.assertEqual(report["blocker_count"], 0)
             self.assertIn("not an engineering PASS", report["limitations"][0])
 
@@ -140,7 +141,8 @@ class ComponentInputPackageTests(unittest.TestCase):
             self.make_package(root)
             rows = read_component_rows(root)
             second = dict(rows[0])
-            second.update({"component_id": "CMP-002", "part_id": "PART-002"})
+            second.update({"component_id": "CMP-002", "part_id": "PART-002",
+                           "manufacturer_part_number": "TEST-MPN-2"})
             write_csv(root / "component_register.csv", [rows[0], second])
             report = VALIDATOR.audit(root)
             self.assertTrue(any("subject_id must match this component_id" in item for item in report["blockers"]))
