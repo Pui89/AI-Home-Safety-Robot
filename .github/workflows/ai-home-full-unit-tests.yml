@@ -73,6 +73,33 @@ jobs:
           PYTHONPATH: src:pui89_models
         run: python -m unittest discover -s tests -v
 
+      - name: Audit row-level CAD/BOM readiness (HOLD is expected for placeholders)
+        run: |
+          python -m py_compile engineering/one-person-build/audit_cad_bom_readiness.py
+          set +e
+          python engineering/one-person-build/audit_cad_bom_readiness.py > cad-bom-readiness.json
+          audit_status=$?
+          set -e
+          cat cad-bom-readiness.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("cad-bom-readiness.json").read_text(encoding="utf-8"))
+          assert report["status"] == "HOLD", report
+          assert report["manufacturing_release_authorized"] is False, report
+          assert report["bom_row_count"] == 10, report
+          assert report["assembly_instance_row_count"] == 10, report
+          assert report["placeholder_bom_rows"] == 10, report
+          assert report["bom_rows_requiring_action"] == 10, report
+          assert report["assembly_instance_rows_requiring_action"] == 10, report
+          assert report["validator_blocker_count"] > 0, report
+          print("PASS: row-level BOM/assembly audit exposes all 10 placeholders and preserves HOLD.")
+          PY
+          if [ "$audit_status" -ne 2 ]; then
+            echo "Expected CAD/BOM readiness HOLD exit code 2; got $audit_status"
+            exit 1
+          fi
+
       - name: Audit integrated engineering gates (HOLD is expected until objective evidence closes them)
         run: |
           python -m py_compile engineering/one-person-build/audit_integrated_release_gates.py
