@@ -55,6 +55,26 @@ jobs:
           PYTHONPATH: src:pui89_models
         run: python -m unittest discover -s tests -v
 
+      - name: Audit 95-function implementation and coverage traceability
+        run: |
+          python -m py_compile tools/audit_ai_home_master_function_coverage.py tools/audit_ai_home_software_function_traceability.py
+          python tools/audit_ai_home_master_function_coverage.py > master-95-coverage-audit.json
+          python tools/audit_ai_home_software_function_traceability.py > software-95-traceability-audit.json
+          cat master-95-coverage-audit.json
+          cat software-95-traceability-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          coverage = json.loads(Path("master-95-coverage-audit.json").read_text())
+          trace = json.loads(Path("software-95-traceability-audit.json").read_text())
+          assert coverage["status"] == "PASS_TRACEABILITY_STRUCTURE_ONLY", coverage
+          assert coverage["master_count"] == coverage["coverage_count"] == coverage["covered_count"] == 95, coverage
+          assert coverage["implemented_count"] == 0 and coverage["test_pass_count"] == 0, coverage
+          assert trace["status"] == "PASS_TRACEABILITY_STRUCTURE_ONLY", trace
+          assert trace["master_count"] == trace["traceability_count"] == trace["covered_ids"] == 95, trace
+          print("PASS: all 95 master functions have source-aligned coverage and software traceability; no product PASS is inferred.")
+          PY
+
       - name: Audit integrated engineering gates (HOLD is expected until objective evidence closes them)
         run: |
           python -m py_compile engineering/one-person-build/audit_integrated_release_gates.py
@@ -98,4 +118,4 @@ jobs:
           fi
 
       - name: Compile AI HOME source, tools, models and tests
-        run: python -m compileall -q src pui89_models tools tests
+        run: python -m compileall -q src pui89_models pui89_perception tools tests
