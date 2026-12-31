@@ -79,3 +79,8 @@ Added full event-history verification before append, household-network admission
 - GitHub Actions [run #260](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52997663083): **171 tests — PASS**; compileall — **PASS**.
 - The run checked out the exact commit above. The full repository suite and compilation both completed successfully.
 - This is software-only evidence. All live integration, physical verification, model validation, ZCOR-6, CAD/BOM/FEA and regulatory gates remain HOLD.
+
+
+### Integration correction — existing event append path
+
+The existing `functional_core.append_event_record` now calls `verify_event_history` before appending, rather than trusting only the last line's stored hash. A regression test mutates an earlier record and confirms the existing append API refuses to extend the corrupted history. This is still software-only integrity checking; a privileged attacker can rewrite and recompute the complete chain.

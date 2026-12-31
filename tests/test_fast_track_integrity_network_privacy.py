@@ -1,6 +1,7 @@
 import json, tempfile, unittest
 from pathlib import Path
 from pui89_home.event_history import append_verified_event, verify_event_history
+from pui89_home.functional_core import append_event_record
 from pui89_home.network_contracts import HouseholdMessage, TransportEvidence, NetworkDecision, evaluate_household_message
 from pui89_home.privacy_contracts import evaluate_capture_controls, validate_persisted_event
 from pui89_home.delivery_outbox import LocalNotificationOutbox
@@ -32,6 +33,13 @@ class EventHistoryTests(unittest.TestCase):
    with self.subTest(key=key), self.assertRaises(ValueError): append_verified_event(self.path,{"event_id":"1","meta":{key:"x"}})
  def test_nan_rejected(self):
   with self.assertRaises(ValueError): append_verified_event(self.path,{"event_id":"1","score":float("nan")})
+ def test_existing_functional_core_append_refuses_tampered_history(self):
+  append_event_record(self.path,{"event_id":"one"})
+  lines=self.path.read_text().splitlines()
+  entry=json.loads(lines[0]); entry["record"]["event_id"]="tampered"; lines[0]=json.dumps(entry)
+  self.path.write_text("\\n".join(lines)+"\\n")
+  with self.assertRaisesRegex(ValueError,"event_history_integrity_failure"):
+   append_event_record(self.path,{"event_id":"two"})
  def test_corrupt_sqlite_outbox_fails_closed(self):
   db=Path(self.tmp.name)/"broken.sqlite"; db.write_bytes(b"not a sqlite database")
   with self.assertRaises(Exception): LocalNotificationOutbox(db)

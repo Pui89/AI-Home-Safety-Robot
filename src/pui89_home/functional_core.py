@@ -271,13 +271,13 @@ def append_event_record(path: str | Path, record: Mapping[str, Any]) -> dict[str
         raise ValueError("sensitive_payload_key_rejected")
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    previous_hash = "GENESIS"
-    if target.exists():
-        lines = [line for line in target.read_text(encoding="utf-8").splitlines() if line.strip()]
-        if lines:
-            previous_hash = json.loads(lines[-1]).get("record_hash", "")
-            if not previous_hash:
-                raise ValueError("previous_record_hash_missing")
+    from .event_history import verify_event_history
+    verification = verify_event_history(target)
+    if not verification.valid:
+        raise ValueError(
+            f"event_history_integrity_failure:{verification.error_code}:{verification.error_line}"
+        )
+    previous_hash = verification.final_hash
     payload = {"previous_hash": previous_hash, "record": dict(record)}
     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"),
                            ensure_ascii=False, allow_nan=False)
