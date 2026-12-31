@@ -4,6 +4,7 @@
 import FreeCAD as App
 import Part
 import os
+import json
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 DOC_NAME = "PUI89_AI_HOME_Envelope_Reference_v0_1"
@@ -13,7 +14,13 @@ except:
     pass
 
 doc = App.newDocument(DOC_NAME)
-W, D, H = 260.0, 315.0, 334.0  # mm; reported R05 reference bbox only
+CONFIG_PATH = os.path.join(os.path.dirname(OUT), "AI_HOME_MASTER_ENVELOPE.json")
+with open(CONFIG_PATH, "r") as f:
+    CONFIG = json.load(f)
+ENV = CONFIG["external_envelope"]
+W = float(ENV["width_x_mm"])
+D = float(ENV["depth_y_mm"])
+H = float(ENV["height_z_mm"])
 
 group = doc.addObject("App::DocumentObjectGroup", "ReferenceGeometry")
 group.Label = "REFERENCE ONLY — not physical parts"
@@ -24,7 +31,7 @@ box.Width = D
 box.Height = H
 box.Placement.Base = App.Vector(-W/2.0, -D/2.0, 0)
 box.addProperty("App::PropertyString", "DesignStatus", "PUI89").DesignStatus = "REFERENCE_ONLY_NOT_FOR_MANUFACTURE"
-box.addProperty("App::PropertyString", "DimensionsSource", "PUI89").DimensionsSource = "Reported R05 reference bbox; source CAD unavailable in repository"
+box.addProperty("App::PropertyString", "DimensionsSource", "PUI89").DimensionsSource = "Single source: cad/AI_HOME_MASTER_ENVELOPE.json; reference envelope only"
 box.addProperty("App::PropertyString", "Units", "PUI89").Units = "mm"
 box.addProperty("App::PropertyString", "Excluded", "PUI89").Excluded = "No chassis, wheels, motors, battery, compute, sensors, harness or fasteners modeled"
 group.addObject(box)
