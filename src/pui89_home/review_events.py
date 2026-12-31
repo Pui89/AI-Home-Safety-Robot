@@ -78,7 +78,7 @@ def review_event(
         raise ValueError("event_invalid")
     if event.status is not EventStatus.OPEN:
         raise ValueError("event_not_open")
-    if decision not in {"ACKNOWLEDGE", "DISMISS"}:
+    if not isinstance(decision, str) or decision not in {"ACKNOWLEDGE", "DISMISS"}:
         raise ValueError("review_decision_invalid")
     if not isinstance(reviewer, str) or not reviewer.strip():
         raise ValueError("reviewer_required")
