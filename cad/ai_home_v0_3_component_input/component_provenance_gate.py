@@ -4,6 +4,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 import hashlib
+import math
 import re
 
 class ProvenanceGateError(ValueError):
@@ -109,17 +110,34 @@ def verify_evidence_record(record, base, kind, component, allow_test_fixtures=Fa
                  label + ": legal entity does not match manufacturer")
         owner_chain = record.get("beneficial_owner_chain")
         subtier_chain = record.get("subtier_provenance_chain")
-        _require(isinstance(owner_chain, list) and bool(owner_chain)
-                 and all(isinstance(item, str) and item.strip() for item in owner_chain),
+        owner_fields = {"legal_entity", "jurisdiction", "ownership_percent", "control_basis", "evidence_reference"}
+        _require(isinstance(owner_chain, list) and bool(owner_chain),
                  label + ": beneficial owner/control chain incomplete")
-        _require(isinstance(subtier_chain, list) and bool(subtier_chain)
-                 and all(isinstance(item, str) and item.strip() for item in subtier_chain),
+        for item in owner_chain:
+            _require(isinstance(item, dict) and owner_fields.issubset(item),
+                     label + ": each beneficial-owner entry needs legal_entity, jurisdiction, ownership_percent, control_basis and evidence_reference")
+            for key in ("legal_entity", "jurisdiction", "control_basis", "evidence_reference"):
+                _require(isinstance(item.get(key), str) and item[key].strip(),
+                         label + ": beneficial-owner " + key + " required")
+            percent = item.get("ownership_percent")
+            _require(percent is None or (
+                isinstance(percent, (int, float)) and not isinstance(percent, bool)
+                and math.isfinite(float(percent)) and 0.0 <= float(percent) <= 100.0
+            ), label + ": ownership_percent must be null or finite 0..100")
+            _require(not any(prohibited_origin(item[key]) for key in ("legal_entity", "jurisdiction", "control_basis")),
+                     label + ": China/Hong Kong/Macao ownership/control detected")
+        subtier_fields = {"entity", "jurisdiction", "material_or_service", "evidence_reference"}
+        _require(isinstance(subtier_chain, list) and bool(subtier_chain),
                  label + ": sub-tier provenance chain incomplete")
+        for item in subtier_chain:
+            _require(isinstance(item, dict) and subtier_fields.issubset(item),
+                     label + ": each sub-tier entry needs entity, jurisdiction, material_or_service and evidence_reference")
+            for key in subtier_fields:
+                _require(isinstance(item.get(key), str) and item[key].strip(),
+                         label + ": sub-tier " + key + " required")
+            _require(not any(prohibited_origin(item[key]) for key in subtier_fields),
+                     label + ": China/Hong Kong/Macao sub-tier provenance detected")
         _valid_date(record.get("as_of_date", ""), label + " ownership as_of_date")
-        _require(not any(prohibited_origin(item) for item in owner_chain),
-                 label + ": China/Hong Kong/Macao ownership/control detected")
-        _require(not any(prohibited_origin(item) for item in subtier_chain),
-                 label + ": China/Hong Kong/Macao sub-tier provenance detected")
     elif kind == "founder_approval":
         if fixture:
             _require(record.get("approved_by") == "PUI89 TEST FIXTURE",

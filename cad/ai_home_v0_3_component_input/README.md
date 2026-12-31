@@ -36,7 +36,7 @@ The validator checks required fields, references, file paths, file existence, SH
 
 ## Mandatory per-component provenance groups (production gate)
 
-Every component row must reference five separate evidence groups in evidence_register.csv, tied to the exact component ID, manufacturer and orderable MPN: manufacturer datasheet; manufacturer STEP/CAD source; actual COO plus manufacturing site and lot/serial; legal entity plus beneficial-owner/control and sub-tier provenance chains with an as-of date; and separate Founder approval identifying exactly PUI89 Founder, an approval reference and an explicit UTC timestamp.
+Every component row must reference five separate evidence groups in evidence_register.csv, tied to the exact component ID, manufacturer and orderable MPN: manufacturer datasheet; manufacturer STEP/CAD source; actual COO plus manufacturing site and lot/serial; legal entity plus structured beneficial-owner entries (jurisdiction, ownership percentage/control basis and evidence reference) and structured sub-tier entries (entity, jurisdiction, material/service and evidence reference), with an as-of date; and separate Founder approval identifying exactly PUI89 Founder, an approval reference and an explicit UTC timestamp.
 
 Evidence files are package-local and SHA-256 is recomputed from file bytes. HTTPS source URL, issuer, document date, exact manufacturer/MPN and subject ID are checked. Manufacturer STEP evidence must be STEP/STP; datasheet evidence must be PDF/PDF-A. Hashes prove byte integrity only; they do not authenticate an issuer or prove the truth of claims. COO, ownership and sub-tier claims still require independent primary-source review.
 

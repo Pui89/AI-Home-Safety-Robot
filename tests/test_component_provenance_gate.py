@@ -70,8 +70,8 @@ class ComponentProvenanceIntegrationTests(unittest.TestCase):
                     "manufacturing_site": "Test Factory, Thailand" if kind == "lot_country_of_origin" else "",
                     "lot_or_serial": f"TEST-LOT-{cid}" if kind == "lot_country_of_origin" else "",
                     "legal_entity": "TEST MANUFACTURER" if kind == "beneficial_ownership" else "",
-                    "beneficial_owner_chain_json": json.dumps(["TEST HOLDCO — Japan", "TEST OPERATING CO — Thailand"]) if kind == "beneficial_ownership" else "",
-                    "subtier_provenance_chain_json": json.dumps(["TEST MATERIAL SOURCE — Thailand"]) if kind == "beneficial_ownership" else "",
+                    "beneficial_owner_chain_json": json.dumps([{"legal_entity":"TEST HOLDCO","jurisdiction":"Japan","ownership_percent":100.0,"control_basis":"direct equity","evidence_reference":"TEST-OWNER-001"}]) if kind == "beneficial_ownership" else "",
+                    "subtier_provenance_chain_json": json.dumps([{"entity":"TEST MATERIAL SOURCE","jurisdiction":"Thailand","material_or_service":"raw material supplier","evidence_reference":"TEST-SUBTIER-001"}]) if kind == "beneficial_ownership" else "",
                     "as_of_date": "2026-01-01" if kind == "beneficial_ownership" else "",
                     "approved_by": "PUI89 TEST FIXTURE" if kind == "founder_approval" else "",
                     "approval_reference": "TEST-ONLY-NOT-A-FOUNDER-APPROVAL" if kind == "founder_approval" else "",
@@ -180,7 +180,7 @@ class ComponentProvenanceIntegrationTests(unittest.TestCase):
             root = Path(tmp)
             self.make_package(root)
             rows = read_csv(root / "evidence_register.csv")
-            next(x for x in rows if x["evidence_type"] == "beneficial_ownership")["beneficial_owner_chain_json"] = json.dumps(["PRC-controlled parent"])
+            next(x for x in rows if x["evidence_type"] == "beneficial_ownership")["beneficial_owner_chain_json"] = json.dumps([{"legal_entity":"PRC-controlled parent","jurisdiction":"PRC","ownership_percent":100.0,"control_basis":"direct equity","evidence_reference":"TEST-OWNER-PRC"}])
             write_csv(root / "evidence_register.csv", rows)
             result = self.run_audit(root)
             self.assertTrue(any("China/Hong Kong/Macao ownership/control detected" in item for item in result["blockers"]))
@@ -190,7 +190,7 @@ class ComponentProvenanceIntegrationTests(unittest.TestCase):
             root = Path(tmp)
             self.make_package(root)
             rows = read_csv(root / "evidence_register.csv")
-            next(x for x in rows if x["evidence_type"] == "beneficial_ownership")["subtier_provenance_chain_json"] = json.dumps(["HK-controlled upstream supplier"])
+            next(x for x in rows if x["evidence_type"] == "beneficial_ownership")["subtier_provenance_chain_json"] = json.dumps([{"entity":"HK-controlled upstream supplier","jurisdiction":"Hong Kong","material_or_service":"upstream material","evidence_reference":"TEST-SUBTIER-HK"}])
             write_csv(root / "evidence_register.csv", rows)
             result = self.run_audit(root)
             self.assertTrue(any("China/Hong Kong/Macao sub-tier provenance detected" in item for item in result["blockers"]))
@@ -290,6 +290,27 @@ class ComponentProvenanceIntegrationTests(unittest.TestCase):
             write_csv(root / "evidence_register.csv", rows)
             result = self.run_audit(root)
             self.assertTrue(any("valid HTTPS source URL with hostname required" in item for item in result["blockers"]))
+
+
+    def test_owner_chain_requires_jurisdiction_and_control_basis(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            rows = read_csv(root / "evidence_register.csv")
+            next(x for x in rows if x["evidence_type"] == "beneficial_ownership")["beneficial_owner_chain_json"] = json.dumps([{"legal_entity":"Test Owner","jurisdiction":"Japan","ownership_percent":100.0,"evidence_reference":"TEST-OWNER"}])
+            write_csv(root / "evidence_register.csv", rows)
+            result = self.run_audit(root)
+            self.assertTrue(any("each beneficial-owner entry needs" in item for item in result["blockers"]))
+
+    def test_owner_percentage_must_be_between_zero_and_one_hundred(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            rows = read_csv(root / "evidence_register.csv")
+            next(x for x in rows if x["evidence_type"] == "beneficial_ownership")["beneficial_owner_chain_json"] = json.dumps([{"legal_entity":"Test Owner","jurisdiction":"Japan","ownership_percent":150.0,"control_basis":"direct equity","evidence_reference":"TEST-OWNER"}])
+            write_csv(root / "evidence_register.csv", rows)
+            result = self.run_audit(root)
+            self.assertTrue(any("ownership_percent must be null or finite 0..100" in item for item in result["blockers"]))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
