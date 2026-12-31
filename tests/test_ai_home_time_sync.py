@@ -82,6 +82,16 @@ class TimestampSynchronisationTests(unittest.TestCase):
         self.assertEqual(result.status, "HOLD")
         self.assertIn("independent_sensor_ids_required", result.reasons)
 
+    def test_case_or_whitespace_variant_of_sensor_identity_holds(self):
+        for duplicate in (" SENSOR-A ", "SENSOR-A"):
+            with self.subTest(duplicate=duplicate):
+                result = self.assess([
+                    observation("sensor-a", "2027-01-01T00:00:00+00:00"),
+                    observation(duplicate, "2027-01-01T00:00:00.100000+00:00"),
+                ])
+                self.assertEqual(result.status, "HOLD")
+                self.assertIn("independent_sensor_ids_required", result.reasons)
+
     def test_stale_or_future_observation_holds(self):
         stale = observation(
             "sensor-a", "2026-12-31T23:00:00+00:00",
