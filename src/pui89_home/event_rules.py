@@ -56,7 +56,7 @@ def evaluate_fall_like_window(
               window.post_event_motion_g, window.stillness_seconds)
     if not all(_finite_number(x) for x in values):
         return EventResult("INSUFFICIENT_EVIDENCE", "fall_like_motion", "non_finite_or_invalid_measurement")
-    if window.source_type not in {"simulation", "physical"}:
+    if not isinstance(window.source_type, str) or window.source_type not in {"simulation", "physical"}:
         return EventResult("INSUFFICIENT_EVIDENCE", "fall_like_motion", "unknown_source_type")
     if window.source_type == "physical":
         return EventResult("INSUFFICIENT_EVIDENCE", "fall_like_motion", "physical_sensor_provenance_and_calibration_not_in_contract")
@@ -94,13 +94,17 @@ def evaluate_contact_event(
     label: str = "door_or_window",
 ) -> EventResult:
     """Translate a contact-state observation; no assumption about intrusion or danger."""
-    if label not in {"door", "window", "door_or_window"}:
+    if not isinstance(label, str) or label not in {"door", "window", "door_or_window"}:
         raise ValueError("unsupported_contact_label")
-    if contact_closed not in {True, False} or not isinstance(contact_closed, bool):
+    if type(contact_closed) is not bool:
         return EventResult("INSUFFICIENT_EVIDENCE", label + "_contact", "contact_state_unknown")
-    if source_type not in {"simulation", "physical"} or not isinstance(sensor_id, str) or not sensor_id.strip():
+    if (not isinstance(source_type, str) or source_type not in {"simulation", "physical"}
+            or not isinstance(sensor_id, str) or not sensor_id.strip()):
         return EventResult("INSUFFICIENT_EVIDENCE", label + "_contact", "source_or_sensor_identity_invalid")
-    if source_type == "physical" and (not calibrated or not manufacturer.strip() or not model.strip()):
+    if source_type == "physical" and (
+        calibrated is not True or not isinstance(manufacturer, str) or not manufacturer.strip()
+        or not isinstance(model, str) or not model.strip()
+    ):
         return EventResult("INSUFFICIENT_EVIDENCE", label + "_contact", "physical_sensor_not_provenanced_and_calibrated")
     state = "closed" if contact_closed else "open"
     return EventResult("OBSERVED_CONTACT_STATE", label + "_contact", f"{state}_state_observed_from_{source_type}")
