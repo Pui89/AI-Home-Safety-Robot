@@ -91,3 +91,25 @@ Added `tests/test_requirement_traceability.py` to audit the register's structura
 - Actions [#408](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53016517531): **198 tests — PASS**; compileall — **PASS**.
 - Actions #407 failed on 8 NameErrors because the functional-core test module did not import the contact-event contract it tested. The import was added and the full suite rerun successfully; see the Gap Closure Register for the failure/fix record.
 - The structural traceability test remains structural only; it does not prove semantic adequacy of every test. Independent engineering review and physical validation remain required.
+
+
+## Machine-checkable requirement test mapping
+
+The mapping below names executable test functions rather than relying on generic phrases such as “corresponding tests”. The automated audit resolves every path and function name. A mapped software test proves only the stated software contract; it does not promote live, model, physical or regulatory gates.
+
+| Requirement | Explicit executable test references / non-automated evidence |
+|---|---|
+| HOME-REQ-001 | `tests/test_functional_core.py::test_valid_simulated_observation, tests/test_functional_core.py::test_valid_physical_requires_provenance_and_calibration, tests/test_functional_core.py::test_stale_rejected, tests/test_functional_core.py::test_unhealthy_rejected` |
+| HOME-REQ-002 | `tests/test_functional_core.py::test_numeric_threshold_only_when_configured, tests/test_functional_core.py::test_two_independent_sensors_corroborate, tests/test_event_rules.py::test_fall_like_multi_cue_candidate, tests/test_event_rules.py::test_inactivity_requires_occupancy, tests/test_event_rules.py::test_contact_open_state` |
+| HOME-REQ-003 | `tests/test_functional_core.py::test_water_event_requires_human_review, tests/test_functional_core.py::test_bilingual_alert_is_not_sent` |
+| HOME-REQ-004 | `tests/test_runtime_contracts.py::test_all_preconditions_only_ready_for_human_enable, tests/test_runtime_contracts.py::test_each_failed_precondition_forces_safe_hold, tests/test_fast_track_integrity_network_privacy.py::test_valid_message_review_only, tests/test_fast_track_integrity_network_privacy.py::test_replay_rejected` |
+| HOME-REQ-005 | `tests/test_runtime_contracts.py::test_each_failed_precondition_forces_safe_hold, tests/test_runtime_contracts.py::test_non_boolean_evidence_fails_closed` — software fail-safe contract only; motor-disable and E-stop physical tests remain HOLD. |
+| HOME-REQ-006 | NO_AUTOMATED_TEST — independent physical wiring, architecture, hazard and safety review required; software tests cannot prove this requirement. |
+| HOME-REQ-007 | `tests/test_fast_track_integrity_network_privacy.py::test_nested_sensitive_data_rejected, tests/test_fast_track_integrity_network_privacy.py::test_normalized_sensitive_key_alias_rejected, tests/test_delivery_outbox.py::test_raw_media_and_identity_fields_rejected, tests/test_delivery_outbox.py::test_email_in_alert_text_is_rejected` |
+| HOME-REQ-008 | `tests/test_requirement_traceability.py::test_ci_workflow_is_pinned_and_dependency_free` — workflow configuration audit only; model/asset/license/COO inventory remains HOLD. |
+| HOME-REQ-009 | `tests/test_event_rules.py::test_fall_like_physical_source_fails_closed, tests/test_event_rules.py::test_audio_not_validated, tests/test_event_rules.py::test_audio_invalid_hash` — verifies refusal to overclaim model evidence; no validated fall/audio AI model is present. |
+| HOME-REQ-010 | `tests/test_delivery_outbox.py::test_enqueue_is_idempotent_for_same_payload, tests/test_delivery_outbox.py::test_retry_is_not_due_before_backoff, tests/test_delivery_outbox.py::test_retention_purge_uses_explicit_cutoff_and_all_states, tests/test_delivery_outbox.py::test_retention_purge_failure_rolls_back, tests/test_fast_track_integrity_network_privacy.py::test_corrupt_sqlite_outbox_fails_closed` |
+| HOME-REQ-011 | `tests/test_functional_core.py::test_camera_closed_fails_closed, tests/test_functional_core.py::test_camera_unknown_fails_closed, tests/test_functional_core.py::test_camera_requires_hardware_inhibit_release, tests/test_functional_core.py::test_software_cannot_actuate_shutter` — physical shutter circuit remains HOLD. |
+| HOME-REQ-012 | `tests/test_fast_track_integrity_network_privacy.py::test_nested_private_fields_rejected, tests/test_fast_track_integrity_network_privacy.py::test_email_shaped_metadata_value_rejected, tests/test_fast_track_integrity_network_privacy.py::test_evidence_ids_must_be_flat_identifiers` — live buffers, caches, dumps, OS permissions and backups remain uninspected. |
+| HOME-REQ-013 | `tests/test_functional_core.py::test_camera_and_microphone_are_separate, tests/test_functional_core.py::test_microphone_control_requires_actual_boolean, tests/test_functional_core.py::test_microphone_control_requires_actual_boolean` — microphone physical mute and live UI integration remain HOLD. |
+
