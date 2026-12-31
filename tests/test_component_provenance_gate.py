@@ -73,6 +73,16 @@ class ComponentProvenanceIntegrationTests(unittest.TestCase):
             root=Path(tmp); self.make_package(root); rows=read_csv(root/"evidence_register.csv")
             next(x for x in rows if x["evidence_type"]=="beneficial_ownership")["subtier_provenance_chain_json"]=json.dumps(["HK-controlled supplier"]); write_csv(root/"evidence_register.csv",rows)
             self.assertTrue(any("China/Hong Kong/Macao sub-tier provenance detected" in x for x in self.audit_fixture(root)["blockers"]))
+    def test_chinese_adjectival_ownership_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.make_package(root); rows=read_csv(root/"evidence_register.csv")
+            next(x for x in rows if x["evidence_type"]=="beneficial_ownership")["beneficial_owner_chain_json"]=json.dumps(["Chinese-controlled parent"]); write_csv(root/"evidence_register.csv",rows)
+            self.assertTrue(any("China/Hong Kong/Macao ownership/control detected" in x for x in self.audit_fixture(root)["blockers"]))
+    def test_chinese_adjectival_subtier_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.make_package(root); rows=read_csv(root/"evidence_register.csv")
+            next(x for x in rows if x["evidence_type"]=="beneficial_ownership")["subtier_provenance_chain_json"]=json.dumps(["Chinese-owned supplier"]); write_csv(root/"evidence_register.csv",rows)
+            self.assertTrue(any("China/Hong Kong/Macao sub-tier provenance detected" in x for x in self.audit_fixture(root)["blockers"]))
     def test_approval_requires_utc(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); self.make_package(root); rows=read_csv(root/"evidence_register.csv")
