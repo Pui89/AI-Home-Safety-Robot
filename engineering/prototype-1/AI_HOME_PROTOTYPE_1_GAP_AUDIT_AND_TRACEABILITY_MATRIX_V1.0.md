@@ -163,11 +163,11 @@ The following remain mandatory engineering requirements even when they are not c
 
 ## 6. Current verification status
 
-- Latest completed regression head before this documentation correction: `0074cb83f1b9f5db9b0dec62397df5b5942e4c94`.
+- Latest completed full regression head: `b1d5699cf4a3d9c1a1f3309a6643887534584aeb`.
 - On that exact head, five PR workflows were found completed successfully: Full Unit Test Suite, R04 Reference CAD Reproduction, Shared AI Core Adapter, Security Audit and Repository Quality Gate.
-- The latest completed Full Unit Test Suite reported 136 passing tests and compileall success on commit `0074cb83f1b9f5db9b0dec62397df5b5942e4c94`.
+- The latest completed Full Unit Test Suite reported 140 passing tests and compileall success on commit `b1d5699cf4a3d9c1a1f3309a6643887534584aeb`.
 - The R04 workflow is a reference-only 20-part/190-pair static geometry check plus envelope smoke test; it is not complete product CAD.
-- The subsequent safety and privacy validation hardening added invalid-state tests; the power guard added charge/charger consistency tests. All five workflows passed on commit `0074cb83f1b9f5db9b0dec62397df5b5942e4c94`. The standards-applicability screen and this documentation correction are later commits and must be re-run on the resulting exact head. Do not carry forward prior PASS results to a changed commit.
+- The safety and privacy validation hardening added invalid-state tests; the power guard added charge/charger consistency tests; the standards-applicability screen and strengthened MFR/BOM/CAD contract tests were included. All five workflows passed on commit `b1d5699cf4a3d9c1a1f3309a6643887534584aeb`. Any later commit must be re-run on the resulting exact head. Do not carry forward prior PASS results to a changed commit.
 - Hardware-dependent tests remain NOT RUN until approved hardware, exact MPNs, calibration references, controlled fixtures and safe test authorisation exist.
 
 ## 7. Non-negotiable scope and deferral rule
@@ -176,6 +176,6 @@ Prototype 1 must implement the greatest practical number of planned functions. T
 
 ## 8. Current conclusion
 
-**Requirements inventory: 95 functions registered. System-level gap audit: 20 additional requirements added. Last completed software regression: 5/5 workflows and 136 unit tests on commit 0074cb83f1b9f5db9b0dec62397df5b5942e4c94; later documentation commits require a new exact-head regression. Engineering and physical status: HOLD. NOT READY FOR EVT. NOT FOR MANUFACTURE.**
+**Requirements inventory: 95 functions registered. System-level gap audit: 20 additional requirements added. Last completed software regression: 5/5 workflows and 140 unit tests on commit b1d5699cf4a3d9c1a1f3309a6643887534584aeb; later commits require a new exact-head regression. Engineering and physical status: HOLD. NOT READY FOR EVT. NOT FOR MANUFACTURE.**
 
 No component purchase, supplier commitment, factory payment, deposit, fabrication or manufacturing release is authorised by this document.
