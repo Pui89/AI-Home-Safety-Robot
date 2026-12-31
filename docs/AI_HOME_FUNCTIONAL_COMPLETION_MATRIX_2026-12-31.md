@@ -206,3 +206,12 @@ See `docs/AI_HOME_SOFTWARE_TRACEABILITY_FAST_TRACK_2026-12-31.md` for requiremen
 ## Verification update — 1 January 2027
 
 Latest exact-head CI at commit `61e83a6d4a13e5369e7944443a7e4fb863c62456`: GitHub Actions #348 passed 187 full repository tests and compileall. The result covers software contracts only. Live sensor/actuator integration, camera/microphone physical interlocks, model validation, notification transport, network cryptography/E2E, CAD/BOM/FEA, ZCOR-6 and regulatory gates remain HOLD.
+
+
+## Exact-head software verification — 1 January 2027 (supersedes earlier CI count)
+
+- Verified commit: `4f2976d506b3eca7ab4005b6188faf42eea325f3`.
+- GitHub Actions [#408](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53016517531): **198/198 repository tests PASS**; `python -m compileall -q src pui89_models tools tests` — **PASS**.
+- The immediately preceding exact-head run #407 at `79e6219526fda707b75554d4a282ede1484e2ecc` failed with 8 NameErrors caused by a missing test import. The import was corrected and the complete suite rerun; the failure and correction are retained in the Gap Closure Register.
+- Software retry-backoff edge case now has regression coverage. This does not validate an actual provider, phone, physical storage medium or power-loss recovery.
+- All hardware integration and physical verification rows remain **No / HOLD** until actual approved devices and test evidence exist. Model-validation, privacy data-flow, cryptographic E2E, CAD/BOM/FEA, supplier ZCOR-6 and regulatory review remain HOLD.
