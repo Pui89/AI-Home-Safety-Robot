@@ -38,7 +38,6 @@ def valid_instance_row():
         "instance_id": "INST-001",
         "assembly_id": "ASSY-001",
         "parent_instance_id": "ROOT",
-        "parent_instance_id": "ROOT",
         "part_id": "PART-001",
         "instance_quantity": "1",
         "installation_location": "Lower chassis",

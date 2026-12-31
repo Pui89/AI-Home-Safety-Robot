@@ -1,5 +1,6 @@
 import unittest
 from dataclasses import dataclass
+from datetime import timedelta
 from unittest.mock import patch
 
 from pui89_home.environmental_intelligence_pipeline import evaluate_environmental_intelligence
@@ -69,8 +70,8 @@ class PipelineTests(unittest.TestCase):
     def test_compares_timestamps_as_instants_across_offsets(self):
         self.kw["trend_history"]["temperature_c"][1]["timestamp"] = "2027-01-01T07:09:00+07:00"
         with patch("pui89_home.environmental_intelligence_pipeline.assess_snapshot_for_local_runtime", return_value=self.runtime), \
-             patch("pui89_home.environmental_intelligence_pipeline.evaluate_environmental_trend", return_value={"state":"OK"}) as trend, \
-             patch("pui89_home.environmental_intelligence_pipeline.evaluate_persistent_deviation", return_value={"state":"OK"}):
+             patch("pui89_home.environmental_intelligence_pipeline.evaluate_environmental_trend", return_value={"state":"WITHIN_CONFIGURED_TREND_LIMIT"}) as trend, \
+             patch("pui89_home.environmental_intelligence_pipeline.evaluate_persistent_deviation", return_value={"state":"PENDING_CONFIRMATION"}):
             result = evaluate_environmental_intelligence(self.snapshot, **self.kw)
         self.assertEqual(result["trend_results"]["temperature_c"]["state"], "OK")
         self.assertEqual(len(trend.call_args.args[0]), 3)
@@ -87,10 +88,36 @@ class PipelineTests(unittest.TestCase):
         trend.assert_not_called()
         event.assert_not_called()
 
+    def test_history_plus_current_is_bounded_to_10000_records(self):
+        start = datetime.fromisoformat("2027-01-01T00:00:00+00:00")
+        self.kw["trend_history"]["temperature_c"] = [
+            {
+                "timestamp": (start + timedelta(seconds=index)).isoformat().replace("+00:00", "Z"),
+                "metric": "temperature_c", "unit": "degC", "zone_id": "room",
+                "value": 20.0, "quality": .9, "evidence_ref": f"history-{index}",
+            }
+            for index in range(10000)
+        ]
+        with patch("pui89_home.environmental_intelligence_pipeline.assess_snapshot_for_local_runtime", return_value=self.runtime), \
+             patch("pui89_home.environmental_intelligence_pipeline.evaluate_environmental_trend") as trend, \
+             patch("pui89_home.environmental_intelligence_pipeline.evaluate_persistent_deviation", return_value={"state":"PENDING_CONFIRMATION"}):
+            result = evaluate_environmental_intelligence(self.snapshot, **self.kw)
+        self.assertEqual(result["trend_results"]["temperature_c"]["state"], "HOLD")
+        trend.assert_not_called()
+
+    def test_unrecognised_or_missing_analysis_state_fails_closed(self):
+        for malformed in ({}, {"state": None}, {"state": "UNRECOGNISED"}):
+            with self.subTest(malformed=malformed):
+                with patch("pui89_home.environmental_intelligence_pipeline.assess_snapshot_for_local_runtime", return_value=self.runtime), \
+                     patch("pui89_home.environmental_intelligence_pipeline.evaluate_environmental_trend", return_value=malformed), \
+                     patch("pui89_home.environmental_intelligence_pipeline.evaluate_persistent_deviation", return_value={"state":"PENDING_CONFIRMATION"}):
+                    result = evaluate_environmental_intelligence(self.snapshot, **self.kw)
+                self.assertEqual(result["state"], "PARTIAL_HOLD_ANALYSIS_INCOMPLETE")
+
     def test_history_scope_mismatch_holds_only_that_analysis(self):
         self.kw["event_history"]["temperature_c"][0]["zone_id"] = "bedroom"
         with patch("pui89_home.environmental_intelligence_pipeline.assess_snapshot_for_local_runtime", return_value=self.runtime), \
-             patch("pui89_home.environmental_intelligence_pipeline.evaluate_environmental_trend", return_value={"state":"OK"}):
+             patch("pui89_home.environmental_intelligence_pipeline.evaluate_environmental_trend", return_value={"state":"WITHIN_CONFIGURED_TREND_LIMIT"}):
             result = evaluate_environmental_intelligence(self.snapshot, **self.kw)
         self.assertEqual(result["event_results"]["temperature_c"]["state"], "HOLD")
         self.assertEqual(result["state"], "PARTIAL_HOLD_ANALYSIS_INCOMPLETE")

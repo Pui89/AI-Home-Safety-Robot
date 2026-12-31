@@ -65,6 +65,8 @@ class SoftwareTraceTests(unittest.TestCase):
    self.assertIn("src/pui89_home/environmental_trend.py", code_refs)
    self.assertIn("src/pui89_home/environmental_snapshot.py", code_refs)
    self.assertIn("src/pui89_home/environmental_runtime_bridge.py", code_refs)
+   self.assertIn("src/pui89_home/environmental_intelligence_pipeline.py", code_refs)
+   self.assertIn("tests/test_environmental_intelligence_pipeline.py", test_refs)
    self.assertIn("tests/test_ai_home_environmental_trend.py", test_refs)
    self.assertIn("tests/test_ai_home_environmental_snapshot.py", test_refs)
    self.assertIn("tests/test_ai_home_environmental_runtime_bridge.py", test_refs)

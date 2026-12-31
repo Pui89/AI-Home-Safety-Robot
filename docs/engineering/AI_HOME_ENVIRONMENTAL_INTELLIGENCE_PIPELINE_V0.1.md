@@ -17,7 +17,7 @@ The pipeline orchestrates the existing environmental snapshot, local runtime bri
 
 The caller must provide explicit quality scores, sensor health states, historical trend/event observations, thresholds, duration/sample/gap limits and freshness limits. No baseline, threshold, confidence score or sensor-health state is learned or invented.
 
-Trend history and event history are separately typed and validated against the underlying evaluator contracts. Histories are bounded to 10,000 records per metric. Timestamp comparisons use timezone-aware instants, not lexicographic string ordering.
+Trend history and event history are separately typed and validated against the underlying evaluator contracts. Combined history plus the appended current observation is bounded to 10,000 records per metric. Timestamp comparisons use timezone-aware instants, not lexicographic string ordering.
 
 ## Safety and product boundary
 
