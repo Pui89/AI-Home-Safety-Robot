@@ -19,6 +19,8 @@ class ZoneConfigurationTests(unittest.TestCase):
   c=config();c["zones"][0]["evidence_ref"]=" ";self.assertEqual(validate_zone_configuration(c)["state"],"HOLD")
  def test_unit_is_explicit(self):
   c=config();c["coordinate_unit"]="cm";self.assertEqual(validate_zone_configuration(c)["state"],"HOLD")
+ def test_geometry_overflow_holds(self):
+  c=config();c["zones"][0]["polygon_mm"]=[[0,0],[1e308,0],[1e308,1e308],[0,1e308]];self.assertEqual(validate_zone_configuration(c)["state"],"HOLD")
  def test_no_motion_authority(self):
   self.assertFalse(validate_zone_configuration(config())["movement_authority"])
 if __name__=="__main__": unittest.main()
