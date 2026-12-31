@@ -34,6 +34,8 @@ All six PUI89 products remain active in the portfolio. This priority changes exe
 
 The R05 reference geometry report in the PUI89 project library records 28 parts, 28 STEP exports and a measured envelope of 260 × 315 × 334 mm. These are CAD/export and bounding-box facts only. They do not establish manufacturability, collision-free assembly, mass properties, strength, electrical safety, thermal performance, mobility or physical operation. The R05 report records zero verified manufacturer parts and zero verified non-China-origin parts. **Procurement remains HOLD.**
 
+**Prototype 1 material decision (31 December 2026):** any earlier China-origin or low-grade material proposal is superseded. Prototype 1 must use premium, production-grade materials/components selected by engineering evidence, with verified non-China origin, actual manufacturing site and non-China ownership/control. No China-origin or China-controlled raw material, component, subassembly, manufacturing input, tool, equipment or supplier is eligible. Candidate material grades, certification requirements and chain-of-custody rules are controlled in [P89-HOME-MAT-001 — Prototype 1 Premium Materials & Non-China Supply Standard](AI_HOME_PROTOTYPE_1_PREMIUM_MATERIALS_NON_CHINA_STANDARD_V1.0.md). These are design targets, not selected or purchased items; no supplier is approved and the verified BOM remains zero. Procurement and fabrication remain HOLD.
+
 The R05 geometry report is a design input, not a released manufacturing package. Before factory handoff, the exact source revision, editable CAD, assembly structure, drawings, STEP files, tolerances and checksums must be consolidated into the controlled repository.
 
 ## 3. Parallel workstreams
