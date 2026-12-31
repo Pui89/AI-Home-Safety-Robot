@@ -1,0 +1,143 @@
+"""Offline AI HOME observation/event contracts. Metadata only; no hardware control."""
+from __future__ import annotations
+from dataclasses import dataclass
+from datetime import datetime
+import json, math, sqlite3
+from typing import Sequence
+
+def _num(x): return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(float(x))
+def _time(x):
+    if not isinstance(x,str) or not x.strip(): return None
+    try: d=datetime.fromisoformat(x.replace("Z","+00:00"))
+    except ValueError: return None
+    return d if d.tzinfo and d.utcoffset() is not None else None
+
+@dataclass(frozen=True)
+class Observation:
+    observation_id:str; source_id:str; metric:str; value:float; unit:str
+    timestamp:str; zone_id:str; quality:float; sensor_state:str
+    calibration_state:str; provenance_ref:str; independence_group:str=""
+
+@dataclass(frozen=True)
+class Assessment:
+    state:str; reasons:tuple[str,...]; age_seconds:float|None
+
+def assess_observation(o,*,now,max_age_seconds,min_quality=.5):
+    if not isinstance(o,Observation): return Assessment("INVALID",("invalid_observation",),None)
+    fields=(o.observation_id,o.source_id,o.metric,o.unit,o.zone_id,o.provenance_ref)
+    if any(not isinstance(v,str) or not v.strip() for v in fields): return Assessment("INVALID",("metadata_missing",),None)
+    if not _num(o.value) or not _num(o.quality): return Assessment("INVALID",("value_or_quality_invalid",),None)
+    if not _num(max_age_seconds) or max_age_seconds<0 or not _num(min_quality) or not 0<=min_quality<=1: return Assessment("INVALID",("limits_invalid",),None)
+    t,n=_time(o.timestamp),_time(now)
+    if t is None or n is None: return Assessment("INVALID",("timestamp_invalid_or_timezone_naive",),None)
+    age=(n-t).total_seconds()
+    if age<0: return Assessment("INVALID",("timestamp_in_future",),age)
+    reasons=[]
+    if o.sensor_state!="HEALTHY": reasons.append("sensor_not_healthy")
+    if o.calibration_state!="CURRENT": reasons.append("calibration_not_current")
+    if age>max_age_seconds: reasons.append("observation_stale")
+    if o.quality<min_quality: reasons.append("quality_below_minimum")
+    return Assessment("UNCERTAIN" if reasons else "VALID",tuple(reasons),age)
+
+@dataclass(frozen=True)
+class SensorHealth:
+    source_id:str; state:str; reasons:tuple[str,...]; calibration_due:bool
+
+def evaluate_sensor_health(source_id,*,connected,self_test_ok,last_seen,now,max_age_seconds,calibration_due_at):
+    if not isinstance(source_id,str) or not source_id.strip(): return SensorHealth("UNKNOWN","UNKNOWN",("source_id_missing",),True)
+    if not isinstance(connected,bool) or not isinstance(self_test_ok,bool): return SensorHealth(source_id,"UNKNOWN",("status_unknown",),True)
+    seen,current=_time(last_seen),_time(now)
+    if seen is None or current is None or not _num(max_age_seconds) or max_age_seconds<0: return SensorHealth(source_id,"UNKNOWN",("time_or_limit_invalid",),True)
+    if not connected: return SensorHealth(source_id,"DISCONNECTED",("sensor_disconnected",),True)
+    if not self_test_ok: return SensorHealth(source_id,"FAULT",("self_test_failed",),True)
+    age=(current-seen).total_seconds()
+    if age<0 or age>max_age_seconds: return SensorHealth(source_id,"STALE",("heartbeat_stale_or_future",),True)
+    due=_time(calibration_due_at) if calibration_due_at else None
+    if due is None: return SensorHealth(source_id,"CALIBRATION_UNKNOWN",("calibration_due_unknown",),True)
+    overdue=current>due
+    return SensorHealth(source_id,"CALIBRATION_OVERDUE" if overdue else "HEALTHY",("calibration_overdue",) if overdue else (),overdue)
+
+@dataclass(frozen=True)
+class Disagreement:
+    state:str; difference:float|None; reasons:tuple[str,...]
+
+def compare_independent_observations(a,b,*,now,max_age_seconds,max_skew_seconds,tolerance):
+    if not isinstance(a,Observation) or not isinstance(b,Observation): return Disagreement("HOLD",None,("invalid_observation",))
+    if a.source_id==b.source_id or not a.independence_group or not b.independence_group or a.independence_group==b.independence_group:
+        return Disagreement("INSUFFICIENT_INDEPENDENCE",None,("independence_not_proven",))
+    if (a.metric,a.unit,a.zone_id)!=(b.metric,b.unit,b.zone_id): return Disagreement("INCOMPARABLE",None,("scope_mismatch",))
+    for o in (a,b):
+        r=assess_observation(o,now=now,max_age_seconds=max_age_seconds)
+        if r.state!="VALID": return Disagreement("UNCERTAIN",None,(f"{o.source_id}_invalid",*r.reasons))
+    if not _num(max_skew_seconds) or max_skew_seconds<0 or not _num(tolerance) or tolerance<0: return Disagreement("HOLD",None,("comparison_limits_invalid",))
+    if abs((_time(a.timestamp)-_time(b.timestamp)).total_seconds())>max_skew_seconds: return Disagreement("UNCERTAIN",None,("time_skew_exceeded",))
+    delta=abs(float(a.value)-float(b.value))
+    return Disagreement("DISAGREEMENT" if delta>tolerance else "AGREEMENT_WITHIN_TOLERANCE",delta,("sensor_values_disagree",) if delta>tolerance else ())
+
+@dataclass(frozen=True)
+class EventRule:
+    rule_id:str; metric:str; unit:str; zone_id:str; minimum:float|None
+    maximum:float|None; severity:str; description:str
+
+def evaluate_event_rule(o,rule,*,now,max_age_seconds,min_quality=.5):
+    if not isinstance(rule,EventRule) or not isinstance(rule.rule_id,str) or not rule.rule_id.strip(): return {"state":"HOLD","event":None,"reasons":["invalid_rule"]}
+    if rule.severity not in {"INFO","NOTICE","WARNING"}: return {"state":"HOLD","event":None,"reasons":["severity_invalid"]}
+    if rule.minimum is None and rule.maximum is None: return {"state":"HOLD","event":None,"reasons":["threshold_missing"]}
+    if (rule.minimum is not None and not _num(rule.minimum)) or (rule.maximum is not None and not _num(rule.maximum)): return {"state":"HOLD","event":None,"reasons":["threshold_invalid"]}
+    if rule.minimum is not None and rule.maximum is not None and rule.minimum>rule.maximum: return {"state":"HOLD","event":None,"reasons":["threshold_order_invalid"]}
+    if not isinstance(o,Observation) or (o.metric,o.unit,o.zone_id)!=(rule.metric,rule.unit,rule.zone_id): return {"state":"HOLD","event":None,"reasons":["scope_mismatch"]}
+    valid=assess_observation(o,now=now,max_age_seconds=max_age_seconds,min_quality=min_quality)
+    if valid.state!="VALID": return {"state":"UNCERTAIN","event":None,"reasons":["observation_not_valid",*valid.reasons]}
+    outside=(rule.minimum is not None and o.value<rule.minimum) or (rule.maximum is not None and o.value>rule.maximum)
+    if not outside: return {"state":"WITHIN_CONFIGURED_RANGE_NOT_SAFE","event":None,"reasons":["not_a_safety_assessment"]}
+    return {"state":"EVENT","event":{"rule_id":rule.rule_id,"observation_id":o.observation_id,"source_id":o.source_id,"metric":o.metric,"value":float(o.value),"unit":o.unit,"zone_id":o.zone_id,"timestamp":o.timestamp,"quality":float(o.quality),"severity":rule.severity,"description":rule.description,"evidence_ref":o.provenance_ref,"assessment_scope":"INFORMATIONAL_NOT_DIAGNOSIS_OR_CERTIFIED_ALARM"},"reasons":["configured_threshold_exceeded"]}
+
+class LocalEventLedger:
+    """SQLite metadata ledger; never stores raw media, credentials or tokens."""
+    def __init__(self,path=":memory:"):
+        self.db=sqlite3.connect(path); self.db.row_factory=sqlite3.Row
+        self.db.executescript("""CREATE TABLE IF NOT EXISTS events(event_id TEXT PRIMARY KEY,created_at TEXT NOT NULL,zone_id TEXT NOT NULL,metric TEXT NOT NULL,severity TEXT NOT NULL,status TEXT NOT NULL,payload TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS audit(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT,action TEXT NOT NULL,at TEXT NOT NULL,detail TEXT NOT NULL);"""); self.db.commit()
+    def add(self,event):
+        keys=("event_id","created_at","zone_id","metric","severity")
+        if not isinstance(event,dict) or any(not isinstance(event.get(k),str) or not event[k].strip() for k in keys): raise ValueError("required event metadata missing")
+        if _time(event["created_at"]) is None: raise ValueError("timezone-aware created_at required")
+        if {"frame","image","video","audio","password","secret","credential","token"} & {str(k).lower() for k in event}: raise ValueError("media/credentials prohibited")
+        payload=json.dumps(event,sort_keys=True,separators=(",",":"),allow_nan=False)
+        self.db.execute("INSERT INTO events VALUES(?,?,?,?,?,?,?)",(event["event_id"],event["created_at"],event["zone_id"],event["metric"],event["severity"],"OPEN",payload))
+        self.db.execute("INSERT INTO audit(event_id,action,at,detail) VALUES(?,?,?,?)",(event["event_id"],"CREATED",event["created_at"],"metadata_event_created")); self.db.commit()
+    def transition(self,event_id,action,*,at):
+        if action not in {"ACKNOWLEDGED","DISMISSED"} or _time(at) is None: raise ValueError("invalid transition")
+        row=self.db.execute("SELECT status FROM events WHERE event_id=?",(event_id,)).fetchone()
+        if row is None: raise KeyError(event_id)
+        if row["status"]!="OPEN": raise ValueError("only OPEN events transition")
+        self.db.execute("UPDATE events SET status=? WHERE event_id=?",(action,event_id))
+        self.db.execute("INSERT INTO audit(event_id,action,at,detail) VALUES(?,?,?,?)",(event_id,action,at,"user_state_transition")); self.db.commit()
+    def list_events(self): return [dict(r) for r in self.db.execute("SELECT * FROM events ORDER BY created_at,event_id")]
+    def audit_history(self): return [dict(r) for r in self.db.execute("SELECT * FROM audit ORDER BY seq")]
+    def export_json(self): return json.dumps(self.list_events(),sort_keys=True,indent=2,allow_nan=False)
+    def delete_all_events(self,*,at):
+        if _time(at) is None: raise ValueError("timezone-aware deletion timestamp required")
+        n=self.db.execute("SELECT COUNT(*) FROM events").fetchone()[0]; self.db.execute("DELETE FROM events")
+        self.db.execute("INSERT INTO audit(event_id,action,at,detail) VALUES(NULL,'DATA_DELETION',?,?)",(at,f"deleted_event_count={n}")); self.db.commit(); return n
+    def close(self): self.db.close()
+
+def calculate_floor_coverage(floors:Sequence[dict],*,max_area_m2_per_robot=150.0):
+    if not isinstance(floors,(list,tuple)) or not floors or not _num(max_area_m2_per_robot) or max_area_m2_per_robot<=0: raise ValueError("floors and positive area limit required")
+    seen=set(); out=[]
+    for f in floors:
+        if not isinstance(f,dict): raise ValueError("floor must be a mapping")
+        fid,area,accessible=f.get("floor_id"),f.get("accessible_area_m2"),f.get("accessible")
+        if not isinstance(fid,str) or not fid.strip() or fid in seen: raise ValueError("floor IDs must be unique and non-empty")
+        seen.add(fid)
+        if not _num(area) or area<0 or not isinstance(accessible,bool): raise ValueError("invalid floor area/accessibility")
+        count=0 if not accessible or area==0 else math.ceil(float(area)/max_area_m2_per_robot)
+        out.append({"floor_id":fid,"accessible_area_m2":float(area),"accessible":accessible,"required_robots":count,"coverage_state":"COVERED_BY_PLAN" if count else "NOT_IN_SCOPE"})
+    return {"required_robots":sum(x["required_robots"] for x in out),"floors":out,"evidence_class":"PLANNING_ONLY_NOT_PHYSICAL_COVERAGE"}
+
+def transition_notification(notification_id,current_state,requested_state,*,local_event_recorded):
+    allowed={"QUEUED":{"SENT","FAILED"},"SENT":{"DELIVERED","FAILED"}}
+    if not isinstance(notification_id,str) or not notification_id.strip() or not isinstance(local_event_recorded,bool): return {"state":"HOLD","reasons":["invalid_input"]}
+    if not local_event_recorded: return {"state":"HOLD","reasons":["local_event_required"]}
+    if requested_state not in allowed.get(current_state,set()): return {"state":"HOLD","reasons":["invalid_transition"]}
+    return {"state":requested_state,"reasons":["delivery_state_only_local_event_remains_primary"]}
