@@ -67,6 +67,16 @@ class ObservationContractTests(unittest.TestCase):
         self.assertEqual(assess_observation(valid_observation(), now=NOW,
             max_age_seconds=-1).status, "HOLD")
 
+    def test_extremely_large_integer_measurements_fail_closed(self):
+        for field in ("value", "uncertainty"):
+            with self.subTest(field=field):
+                o = valid_observation(**{field: 10 ** 10000})
+                self.assertEqual(assess_observation(o, now=NOW, max_age_seconds=120).status, "HOLD")
+
+    def test_extremely_large_integer_age_limit_fails_closed(self):
+        self.assertEqual(assess_observation(valid_observation(), now=NOW,
+            max_age_seconds=10 ** 10000).status, "HOLD")
+
     def test_non_observation_input_holds(self):
         self.assertEqual(assess_observation({}, now=NOW, max_age_seconds=120).status, "HOLD")
 
