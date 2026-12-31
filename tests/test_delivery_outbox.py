@@ -67,6 +67,27 @@ class LocalNotificationOutboxTests(unittest.TestCase):
         self.assertEqual(self.outbox.list_due(now_epoch=109), ())
         self.assertEqual(len(self.outbox.list_due(now_epoch=110)), 1)
 
+    def test_attempt_before_initial_enqueue_time_is_rejected_without_mutation(self):
+        self.outbox.enqueue("future", alert(), now_epoch=100)
+        with self.assertRaisesRegex(ValueError, "delivery_attempt_not_due"):
+            self.outbox.record_attempt("future", now_epoch=99, transport_available=True,
+                receipt_received=False)
+        item = self.outbox.get("future")
+        self.assertEqual(item.attempts, 0)
+        self.assertEqual(item.state, DeliveryState.QUEUED_OFFLINE)
+
+    def test_retry_cannot_be_attempted_before_backoff_expires(self):
+        self.outbox.enqueue("k1", alert(), now_epoch=100)
+        self.outbox.record_attempt("k1", now_epoch=100, transport_available=True,
+            receipt_received=False, policy=RetryPolicy(base_delay_seconds=10, max_delay_seconds=60))
+        with self.assertRaisesRegex(ValueError, "delivery_attempt_not_due"):
+            self.outbox.record_attempt("k1", now_epoch=109, transport_available=True,
+                receipt_received=False, policy=RetryPolicy(base_delay_seconds=10, max_delay_seconds=60))
+        item = self.outbox.get("k1")
+        self.assertEqual(item.attempts, 1)
+        self.assertEqual(item.state, DeliveryState.RETRY_WAIT)
+        self.assertEqual(item.next_attempt_at, 110)
+
     def test_receipt_marks_delivered(self):
         self.outbox.enqueue("k1", alert(), now_epoch=100)
         result = self.outbox.record_attempt("k1", now_epoch=100, transport_available=True,
