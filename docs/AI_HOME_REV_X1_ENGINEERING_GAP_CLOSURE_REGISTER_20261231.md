@@ -44,7 +44,7 @@ Parallel work is allowed only where dependencies are independent (for example, r
 
 ## Software evidence — separate from engineering gates
 
-The latest Full Fast Track Run #48 on code commit `c28c7fa1ac44b46a73fdc852a492c04a80a11944` completed all three jobs successfully: 80 automated tests (58 repository Python + 22 CadQuery), reference drawing validation, repository hygiene/security checks, native FreeCAD HOLD generation and independent second-process reopen. The reopen evidence explicitly reported zero verified components. The code change rejects the ISO alpha-3 country code `CHN` in both CadQuery and native FreeCAD origin guards. Evidence: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52973953074 ; artifact: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52973953074/artifacts/18332284030.
+The latest Full Fast Track Run #48 on code commit `c28c7fa1ac44b46a73fdc852a492c04a80a11944` completed all three jobs successfully: 81 automated tests (58 repository Python + 23 CadQuery), reference drawing validation, repository hygiene/security checks, native FreeCAD HOLD generation and independent second-process reopen. The reopen evidence explicitly reported zero verified components. The code change rejects the ISO alpha-3 country code `CHN` in both CadQuery and native FreeCAD origin guards. Evidence: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52973953074 ; artifact: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52973953074/artifacts/18332284030.
 
 A passing software workflow cannot close G-01 through G-11.
 
