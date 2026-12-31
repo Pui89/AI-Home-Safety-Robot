@@ -112,6 +112,17 @@ class LocalNotificationOutboxTests(unittest.TestCase):
         with self.assertRaises(KeyError):
             self.outbox.get("missing")
 
+    def test_memory_database_is_supported(self):
+        memory = LocalNotificationOutbox(":memory:")
+        memory.enqueue("mem-1", alert(), now_epoch=10)
+        self.assertEqual(memory.get("mem-1").state, DeliveryState.QUEUED_OFFLINE)
+
+    def test_nested_or_unbounded_evidence_payload_rejected(self):
+        with self.assertRaises(ValueError):
+            self.outbox.enqueue("k1", alert(evidence_ids=[{"email": "private"}]), now_epoch=100)
+        with self.assertRaises(ValueError):
+            self.outbox.enqueue("k1", alert(message_en="x" * 3000), now_epoch=100)
+
 
 if __name__ == "__main__":
     unittest.main()
