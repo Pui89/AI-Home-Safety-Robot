@@ -1,0 +1,72 @@
+# -*- coding: utf-8 -*-
+"""Independent second-process verification of the saved AI HOME Rev X1 FCStd."""
+import FreeCAD as App
+import json
+import os
+import sys
+from datetime import datetime
+
+MACRO_DIR = os.path.dirname(os.path.abspath(__file__))
+CAD_DIR = os.path.join(os.path.dirname(MACRO_DIR), "ai_home_rev_x1_cad_v0_2")
+OUT_DIR = os.path.join(CAD_DIR, "output")
+FCSTD = os.path.join(OUT_DIR, "AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd")
+RUN_REPORT = os.path.join(OUT_DIR, "AI_HOME_REV_X1_NATIVE_ASSEMBLY_RUN_REPORT.json")
+VERIFY_REPORT = os.path.join(OUT_DIR, "AI_HOME_REV_X1_NATIVE_ASSEMBLY_REOPEN_REPORT.json")
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+require(os.path.isfile(FCSTD) and os.path.getsize(FCSTD) > 0, "Saved FCStd is missing or empty")
+with open(RUN_REPORT, "r", encoding="utf-8") as stream:
+    source_report = json.load(stream)
+
+doc = App.openDocument(FCSTD)
+doc.recompute()
+root = doc.getObject("AIHomeAssembly")
+reference = doc.getObject("ReferenceGeometry")
+envelope = doc.getObject("OwnerTargetEnvelope")
+parts = doc.getObject("VerifiedVendorComponents")
+
+require(root is not None, "Assembly root group is missing")
+require(reference is not None, "Reference geometry group is missing")
+require(envelope is not None, "Owner target envelope is missing")
+require(parts is not None, "Verified vendor components group is missing")
+require(root.ReleaseState == "HOLD_NOT_FOR_MANUFACTURE", "Saved release state changed")
+require(root.ManufacturingApproved is False, "Manufacturing approval must remain false")
+require(abs(float(envelope.Length) - 270.0) < 1e-7, "Envelope width does not match 270 mm")
+require(abs(float(envelope.Width) - 320.0) < 1e-7, "Envelope depth does not match 320 mm")
+require(abs(float(envelope.Height) - 304.0) < 1e-7, "Envelope height does not match 304 mm")
+require(envelope in reference.Group, "Envelope is not inside reference geometry group")
+require(reference in root.Group and parts in root.Group, "Assembly root group membership is incomplete")
+
+expected_objects = sum(int(item["imported_object_count"]) for item in source_report["components"])
+actual_objects = len(parts.Group)
+require(actual_objects == expected_objects, "Saved component group does not match source import report")
+require(int(source_report["verified_component_count"]) == len(source_report["components"]),
+        "Source report component count is internally inconsistent")
+require(source_report["manufacturing_approved"] is False, "Source report manufacturing state is unsafe")
+require(source_report["release"] == "HOLD_NOT_FOR_MANUFACTURE", "Source report release state is unsafe")
+
+result = {
+    "reopen_verification_passed": True,
+    "verified_in_separate_freecad_process": True,
+    "document": os.path.basename(FCSTD),
+    "document_object_count": len(doc.Objects),
+    "component_group_object_count": actual_objects,
+    "verified_component_count": int(source_report["verified_component_count"]),
+    "reference_envelope_mm": {
+        "width": float(envelope.Length),
+        "depth": float(envelope.Width),
+        "height": float(envelope.Height),
+    },
+    "release": root.ReleaseState,
+    "manufacturing_approved": bool(root.ManufacturingApproved),
+    "created_utc": datetime.utcnow().isoformat() + "Z",
+}
+with open(VERIFY_REPORT, "w", encoding="utf-8") as stream:
+    json.dump(result, stream, indent=2)
+print(json.dumps(result, indent=2))
+App.closeDocument(doc.Name)
+sys.stdout.flush()
+os._exit(0)
