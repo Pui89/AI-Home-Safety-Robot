@@ -1,10 +1,10 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 1.7  
+**Revision:** 2.3  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest verified source/test head (31 Dec 2026):** PR #206, commit `52795953d40c7f492739fc3396f19193d83dd0fa` — 6/6 GitHub Actions workflows successful, 312 unit tests passed, compileall successful, 95-function structural traceability audit PASS, and R04 reference CAD reproduction PASS within its stated static/reference scope. This baseline is being updated in documentation-only commits after that source/test head; no engineering evidence is inferred from documentation edits. This is not physical verification or Manufacturing Release.  
+**Latest verified source/test head (31 Dec 2026):** PR #206, commit `bf1f6518eea724c081b147144b9df1385d279bd6` — 6/6 GitHub Actions workflows successful, 383 unit tests passed, compileall successful, 95-function structural traceability audit PASS, and R04 reference CAD reproduction PASS within its stated static/reference scope. This is not physical verification or Manufacturing Release.  
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -565,3 +565,39 @@ Synthetic fixtures are allowed only in test-only audit mode and rejected by the 
 **PRODUCT ENGINEERING: HOLD. FACTORY/ZCOR-6 QUALIFICATION: HOLD. PHYSICAL EVT: NOT RUN / NOT AUTHORIZED. MANUFACTURING RELEASE: NOT AUTHORIZED.**
 
 No supplier contact, RFQ, purchase, payment, CAD disclosure, fabrication, battery assembly, charging, energising or powered movement is authorized. Any later code/CAD/test change requires a new exact-head regression; do not transfer PASS from this commit.
+
+
+## 21. Fast Track continuation — sensor obstruction/service-state contracts (31 December 2026)
+
+**Canonical PR:** #206 — OPEN / DRAFT / NOT MERGED  
+**Exact tested source/test head:** \`bf1f6518eea724c081b147144b9df1385d279bd6\`  
+**Full Fast Track:** 6/6 GitHub Actions workflows SUCCESS on this exact head.
+
+| Workflow | Result | Run |
+|---|---|---|
+| AI HOME Full Unit Test Suite | **SUCCESS — 383 tests PASS; compileall PASS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005368412 |
+| AI HOME Controlled Component Input Package | **SUCCESS — 15 package-contract + 19 provenance integration tests**; production template remains HOLD | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005368390 |
+| PUI89 Automated Repository Quality Gate | **SUCCESS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005368366 |
+| PUI89 Security Audit | **SUCCESS — limited static baseline only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005368655 |
+| PUI89 AI HOME Shared AI Core v0.1 Adapter | **SUCCESS** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005368424 |
+| AI HOME R04 Reference CAD Reproduction | **SUCCESS — static reference geometry only** | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53005368637 |
+
+### Latest software traceability classification
+
+The 95-row software traceability map currently records **19 SOFTWARE_CONTRACT_TESTED, 35 PARTIAL_SOFTWARE_CONTRACT_TESTED, 1 ADAPTER_CONTRACT_ONLY, 1 PROHIBITED_CAPABILITY_GUARD_TESTED, and 39 NOT_IMPLEMENTED**. These are software-contract classifications, not verified product functions. The 95-row Master Function Register remains **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product implementations / 0 approved deferrals**.
+
+- MFR-066: classifies supplied sensor self-test, obstruction, contamination and signal-quality flags with caller-supplied limits. No physical sensor polling or sensor-specific limits are verified.
+- MFR-067: the software safety model fails closed on an open or unknown service-cover input. No physical enclosure switch, tamper circuit or mechanical interlock is verified.
+- MFR-037 local status and MFR-043 local access/pairing-related contracts remain software-only; no rendered product UI, physical pairing, secure-element storage or independent security assessment has been completed.
+
+### Remaining not-passed / HOLD inventory
+
+- Integrated engineering release: **13 gates / 0 CLOSED / 6 PARTIAL / 7 HOLD or NOT RUN / 13 blockers**.
+- Production CAD inventory: **0/7**; CAD input register **13/13 HOLD**.
+- Premium Non-China BOM: **28/28 HOLD**; controlled component intake empty.
+- Physical verification: **37 planned tests / 0 run / 0 physical PASS**.
+- R04 static reference audit: **190 pairs / 0 collisions / 0 clearance failures / 3.22 mm minimum reference clearance**; all four drive interfaces remain OPEN / UNVERIFIED.
+- No native FreeCAD product master assembly, production drawings, FEA, verified mass/CoG, dynamic tolerance closure, physical E-stop, shutter/capture-inhibit, battery/power safety or physical EVT evidence.
+- ZCOR-6 and factory qualification HOLD; no supplier contact, RFQ, procurement, payment, CAD disclosure, fabrication, charging, energising or powered movement authorized.
+
+**Disposition:** Software/repository/static reference-CAD automation PASS within tested scope. Product engineering HOLD; Master Function Verification HOLD; component qualification HOLD; EVT CLOSED / NOT AUTHORIZED; Manufacturing Release NOT AUTHORIZED.
