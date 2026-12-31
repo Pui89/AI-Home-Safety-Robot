@@ -56,7 +56,8 @@ Status meanings:
 | Blickle | Official history states family business since 1953; legal notice identifies German GmbH & Co. KG; company claims in-house manufacture / Made in Germany. | Exact 611061 manufacturing batch/site and raw-material/bearing/nylon/rubber origin; documentary ownership register still required. | HOLD |
 | FAULHABER | Officially describes itself as an independent family-run group; its stated development/production locations include Germany, Switzerland, USA, Romania and Hungary. Its locations directory also lists a Taicang, China subsidiary. | The existence of a China subsidiary is a supply-chain exposure, not proof this motor is China-made. Exact production site/lot, subassemblies, materials and sub-tier origin remain unverified. | HOLD |
 | Saft | Officially states wholly owned subsidiary of TotalEnergies; Saft has 16 manufacturing sites. Product page says MP 176065 xtd manufactured in EU. | Exact EU factory, batch COO, sub-tier inputs, and ownership/control review against PUI89 policy. | HOLD |
-| Murata | Official manufacturer/test summary names Tohoku Murata Manufacturing in Fukushima, Japan for US18650VTC6. | Exact production lot/site and upstream materials; global manufacturing exposure and traceability. | HOLD |\n| Molicel / E-One Moli | TCC consolidated statements at 30 Sep 2024 show TCC Recycle Energy Technology held 100% of E-One Moli Energy; a 2024 IEC certificate names a Kaohsiung factory for P45B. | TCC reported a 2025 Xiaogang plant incident and production reallocation to Tainan; its 2025 ESG page also refers to Malaysia contract manufacturing. Current factory/site allocation, lot COO, parent beneficial control and upstream material/sub-tier origin must be re-verified. | HOLD — prioritise provenance follow-up; site continuity risk |
+| Murata | Official manufacturer/test summary names Tohoku Murata Manufacturing in Fukushima, Japan for US18650VTC6. | Exact production lot/site and upstream materials; global manufacturing exposure and traceability. | HOLD |
+| Molicel / E-One Moli | TCC consolidated statements at 30 Sep 2024 show TCC Recycle Energy Technology held 100% of E-One Moli Energy; a 2024 IEC certificate names a Kaohsiung factory for P45B. | TCC reported a 2025 Xiaogang plant incident and production reallocation to Tainan; its 2025 ESG page also refers to Malaysia contract manufacturing. Current factory/site allocation, lot COO, parent beneficial control and upstream material/sub-tier origin must be re-verified. | HOLD — prioritise provenance follow-up; site continuity risk |
 | Sensirion | Swiss-listed Sensirion Holding AG. Its 2025 annual report discloses 3%+ voting-right holders; the reported beneficial owner of 7-Industries Holding B.V. is Israeli and other named significant holders are Swiss. No China-linked significant holder is disclosed in that table. | The report does not disclose every sub-3% holder; exact package assembly/test, wafer/fab, lot COO and sub-tier evidence remain open. No conclusion of zero Chinese shareholders is justified. | HOLD |
 | Bosch Sensortec | Official product and datasheet documentation available. | Exact manufacturing site, package assembly/test, upstream fab, ownership/control and sub-tier origin. | HOLD |
 | Texas Instruments | Officially reports seven assembly/test sites worldwide and a global manufacturing footprint that includes Chengdu, China as well as Malaysia, Japan, the US and other sites. | China manufacturing exposure exists at supplier level. Exact BQ76952/DRV8323 fab and assembly/test sites per lot must be documented; only a fully traceable non-China lot could be considered. | HOLD / HIGH PROVENANCE RISK |
@@ -75,7 +76,8 @@ Status meanings:
 - FAULHABER 32GPT 24:1: https://eshop.faulhaber.com/en/32GPT-24-1/32GPT-24-1
 - maxon EC-i 30 539477: https://www.maxongroup.com/maxon/view/product/motor/ecmotor/EC-i/539477
 - maxon GP 32 HD 526091: https://www.maxongroup.com/maxon/view/product/gear/planetary/gp32/526091
-- maxon ownership and production-site statement (2026): https://www.maxongroup.com/en-us/news-and-events/news/new-chair-of-the-board-of-directors-and-stable-fiscal-year-at-maxon-301718\n- Bosch parent ownership structure: https://www.bosch.com/company/\n- TI global manufacturing / assembly-test sites: https://www.ti.com/en-us/about-ti/worldwide-manufacturing/assembly-test
+- maxon ownership and production-site statement (2026): https://www.maxongroup.com/en-us/news-and-events/news/new-chair-of-the-board-of-directors-and-stable-fiscal-year-at-maxon-301718
+- Bosch parent ownership structure: https://www.bosch.com/company/\n- TI global manufacturing / assembly-test sites: https://www.ti.com/en-us/about-ti/worldwide-manufacturing/assembly-test
 
 ### Mobility / caster
 - Blickle LEX-POEV 80XR-SG (611061): https://www.blickle.com/product/lex-poev-80xr-sg-611061
@@ -84,6 +86,15 @@ Status meanings:
 - TENTE 2470PJP075P40 (Order 990004471): https://www.tente.com/en-ca/index.php/detail/019b1ac0f6d17314ab9a4d849cfa8114
 
 ### Battery
+- Molicel INR-21700-P45B official product page: https://www.molicel.com/inr-21700-p45b/
+- Molicel INR-21700-P45B official datasheet: https://www.molicel.com/wp-content/uploads/%E7%84%A6%E9%BB%9E%E7%94%A2%E5%93%81INR21700P45B_1.4_Product-Data-Sheet-of-INR-21700-P45B-80109.pdf
+- Molicel IEC 62133-2 certificate (2024; manufacturer/factory listed in Taiwan): https://www.molicel.com/wp-content/uploads/IEC-62133_CN243FND-001_Cert_JPTUV-160335_extsigned.pdf
+- Molicel UN 38.3 test report (2021; same model, older rated capacity): https://www.molicel.com/wp-content/uploads/1201-UN-INR21700P45B-Enex.pdf
+- Molicel manufacturing sites: https://www.molicel.com/contact/
+- TCC 2024 Q3 consolidated statements (ownership chain): https://www.tccgroupholdings.com/uploads/files/shares/report/2024/2024%203Q%20Consolidated%20Financial%20Statements.pdf
+- TCC official 2025 Xiaogang plant incident / production reallocation updates: https://www.tccgroupholdings.com/en/news/68772006e03bd ; https://www.tccgroupholdings.com/en/news/688741ca3dea1
+- TCC 2025 ESG / manufacturing resilience statement: https://www.tccgroupholdings.com/en/esg/energy-transmission
+- TCC 2025 Annual Report: https://media.taiwancement.com/web_tcc/comm/pdf/Annual_Report/en/2025%20Annual.pdf
 - Saft MP 176065 xtd product datasheet/dimensions: https://saft4u.saft.com/fr/download_file/58d1fabc-9a46-4c07-8df1-0a00d3a1e7a9/English
 - Saft UN 38.3 test summary: https://saft4u.saft.com/en/download_file/9127e9d1-122d-418b-8266-5bbf4978d66a/English
 - Saft ownership and manufacturing footprint: https://saft.com/en/about-saft/saft-in-brief
@@ -93,7 +104,8 @@ Status meanings:
 
 ### Sensors
 - Sensirion SHT4x datasheet: https://sensirion.com/media/documents/33FD6951/6555C40E/Sensirion_Datasheet_SHT4x.pdf
-- Sensirion SHT4x product support: https://d.sensirion.com/product-support/sht4x-humidity-and-temperature-sensor\n- Sensirion Annual Report 2025 (shareholders and corporate governance): https://sensirion.com/media/media/file/23149187/69AF0241/Sensirion_Annual_Report_2025_EN.pdf
+- Sensirion SHT4x product support: https://d.sensirion.com/product-support/sht4x-humidity-and-temperature-sensor
+- Sensirion Annual Report 2025 (shareholders and corporate governance): https://sensirion.com/media/media/file/23149187/69AF0241/Sensirion_Annual_Report_2025_EN.pdf
 - Bosch Sensortec BME688: https://www.bosch-sensortec.com/en/products/environmental-sensors/gas-sensors/bme688
 - Bosch BME688 datasheet: https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme688-ds000.pdf
 
