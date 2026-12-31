@@ -64,3 +64,12 @@
 **Document owner and authoring responsibility: GPT/PUI89.** GPT/PUI89 is responsible for preparing, maintaining, reconciling and technically reviewing this document and its linked engineering evidence. The factory is not the author or design owner; its role is limited to executing the released physical prototype build and returning factual as-built, inspection and physical-test records. GPT/PUI89 will incorporate and evaluate those records in the controlled documentation set.
 
 A document is not considered technically closed merely because it has been drafted. Closure requires its stated inputs, evidence, calculations, reviews, traceability and acceptance criteria to be complete. Unknown values remain TBD/HOLD; no invented MPN, dimensions, origin, performance, test result or certification may be inserted to create an appearance of completion. This document does not authorise procurement, fabrication or physical testing.
+
+
+---
+
+## Research update — 31 December 2026
+
+A broader exact-part discovery pass has been recorded in [AI HOME Rev X1 Component & Supplier Provenance Research Dossier](AI_HOME_REV_X1_COMPONENT_RESEARCH_CANDIDATES_20261231.md). It adds official-source candidates for maxon EC-i 30 539477, FAULHABER 3274.00001 and 32GPT 24:1, maxon GP 32 HD 526091, Blickle 611061, TENTE 990004471, Saft MP 176065 xtd, Murata US18650VTC6, Sensirion SHT45-AD1B-R2, Bosch BME688, TI BQ76952/DRV8323, ADI LTC4162-L and TRACO POWER TSR 2-2450.
+
+These are research candidates only. Official STEP/datasheet links are listed where found; login-gated CAD downloads are not accessed and no vendor account was created. Actual manufacturing site/lot COO and full sub-tier/input traceability remain unverified for every candidate. The assembly manifest remains empty and the approved component count remains zero. No item has been selected, approved, procured or disclosed to a factory.
