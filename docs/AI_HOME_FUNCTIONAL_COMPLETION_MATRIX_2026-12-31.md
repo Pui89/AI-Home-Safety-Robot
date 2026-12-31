@@ -106,3 +106,29 @@ This audit supersedes any interpretation that the six remaining subsystems below
 ### Fast-track release decision
 
 **Software foundations: PARTIAL. Six requested subsystems: 0/6 integration-verified. Physical verification: 0/6.** This is not a claim that all six have no software logic; it means none has the required live integration and/or physical evidence to be marked PASS. Prototype 1, EVT, DVT, PVT and Manufacturing Release remain HOLD. No factory build, purchase, supplier commitment or powered hardware test is authorized by this audit.
+
+
+## Fast-track increment 2 — deterministic event-rule contracts (31 December 2026)
+
+Added:
+- `src/pui89_home/event_rules.py`: deterministic multi-cue fall-like motion candidate rule (simulation input only), prolonged-inactivity candidate rule (requires confirmed occupancy), door/window contact-state interpretation, and a fail-closed audio-model evidence gate.
+- `tests/test_event_rules.py`: 13 targeted tests.
+- `docs/AI_HOME_EVENT_RULES_FAST_TRACK_2026-12-31.md`: scope, evidence boundaries and remaining holds.
+
+**Targeted local verification:** 13/13 tests passed with Python standard-library `unittest` against the exact authored module/test contents staged in an isolated temporary test package. This is targeted test evidence, not a complete repository suite run and not GitHub Actions CI. No repository clone or exact full-branch checkout was available for a full-suite run.
+
+**Important interpretation:** the fall-like rule is not a validated fall-detection AI model. The audio code is only an evidence/permission contract; it does not capture audio or run a classifier. Door/window logic has no live sensor driver. The new rules reject physical fall-window input because physical sensor provenance/calibration is not integrated into this contract.
+
+| Function | Updated software status | Integration / physical status |
+|---|---|---|
+| Fall-like motion | Deterministic simulation rule implemented; 4 targeted tests pass | NOT a validated model; no IMU driver or physical test |
+| Prolonged inactivity | Configurable candidate rule implemented; 3 targeted tests pass | Occupancy source and field threshold not validated |
+| Door/window contact | Contact-state contract implemented; 2 targeted tests pass | No live contact-sensor adapter or physical test |
+| Audio event | Permission/model-evidence gate implemented; 4 targeted tests pass | No audio capture, model, dataset validation or classifier |
+| Live camera / microphone | No change | HOLD — no live I/O |
+| Phone notification delivery | No change; alert payload only | HOLD — no transport or delivery receipts |
+| Navigation / motor / E-stop | No change | HOLD — no actuator hardware / physical safety tests |
+| Docking / battery / BMS | No change | HOLD — no approved parts / integration / physical tests |
+| Physical shutter / hardware capture inhibit | No change; software gate only | HOLD — no physical verification |
+
+**Gate remains:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE. No hardware PASS, model validation, full-suite PASS, CI PASS, EVT, DVT, PVT or manufacturing release is claimed. The six subsystems remain 0/6 integration-verified and 0/6 physically verified.
