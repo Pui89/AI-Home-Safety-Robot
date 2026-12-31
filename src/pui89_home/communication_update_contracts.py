@@ -117,10 +117,15 @@ def reconcile_multi_unit_events(*, events, unit_registry_verified, now,
         timestamp = _aware_time(event["observed_at"])
         if timestamp is None or timestamp > now or (now - timestamp).total_seconds() > max_age_seconds:
             return {"state": "HOLD", "reasons": ["multi_unit_event_time_invalid_stale_or_future"], **_DENIED}
-        if event["event_id"] in seen_ids or (event["unit_id"], seq) in seen_sequences:
+        # Canonicalise identity only for duplicate detection. Preserve the
+        # caller's original identifiers in the review output, but do not let
+        # case or surrounding whitespace disguise a repeated event/unit.
+        event_id_key = event["event_id"].strip().casefold()
+        unit_id_key = event["unit_id"].strip().casefold()
+        if event_id_key in seen_ids or (unit_id_key, seq) in seen_sequences:
             return {"state": "HOLD", "reasons": ["duplicate_event_id_or_unit_sequence"], **_DENIED}
-        seen_ids.add(event["event_id"])
-        seen_sequences.add((event["unit_id"], seq))
+        seen_ids.add(event_id_key)
+        seen_sequences.add((unit_id_key, seq))
         normalised.append((timestamp, event["unit_id"], seq, event))
     normalised.sort(key=lambda item: (item[0], item[1], item[2]))
     merged = tuple({
