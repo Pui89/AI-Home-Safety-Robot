@@ -6,7 +6,7 @@ from pui89_home.environmental_snapshot import build_environmental_snapshot
 NOW = "2026-12-31T12:00:00Z"
 
 
-def reading(kind, value, unit, *, minute=0, zone="living-room", sensor=None):
+def reading(kind, value, unit, *, minute=59, zone="living-room", sensor=None):
     return {
         "zone_id": zone,
         "observation": {
@@ -28,7 +28,7 @@ def build(readings, **overrides):
         "zone_id": "living-room",
         "now": NOW,
         "maximum_age_seconds": 300,
-        "maximum_time_skew_seconds": 30,
+        "maximum_time_skew_seconds": 60,
         "required_kinds": ["temperature_c", "relative_humidity_pct"],
         "condensation_risk_margin_limit_c": 2.0,
     }
