@@ -1,11 +1,11 @@
 # AI HOME Rev X1 — Automated Test Report
 
 **Last evidence review:** 31 December 2026  
-**Latest completed Full Fast Track:** GitHub Actions Run #50  
+**Latest completed Full Fast Track:** GitHub Actions Run #51  
 **Tested head:** `7f2434b88292550ab7fa808df4b3515a2fb18291` (includes origin-guard code commit `ba04a3a831af8ada7aeee74d5408972aa5cbe066`)  
 **Release state:** HOLD_NOT_FOR_MANUFACTURE
 
-## Full Fast Track result — Run #50
+## Full Fast Track result — Run #51
 
 <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52983983027>
 
@@ -44,7 +44,7 @@ The Non-China origin guard now rejects:
 
 The CadQuery and native FreeCAD guards use the same rule. Regression coverage tests the text and ISO-style variants.
 
-Intermediate Run #49 (<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52983824413>) completed the native FreeCAD generation and independent reopen job successfully, but the CadQuery test job failed because a new static test assertion expected a different source-code spelling than the implemented list-based ISO-code check. This was a test assertion mismatch, not a failing origin-guard behavior. The assertion was corrected in commit `7f2434b88292550ab7fa808df4b3515a2fb18291`; Run #50 then passed all 83 automated tests and all three workflow jobs. The failed intermediate run is retained as evidence and is not hidden.
+Intermediate Run #50 (<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52983824413>) completed the native FreeCAD generation and independent reopen job successfully, but the CadQuery test job failed because a new static test assertion expected a different source-code spelling than the implemented list-based ISO-code check. This was a test assertion mismatch, not a failing origin-guard behavior. The assertion was corrected in commit `7f2434b88292550ab7fa808df4b3515a2fb18291`; Run #51 then passed all 83 automated tests and all three workflow jobs. The failed intermediate run is retained as evidence and is not hidden.
 
 ## Component research progress — separate from engineering approval
 
@@ -65,7 +65,7 @@ These candidates remain RESEARCH_ONLY / HOLD. No candidate has been promoted to 
 
 ## Release decision
 
-**PASS:** Run #50 software/repository/CAD pipeline, 83 automated tests, reference drawing check, hygiene/security checks and independent native FCStd reopen verification.  
+**PASS:** Run #51 software/repository/CAD pipeline, 83 automated tests, reference drawing check, hygiene/security checks and independent native FCStd reopen verification.  
 **RESEARCH PROGRESS ONLY:** exact component candidate discovery and public ownership/provenance review expanded; no approved BOM lines.  
 **HOLD:** product engineering completeness, component qualification, populated native assembly, physical safety/performance verification, supplier eligibility and manufacturing release.
 
