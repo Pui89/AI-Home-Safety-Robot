@@ -20,6 +20,10 @@ _FORBIDDEN = frozenset({
     "password", "token", "credential", "authorization", "secret",
     "face_embedding", "face", "biometric", "resident_name", "person_name",
     "email", "phone", "address", "precise_location",
+    "location", "coordinates", "gps", "resident_id", "person_id", "user_id",
+    "device_owner", "photo", "picture", "biometric_template", "recording",
+    "camera_frame", "audio_data", "video_frame", "raw_media", "birth_date",
+    "date_of_birth", "national_id", "id_number",
 })
 
 @dataclass(frozen=True)
