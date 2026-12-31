@@ -4,8 +4,11 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - "cad/AI_HOME_MASTER_ENVELOPE.json"
+      - "cad/ai_home_v0_1/**"
       - "cad/r04_reproduction/**"
       - "cad/ai_home_rev_x1_reference/**"
+      - "tests/test_ai_home_master_envelope_contract.py"
       - "tools/drive_interface_contract.py"
       - "tests/test_r04_drive_interface_gap.py"
       - ".github/workflows/ai-home-r04-reference-cad-validation.yml"
@@ -47,12 +50,20 @@ jobs:
 
       - name: Compile CAD scripts
         run: |
+          python -m py_compile cad/ai_home_v0_1/build_ai_home_envelope.py
           python -m py_compile cad/r04_reproduction/build_ai_home_r04.py
           python -m py_compile cad/r04_reproduction/tools/pairwise_clearance_audit.py
           python -m py_compile cad/r04_reproduction/tools/drive_interface_gap_audit.py
           python -m py_compile tools/drive_interface_contract.py
           python -m py_compile tests/test_r04_drive_interface_gap.py
+          python -m py_compile tests/test_ai_home_master_envelope_contract.py
           python -m py_compile cad/ai_home_rev_x1_reference/build_ai_home_rev_x1_reference.py
+
+      - name: Verify one shared AI HOME envelope contract
+        run: python -m unittest -v tests/test_ai_home_master_envelope_contract.py
+
+      - name: Rebuild legacy v0.1 envelope-only STEP against the shared target
+        run: python cad/ai_home_v0_1/build_ai_home_envelope.py
 
       - name: Rebuild R04 reference STEP parts and assembly
         run: python cad/r04_reproduction/build_ai_home_r04.py
