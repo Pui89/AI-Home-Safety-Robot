@@ -15,6 +15,9 @@ on:
   push:
     branches: [main, engineering/ai-home-factory-gap-closure-20261231]
     paths:
+      - "cad/AI_HOME_MASTER_ENVELOPE.json"
+      - "cad/ai_home_v0_1/**"
+      - "tests/test_ai_home_master_envelope_contract.py"
       - "cad/r04_reproduction/**"
       - "cad/ai_home_rev_x1_reference/**"
       - "tools/drive_interface_contract.py"
@@ -60,7 +63,7 @@ jobs:
           python -m py_compile cad/ai_home_rev_x1_reference/build_ai_home_rev_x1_reference.py
 
       - name: Verify one shared AI HOME envelope contract
-        run: python -m unittest -v tests/test_ai_home_master_envelope_contract.py
+        run: python -m unittest discover -s tests -p "test_ai_home_master_envelope_contract.py" -v
 
       - name: Rebuild legacy v0.1 envelope-only STEP against the shared target
         run: python cad/ai_home_v0_1/build_ai_home_envelope.py
