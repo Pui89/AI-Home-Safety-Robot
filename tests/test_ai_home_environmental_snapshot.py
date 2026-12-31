@@ -142,6 +142,22 @@ class EnvironmentalSnapshotTests(unittest.TestCase):
         result = build([bad, reading("relative_humidity_pct", 50, "%RH")])
         self.assertEqual(result["state"], "HOLD")
 
+
+    def test_rejects_unhashable_sensor_kind_without_exception(self):
+        for invalid_kind in ([], {}, 1, None):
+            bad = reading("temperature_c", 20, "degC")
+            bad["observation"]["kind"] = invalid_kind
+            result = build([bad, reading("relative_humidity_pct", 50, "%RH")])
+            self.assertEqual(result["state"], "HOLD")
+
+    def test_reports_oldest_reading_age_not_latest_age(self):
+        result = build([
+            reading("temperature_c", 20, "degC", minute=58),
+            reading("relative_humidity_pct", 50, "%RH", minute=59),
+        ])
+        self.assertEqual(result["oldest_reading_age_seconds"], 120)
+        self.assertNotIn("latest_age_seconds", result)
+
     def test_rejects_extreme_numeric_configuration(self):
         readings = [
             reading("temperature_c", 20, "degC"),
