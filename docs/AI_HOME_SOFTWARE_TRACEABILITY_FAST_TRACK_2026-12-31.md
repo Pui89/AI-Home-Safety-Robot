@@ -125,3 +125,12 @@ The mapping below names executable test functions rather than relying on generic
 - Requirement traceability now resolves each named test function for HOME-REQ-001 through HOME-REQ-013 and audits pinned Actions, read-only permissions, standard-library-only test execution and compileall. HOME-REQ-006 is explicitly marked as requiring independent physical architecture review rather than a fabricated software PASS.
 - Earlier failing runs #434, #439, #443, #448 and #450 are retained as correction evidence. Root causes were corrected in later commits; #455 is the successful exact-head rerun.
 - This verifies software contracts only. Real privacy data-flow, physical storage fault injection, live camera/microphone/sensors, provider notifications, validated AI models, navigation/motor/E-stop, BMS/charging, CAD/BOM/FEA, ZCOR-6 and regulatory review remain HOLD.
+
+
+## Exact-head robustness increment — 1 January 2027
+
+- Baseline verified before this increment: commit `6cdb9c6a869d2bf20869bcf68034c555e123933c`, GitHub Actions [#460](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53018219709): **209/209 tests PASS** and full source/tools/models/tests `compileall` PASS.
+- New review finding: converting arbitrarily large Python integers to float could raise `OverflowError` at numeric validation boundaries instead of returning a fail-closed invalid-evidence result.
+- Implemented safe finite-number guards in functional core, event rules and runtime contracts; added regression tests for observation values, policy/threshold values, motion values/thresholds, retry delays and battery telemetry.
+- This increment is implemented but **NOT YET CI-VERIFIED** until a full test and compile run succeeds on its resulting exact commit. Do not treat the new tests as PASS before that run.
+- Physical, live-integration, model-validation, CAD/BOM/FEA, supplier ZCOR-6 and regulatory gates remain HOLD. Overall release remains PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE.
