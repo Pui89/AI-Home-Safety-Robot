@@ -4,7 +4,7 @@ from pui89_home.local_observation_runtime import (
  compare_independent_observations,evaluate_event_rule,
  transition_notification,evaluate_startup_gate,evaluate_shutdown_state,
  evaluate_watchdog_heartbeat,evaluate_motion_request,evaluate_dock_approach,
- evaluate_unexpected_motion,
+ evaluate_unexpected_motion,evaluate_human_review_recommendation,
 )
 NOW="2026-12-31T12:00:00+07:00"
 def obs(**kw):
@@ -104,5 +104,16 @@ class LocalRuntimeTests(unittest.TestCase):
  def test_unexpected_motion_latches_fault(self):
   r=evaluate_unexpected_motion(commanded_stationary=True,measured_speed_mps=.1,threshold_mps=.02,telemetry_fresh=True); self.assertEqual(r["state"],"UNEXPECTED_MOTION_FAULT_LATCHED"); self.assertFalse(r["drive_isolation_authority"])
  def test_stale_motion_feedback_holds(self): self.assertEqual(evaluate_unexpected_motion(commanded_stationary=True,measured_speed_mps=.1,threshold_mps=.02,telemetry_fresh=False)["state"],"HOLD")
+
+
+ def test_human_review_recommendation_never_executes_or_actuates(self):
+  r=evaluate_human_review_recommendation({"recommendation_id":"REC-1","summary":"Inspect the reported leak area.","evidence_refs":["OBS-1"],"review_required":True})
+  self.assertEqual(r["state"],"PENDING_HUMAN_REVIEW")
+  self.assertFalse(r["execution_authority"]); self.assertFalse(r["actuation_authority"])
+ def test_human_review_recommendation_fails_closed_on_bypass_or_commands(self):
+  base={"recommendation_id":"REC-1","summary":"Inspect area.","evidence_refs":["OBS-1"],"review_required":True}
+  self.assertEqual(evaluate_human_review_recommendation(base|{"review_required":False})["state"],"HOLD")
+  self.assertEqual(evaluate_human_review_recommendation(base|{"command":"unlock"})["state"],"HOLD")
+  self.assertEqual(evaluate_human_review_recommendation({})["state"],"HOLD")
 
 if __name__=="__main__": unittest.main()
