@@ -1,4 +1,4 @@
-import json, shutil, subprocess, sys, tempfile, unittest
+import hashlib, json, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).with_name("build_ai_home_rev_x1_reference.py")
@@ -17,6 +17,13 @@ class TestAIHomeRevX1ReferenceGeometry(unittest.TestCase):
             self.assertTrue(report["geometry_valid"])
             self.assertEqual(report["datum_check"], "PASS")
             self.assertEqual(report["release"], "HOLD_NOT_FOR_MANUFACTURE")
+            step_path = Path(tmp) / "AI_HOME_REV_X1_PROVISIONAL_ENVELOPE_REFERENCE_ONLY.step"
+            self.assertTrue(step_path.is_file(), "STEP artifact was not generated")
+            self.assertGreater(step_path.stat().st_size, 0, "STEP artifact is empty")
+            actual_sha = hashlib.sha256(step_path.read_bytes()).hexdigest()
+            self.assertEqual(report["step_sha256"], actual_sha)
+            self.assertIn("chassis", report["not_represented"])
+            self.assertIn("interference", report["not_verified"])
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

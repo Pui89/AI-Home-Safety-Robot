@@ -136,5 +136,7 @@ urdf='''<?xml version="1.0"?>\n<robot name="pui89_ai_home_r04">\n  <link name="b
 for i,(x,y) in enumerate([(-.120,-.100),(.120,-.100),(-.120,.100),(.120,.100)],1):
     urdf+=f'''  <link name="wheel_{i}_link"><visual><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></visual><collision><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></collision><inertial><mass value="0.20"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/></inertial></link>\n  <joint name="wheel_{i}_joint" type="continuous"><parent link="base_link"/><child link="wheel_{i}_link"/><origin xyz="{x} {y} 0.040"/><axis xyz="1 0 0"/></joint>\n'''
 urdf+='</robot>\n'
-(ROOT/'ros2_description/urdf/ai_home_r04.urdf').write_text(urdf)
+urdf_path = ROOT/'ros2_description/urdf/ai_home_r04.urdf'
+urdf_path.parent.mkdir(parents=True, exist_ok=True)
+urdf_path.write_text(urdf)
 print(json.dumps(report,indent=2))

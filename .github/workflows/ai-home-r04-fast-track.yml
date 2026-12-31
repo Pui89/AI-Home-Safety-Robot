@@ -1,0 +1,75 @@
+name: AI HOME R04 Full Fast Track
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "cad/r04_reproduction/**"
+      - "tests/test_r04_drive_interface_gap.py"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
+  push:
+    branches: [main]
+    paths:
+      - "cad/r04_reproduction/**"
+      - "tests/test_r04_drive_interface_gap.py"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-home-r04-fast-track-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  r04-rebuild-and-audit:
+    name: Rebuild, STEP read-back, geometry, drive gaps and regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout without persisting credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Install pinned open-source CAD runtime
+        run: python -m pip install --disable-pip-version-check "cadquery==2.8.0"
+      - name: Rebuild all R04 concept/reference geometry
+        working-directory: cad/r04_reproduction
+        run: python build_ai_home_r04.py
+      - name: Verify source and STEP round-trip
+        working-directory: cad/r04_reproduction
+        run: python tools/cad_source_audit.py
+      - name: Run exact-solid pairwise audit
+        working-directory: cad/r04_reproduction
+        run: python tools/pairwise_clearance_audit.py
+      - name: Run four-drive mechanical gap audit
+        working-directory: cad/r04_reproduction
+        run: python tools/drive_interface_gap_audit.py
+      - name: Parse every generated JSON report and enforce honest release states
+        working-directory: cad/r04_reproduction
+        run: |
+          python -m json.tool reports/R04_SOURCE_REPRODUCIBILITY_QA.json > /dev/null
+          python -m json.tool reports/AI_HOME_GLOBAL_PAIRWISE_CLEARANCE_AUDIT.json > /dev/null
+          python -m json.tool reports/DRIVE_INTERFACE_GAP_AUDIT.json > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          pairwise = json.loads(Path("reports/AI_HOME_GLOBAL_PAIRWISE_CLEARANCE_AUDIT.json").read_text())
+          drive = json.loads(Path("reports/DRIVE_INTERFACE_GAP_AUDIT.json").read_text())
+          assert pairwise["pairwise_status"] == "PASS"
+          assert pairwise["pair_count"] == 190
+          assert pairwise["bbox_actual_mm"] == [270.0, 320.0, 304.0]
+          assert drive["drive_pairs_checked"] == 4
+          assert drive["overall_status"] == "HOLD_MECHANICAL_DRIVE_INTERFACE_NOT_MODELED"
+          assert drive["power_or_motion_authorization"] == "NOT_AUTHORIZED"
+          print("PASS: concept geometry audit completed; mechanical drive remains correctly HOLD")
+          PY
+      - name: Run drive-interface audit regression tests
+        run: python -m unittest discover -s tests -p "test_r04_drive_interface_gap.py" -v
+      - name: Compile all AI HOME source, tools and tests
+        run: python -m compileall -q src pui89_models tools tests cad/r04_reproduction

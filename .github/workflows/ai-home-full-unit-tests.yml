@@ -7,16 +7,20 @@ on:
       - "src/**"
       - "pui89_models/**"
       - "tools/**"
+      - "cad/r04_reproduction/**"
       - "tests/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
   pull_request:
     branches: [main]
     paths:
       - "src/**"
       - "pui89_models/**"
       - "tools/**"
+      - "cad/r04_reproduction/**"
       - "tests/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
   workflow_dispatch:
 
 permissions:

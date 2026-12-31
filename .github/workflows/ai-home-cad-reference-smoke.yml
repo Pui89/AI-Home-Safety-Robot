@@ -1,0 +1,67 @@
+name: AI HOME CAD Reference Geometry Smoke Test
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "cad/ai_home_rev_x1_reference/**"
+      - "cad/r04_reproduction/**"
+      - ".github/workflows/ai-home-cad-reference-smoke.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
+  push:
+    branches: [main]
+    paths:
+      - "cad/ai_home_rev_x1_reference/**"
+      - "cad/r04_reproduction/**"
+      - ".github/workflows/ai-home-cad-reference-smoke.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-home-cad-reference-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reference-envelope-smoke:
+    name: Rebuild and STEP-roundtrip provisional envelope only
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out AI HOME
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+
+      - name: Install pinned open-source CadQuery runtime
+        run: python -m pip install --disable-pip-version-check "cadquery==2.8.0"
+
+      - name: Rebuild envelope and verify STEP round-trip
+        working-directory: cad/ai_home_rev_x1_reference
+        run: python -m unittest -v test_geometry.py
+
+      - name: Confirm generated report remains explicitly non-release
+        working-directory: cad/ai_home_rev_x1_reference
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("GEOMETRY_VALIDATION.json").read_text(encoding="utf-8"))
+          assert report["solid_count"] == 1
+          assert report["geometry_valid"] is True
+          assert report["step_roundtrip_bbox_mm"] == {
+              "width_x_mm": 270.0,
+              "depth_y_mm": 320.0,
+              "height_z_mm": 304.0,
+          }
+          assert report["release"] == "HOLD_NOT_FOR_MANUFACTURE"
+          assert "chassis" in report["not_represented"]
+          print("PASS: reference envelope only; not a product assembly or manufacturing release")
+          PY
