@@ -26,6 +26,13 @@ class FactoryPackageContractTests(unittest.TestCase):
         self.assertIn("NOT AN RFQ AWARD, PURCHASE ORDER, EVT AUTHORIZATION OR MANUFACTURING RELEASE", self.text)
         self.assertIn("No deposit or production payment is implied", self.text)
 
+    def test_pui89_retains_product_design_authority_and_factory_is_manufacturing_partner(self):
+        self.assertIn("PUI89 + GPT own product requirements", self.text)
+        self.assertIn("Manufacturing & Physical Validation Partner", self.text)
+        self.assertIn("The factory does not create or take ownership of the product master assembly", self.text)
+        self.assertIn("PUI89 + GPT update the master source after approval", self.text)
+        self.assertIn("The factory is not commissioned to redo PUI89's product architecture", self.text)
+
     def test_all_six_physical_interfaces_are_defined(self):
         for interface_id in (
             "IF-01", "IF-02", "IF-03", "IF-04", "IF-05", "IF-06"
