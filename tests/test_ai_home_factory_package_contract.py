@@ -122,6 +122,32 @@ class FactoryPackageContractTests(unittest.TestCase):
         self.assertIn("Any answer not evidenced remains HOLD", self.text)
         self.assertIn("customer ownership of all native CAD, drawings, source, tooling and test data", self.text)
 
+    def test_phase1_is_zero_cost_and_blocks_all_external_contact(self):
+        phase = (Path(__file__).resolve().parents[1] / "docs" / "engineering" /
+                 "AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md").read_text(encoding="utf-8")
+        for phrase in (
+            "ZERO COST / NO EXTERNAL CONTACT",
+            "Contacting factories, suppliers, distributors, engineering-service providers or laboratories",
+            "No price ceiling is currently approved",
+            "Phase 1 completion does not authorize external contact",
+            "NO PURCHASE / NO CONTRACT / NO CAD DISCLOSURE / NO PROTOTYPE BUILD / NO EVT",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, phase)
+
+    def test_prototype1_is_limited_to_three_camera_independent_core_functions(self):
+        phase = (Path(__file__).resolve().parents[1] / "docs" / "engineering" /
+                 "AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md").read_text(encoding="utf-8")
+        for phrase in (
+            "P1-F01 — Local home activity and appliance-state estimation",
+            "P1-F02 — Hazard indication and sensor-health/fault detection",
+            "P1-F03 — Local dashboard, alerts, offline operation and manual override",
+            "Prototype 1 does not require a camera or face recognition",
+            "every camera must have its own manually operated opaque physical lens shutter",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, phase)
+
     def test_r04_static_clearance_is_not_rev_x1_dynamic_or_manufacturing_validation(self):
         self.assertIn("R04 20-part/190-pair result as a static reference-only screen", self.text)
         self.assertIn("HOLD / NOT RUN", self.text)
