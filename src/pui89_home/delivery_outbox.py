@@ -47,9 +47,14 @@ class OutboxItem:
     last_error_code: str | None
 
 
+_SQLITE_INTEGER_MAX = (1 << 63) - 1
+
+
 def _validate_epoch(value: int, field: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         raise ValueError(f"{field}_must_be_nonnegative_integer")
+    if value > _SQLITE_INTEGER_MAX:
+        raise ValueError(f"{field}_exceeds_storage_integer_range")
     return value
 
 
@@ -247,6 +252,8 @@ class LocalNotificationOutbox:
                 policy=policy,
             )
             next_time = now + math.ceil(decision.retry_after_seconds or 0)
+            if decision.attempts_consumed > _SQLITE_INTEGER_MAX or next_time > _SQLITE_INTEGER_MAX:
+                raise ValueError("delivery_state_exceeds_storage_integer_range")
             delivered_at = now if decision.delivery_confirmed else None
             db.execute(
                 """UPDATE notification_outbox SET state=?,attempts=?,next_attempt_at=?,
