@@ -148,6 +148,17 @@ class LocalEventLedger:
         self.db.execute("UPDATE audit SET previous_hash=?,record_hash=? WHERE seq=?",
                         (previous_hash,digest,seq))
 
+    def _rebuild_audit_chain(self):
+        """Re-seal rows after an explicit privacy deletion mutation."""
+        previous_hash=self._GENESIS
+        rows=self.db.execute("SELECT * FROM audit ORDER BY seq").fetchall()
+        for row in rows:
+            digest=self._audit_digest(row["seq"],row["event_id"],row["action"],
+                                      row["at"],row["detail"],previous_hash)
+            self.db.execute("UPDATE audit SET previous_hash=?,record_hash=? WHERE seq=?",
+                            (previous_hash,digest,row["seq"]))
+            previous_hash=digest
+
     def verify_audit_chain(self):
         """Verify row hashes and links without overstating historical provenance."""
         previous_hash=self._GENESIS
@@ -216,13 +227,19 @@ class LocalEventLedger:
     def export_json(self): return json.dumps(self.list_events(),sort_keys=True,indent=2,allow_nan=False)
     def delete_all_events(self,*,at):
         if _time(at) is None: raise ValueError("timezone-aware deletion timestamp required")
+        integrity=self.verify_audit_chain()
+        if integrity["state"] not in {"VALID","VALID_LEGACY_BASELINE_NOT_AUTHENTICATED"}:
+            raise ValueError("audit_chain_invalid_deletion_refused")
         ids=[r[0] for r in self.db.execute("SELECT event_id FROM events")]
         n=len(ids)
         if ids:
             marks=",".join("?" for _ in ids)
             self.db.execute(f"UPDATE audit SET event_id=NULL WHERE event_id IN ({marks})",ids)
         self.db.execute("DELETE FROM events")
-        self._append_audit(None,"DATA_DELETION",at,f"deleted_event_count={n}"); self.db.commit(); return n
+        self._rebuild_audit_chain()
+        self._append_audit(None,"DATA_DELETION",at,f"deleted_event_count={n}")
+        self.db.commit()
+        return n
     def close(self): self.db.close()
 
 def transition_notification(notification_id,current_state,requested_state,*,local_event_recorded):
