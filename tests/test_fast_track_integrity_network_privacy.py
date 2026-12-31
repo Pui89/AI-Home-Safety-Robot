@@ -69,6 +69,25 @@ class HouseholdNetworkTests(unittest.TestCase):
   m=HouseholdMessage("r1","x",2,100,160,{**self.msg.payload,"execution_authorized":True})
   self.assertEqual(self.runcheck(m).reason,"execution_must_remain_unauthorized")
 
+ def test_nested_sensitive_payload_field_rejected(self):
+  payload={**self.msg.payload,"evidence_ids":[{"Email":"private@example.invalid"}]}
+  msg=HouseholdMessage("r1","nested",2,100,160,payload)
+  self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
+ def test_nested_unbounded_payload_rejected(self):
+  payload={**self.msg.payload,"evidence_ids":["x"*1025]}
+  msg=HouseholdMessage("r1","large",2,100,160,payload)
+  self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
+ def test_non_finite_nested_payload_rejected(self):
+  payload={**self.msg.payload,"evidence_ids":[float("nan")]}
+  msg=HouseholdMessage("r1","nan",2,100,160,payload)
+  self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
+ def test_invalid_device_id_type_rejected_without_exception(self):
+  msg=HouseholdMessage([], "bad-device", 2,100,160,self.msg.payload)
+  self.assertEqual(self.runcheck(msg).reason,"device_id_invalid")
+ def test_invalid_network_time_policy_rejected(self):
+  self.assertEqual(self.runcheck(max_message_ttl_seconds=True).reason,"network_time_policy_invalid")
+
+
 class PrivacyContractTests(unittest.TestCase):
  def controls(self,**kw):
   d=dict(owner_permission=True,manual_shutter_open=True,hardware_capture_inhibit_released=True,shutter_sensor_healthy=True,microphone_owner_permission=False,physical_microphone_mute_released=False,microphone_mute_sensor_healthy=True); d.update(kw)
@@ -91,24 +110,5 @@ class PrivacyContractTests(unittest.TestCase):
    with self.subTest(k=k): self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":False,k:"x"})[0])
  def test_execution_authorization_rejected(self):
   self.assertFalse(validate_persisted_event({"event_id":"e","requires_human_review":True,"execution_authorized":True})[0])
-
-
- def test_nested_sensitive_payload_field_rejected(self):
-  payload={**self.msg.payload,"evidence_ids":[{"Email":"private@example.invalid"}]}
-  msg=HouseholdMessage("r1","nested",2,100,160,payload)
-  self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
- def test_nested_unbounded_payload_rejected(self):
-  payload={**self.msg.payload,"evidence_ids":["x"*1025]}
-  msg=HouseholdMessage("r1","large",2,100,160,payload)
-  self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
- def test_non_finite_nested_payload_rejected(self):
-  payload={**self.msg.payload,"evidence_ids":[float("nan")]}
-  msg=HouseholdMessage("r1","nan",2,100,160,payload)
-  self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
- def test_invalid_device_id_type_rejected_without_exception(self):
-  msg=HouseholdMessage([], "bad-device", 2,100,160,self.msg.payload)
-  self.assertEqual(self.runcheck(msg).reason,"device_id_invalid")
- def test_invalid_network_time_policy_rejected(self):
-  self.assertEqual(self.runcheck(max_message_ttl_seconds=True).reason,"network_time_policy_invalid")
 
 if __name__ == "__main__": unittest.main()
