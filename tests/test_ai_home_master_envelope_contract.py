@@ -30,7 +30,9 @@ class TestAIHomeMasterEnvelopeContract(unittest.TestCase):
         # but must not remain as active numeric overrides in current generators.
         for path in generators:
             source = path.read_text(encoding="utf-8")
-            self.assertNotIn("DEPTH_Y = 315.0", source)
+            self.assertNotIn("260.0", source)
+            self.assertNotIn("315.0", source)
+            self.assertNotIn("334.0", source)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
