@@ -1,10 +1,10 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 1.4  
+**Revision:** 1.6  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest verified exact PR-head regression (31 Dec 2026):** PR #206, commit `7858a9925df33bf1bfe6a59fc6d9733fbcce141b` — 5/5 GitHub Actions workflows successful, 164 unit tests passed, compileall successful. R04 static reference CAD workflow also completed successfully on this exact head. See Section 11 for run IDs and scope. This is not physical verification or Manufacturing Release.  
+**Latest verified exact PR-head regression (31 Dec 2026):** PR #206, commit `96cb3d0fac27c1c37694200bc12b9f1ce0c2803d` — 6/6 GitHub Actions workflows successful, 246 unit tests passed, compileall successful. R04 static reference CAD workflow completed successfully on this exact head. See the latest exact-head addendum at the end of this document. This is not physical verification or Manufacturing Release.  
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -362,3 +362,57 @@ The new AI_HOME_MASTER_95_FUNCTION_COVERAGE_REGISTER.csv mirrors all 95 authorit
 **PRODUCT ENGINEERING: HOLD. ZCOR-6 / FACTORY QUALIFICATION: HOLD. PHYSICAL EVT: NOT RUN / NOT AUTHORIZED. MANUFACTURING RELEASE: NOT AUTHORIZED.**
 
 No supplier contact, RFQ, purchase, payment, CAD disclosure, fabrication, battery assembly, charging, energising or powered movement is authorized. A later code/CAD/test change requires a new exact-head regression; do not transfer PASS from this SHA.
+
+
+## 13. Latest exact-head Full Fast Track verification — 31 Dec 2026
+
+**Canonical PR:** #206 — OPEN / DRAFT / NOT MERGED  
+**Branch:** `engineering/ai-home-prototype1-premium-nonchina-20261231`  
+**Exact PR head SHA:** `96cb3d0fac27c1c37694200bc12b9f1ce0c2803d`  
+**Base SHA:** `dfe98e0c75b27c088ef44c90dec4dc1c408c368f`
+
+### Exact-head CI result: 6/6 SUCCESS
+
+| Workflow | Result | Run |
+|---|---|---|
+| AI HOME Full Unit Test Suite | SUCCESS — 246 tests; compileall PASS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996707240 |
+| AI HOME Controlled Component Input Package | SUCCESS — 15 component-input contract tests; empty production intake correctly HOLD | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996707168 |
+| PUI89 Security Audit | SUCCESS — read-only standard-library static audit | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996707189 |
+| PUI89 AI HOME Shared AI Core v0.1 Adapter | SUCCESS — adapter contract tests | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996707203 |
+| PUI89 Automated Repository Quality Gate | SUCCESS — read-only repository audit | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996707209 |
+| AI HOME R04 Reference CAD Reproduction | SUCCESS — reference STEP/URDF rebuild, 190-pair static audit, four-drive gap audit, Rev X1 envelope-only STEP smoke test | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996707185 |
+
+The Full Unit Test Suite log explicitly reports `Ran 246 tests` and `OK`. It then reports the integrated gate audit as **HOLD**: 13 gates, 0 closed, 6 partial, 7 open/NOT RUN, 13 blockers. The audit itself states that it checks register structure and evidence-reference syntax only; it does not fetch/authenticate evidence, recompute referenced hashes, or execute CAD, FEA, electrical, supplier, safety or physical tests.
+
+The CAD release artifact inventory remains **HOLD / release_ready=false** with 0 files in all seven production categories: native FreeCAD master, STEP exports, mesh exports, editable 2D drawings, controlled 2D PDFs, KiCad schematic and KiCad PCB. The inventory explicitly does not establish geometry correctness, native FreeCAD recompute, supplier provenance, ERC/DRC, safety or EMC compliance.
+
+The R04 workflow generated an envelope-only Rev X1 reference STEP with bounding box 270 × 320 × 304 mm, one valid solid, and SHA-256 `ba580bd066ad0b721b7a4198b438661948c5c637d871c7197f83d7a09bbc3d4d`. The workflow labels this provisional owner-target reference only / not validated / not for manufacture. It does not represent chassis, wheels, motors, gearboxes, battery, BMS, compute, sensors, wiring, connectors, fasteners, guards, dock or payload. Native FreeCAD assembly, component fit, interference, clearance, tolerances, mass, CoG, stability, strength, thermal, electrical safety, mobility, manufacturability and physical safety remain NOT VERIFIED.
+
+The component-input contract job ran 15 tests successfully. Its empty production input template correctly returns HOLD; this is validation of the fail-closed validator, not approval of any component.
+
+### Function traceability
+
+The 95-row Master Function Coverage Register is a requirements/traceability baseline sourced from MFR-001 through MFR-095. Its recorded state is 95 NOT_VERIFIED, 95 NOT_RUN, 0 verified implementations and 0 approved deferrals. The separate 31-row P1 coverage CSV is a subset and must not be mistaken for the complete 95-row register. The objective of deferring no more than three functions is not demonstrated. Each row requires implementation evidence, integration/interface evidence and a verification result before it can be marked verified.
+
+### Remaining not-passed / HOLD items
+
+- Integrated engineering release: 0/13 gates closed; 6 partial; 7 open/NOT RUN; 13 blockers.
+- Production CAD: 0/7 production artifact categories.
+- CAD source inputs: 13/13 HOLD.
+- Premium Non-China BOM: 28/28 HOLD; exact MPN, actual COO/site, ownership/control, sub-tier provenance and official manufacturer evidence not established.
+- Component intake: 0 real components / 0 real interfaces / 0 evidence rows; blank package correctly HOLD.
+- Four drive interfaces: reference-only gap checks; no approved component geometry or verified functional joints.
+- Safety: no competent risk/PLr approval, implemented hardware E-stop/drive isolation/braking chain, stopping-time measurements or physical safety evidence.
+- Privacy: no frozen camera inventory, per-camera physical opaque manual shutter and independent hardware capture-inhibit circuit evidence or physical optical/frame-path test.
+- Power: no approved chemistry/topology, exact battery/BMS/charger MPNs, verified provenance, released electrical schematic, protection coordination or physical electrical/thermal evidence.
+- Mechanical: no native FreeCAD master assembly, production drawings, verified mass/CoG, dynamic swept-volume/tolerance validation, FEA or physical fit.
+- Physical verification: 0/37 tests run; 0 physical PASS. All 37 remain NOT RUN/HOLD.
+- EVT remains CLOSED / NOT READY. Manufacturing remains NOT AUTHORIZED / NOT FOR MANUFACTURE.
+
+### Decision and next actions
+
+**Software/repository automation:** PASS on exact SHA `96cb3d0fac27c1c37694200bc12b9f1ce0c2803d` (6/6 workflows; 246 unit tests; compileall PASS).  
+**Reference CAD:** PASS only for bounded static/reference reproduction and envelope smoke tests.  
+**Product engineering:** HOLD. **EVT:** CLOSED. **Manufacturing:** NOT AUTHORIZED.
+
+Continue closing only gaps that can be resolved with verified source inputs and safe, deterministic engineering. Do not fabricate dimensions, component MPNs, COO, supplier ownership, tolerances, risk ratings or physical test results. The new commit created by this baseline update requires a fresh exact-head full Fast Track run; this addendum's CI evidence applies only to SHA `96cb3d0fac27c1c37694200bc12b9f1ce0c2803d` and must not be transferred to the next SHA.
