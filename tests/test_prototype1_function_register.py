@@ -13,7 +13,7 @@ class Prototype1FunctionRegisterTests(unittest.TestCase):
         cls.text = REGISTER.read_text(encoding="utf-8")
 
     def test_function_ids_are_unique_and_sequential(self):
-        ids = re.findall(r"^\\| (MFR-\\d{3}) \\|", self.text, flags=re.MULTILINE)
+        ids = re.findall(r"^\| (MFR-\d{3}) \|", self.text, flags=re.MULTILINE)
         expected = [f"MFR-{number:03d}" for number in range(1, 76)]
         self.assertEqual(ids, expected)
         self.assertEqual(len(ids), len(set(ids)))
