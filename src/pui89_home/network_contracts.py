@@ -60,8 +60,10 @@ def _valid_metadata(value: Any, depth: int = 0) -> bool:
     if depth > 8:
         return False
     if isinstance(value, Mapping):
+        if len(value) > 100:
+            return False
         return all(
-            isinstance(key, str)
+            isinstance(key, str) and 0 < len(key) <= 128
             and _normalise_key(key) not in _FORBIDDEN_NORMALISED
             and _valid_metadata(child, depth + 1)
             for key, child in value.items()
