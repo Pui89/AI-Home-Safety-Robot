@@ -8,6 +8,7 @@ on:
       - "pui89_models/**"
       - "tools/**"
       - "tests/**"
+      - "cad/ai_home_v0_2/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
   pull_request:
     branches: [main]
@@ -46,6 +47,20 @@ jobs:
         env:
           PYTHONPATH: src:pui89_models
         run: python -m unittest discover -s tests -v
+
+      - name: Audit CAD release artifact inventory (HOLD is expected until source files exist)
+        run: |
+          python -m py_compile cad/ai_home_v0_2/audit_cad_release_artifacts.py
+          set +e
+          python cad/ai_home_v0_2/audit_cad_release_artifacts.py > cad-release-artifact-inventory.json
+          audit_status=$?
+          set -e
+          cat cad-release-artifact-inventory.json
+          if [ "$audit_status" -ne 2 ]; then
+            echo "Expected exit code 2 (HOLD) until every release artifact category is present."
+            exit 1
+          fi
+          echo "::warning::CAD release artifact inventory is HOLD; missing source artifacts are explicitly listed."
 
       - name: Compile AI HOME source, tools, models and tests
         run: python -m compileall -q src pui89_models tools tests
