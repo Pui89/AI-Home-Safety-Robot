@@ -7,12 +7,14 @@ on:
       - "cad/ai_home_rev_x1_reference/**"
       - "cad/r04_reproduction/**"
       - ".github/workflows/ai-home-cad-reference-smoke.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
   push:
     branches: [main]
     paths:
       - "cad/ai_home_rev_x1_reference/**"
       - "cad/r04_reproduction/**"
       - ".github/workflows/ai-home-cad-reference-smoke.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
   workflow_dispatch:
 
 permissions:
