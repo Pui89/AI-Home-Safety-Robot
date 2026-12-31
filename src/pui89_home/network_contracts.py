@@ -5,6 +5,8 @@ from enum import Enum
 from hashlib import sha256
 import json
 import math
+import re
+import unicodedata
 from typing import Any, Mapping
 
 class NetworkDecision(str, Enum):
@@ -36,7 +38,7 @@ class NetworkResult:
 _ALLOWED = frozenset({"alert_id", "observed_at", "zone", "signal", "severity",
                       "requires_human_review", "execution_authorized", "evidence_ids",
                       "message_en", "message_th"})
-_FORBIDDEN = frozenset({"image", "frame", "audio", "video", "password", "token",
+_EMAIL_PATTERN = re.compile(r"(?i)(?<![A-Z0-9._%+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}(?![A-Z0-9.-])")\n\ndef _normalise_key(key: str) -> str:\n    return "".join(ch for ch in unicodedata.normalize("NFKC", key).casefold() if ch.isalnum())\n\n_FORBIDDEN = frozenset({"image", "frame", "audio", "video", "password", "token",
                         "credential", "secret", "face_embedding", "resident_name",
                         "person_name", "email", "phone", "address", "precise_location",
     "location", "coordinates", "gps", "resident_id", "person_id", "user_id",
