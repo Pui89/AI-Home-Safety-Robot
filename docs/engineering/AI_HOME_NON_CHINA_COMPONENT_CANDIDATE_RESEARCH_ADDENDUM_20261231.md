@@ -72,3 +72,40 @@ Both candidates remain public-source technical leads only. Do not place either i
 No new candidate is promoted to the BOM. The strongest additional public leads are PowerTech Systems for a small LFP pack (current page/current datasheet versus legacy 2017 datasheet discrepancy recorded), FAULHABER 3216.R0095 for a compact configured motor/gearhead, Hellpower for custom battery engineering, NMB/MinebeaMitsumi and PMW Dynamics for wheel-drive architecture screening, and Terabee for optional distance sensing. Murata LIPY041WWPCSY6 and the Trumman/SDP wheel kits are rejected against the current mass or geometry targets. IntelliGienic remains HOLD due wheel-size mismatch. Every remaining lead is HOLD pending exact technical and Non-China evidence.
 
 This is public-source research only. No factory/supplier/lab contact, RFQ, purchase, sample order, prototype, charging, energisation, powered motion or EVT is authorised during Phase 1.
+
+
+## 6. Follow-up screening: Dexmart AWJ and ElectroCraft MPW52 (public sources only)
+
+This section reconciles the previously screened integrated wheel-drive leads with currently accessible manufacturer/product sources. It does not constitute a supplier enquiry; Phase 1 remains no-contact.
+
+### 6.1 Dexmart AWJ Series — HOLD, strongest Taiwan-origin lead but not an exact orderable part
+
+The COMPUTEX TAIPEI 2026 product listing identifies the product model only as **AWJ Series** and states: 48 VDC, 200 W, 134 mm wheel diameter (customizable), 95 mm module length, 100 kg maximum single-wheel payload, 1.0 m/s maximum vehicle speed, dual encoder, optional electromagnetic brake, and EtherCAT/CANopen/Modbus. The listing describes an integrated motor, gearbox, encoder, brake, wheel and motor driver and says Made in Taiwan. Dexmart's own website also uses a Made in Taiwan statement and describes the company as a Taiwan motion-control designer/manufacturer.
+
+**Not established:** exact orderable MPN/configuration; actual factory/site for the AWJ configuration; wheel-inclusive module mass; controlled dimensioned drawing; native CAD/STEP; rated/peak output torque and speed curve; continuous/peak current and thermal duty; brake and encoder exact variants; shaft/hub and mounting interface; legal ownership/control; and critical sub-tier/material provenance. The public AWJ page says 134 mm wheel diameter is customizable, but no approved 80 mm custom configuration or its performance is evidenced. Do not assume the 134 mm module fits the current 80 mm R04 reference-wheel geometry.
+
+**Disposition: HOLD — first no-contact public-research lead for a possible 48 V architecture, not selected and not Non-China-cleared.** “Made in Taiwan” is a useful origin claim but does not establish exact MPN, exact manufacturing site, ownership/control or upstream provenance.
+
+Sources: https://www.computextaipei.com.tw/en/product/CBA4659B8C39B7F7FDF1E460B5B5CAE42F29A496040D2911/info.html ; https://www.dexmart.com.tw/about ; https://www.dexmart.com.tw/ .
+
+### 6.2 ElectroCraft MPW52 — exact configured orderable variants found; HOLD / reject for current four-drive mass budget
+
+The manufacturer MPW52 page identifies a 150 mm standard wheel, 9:1 gear ratio, 24 V and 48 V variants, optional encoder and electromagnetic brake, 20,000-hour stated service life, and published torque/current/speed data. The manufacturer rapid-delivery listing exposes configured orderable examples including **MPW52-600V24-0000-S009** (24 V, 9:1, 150 mm wheel, 2048-line differential commutating optical encoder, no brake), **MPW52-600V24-1000-S009** (24 V, encoder and brake), and corresponding 48 V variants. The product page lists the 600-stack motor+gearbox at 1.41 kg **without wheel**; the 300-stack is listed at 1.25 kg without wheel. Wheel-inclusive mass is not published in the reviewed page.
+
+For the 600-stack variants, the catalog lists up to 12.4 Nm peak torque, 6.1 Nm continuous stall torque, 4.5 Nm continuous torque at rated speed, and 300 rpm continuous rated wheel speed for the 48 V version / 278 rpm for 24 V. The rapid-delivery text separately describes 12 Nm peak and 4 Nm continuous at 330 rpm for a 600-stack configured part. Treat this difference in published continuous torque/speed descriptions as a configuration/document discrepancy to resolve against the exact manufacturer drawing and revision; do not mix values as if they were one guaranteed operating point. The 24 V 600-stack current table lists 11.4 Arms continuous-stall and 26.5 Arms peak; this has major consequences for battery, driver, fuse, connector and harness sizing.
+
+**Mass screen:** four 600-stack motor+gearbox units alone total approximately **5.64 kg before wheels, brakes, cabling, mounts, chassis, battery, compute or sensors**. This exceeds the 4–6 kg complete-robot target before the rest of the robot is included. Therefore the 600-stack MPW52 is **REJECT for the current four-drive AI HOME mass budget**; retain only as a two-drive or formally revised architecture comparison, not as a selected part. The 300-stack is lighter at 1.25 kg without wheel, but the exact configured orderable MPN, wheel-inclusive mass, torque margin and exact non-China production route remain unverified; it is not approved.
+
+ElectroCraft publicly lists manufacturing facilities in the United States, Taiwan and China, and its Zhuhai site is explicitly a motor/gearbox manufacturing facility. The product page does not tie any MPW52 MPN to one specific factory. Consequently the brand's US headquarters or Taiwan facility cannot be used to infer MPW52 COO. Exact MPN-to-site-to-COO-to-sub-tier evidence is mandatory; until then **ZCOR-6 HOLD** applies.
+
+Sources: https://electrocraft.com/products/wheel-drives/mpw52/ ; https://electrocraft.com/company/locations/ ; https://electrocraft.com/company/usa/ ; https://electrocraft.com/company/taiwan/ ; https://electrocraft.com/company/china/ ; https://electrocraft.com/products/gearmotors/MPW52/ .
+
+### 6.3 Comparative disposition
+
+| Candidate | Exact MPN status | Mass / geometry screen | Non-China evidence | Current disposition |
+|---|---|---|---|---|
+| Dexmart AWJ | Family name only; exact orderable MPN not public | 134 mm standard wheel; 95 mm length; mass not published; 80 mm reference-wheel fit unproven | “Made in Taiwan” claim only; exact site, ownership/control and sub-tier not verified | HOLD; first public-research lead, not selected |
+| ElectroCraft MPW52-600V24-0000-S009 / -1000-S009 | Exact configured orderable examples publicly listed | 1.41 kg motor+gearbox without wheel; four units ≈5.64 kg before wheels and all other subsystems; 150 mm wheel | US/Taiwan/China manufacturing network; exact MPN site/COO/sub-tier not tied down | REJECT for current four-drive 4–6 kg mass budget; HOLD for any alternate layout/provenance |
+| ElectroCraft MPW52-300V24 | Family model specified; exact suffix/configuration not confirmed in reviewed source | 1.25 kg motor+gearbox without wheel; wheel-inclusive mass absent | Same unresolved multi-country manufacturing network | HOLD; technical comparison only |
+
+No supplier contact, email, inquiry, sample request, RFQ, CAD request or purchase has been made. No candidate is approved or added to the physical BOM. This public research does not close G05 or G07 and does not authorise a drive architecture decision.
