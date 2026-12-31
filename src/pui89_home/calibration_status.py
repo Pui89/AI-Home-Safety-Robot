@@ -48,6 +48,8 @@ def compare_calibration_sample(*, measured_value, reference_value, tolerance, un
     if tolerance<0 or not isinstance(unit,str) or not unit.strip():
         return {"state":"HOLD","reasons":["tolerance_or_unit_invalid"],"measurement_authority":False}
     error=abs(float(measured_value)-float(reference_value))
+    if not _finite_number(error):
+        return {"state":"HOLD","reasons":["computed_measurement_error_out_of_numeric_range"],"measurement_authority":False}
     state="OUT_OF_TOLERANCE" if error>tolerance else "WITHIN_CONFIGURED_TOLERANCE"
     return {"state":state,"absolute_error":error,"tolerance":float(tolerance),
             "unit":unit,"reasons":["compared_against_caller_supplied_reference_and_tolerance"],
