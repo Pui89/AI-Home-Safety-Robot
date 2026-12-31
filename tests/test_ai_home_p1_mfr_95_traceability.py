@@ -51,11 +51,15 @@ class P1MfrTraceabilityTests(unittest.TestCase):
                 self.assertFalse(row["evidence_ref"].strip())
                 self.assertFalse(row["founder_approval_ref"].strip())
 
-    def test_every_function_has_a_specific_verification_method(self):
+    def test_every_function_has_a_unique_function_specific_verification_method(self):
+        methods = [row["verification_method"] for row in self.rows]
+        self.assertEqual(len(methods), 95)
+        self.assertEqual(len(set(methods)), 95)
         for row in self.rows:
             with self.subTest(function_id=row["function_id"]):
-                self.assertGreaterEqual(len(row["verification_method"]), 80)
-                self.assertIn("protocol", row["verification_method"].lower())
+                self.assertIn(row["function_id"], row["verification_method"])
+                self.assertGreaterEqual(len(row["verification_method"]), 120)
+                self.assertIn("function-specific verification protocol", row["verification_method"].lower())
 
     def test_every_function_has_source_and_no_more_than_three_approved_deferrals(self):
         self.assertTrue(all(row["source_reference"].strip() for row in self.rows))
