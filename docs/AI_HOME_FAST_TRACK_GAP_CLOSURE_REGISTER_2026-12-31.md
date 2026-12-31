@@ -38,7 +38,7 @@ The dependency-free full-suite workflow runs:
 followed by:
 `python -m compileall -q src pui89_models tools tests`.
 
-The new commit must receive its own successful workflow run before the added tests can be called PASS. Earlier run #238 passed 125 tests on its own exact commit; it is not evidence for this later change.
+The new outbox was tested on exact source commit `dd6d378a1a89105873e2bcd6824ee2bad3500b9d`: GitHub Actions run [#240](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996567018) passed **142/142 full repository tests**, followed by successful compileall. An initial run exposed a retry-delay off-by-one defect; it was fixed and the corrected exact-head run passed.
 
 ## Remaining release blockers — no software-only substitution
 
@@ -58,3 +58,11 @@ The new commit must receive its own successful workflow run before the added tes
 ## Release decision
 
 Software-only items may be closed only with exact-commit tests and review. Hardware integration, model validation, privacy hardware, sourcing, CAD, regulatory and physical verification remain separate gates. Do not report Prototype 1, EVT, DVT, PVT, Manufacturing Release or Mass Production as ready. No purchase, factory commitment, merge, deploy, or powered hardware test is authorized by this register.
+
+
+## Latest verification record — 31 December 2026
+
+- Commit: `dd6d378a1a89105873e2bcd6824ee2bad3500b9d`
+- Full suite: **142/142 PASS** (GitHub Actions #240).
+- Compileall: **PASS**.
+- No provider delivery, sensor, camera, microphone, navigation, motor, charger, BMS or physical shutter integration is implied by this result.

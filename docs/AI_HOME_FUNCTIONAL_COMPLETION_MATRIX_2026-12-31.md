@@ -167,3 +167,22 @@ The overall gate remains **PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE**. 
 - Result: **125 tests — PASS**; full source/model/tool/test compile step — **PASS**.
 - Runner checked out the exact feature-branch commit listed above. No third-party Python packages were installed by this workflow.
 - This does not change any hardware, model-validation, supplier-provenance or regulatory HOLD.
+
+
+## Fast-track increment 4 — persistent local notification outbox and exact-head regression (31 December 2026)
+
+Added:
+- `src/pui89_home/delivery_outbox.py`: standard-library SQLite outbox with durable local storage, idempotency-key conflict protection, due-time listing, offline queue state, retry scheduling, delivery receipt state and dead-letter handling.
+- `tests/test_delivery_outbox.py`: persistence/reopen, idempotency, retry timing, receipt, permanent failure, allowlist, sensitive-field rejection, bounds and in-memory test coverage.
+
+The outbox is local storage only. It does not send push/SMS, has no provider adapter or credentials, and does not establish actual delivery. It is not encrypted; operating-system access controls, encryption-at-rest, retention/deletion and storage-failure recovery remain open security requirements. Payload validation uses a restricted allowlist and bounds nested evidence identifiers and text fields.
+
+### Exact-head full regression evidence
+
+- Source commit: `dd6d378a1a89105873e2bcd6824ee2bad3500b9d`
+- GitHub Actions run: [AI HOME Full Unit Test Suite #240](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52996567018)
+- Full repository suite: **142/142 PASS**.
+- Compile step: `python -m compileall -q src pui89_models tools tests` — **PASS**.
+- The first run of the new outbox exposed one retry-backoff off-by-one defect (139/140 passed). The defect was corrected; the corrected exact-head run #240 passed all 142 tests. The earlier failing run is retained as evidence of the fix process, not hidden.
+
+This is software regression evidence only. Live delivery, camera/microphone, model validation, network integration, motor/charging hardware, physical privacy controls, supplier provenance and product certification remain separate HOLD gates.
