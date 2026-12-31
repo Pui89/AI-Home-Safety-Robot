@@ -95,6 +95,24 @@ jobs:
           assert data["verified_component_count"] == 0
           print(json.dumps(data, indent=2))
           PY
+      - name: Independently reopen saved FCStd in a second FreeCAD process
+        run: |
+          rm -f cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_REOPEN_REPORT.json
+          timeout --kill-after=10s 150s xvfb-run -a freecad cad/ai_home_rev_x1_freecad/AI_HOME_REV_X1_VERIFY_SAVED_FCSTD.FCMacro
+          test -s cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_REOPEN_REPORT.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = Path("cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_REOPEN_REPORT.json")
+          data = json.loads(report.read_text(encoding="utf-8"))
+          assert data["reopen_verification_passed"] is True
+          assert data["verified_in_separate_freecad_process"] is True
+          assert data["manufacturing_approved"] is False
+          assert data["release"] == "HOLD_NOT_FOR_MANUFACTURE"
+          assert data["verified_component_count"] == 0
+          assert data["reference_envelope_mm"] == {"width": 270.0, "depth": 320.0, "height": 304.0}
+          print(json.dumps(data, indent=2))
+          PY
       - name: Upload native FreeCAD HOLD evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -102,5 +120,6 @@ jobs:
           path: |
             cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_HOLD.FCStd
             cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_RUN_REPORT.json
+            cad/ai_home_rev_x1_cad_v0_2/output/AI_HOME_REV_X1_NATIVE_ASSEMBLY_REOPEN_REPORT.json
           if-no-files-found: error
           retention-days: 14
