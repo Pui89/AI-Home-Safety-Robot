@@ -54,6 +54,11 @@ class ObservationContractTests(unittest.TestCase):
         self.assertIn("observation_from_future",
                       assess_observation(obs, now=NOW, max_age_seconds=2).reasons)
 
+    def test_future_receipt_holds_when_observation_is_current(self):
+        obs = good_observation(received_at="2027-01-01T00:00:01+00:00")
+        self.assertIn("receipt_from_future",
+                      assess_observation(obs, now=NOW, max_age_seconds=2).reasons)
+
     def test_naive_timestamp_holds(self):
         obs = good_observation(observed_at="2027-01-01T00:00:00")
         self.assertIn("observed_at_timezone_missing",

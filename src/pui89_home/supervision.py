@@ -74,8 +74,13 @@ def assess_sensor_agreement(
     if any(not isinstance(item.unit, str) or not item.unit.strip() for item in observations):
         return SupervisionAssessment("HOLD", ("sensor_units_mismatch_or_invalid",))
     units = {item.unit for item in observations}
+    sensor_ids = [item.sensor_id for item in observations]
     if len(units) != 1:
         return SupervisionAssessment("HOLD", ("sensor_units_mismatch_or_invalid",))
+    if any(not isinstance(sensor_id, str) or not sensor_id.strip() for sensor_id in sensor_ids):
+        return SupervisionAssessment("HOLD", ("sensor_id_missing_or_invalid",))
+    if len(set(sensor_ids)) != len(sensor_ids):
+        return SupervisionAssessment("HOLD", ("independent_sensor_ids_required",))
 
     failures: list[str] = []
     values: list[float] = []
@@ -189,11 +194,21 @@ def assess_environmental_change(
     )
 
 
+REQUIRED_SOFTWARE_STARTUP_CHECKS = frozenset({
+    "configuration", "clock", "software_integrity", "storage",
+    "sensor_inventory", "privacy_interface",
+    "safety_interlock_interface", "power_interface",
+})
+
+
 def assess_startup_self_check(checks: dict[str, bool]) -> SupervisionAssessment:
-    """Validate declared software self-check flags; never grants device readiness."""
+    """Validate the complete declared software checklist; never grants device readiness."""
     if not isinstance(checks, dict) or not checks:
         return SupervisionAssessment("HOLD", ("self_check_results_missing",))
-    failures = []
+    failures = [
+        f"self_check_missing:{name}"
+        for name in sorted(REQUIRED_SOFTWARE_STARTUP_CHECKS - set(checks))
+    ]
     for name, result in checks.items():
         if not isinstance(name, str) or not name.strip():
             failures.append("self_check_name_invalid")

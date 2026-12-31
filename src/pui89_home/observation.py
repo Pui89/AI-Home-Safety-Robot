@@ -92,6 +92,8 @@ def assess_observation(
     if observed is not None and received is not None:
         if received < observed:
             reasons.append("received_before_observed")
+        if received > now:
+            reasons.append("receipt_from_future")
         if observed > now:
             reasons.append("observation_from_future")
         elif (now - observed).total_seconds() > max_age_seconds:

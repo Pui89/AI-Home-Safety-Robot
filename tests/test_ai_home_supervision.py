@@ -76,6 +76,11 @@ class SensorAgreementTests(unittest.TestCase):
         result = self.assess([reading("a", 20, unit=[]), reading("b", 20)])
         self.assertEqual(result.status, "HOLD")
 
+    def test_duplicate_sensor_identity_holds(self):
+        result = self.assess([reading("same", 20), reading("same", 20)])
+        self.assertEqual(result.status, "HOLD")
+        self.assertIn("independent_sensor_ids_required", result.reasons)
+
     def test_invalid_observation_type_holds_without_exception(self):
         result = self.assess([reading("a", 20), None])
         self.assertEqual(result.status, "HOLD")
@@ -174,14 +179,26 @@ class EnvironmentalChangeTests(unittest.TestCase):
 
 
 class StartupSelfCheckTests(unittest.TestCase):
-    def test_all_declared_checks_still_require_hardware_authority(self):
-        result = assess_startup_self_check({"config": True, "software": True})
+    def complete_checks(self):
+        from pui89_home.supervision import REQUIRED_SOFTWARE_STARTUP_CHECKS
+        return {name: True for name in REQUIRED_SOFTWARE_STARTUP_CHECKS}
+
+    def test_complete_required_checks_still_require_hardware_authority(self):
+        result = assess_startup_self_check(self.complete_checks())
         self.assertEqual(result.status, "SOFTWARE_SELF_CHECK_COMPLETE_HARDWARE_AUTHORITY_REQUIRED")
         self.assertFalse(result.execution_authority)
 
-    def test_any_failed_check_holds(self):
-        result = assess_startup_self_check({"config": True, "sensor": False})
+    def test_missing_required_check_holds(self):
+        checks = self.complete_checks()
+        checks.pop("privacy_interface")
+        result = assess_startup_self_check(checks)
         self.assertEqual(result.status, "HOLD")
+        self.assertIn("self_check_missing:privacy_interface", result.reasons)
+
+    def test_any_failed_check_holds(self):
+        checks = self.complete_checks()
+        checks["sensor_inventory"] = False
+        self.assertEqual(assess_startup_self_check(checks).status, "HOLD")
 
     def test_empty_check_set_holds(self):
         self.assertEqual(assess_startup_self_check({}).status, "HOLD")

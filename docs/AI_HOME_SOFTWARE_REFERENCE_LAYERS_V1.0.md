@@ -25,3 +25,11 @@ Passing unit tests establishes only deterministic behavior of these Python funct
 Added `src/pui89_home/supervision.py` with configurable same-unit sensor disagreement checks, calibration due-date supervision, timestamped heartbeat freshness, threshold-based informational environmental-change review, and software startup self-check contracts.
 
 Related function areas: MFR-016–MFR-018, MFR-029, MFR-031, MFR-045, MFR-048, MFR-068, MFR-071, MFR-089 and MFR-090. These are reference algorithms only. They do not calibrate sensors, validate sensor truth, implement a hardware watchdog, control startup/power, detect actual environmental hazards, or authorise motion. No function status is promoted.
+
+
+## Additional fail-closed edge cases — 1 January 2027
+
+- Observation receipt timestamps later than the assessment clock are rejected, even when the sensor observation timestamp itself is current.
+- Sensor-agreement review requires distinct, non-empty sensor IDs; repeated samples from one sensor cannot be presented as independent agreement.
+- Startup software self-check requires all declared software-interface checks (`configuration`, `clock`, `software_integrity`, `storage`, `sensor_inventory`, `privacy_interface`, `safety_interlock_interface`, `power_interface`). These are software interface/status checks only; they do not prove the physical state of any safety interlock, privacy circuit, power path, sensor or hardware watchdog.
+- Signed environmental values and finite-difference overflow are handled explicitly by the supervision reference logic. None of these tests grants product, hardware or motion authority.
