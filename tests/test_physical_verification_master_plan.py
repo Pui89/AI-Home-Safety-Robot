@@ -19,6 +19,11 @@ class PhysicalVerificationPlanTests(unittest.TestCase):
         self.assertEqual(len(ids), 37)
         self.assertEqual(len(ids), len(set(ids)))
 
+    def test_battery_standard_reference_is_correct_iec_62133_2(self):
+        self.assertIn("IEC 62133-2:2017", self.text)
+        self.assertIn("https://webstore.iec.ch/en/publication/70017", self.text)
+        self.assertNotIn("IEC 62137-2", self.text)
+
     def test_all_hardware_domains_covered(self):
         domains = {re.match(r"^\| PV-([A-Z]+)-", row).group(1) for row in self.rows}
         self.assertTrue({"VIB", "MOB", "SAF", "PRIV", "PWR", "MECH", "ENV", "EMC", "DUR"}.issubset(domains))
