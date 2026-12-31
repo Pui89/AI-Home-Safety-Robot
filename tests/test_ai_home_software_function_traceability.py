@@ -30,13 +30,13 @@ class SoftwareTraceTests(unittest.TestCase):
  def test_safety_and_observation_statuses_are_not_overclaimed(self):
   with REGISTER.open(encoding="utf-8-sig",newline="") as f:
    rows={r["function_id"]:r for r in csv.DictReader(f)}
-  self.assertEqual(rows["MFR-079"]["software_status"],"NOT_IMPLEMENTED")
+  self.assertEqual(rows["MFR-079"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   for fid in ("MFR-041","MFR-071","MFR-078","MFR-090"):
    self.assertEqual(rows[fid]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
    self.assertTrue(rows[fid]["code_reference"])
    self.assertTrue(rows[fid]["test_reference"])
-  self.assertEqual(rows["MFR-079"]["code_reference"],"")
-  self.assertEqual(rows["MFR-079"]["test_reference"],"")
+  self.assertEqual(rows["MFR-079"]["code_reference"],"src/pui89_home/safety_state_model.py")
+  self.assertEqual(rows["MFR-079"]["test_reference"],"tests/test_safety_privacy_state_models.py")
   self.assertEqual(rows["MFR-094"]["software_status"],"SOFTWARE_CONTRACT_TESTED")
   self.assertIn("no remote transport",rows["MFR-094"]["remaining_product_boundary"])
 
