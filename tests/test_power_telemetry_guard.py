@@ -107,6 +107,10 @@ class PowerTelemetryGuardTests(unittest.TestCase):
                 result = evaluate_power_telemetry(readings, synthetic_limits())
                 self.assertEqual(result.state, "HOLD")
 
+    def test_finite_cell_voltages_with_overflowing_imbalance_hold(self):
+        result = evaluate_power_telemetry(nominal_readings(cell_voltages_v=(-1.7e308, 1.7e308)), synthetic_limits())
+        self.assertEqual(result.state, "HOLD")
+        self.assertIn("cell_imbalance_out_of_numeric_range", result.reasons)
     def test_even_approved_limit_pass_never_authorises_hardware(self):
         limits = synthetic_limits(evidence_status="APPROVED", evidence_ref="controlled-datasheet-and-review-record")
         result = evaluate_power_telemetry(nominal_readings(), limits)
