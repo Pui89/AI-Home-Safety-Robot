@@ -1,29 +1,29 @@
 # AI HOME Rev X1 — Automated Test Report
 
 **Last evidence review:** 31 December 2026  
-**Latest completed run at this report revision:** GitHub Actions Run #42  
-**Commit:** `2626c3261dc99826323188bb31bcd0a3af20f57f`  
+**Latest completed Full Fast Track:** GitHub Actions Run #43  
+**Commit tested:** `79f1bb65269607fcef5280a8e6d159d918c52b10`  
 **Release state:** HOLD_NOT_FOR_MANUFACTURE
 
-## Latest verified targeted CAD regression
+## Full Fast Track result — Run #43
 
-Run #42 completed with both GitHub Actions jobs successful:
+<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52938800607>
+
+All three jobs completed successfully:
 
 | Test group | Executed result |
 |---|---:|
-| Preliminary engineering calculator tests | 16 passed |
-| FreeCAD macro contract tests | 7 passed |
+| All repository Python unit tests (safety gate, perception, AI adapter/shared-core contracts, Rev X1) | 55 passed |
 | CadQuery envelope and evidence-gated assembly tests | 21 passed |
-| OpenSCAD mesh integrity test | 1 passed |
-| **Automated tests total** | **45 passed** |
-| Reference drawing XML/content check | PASS separately |
-| Native FreeCAD macro execution | PASS; HOLD document generated |
+| **Automated tests total** | **76 passed** |
+| Reference drawing XML/content validation | PASS separately |
+| Repository hygiene audit | 0 errors; 2 duplicate-image warnings |
+| Security baseline audit | PASS; no high-confidence secret patterns found; 3 unpinned-action warnings |
+| Native FreeCAD macro execution | PASS; HOLD document generated and uploaded |
 
-Run URL: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52827048524
+Native FreeCAD artifact: <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52938800607/artifacts/18318384361>
 
-Native FreeCAD evidence artifact: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52827048524/artifacts/18272691504
-
-The native macro report explicitly records:
+The native macro report records:
 - `native_freecad_macro_executed = true`
 - `verified_component_count = 0`
 - `manufacturing_approved = false`
@@ -31,13 +31,9 @@ The native macro report explicitly records:
 
 The saved `.FCStd` is a native FreeCAD HOLD reference document containing the owner-target envelope and an empty verified-components group. It is not a populated robot assembly. The artifact was uploaded by CI; reopening the saved document in a separate FreeCAD session has not been verified.
 
-## Scope of these tests
+## Warning remediation in progress
 
-- Preliminary calculators are tested against synthetic fixtures and invalid-input/boundary cases. Their results are not robot performance predictions because verified mass, component locations, friction, wheel geometry, drive train, battery, power and thermal inputs are not available.
-- CadQuery tests validate the provisional 270 × 320 × 304 mm envelope and evidence-gated import/rejection behavior. Synthetic STEP fixtures are test-only.
-- OpenSCAD/trimesh validates only the provisional envelope mesh.
-- Macro contract tests validate code-level gates and explicit HOLD behavior.
-- Native FreeCAD execution verifies that the macro can run and save the HOLD document in the CI environment.
+Run #43 repository hygiene audit found the same 4D concept image repeated in both English and Thai README files. The security baseline identified unpinned action references in the Full Fast Track, daily progress and Shared AI Core smoke workflows. The duplicate README sections have been removed and action references have been pinned to verified upstream commit SHAs. A fresh Full Fast Track run must verify warning closure; do not mark the warnings closed before that run completes.
 
 ## Important limitations — still not passed
 
@@ -50,14 +46,10 @@ The saved `.FCStd` is a native FreeCAD HOLD reference document containing the ow
 - No physical EVT, supervised mobility/safety testing, certification or G2 manufacturing release.
 - No supplier ownership/control audit, sub-tier map, complete Non-China origin evidence, factory capability audit or approved quotation.
 
-## Full Fast Track scope
-
-The GitHub workflow has been expanded to include the full repository Python test discovery, the CadQuery suite, reference drawing validation, repository hygiene audit, security baseline audit and native FreeCAD macro execution. Its result must be recorded only after the new run completes. The prior Run #42 above remains the latest completed targeted baseline until then.
-
 ## Release decision
 
-**PASS:** the exact software/CAD pipeline checks listed above on Run #42.  
-**HOLD:** product engineering completeness, component qualification, native populated assembly, physical safety/performance verification, supplier eligibility and manufacturing release.
+**PASS:** Run #43 software/repository/CAD pipeline checks listed above.  
+**HOLD:** warning closure pending Run #44; product engineering completeness, component qualification, native populated assembly, physical safety/performance verification, supplier eligibility and manufacturing release.
 
 This report is evidence of software and CAD-pipeline execution only. It is not a product validation report, physical safety certification or manufacturing approval.
 
