@@ -120,13 +120,20 @@ Plan one robot per accessible indoor floor for up to 150 m² per robot per floor
 วางแผน 1 เครื่องต่อพื้นที่ภายในอาคารที่เข้าถึงได้ 150 m² ต่อชั้น คำนวณแยกแต่ละชั้นด้วย `ceil(floor_area_m2 / 150)` ตัวอย่าง: 1 ชั้น 100 m² → 1 เครื่อง; 2 ชั้น ชั้นละ 100 m² → รวม 2 เครื่อง (ชั้นละ 1); 1 ชั้น 300 m² → 2 เครื่องในชั้นเดียวกัน เครื่องหนึ่งรับผิดชอบชั้นเดียว ชั้นใหญ่กว่าอาจต้องใช้หลายเครื่อง เป้าหมายนี้ยังไม่ได้ทดสอบยืนยัน ไม่ใช่ผลครอบคลุมหรือคำรับประกัน การทดสอบจริง 50/100/150 m² ยัง NOT RUN สื่อสาธารณะ/สื่อขายต้องระบุข้อจำกัดนี้ และห้ามกล่าวอ้างว่าพิสูจน์หรือรับประกันพื้นที่ 150 m² แล้ว
 
 
-## Software verification update — 29 December 2026
+## Software and requirements verification update — 31 December 2026
 
-- Latest inspected PR #207 head: `ffef27c7999c03be51ead57c86c1a50426a92c34`.
-- Six PR workflows completed successfully on that exact head: full unit suite, repository quality, security, controlled component input, shared AI core adapter and R04 reference CAD reproduction.
-- The R04 workflow regenerated and checked the common 270 × 320 × 304 mm envelope for the reference CAD sets. This does not close native assembly, exact component fit, physical safety or manufacturing gates.
-- The full unit-test workflow is now retained in `.github/workflows/ai-home-full-unit-tests.yml` and runs on relevant pull requests and main pushes.
+**Exact verified source head before this update:** `2071d214e2913bc13c9107276ab753b38be2009e` on PR #207 (OPEN / DRAFT / UNMERGED).
 
-**Interpretation:** These are software-source verification results only. They do not verify FreeCAD native geometry, component fit, BOM identity, non-China COO, ownership, mass/CoG, stability, drive/braking, battery, electrical, thermal, sensors, privacy shutter, ROS 2/Gazebo model fidelity, area coverage or any physical safety function.
+All six workflows succeeded on that exact head:
+- Full Unit Test Suite: 166/166 PASS; integrated gate audit and CAD artifact inventory both ran and correctly retained HOLD (run [53002499161](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499161)).
+- Controlled Component Input Package: 15/15 validator tests PASS; submitted package remains HOLD with 0 component, 0 interface and 0 evidence rows, plus 3 blockers (run [53002499146](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499146)).
+- R04 Reference CAD: SUCCESS for reference geometry only — 20 solids, 190 static pairs, 0 collisions, 0 clearance failures, minimum non-contact clearance 3.22 mm; four drive interfaces remain HOLD (run [53002499163](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499163)).
+- Shared AI Core adapter SUCCESS (run [53002499156](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499156)).
+- Static security baseline SUCCESS, not penetration testing (run [53002499191](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499191)).
+- Repository quality gate SUCCESS (run [53002499168](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499168)).
 
-**Gate decision unchanged:** PRE-EVT / NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE. The 13 integrated release gates remain open (0 closed; 6 partial; 7 HOLD/NOT RUN); the BOM and assembly instance registers still contain 10 subsystem placeholders each; no item is APPROVED/RELEASED; the Rev X2 42 mm height discrepancy remains open; physical EVT remains NOT STARTED.
+The MFR-001–MFR-095 inventory has 95 ordered function rows and a separate 95-row traceability crosswalk. Disposition: 74 PLANNED — P1, 7 INTEGRATION REQUIRED, 12 RESEARCH / FEASIBILITY, 1 OUT OF SCOPE / PROHIBITED, and 1 microphone-dependent conditional requirement. All 95 remain NOT_VERIFIED / NOT_DECIDED; blank evidence and Founder approval references are intentional. A verification-method field is being added per function; it defines future test protocols and is not a test result.
+
+**Interpretation:** These are software-source and reference-geometry verification results only. They do not verify FreeCAD native geometry, component fit, BOM identity, non-China COO, ownership, mass/CoG, stability, drive/braking, battery, electrical, thermal, sensor performance, physical privacy shutter, ROS 2/Gazebo model fidelity, area coverage or any physical safety function.
+
+**Gate decision unchanged:** PRE-EVT / NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE. The integrated 13-gate audit remains 0 closed, 6 partial, 7 HOLD/NOT RUN and 13 blockers. The component/BOM inputs remain unapproved; Rev X2's 42 mm height discrepancy remains open; physical EVT remains NOT STARTED.
