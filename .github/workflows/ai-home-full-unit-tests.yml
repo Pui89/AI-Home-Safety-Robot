@@ -17,6 +17,7 @@ on:
       - "pui89_models/**"
       - "tools/**"
       - "tests/**"
+      - "cad/ai_home_v0_2/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
   workflow_dispatch:
 
@@ -56,11 +57,15 @@ jobs:
           audit_status=$?
           set -e
           cat cad-release-artifact-inventory.json
-          if [ "$audit_status" -ne 2 ]; then
-            echo "Expected exit code 2 (HOLD) until every release artifact category is present."
+          if [ "$audit_status" -ne 0 ] && [ "$audit_status" -ne 2 ]; then
+            echo "Unexpected CAD artifact inventory exit code: $audit_status"
             exit 1
           fi
-          echo "::warning::CAD release artifact inventory is HOLD; missing source artifacts are explicitly listed."
+          if [ "$audit_status" -eq 2 ]; then
+            echo "::warning::CAD release artifact inventory is HOLD; missing source artifacts are explicitly listed."
+          else
+            echo "::notice::All required file categories are present; technical validation and release approval are still required."
+          fi
 
       - name: Compile AI HOME source, tools, models and tests
         run: python -m compileall -q src pui89_models tools tests
