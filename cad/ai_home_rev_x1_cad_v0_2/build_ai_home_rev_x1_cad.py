@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse, hashlib, json, math, re
 import cadquery as cq
+from component_provenance_gate import verify_component_evidence
 from cadquery import exporters, importers
 
 ROOT=Path(__file__).resolve().parent
@@ -67,7 +68,7 @@ def build_reference_envelope():
     (OUT/"AI_HOME_REV_X1_CAD_VALIDATION_REPORT.json").write_text(json.dumps(report,indent=2)+"\n")
     return report
 
-def validate_component(item,base):
+def validate_component(item,base,allow_test_fixtures=False):
     required=("id","manufacturer","mpn","country_of_origin","step_file","step_sha256","release_status","transform_mm_deg")
     missing=[k for k in required if not item.get(k)]
     if missing: raise GateError(f"{item.get('id','unnamed')}: missing {', '.join(missing)}")
@@ -78,13 +79,7 @@ def validate_component(item,base):
     if any(isinstance(tr[k],bool) or not isinstance(tr[k],(int,float)) for k in ("x","y","z","rx","ry","rz")): raise GateError(f"{item['id']}: transform values must be numeric")
     v=[float(tr[k]) for k in ("x","y","z","rx","ry","rz")]
     if not all(math.isfinite(x) for x in v): raise GateError(f"{item['id']}: invalid transform value")
-    evidence_required=("datasheet_evidence","origin_evidence","ownership_evidence")
-    missing_evidence=[k for k in evidence_required if not item.get(k)]
-    if missing_evidence: raise GateError(f"{item['id']}: missing {', '.join(missing_evidence)}")
-    if not isinstance(item["origin_evidence"],list) or not item["origin_evidence"]: raise GateError(f"{item['id']}: COO evidence missing or malformed")
-    datasheet_evidence=_verify_evidence_record(item["datasheet_evidence"],base,f"{item['id']} datasheet")
-    origin_evidence=[_verify_evidence_record(x,base,f"{item['id']} COO") for x in item["origin_evidence"]]
-    ownership_evidence=_verify_evidence_record(item["ownership_evidence"],base,f"{item['id']} manufacturer ownership")
+    evidence=verify_component_evidence(item,base,allow_test_fixtures)
     f=_safe_component_path(item["step_file"],base)
     if not f.is_file(): raise GateError(f"{item['id']}: STEP file missing")
     if sha256(f).lower()!=str(item["step_sha256"]).lower(): raise GateError(f"{item['id']}: STEP SHA-256 mismatch")
@@ -93,9 +88,9 @@ def validate_component(item,base):
     loc=cq.Location(cq.Vector(v[0],v[1],v[2]),cq.Vector(1,0,0),v[3])
     loc=loc*cq.Location(cq.Vector(0,0,0),cq.Vector(0,1,0),v[4])
     loc=loc*cq.Location(cq.Vector(0,0,0),cq.Vector(0,0,1),v[5])
-    return f,cq.Compound.makeCompound(solids),loc,datasheet_evidence,origin_evidence,ownership_evidence
+    return f,cq.Compound.makeCompound(solids),loc,evidence
 
-def build_assembly(manifest_path):
+def build_assembly(manifest_path,allow_test_fixtures=False):
     if not manifest_path.exists(): manifest_path.write_text(json.dumps(TEMPLATE,indent=2)+"\n")
     manifest=json.loads(manifest_path.read_text())
     if manifest.get("schema_version")!=1 or not isinstance(manifest.get("components"),list): raise GateError("Invalid assembly manifest schema")
@@ -106,7 +101,7 @@ def build_assembly(manifest_path):
     if any(not isinstance(x,str) or not x.strip() for x in component_ids): raise GateError("Every component requires a non-empty string id")
     if len(component_ids)!=len(set(component_ids)): raise GateError("Duplicate component id in assembly manifest")
     for item in manifest["components"]:
-        f,shape,loc,datasheet_evidence,origin_evidence,ownership_evidence=validate_component(item,manifest_path.parent)
+        f,shape,loc,evidence=validate_component(item,manifest_path.parent,allow_test_fixtures)
         placed=shape.moved(loc); bb=placed.BoundingBox()
         if bb.xmin < -W/2 or bb.xmax > W/2 or bb.ymin < -D/2 or bb.ymax > D/2 or bb.zmin < 0 or bb.zmax > H:
             raise GateError(f"{item['id']}: component exceeds owner target envelope")
@@ -114,7 +109,7 @@ def build_assembly(manifest_path):
         records.append({"id":item["id"],"manufacturer":item["manufacturer"],"mpn":item["mpn"],
                         "country_of_origin":item["country_of_origin"],"step_sha256":sha256(f),
                         "bbox_mm":[bb.xmin,bb.ymin,bb.zmin,bb.xmax,bb.ymax,bb.zmax],
-                        "datasheet_evidence":datasheet_evidence,"origin_evidence":origin_evidence,"ownership_evidence":ownership_evidence})
+                        "evidence":evidence})
     path=OUT/"AI_HOME_REV_X1_EVIDENCE_GATED_ASSEMBLY.step"
     a.save(str(path),exportType="STEP")
     imported=importers.importStep(str(path)); solids=imported.solids().vals()

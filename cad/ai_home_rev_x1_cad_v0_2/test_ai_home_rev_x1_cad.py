@@ -8,14 +8,19 @@ ROOT=Path(__file__).resolve().parent
 
 class AIHomeRevX1AssemblyTests(unittest.TestCase):
     def evidence_records(self,root):
-        def make(name,content):
-            p=root/name
-            p.write_text(content,encoding="utf-8")
-            return {"file":name,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+        def make(name,content,evidence_type):
+            p=root/name; p.write_text(content,encoding="utf-8")
+            return {"file":name,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),
+                    "source_url":"https://example.invalid/"+name,"issuer":"PUI89 TEST FIXTURE",
+                    "evidence_type":evidence_type,"document_date":"2099-01-01",
+                    "manufacturer":"TEST_FIXTURE","mpn":"TEST-ONLY","subject":"TEST_FIXTURE_ONLY",
+                    "test_fixture_only":True}
         return {
-            "datasheet_evidence":make("fixture-datasheet.txt","TEST FIXTURE ONLY — NOT A REAL DATASHEET"),
-            "origin_evidence":[make("fixture-coo.txt","TEST FIXTURE ONLY — NOT COO EVIDENCE")],
-            "ownership_evidence":make("fixture-ownership.txt","TEST FIXTURE ONLY — NOT OWNERSHIP EVIDENCE"),
+            "datasheet_evidence":make("fixture-datasheet.txt","TEST FIXTURE ONLY","manufacturer_datasheet"),
+            "step_evidence":make("fixture-step-evidence.txt","TEST FIXTURE ONLY","manufacturer_step"),
+            "origin_evidence":[make("fixture-coo.txt","TEST FIXTURE ONLY","lot_country_of_origin")],
+            "ownership_evidence":make("fixture-ownership.txt","TEST FIXTURE ONLY","beneficial_ownership"),
+            "approval_evidence":make("fixture-approval.txt","TEST FIXTURE ONLY","founder_approval"),
         }
 
     @classmethod
@@ -61,7 +66,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
                   "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
             item.update(self.evidence_records(root))
             p=root/"manifest.json"; p.write_text(json.dumps({"schema_version":1,"components":[item]}))
-            r=build_assembly(p)
+            r=build_assembly(p,allow_test_fixtures=True)
             self.assertEqual(r["actual_component_count"],1)
             self.assertEqual(r["components"][0]["id"],"TEST_FIXTURE_ONLY")
 
@@ -69,7 +74,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
         item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"China","step_file":"x.step","step_sha256":"0"*64,
               "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
               "transform_mm_deg":{"x":0,"y":0,"z":0,"rx":0,"ry":0,"rz":0}}
-        with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"China-origin"): validate_component(item,Path(td))
+        with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"China-origin"): validate_component(item,Path(td),allow_test_fixtures=True)
 
     def test_reject_china_origin_iso_alpha3_code(self):
         item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"CHN","step_file":"x.step","step_sha256":"0"*64,
@@ -134,7 +139,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
                   "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
                   "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
             item.update(self.evidence_records(root))
-            with self.assertRaisesRegex(GateError,"STEP SHA-256 mismatch"): validate_component(item,root)
+            with self.assertRaisesRegex(GateError,"STEP SHA-256 mismatch"): validate_component(item,root,allow_test_fixtures=True)
 
     def test_reject_tampered_supplier_evidence(self):
         with tempfile.TemporaryDirectory() as td:
