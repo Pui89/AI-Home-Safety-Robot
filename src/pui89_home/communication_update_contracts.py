@@ -177,9 +177,9 @@ def verify_update_package_preflight(*, manifest, payload, current_version,
     if any(not version_pattern.fullmatch(v) for v in versions):
         return {"state": "HOLD", "reasons": ["version_format_invalid"], **_DENIED}
     try:
-        new_version = version_tuple(manifest["version"])
-        installed_version = version_tuple(current_version)
-        rollback_version = version_tuple(manifest["rollback_version"])
+        new_version = _version_tuple(manifest["version"])
+        installed_version = _version_tuple(current_version)
+        rollback_version = _version_tuple(manifest["rollback_version"])
     except (ValueError, OverflowError):
         return {"state": "HOLD", "reasons": ["version_component_out_of_numeric_range"], **_DENIED}
     digest = hashlib.sha256(payload).hexdigest()
@@ -223,14 +223,13 @@ def validate_rollback_plan(*, current_version, rollback_version,
     if not re.fullmatch(r"[0-9a-f]{64}", rollback_payload_sha256):
         return {"state": "HOLD", "reasons": ["rollback_digest_invalid"], **_DENIED}
     try:
-        current_parts = tuple(int(part) for part in current_version.split("."))
-        rollback_parts = tuple(int(part) for part in rollback_version.split("."))
-        last_good_parts = tuple(int(part) for part in last_known_good_version.split("."))
+        current_parts = _version_tuple(current_version)
+        rollback_parts = _version_tuple(rollback_version)
+        last_good_parts = _version_tuple(last_known_good_version)
     except (ValueError, OverflowError):
         return {"state": "HOLD", "reasons": ["rollback_version_component_out_of_numeric_range"], **_DENIED}
-    current_parts += (0,) * (4 - len(current_parts))
-    rollback_parts += (0,) * (4 - len(rollback_parts))
-    last_good_parts += (0,) * (4 - len(last_good_parts))
+    if current_parts is None or rollback_parts is None or last_good_parts is None:
+        return {"state": "HOLD", "reasons": ["rollback_version_component_out_of_numeric_range"], **_DENIED}
     if rollback_parts != last_good_parts:
         return {"state": "HOLD", "reasons": ["rollback_target_not_last_known_good"], **_DENIED}
     if rollback_parts >= current_parts:
