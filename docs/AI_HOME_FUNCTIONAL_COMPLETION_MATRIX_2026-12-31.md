@@ -201,3 +201,8 @@ See `docs/AI_HOME_SOFTWARE_TRACEABILITY_FAST_TRACK_2026-12-31.md` for requiremen
 - `python -m compileall -q src pui89_models tools tests`: **PASS**.
 - The additional 29 tests cover event-history integrity, household-network admission/replay, privacy controls and corrupt SQLite fail-closed behavior.
 - No live integration or physical verification is implied.
+
+
+## Verification update — 1 January 2027
+
+Latest exact-head CI at commit `61e83a6d4a13e5369e7944443a7e4fb863c62456`: GitHub Actions #348 passed 187 full repository tests and compileall. The result covers software contracts only. Live sensor/actuator integration, camera/microphone physical interlocks, model validation, notification transport, network cryptography/E2E, CAD/BOM/FEA, ZCOR-6 and regulatory gates remain HOLD.
