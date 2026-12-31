@@ -16,7 +16,7 @@ def rounded_box(x,y,z,h,r=8,center=(0,0,0)):
     return w
 
 def chassis():
-    # 230 x 275 x 8 structural plate; z=58..66
+    # 180 x 110 x 8 simplified reference plate; z=58..66 (not a production chassis).
     return rounded_box(180,110,8,8,10,(0,0,58)).val()
 
 def lower_tray():
