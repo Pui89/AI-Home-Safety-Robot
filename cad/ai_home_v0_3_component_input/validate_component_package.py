@@ -39,6 +39,7 @@ UNKNOWN = {"", "TBD", "UNKNOWN", "N/A", "NOT VERIFIED", "HOLD", "NONE"}
 CHINA = {
     "CN", "CHN", "CHINA", "PRC", "P.R.C.", "MAINLAND CHINA",
     "PEOPLES REPUBLIC OF CHINA", "PEOPLE'S REPUBLIC OF CHINA",
+    "CHINA PRC", "CHINA (PRC)", "PEOPLE'S REPUBLIC OF CHINA (PRC)",
 }
 SHA256 = re.compile(r"^[0-9a-fA-F]{64}$")
 NATIVE_EXTENSIONS = {".fcstd", ".sldprt", ".sldasm", ".ipt", ".iam", ".prt", ".par", ".x_t"}
@@ -197,7 +198,7 @@ def audit(package: Path) -> dict:
                 blockers.append(f"{tag}: {field} unresolved")
         if text(row, "status").upper() != "SUBMITTED_FOR_REVIEW":
             blockers.append(f"{tag}: status must be SUBMITTED_FOR_REVIEW")
-        country = " ".join(text(row, "actual_country_of_origin").upper().split())
+        country = " ".join(text(row, "actual_country_of_origin").upper().replace(",", " ").split())
         if country in CHINA:
             blockers.append(f"{tag}: China-origin component prohibited")
         if text(row, "ownership_control_result").upper() != "NON_CHINA_VERIFIED":
