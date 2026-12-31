@@ -301,3 +301,10 @@ This section records the corrective code/test change set after the historical Re
 - These tests validate software controls only. They do not authenticate supplier evidence, prove ownership, validate geometry or establish physical performance.
 
 **Revalidation status at the time this section was authored:** the new exact-head GitHub Actions run is pending. Do not claim this corrective change set as PASS until the new full workflow set has completed successfully on its exact commit.
+
+
+## 13. Reconciled 95-function coverage
+
+The authoritative Master Function Register contains **95 functions (MFR-001–MFR-095)**. The existing AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv contains a separate **31-row subset** covering selected environmental sensing, platform prerequisites and privacy scope; it is not the complete 95-function register and must not be described as such.
+
+The new AI_HOME_MASTER_95_FUNCTION_COVERAGE_REGISTER.csv mirrors all 95 authoritative master rows and carries explicit implementation, deferral, test and evidence fields. Initial disposition is **95 NOT_VERIFIED / 95 NOT_RUN / 0 approved deferrals / 0 verified implementations**. This is a truthful traceability baseline, not evidence that functions are implemented. The companion audit and tests enforce exact ID/name/source matching, block unsupported IMPLEMENTED/PASS claims, and enforce the maximum-three approved deferral rule. The audit result is structural only and does not close product gates.
