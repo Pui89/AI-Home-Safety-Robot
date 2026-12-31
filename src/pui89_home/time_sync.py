@@ -58,9 +58,12 @@ def assess_timestamp_synchronisation(
 
     if any(not isinstance(item, SensorObservation) for item in observations):
         return TimeSyncAssessment("HOLD", ("observation_invalid",))
-    sensor_ids = [item.sensor_id for item in observations]
-    if any(not isinstance(value, str) or not value.strip() for value in sensor_ids):
+    raw_sensor_ids = [item.sensor_id for item in observations]
+    if any(not isinstance(value, str) or not value.strip() for value in raw_sensor_ids):
         return TimeSyncAssessment("HOLD", ("sensor_id_missing_or_invalid",))
+    # Treat case/whitespace variants as the same identity; otherwise a caller
+    # could accidentally present one sensor twice as two independent clocks.
+    sensor_ids = [value.strip().casefold() for value in raw_sensor_ids]
     if len(set(sensor_ids)) != len(sensor_ids):
         return TimeSyncAssessment("HOLD", ("independent_sensor_ids_required",))
 
