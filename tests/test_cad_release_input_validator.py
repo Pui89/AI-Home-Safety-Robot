@@ -130,12 +130,27 @@ class CADReleaseInputValidatorTests(unittest.TestCase):
             [bom_row()],
             [instance_row(parent_instance_id="INST-001")],
         )
-        self.assertTrue(any("cannot be its own parent" in item for item in blockers))
+        self.assertEqual(sum("cannot be its own parent" in item for item in blockers), 1)
+        self.assertFalse(any("Assembly parent cycle detected" in item for item in blockers))
 
     def test_assembly_parent_cycle_is_blocked(self):
         first = instance_row(instance_id="INST-001", parent_instance_id="INST-002")
         second = instance_row(instance_id="INST-002", parent_instance_id="INST-001")
         blockers = VALIDATOR.audit([bom_row()], [first, second])
+        self.assertTrue(any("Assembly parent cycle detected" in item for item in blockers))
+
+    def test_reserved_root_marker_cannot_be_an_instance_id(self):
+        blockers = VALIDATOR.audit(
+            [bom_row()],
+            [instance_row(instance_id="ROOT", parent_instance_id="ROOT")],
+        )
+        self.assertTrue(any("reserved root marker" in item for item in blockers))
+
+    def test_three_instance_parent_cycle_is_blocked(self):
+        first = instance_row(instance_id="INST-001", parent_instance_id="INST-002")
+        second = instance_row(instance_id="INST-002", parent_instance_id="INST-003")
+        third = instance_row(instance_id="INST-003", parent_instance_id="INST-001")
+        blockers = VALIDATOR.audit([bom_row()], [first, second, third])
         self.assertTrue(any("Assembly parent cycle detected" in item for item in blockers))
 
     def test_explicit_root_and_valid_parent_chain_are_accepted(self):
