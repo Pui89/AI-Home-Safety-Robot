@@ -1,28 +1,15 @@
 from __future__ import annotations
 import json
-import math
+import sys
 from pathlib import Path
 import cadquery as cq
 
 ROOT = Path(__file__).resolve().parent.parent
+REPOSITORY_ROOT = ROOT.parent.parent
+sys.path.insert(0, str(REPOSITORY_ROOT))
+from tools.drive_interface_contract import classify_gap
 PART_DIR = ROOT / "cad" / "parts"
 OUT = ROOT / "reports" / "DRIVE_INTERFACE_GAP_AUDIT.json"
-VOLUME_TOL_MM3 = 1e-3
-CONTACT_TOL_MM = 0.01
-
-def classify_gap(distance_mm: float, intersection_volume_mm3: float,
-                 contact_tolerance_mm: float = CONTACT_TOL_MM) -> str:
-    values = (distance_mm, intersection_volume_mm3, contact_tolerance_mm)
-    if any(isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)) for value in values):
-        raise ValueError("geometry measurements and tolerance must be finite numbers")
-    if distance_mm < 0 or intersection_volume_mm3 < 0 or contact_tolerance_mm < 0:
-        raise ValueError("geometry measurements and tolerance must be non-negative")
-    if intersection_volume_mm3 > VOLUME_TOL_MM3:
-        return "INTERSECTION_FAIL"
-    if distance_mm <= contact_tolerance_mm:
-        return "GEOMETRIC_CONTACT_ONLY_NOT_PROOF_OF_JOINT"
-    return "OPEN_GAP_NOT_CONNECTED"
-
 def import_one(filename: str):
     path = PART_DIR / filename
     if not path.is_file():
