@@ -43,7 +43,7 @@ def evaluate(observations, **overrides):
 
 class PersistentEventAssessmentTests(unittest.TestCase):
     def test_persistent_run_becomes_informational_candidate_only(self):
-        result = evaluate([sample(5), sample(6), sample(8)])
+        result = evaluate([sample(5), sample(6), sample(7)])
         self.assertEqual(result["state"], "PERSISTENT_DEVIATION_CANDIDATE")
         self.assertEqual(result["consecutive_count"], 3)
         self.assertEqual(result["evidence_refs"], [
@@ -58,7 +58,7 @@ class PersistentEventAssessmentTests(unittest.TestCase):
         self.assertEqual(result["state"], "PENDING_CONFIRMATION")
 
     def test_insufficient_persistence_duration_remains_pending(self):
-        result = evaluate([sample(8), sample(9), sample(10)])
+        result = evaluate([sample(8), sample(9), sample(10)], minimum_duration_seconds=180)
         self.assertEqual(result["state"], "PENDING_CONFIRMATION")
         self.assertEqual(result["duration_seconds"], 120)
 
@@ -68,7 +68,7 @@ class PersistentEventAssessmentTests(unittest.TestCase):
 
     def test_below_direction_uses_lower_threshold(self):
         result = evaluate(
-            [sample(5, 10), sample(6, 9), sample(8, 8)],
+            [sample(5, 10), sample(6, 9), sample(7, 8)],
             direction="below", threshold=12.0)
         self.assertEqual(result["state"], "PERSISTENT_DEVIATION_CANDIDATE")
 
@@ -92,16 +92,16 @@ class PersistentEventAssessmentTests(unittest.TestCase):
         self.assertIn("latest_deviation_run_contains_excessive_gap", result["reasons"])
 
     def test_low_quality_unhealthy_or_uncalibrated_input_holds(self):
-        self.assertEqual(evaluate([sample(5), sample(6), sample(8, quality=0.2)])["state"], "HOLD")
-        self.assertEqual(evaluate([sample(5), sample(6), sample(8, sensor_state="FAULT")])["state"], "HOLD")
-        self.assertEqual(evaluate([sample(5), sample(6), sample(8, calibration_state="DUE")])["state"], "HOLD")
+        self.assertEqual(evaluate([sample(5), sample(6), sample(7, quality=0.2)])["state"], "HOLD")
+        self.assertEqual(evaluate([sample(5), sample(6), sample(7, sensor_state="FAULT")])["state"], "HOLD")
+        self.assertEqual(evaluate([sample(5), sample(6), sample(7, calibration_state="DUE")])["state"], "HOLD")
 
     def test_scope_or_evidence_mismatch_holds(self):
-        self.assertEqual(evaluate([sample(5), sample(6), sample(8, zone_id="bedroom")])["state"], "HOLD")
-        self.assertEqual(evaluate([sample(5), sample(6), sample(8, evidence_ref=" ")])["state"], "HOLD")
+        self.assertEqual(evaluate([sample(5), sample(6), sample(7, zone_id="bedroom")])["state"], "HOLD")
+        self.assertEqual(evaluate([sample(5), sample(6), sample(7, evidence_ref=" ")])["state"], "HOLD")
 
     def test_schema_extra_fields_are_rejected(self):
-        self.assertEqual(evaluate([sample(5), sample(6), sample(8, raw_frame="forbidden")])["state"], "HOLD")
+        self.assertEqual(evaluate([sample(5), sample(6), sample(7, raw_frame="forbidden")])["state"], "HOLD")
 
     def test_invalid_configuration_holds(self):
         self.assertEqual(evaluate([sample(5)], direction="sideways")["state"], "HOLD")
@@ -110,8 +110,8 @@ class PersistentEventAssessmentTests(unittest.TestCase):
         self.assertEqual(evaluate([sample(5)], maximum_gap_seconds=0)["state"], "HOLD")
 
     def test_boolean_and_extremely_large_integer_values_hold(self):
-        self.assertEqual(evaluate([sample(5), sample(6), sample(8, value=True)])["state"], "HOLD")
-        self.assertEqual(evaluate([sample(5), sample(6), sample(8, value=10 ** 10000)])["state"], "HOLD")
+        self.assertEqual(evaluate([sample(5), sample(6), sample(7, value=True)])["state"], "HOLD")
+        self.assertEqual(evaluate([sample(5), sample(6), sample(7, value=10 ** 10000)])["state"], "HOLD")
 
     def test_missing_input_and_naive_clock_hold(self):
         self.assertEqual(evaluate([])["state"], "HOLD")
