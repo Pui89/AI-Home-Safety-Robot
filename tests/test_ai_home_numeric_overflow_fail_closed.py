@@ -9,7 +9,6 @@ from pui89_home.power_telemetry_guard import PowerLimits, PowerReadings, evaluat
 from pui89_home.safety_integrity_contracts import validate_cable_route_evidence
 from pui89_home.sensor_obstruction import evaluate_sensor_obstruction
 from pui89_home.zone_configuration import validate_zone_configuration
-from pui89_home.vibration_features import VibrationInputError
 from tools.ai_home_vibration_signal import VibrationInputError as SignalInputError, time_domain_features
 from tools.drive_interface_contract import classify_gap
 from cad.ai_home_v0_3_component_input.component_provenance_gate import _finite_number
