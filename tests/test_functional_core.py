@@ -72,6 +72,10 @@ class FunctionalCoreTests(unittest.TestCase):
     def test_future_rejected(self):
         t="2026-12-31T12:01:00+00:00"
         self.assertEqual(validate_observation(obs(observed=t,received=t),now=NOW)[1],"observation_from_future")
+    def test_receive_time_cannot_be_far_in_future(self):
+        future_received="2026-12-31T12:01:00+00:00"
+        self.assertEqual(validate_observation(obs(observed=NOW,received=future_received),now=NOW)[1],
+                         "receive_time_from_future")
     def test_unhealthy_rejected(self):
         self.assertEqual(validate_observation(obs(health="disconnected"),now=NOW)[1],"sensor_not_healthy")
     def test_water_event_requires_human_review(self):

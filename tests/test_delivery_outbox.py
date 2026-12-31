@@ -181,6 +181,13 @@ class LocalNotificationOutboxTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.outbox.enqueue("k1", alert(message_en="x" * 3000), now_epoch=100)
 
+    def test_evidence_ids_must_be_plain_bounded_identifiers(self):
+        for evidence in (["user@example.com"], ["bad id"], ["x" * 129], [{"id": "obs-1"}]):
+            with self.subTest(evidence=evidence), self.assertRaisesRegex(
+                ValueError, "evidence_ids_must_be_bounded_string_list"
+            ):
+                self.outbox.enqueue("bad-evidence", alert(evidence_ids=evidence), now_epoch=100)
+
     def test_existing_wrong_schema_fails_closed(self):
         wrong_db = Path(self.temp.name) / "wrong-schema.sqlite3"
         with sqlite3.connect(wrong_db) as db:

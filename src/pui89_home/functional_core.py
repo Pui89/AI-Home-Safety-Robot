@@ -161,6 +161,8 @@ def validate_observation(observation: Observation, *, now: str,
         return False, str(exc)
     if observed > current and (observed-current).total_seconds() > allowed_future_skew_seconds:
         return False, "observation_from_future"
+    if received > current and (received-current).total_seconds() > allowed_future_skew_seconds:
+        return False, "receive_time_from_future"
     if (current-observed).total_seconds() > max_age_seconds:
         return False, "observation_stale"
     if received < observed and (observed-received).total_seconds() > allowed_future_skew_seconds:

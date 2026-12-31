@@ -35,6 +35,7 @@ _FORBIDDEN_KEYS = frozenset({
 })
 _MAX_PAYLOAD_BYTES = 16_384
 _EMAIL_PATTERN = re.compile(r"(?i)(?<![A-Z0-9._%+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}(?![A-Z0-9.-])")
+_EVIDENCE_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
 
 
 @dataclass(frozen=True)
@@ -96,7 +97,7 @@ def _validate_payload(payload: Mapping[str, Any]) -> str:
     if "evidence_ids" in payload and (
         not isinstance(payload["evidence_ids"], (list, tuple))
         or len(payload["evidence_ids"]) > 100
-        or any(not isinstance(x, str) or not x.strip() or len(x) > 200
+        or any(not isinstance(x, str) or not _EVIDENCE_ID_PATTERN.fullmatch(x)
                for x in payload["evidence_ids"])
     ):
         raise ValueError("evidence_ids_must_be_bounded_string_list")

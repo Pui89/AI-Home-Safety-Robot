@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 import hmac
 import json
+import math
 import re
 import unicodedata
 from pathlib import Path
@@ -17,6 +18,7 @@ from typing import Any, Mapping
 
 GENESIS = "GENESIS"
 MAX_RECORD_BYTES = 65_536
+MAX_METADATA_NODES = 10_000
 _EMAIL_PATTERN = re.compile(r"(?i)(?<![A-Z0-9._%+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}(?![A-Z0-9.-])")
 
 
@@ -53,28 +55,41 @@ def _reject_duplicate_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
         result[key] = value
     return result
 
-def _check_metadata(value: Any, depth: int = 0) -> None:
+def _check_metadata(value: Any, depth: int = 0, budget: list[int] | None = None) -> None:
+    if budget is None:
+        budget = [MAX_METADATA_NODES]
+    budget[0] -= 1
+    if budget[0] < 0:
+        raise ValueError("metadata_node_budget_exceeded")
     if depth > 12:
         raise ValueError("metadata_nesting_too_deep")
     if isinstance(value, Mapping):
+        if len(value) > 100:
+            raise ValueError("metadata_mapping_too_large")
         for key, child in value.items():
-            if not isinstance(key, str):
-                raise ValueError("metadata_keys_must_be_strings")
+            if not isinstance(key, str) or not key or len(key) > 128:
+                raise ValueError("metadata_key_invalid_or_too_large")
             if _normalise_key(key) in _FORBIDDEN_NORMALISED:
                 raise ValueError("sensitive_payload_key_rejected")
-            _check_metadata(child, depth + 1)
+            _check_metadata(child, depth + 1, budget)
     elif isinstance(value, (list, tuple)):
-        if len(value) > 1000:
+        if len(value) > 100:
             raise ValueError("metadata_list_too_large")
         for child in value:
-            _check_metadata(child, depth + 1)
+            _check_metadata(child, depth + 1, budget)
     elif isinstance(value, str):
-        if len(value) > 4096:
+        if len(value) > 1024:
             raise ValueError("metadata_text_too_large")
         if _EMAIL_PATTERN.search(value):
             raise ValueError("sensitive_payload_value_rejected")
-    elif value is None or isinstance(value, (bool, int, float)):
+    elif value is None or type(value) is bool:
         return
+    elif type(value) is int:
+        if not -(1 << 63) <= value <= (1 << 63) - 1:
+            raise ValueError("metadata_integer_out_of_range")
+    elif type(value) is float:
+        if not math.isfinite(value):
+            raise ValueError("metadata_number_not_finite")
     else:
         raise ValueError("metadata_value_type_unsupported")
 

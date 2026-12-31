@@ -33,6 +33,14 @@ class EventHistoryTests(unittest.TestCase):
    with self.subTest(key=key), self.assertRaises(ValueError): append_verified_event(self.path,{"event_id":"1","meta":{key:"x"}})
  def test_nan_rejected(self):
   with self.assertRaises(ValueError): append_verified_event(self.path,{"event_id":"1","score":float("nan")})
+ def test_event_history_mapping_fanout_and_key_size_are_bounded(self):
+  for metadata in ({"k":i for i in range(101)}, {"k"*129:"value"}):
+   with self.subTest(size=len(metadata)), self.assertRaises(ValueError):
+    append_verified_event(self.path,{"event_id":"bounded","metadata":metadata})
+ def test_event_history_total_metadata_node_budget_is_bounded(self):
+  metadata={"items":[[{"v":i} for i in range(100)] for _ in range(100)]}
+  with self.assertRaisesRegex(ValueError,"metadata_node_budget_exceeded"):
+   append_verified_event(self.path,{"event_id":"budget","metadata":metadata})
  def test_existing_functional_core_append_refuses_tampered_history(self):
   append_event_record(self.path,{"event_id":"one"})
   lines=self.path.read_text().splitlines()
@@ -59,6 +67,18 @@ class HouseholdNetworkTests(unittest.TestCase):
  def runcheck(self,msg=None,transport=None,**kw):
   args=dict(self.kw); args.update(kw); return evaluate_household_message(msg or self.msg,transport or self.transport,**args)
  def test_valid_message_review_only(self): self.assertEqual(self.runcheck().decision,NetworkDecision.ACCEPTED_FOR_LOCAL_REVIEW)
+ def test_evidence_ids_must_be_bounded_identifiers(self):
+  for evidence in (["user@example.com"], ["bad id"], [{"id":"obs-1"}], ["x"*129]):
+   with self.subTest(evidence=evidence):
+    payload={**self.msg.payload,"evidence_ids":evidence}
+    msg=HouseholdMessage("r1","bad-evidence",2,100,160,payload)
+    self.assertEqual(self.runcheck(msg).decision,NetworkDecision.REJECTED)
+ def test_payload_text_fields_require_bounded_strings(self):
+  for field,value in (("zone",{"room":"kitchen"}),("message_en",123),("alert_id","bad id")):
+   with self.subTest(field=field):
+    payload={**self.msg.payload,field:value}
+    msg=HouseholdMessage("r1","bad-field",2,100,160,payload)
+    self.assertEqual(self.runcheck(msg).reason,"payload_field_type_or_identifier_invalid")
  def test_tls12_rejected(self): self.assertEqual(self.runcheck(transport=TransportEvidence("TLS1.2",True,"cert1")).decision,NetworkDecision.REJECTED)
  def test_untrusted_device_rejected(self): self.assertEqual(self.runcheck(transport=TransportEvidence("TLS1.3",True,"bad")).reason,"device_not_trusted")
  def test_expired_message_rejected(self): self.assertEqual(self.runcheck(HouseholdMessage("r1","x",1,50,100,self.msg.payload)).reason,"message_expired")

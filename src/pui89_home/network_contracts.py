@@ -49,15 +49,21 @@ _FORBIDDEN = frozenset({"image", "frame", "audio", "video", "password", "token",
     "location", "coordinates", "gps", "resident_id", "person_id", "user_id",
     "device_owner", "photo", "picture", "biometric_template", "recording",
     "camera_frame", "audio_data", "video_frame", "raw_media", "birth_date",
-    "date_of_birth", "national_id", "id_number",
+    "date_of_birth", "national_id", "id_number", "phone_number", "email_address",
+    "latitude", "longitude", "ip_address", "mac_address", "serial_number", "biometric",
 })
 
 _FORBIDDEN_NORMALISED = frozenset(_normalise_key(key) for key in _FORBIDDEN)
+_IDENTIFIER = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
+MAX_METADATA_NODES = 10_000
 
 
-def _valid_metadata(value: Any, depth: int = 0) -> bool:
+def _valid_metadata(value: Any, depth: int = 0, budget: list[int] | None = None) -> bool:
     """Bound nested metadata; reject normalized sensitive keys and email-shaped values."""
-    if depth > 8:
+    if budget is None:
+        budget = [MAX_METADATA_NODES]
+    budget[0] -= 1
+    if budget[0] < 0 or depth > 8:
         return False
     if isinstance(value, Mapping):
         if len(value) > 100:
@@ -65,11 +71,11 @@ def _valid_metadata(value: Any, depth: int = 0) -> bool:
         return all(
             isinstance(key, str) and 0 < len(key) <= 128
             and _normalise_key(key) not in _FORBIDDEN_NORMALISED
-            and _valid_metadata(child, depth + 1)
+            and _valid_metadata(child, depth + 1, budget)
             for key, child in value.items()
         )
     if isinstance(value, (list, tuple)):
-        return len(value) <= 100 and all(_valid_metadata(child, depth + 1) for child in value)
+        return len(value) <= 100 and all(_valid_metadata(child, depth + 1, budget) for child in value)
     if isinstance(value, str):
         return len(value) <= 1024 and _EMAIL_PATTERN.search(value) is None
     if value is None or type(value) in (bool, int):
@@ -77,6 +83,22 @@ def _valid_metadata(value: Any, depth: int = 0) -> bool:
     if type(value) is float:
         return math.isfinite(value)
     return False
+
+
+def _valid_payload_fields(payload: Mapping[str, Any]) -> bool:
+    if not isinstance(payload.get("alert_id"), str) or not _IDENTIFIER.fullmatch(payload["alert_id"]):
+        return False
+    for field in ("observed_at", "zone", "signal", "severity", "message_en", "message_th"):
+        if field in payload:
+            value = payload[field]
+            if not isinstance(value, str) or not value or len(value) > 1024 or _EMAIL_PATTERN.search(value):
+                return False
+    if "evidence_ids" in payload:
+        values = payload["evidence_ids"]
+        if (not isinstance(values, (list, tuple)) or len(values) > 100
+                or any(not isinstance(item, str) or not _IDENTIFIER.fullmatch(item) for item in values)):
+            return False
+    return True
 
 
 def _digest(payload: Mapping[str, Any]) -> str:
@@ -133,6 +155,8 @@ def evaluate_household_message(message: HouseholdMessage, transport: TransportEv
         return reject("execution_must_remain_unauthorized")
     if not _valid_metadata(message.payload):
         return reject("payload_contains_sensitive_or_unbounded_nested_value")
+    if not _valid_payload_fields(message.payload):
+        return reject("payload_field_type_or_identifier_invalid")
     try:
         digest = _digest(message.payload)
     except (TypeError, ValueError):
