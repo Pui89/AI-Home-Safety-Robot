@@ -32,7 +32,7 @@ _FORBIDDEN = frozenset({
     "location", "coordinates", "gps", "resident_id", "person_id", "user_id",
     "device_owner", "photo", "picture", "biometric_template", "recording",
     "camera_frame", "audio_data", "video_frame", "raw_media", "birth_date",
-    "date_of_birth", "national_id", "id_number",
+    "date_of_birth", "national_id", "id_number", "phone_number", "email_address",
 })
 
 _FORBIDDEN_NORMALISED = frozenset(_normalise_key(key) for key in _FORBIDDEN)
