@@ -2,8 +2,9 @@
 
 **Status:** Geometry smoke test passed. Reference-only. Not a native assembly, not a component layout, not a manufacturing release.
 
-- Provisional owner target: W 270 × D 320 × H 304 mm.
-- Historical R05: W 260 × D 315 × H 334 mm; reference-only and not for manufacture.
+- Controlled envelope: W 270 × D 320 × H 304 mm, read from `../AI_HOME_MASTER_ENVELOPE.json`.
+- This is the sole nominal external envelope for all generated AI HOME CAD reference sets; do not override dimensions locally.
+- Historical R05: W 260 × D 315 × H 334 mm; evidence only, not an active design target and not used by this generator.
 - Coordinate system: X width centred at 0; Y depth centred at 0; Z height from floor datum Z=0.
 - Generator: `build_ai_home_rev_x1_reference.py` (CadQuery 2.8+).
 - Test: `test_geometry.py`.
