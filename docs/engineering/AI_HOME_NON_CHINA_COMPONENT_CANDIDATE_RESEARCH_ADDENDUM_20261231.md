@@ -130,3 +130,55 @@ This section records company-level manufacturing-footprint evidence discovered i
 - OMRON D6T production-plant statement and production footprint: https://www.omron.com/global/en/news/2012/06/e0627.html ; https://www.omron.com/global/en/news/2023/05/c0511.html ; https://www.omron.com/global/en/assets/file/ir/irlib/annual_securities_report_2023e.pdf
 
 **Disposition:** no change to candidate approval status and no BOM additions. These findings narrow the evidence gap but do not close G05 or G07. No supplier has been contacted; no inquiry, quote, sample request, RFQ, CAD request or purchase has been made.
+
+
+## 6.5 Primary-source recheck — 1 January 2027
+
+A second public-source pass checked whether the current candidate evidence is strong enough to promote any item into the BOM. It is not. The following details are added to prevent family-level or company-level claims from being mistaken for exact product qualification.
+
+### Sensirion SHT41-AD1F — exact product page reconfirmed; ZCOR-6 remains HOLD
+
+The current manufacturer catalog page for SHT41-AD1F identifies a filtered sensor variant and lists typical RH accuracy 1.8 %RH (maximum 2.5 %RH), typical temperature accuracy 0.2 °C, RH response time 4 s, temperature response time 2 s, 1.08–3.6 V supply, I²C, 0.4 µA average supply current and 1.5 × 1.5 × 0.69 mm package. The page exposes the variant SHT41-AD1F-R2 and links the SHT4x datasheet dated April 2025. These are useful exact product-family inputs for a future PCB footprint and signal/power design, but they do not establish the production site of an individual lot, wafer/package sub-tier origin, assembly route, or beneficial ownership/control for the supplied part. Sensirion's documented China manufacturing footprint therefore keeps this candidate on HOLD pending product/lot-specific origin evidence. Do not use it in a released BOM.
+
+### OMRON D6T-44L-06 — stronger Japan production-site lead, still not product-lot COO
+
+OMRON's current D6T catalog/datasheet A274-E1-07 includes the D6T-44L-06 mechanical drawing and connector pinout. The manufacturer product announcement identifies the D6T-44L-06 as a 4 × 4 array, dimensions 18 × 14 × 8.8 mm, I²C output and target temperature detection range 5–50 °C with stated output accuracy within ±1.5 °C; the same announcement names OMRON Switch & Devices Corporation as production plant. OMRON's corporate 2010 announcement identifies the switch-and-devices operation and its Okayama location; OMRON's 2023 domestic production-site table identifies the Kurayoshi, Tottori site as producing sensors and modules. These are mutually supportive company/site leads, but the public material reviewed still does not unambiguously bind a current D6T-44L-06 orderable lot to that exact Japanese manufacturing site or disclose all MEMS/ASIC/sub-tier origins. The model remains HOLD under ZCOR-6 until exact lot/site and upstream evidence exist.
+
+### Dexmart AWJ — source-quality qualification
+
+The accessible AWJ Series technical listing is on the COMPUTEX exhibition directory, not a controlled manufacturer-issued datasheet. It states 48 VDC, 200 W, 134 mm wheel diameter (customizable), 95 mm module length, up to 100 kg single-wheel payload, 1.0 m/s maximum vehicle speed, dual encoder, optional electromagnetic brake and EtherCAT/CANopen/Modbus. It also claims Made in Taiwan. This is a discovery lead only. No controlled MPN, wheel-inclusive mass, dimensioned drawing, rated torque/speed curve, continuous/peak current, thermal duty, brake MPN, native CAD or official product revision was found in the reviewed public source set. The 134 mm standard wheel also does not match the current 80 mm reference geometry. Keep HOLD; do not substitute or redesign around it.
+
+### PowerTech Systems PowerBrick 12V-7.5Ah Pro — current source pair consistent, cell provenance unresolved
+
+The manufacturer's current product page and linked current PDF both report 12.8 V, 7.5 Ah, 96 Wh, 0.92 kg, 151 × 65 × 92 mm, 15 A continuous discharge, 20 A for less than 30 s, 105 A ±10 A for up to 100 ms, built-in BMS and IP65. The current PDF identifies the pack label as PowerBrick 12-7.5-Pro and shows Faston 6.35 mm terminals. These are stronger configuration and envelope inputs than the legacy 2017 PDF, which remains recorded as conflicting historical evidence. No cell manufacturer, cell MPN/COO, BMS component provenance, actual pack assembly site for this exact revision, charger pairing, series-system fault coordination or sub-tier origin has been verified. HOLD; no charging or procurement.
+
+### FAULHABER 3216.R0095 and ElectroCraft MPW52 — configured-product data not enough for ZCOR-6
+
+The FAULHABER eShop currently exposes the configured part number 3216.R0095 and lists a 55.5 mm configured length, 32 mm diameter and 136 g mass. This improves the mechanical mass/envelope evidence but does not resolve the group's disclosed China production footprint or exact MPN-to-site route. ElectroCraft's MPW52 product page and datasheet provide useful family/configuration torque, speed and current data, but the manufacturer discloses manufacturing sites in the USA, Taiwan and China without tying the exact MPW52 MPN to a single site. Both remain HOLD (and the four-unit MPW52-600 mass screen remains REJECT for the current 4–6 kg complete-robot target).
+
+### Source-quality and decision register
+
+| Candidate | New source-quality result | Technical use permitted now | ZCOR-6 / BOM decision |
+|---|---|---|---|
+| SHT41-AD1F / SHT41-AD1F-R2 | Exact current product catalog page and linked SHT4x datasheet found | Preliminary footprint and sensor-interface design input only | HOLD; not approved |
+| D6T-44L-06 | Current official catalog drawing plus OMRON product and production-site announcements found | Preliminary envelope, connector and sensor-coverage study only | HOLD pending exact lot/site/sub-tier evidence |
+| Dexmart AWJ | Exhibition-directory listing only; no controlled manufacturer datasheet found | Discovery lead only; do not freeze CAD or electrical inputs | HOLD; not approved |
+| PowerBrick 12V-7.5Ah Pro | Current manufacturer page and linked PDF agree; legacy 2017 conflict retained | Preliminary mass/envelope and current-limit screening only | HOLD; not approved |
+| FAULHABER 3216.R0095 | Exact configured manufacturer product page found | Preliminary mass/envelope/gear ratio study only | HOLD; not approved |
+| ElectroCraft MPW52 | Manufacturer product page and family datasheet available; group has China sites | Preliminary torque/current/mass exclusion analysis only | HOLD for origin; 600-stack four-drive layout rejected |
+
+**Official/public sources checked in this pass**
+- Sensirion SHT41-AD1F product page: https://sensirion.com/products/catalog/SHT41-AD1F
+- Sensirion SHT4x datasheet (April 2025): https://sensirion.com/media/documents/33FD6951/662A593A/HT_DS_Datasheet_SHT4x.pdf
+- OMRON D6T catalog/datasheet A274-E1-07: https://components.omron.com/us-en/datasheet_pdf/A274-E1-07.pdf
+- OMRON D6T-44L-06 product announcement: https://www.omron.com/media/press/2012/06/e0627.html
+- OMRON Switch & Devices establishment/site announcement: https://www.omron.com/media/press/2010/03/e0331.html
+- OMRON 2023 domestic production-site table: https://www.omron.com/global/en/news/2023/05/c0511.html
+- COMPUTEX AWJ Series listing (exhibition directory, not manufacturer datasheet): https://www.computextaipei.com.tw/en/product/CBA4659B8C39B7F7FDF1E460B5B5CAE42F29A496040D2911/info.html
+- PowerBrick current product page: https://www.powertechsystems.eu/products/12v-lithium-battery-pack-powerbrick/7-5ah-12v-lithium-ion-battery-pack-powerbrick/
+- PowerBrick current linked datasheet: https://www.powertechsystems.eu/wp-content/uploads/specs/PowerBrick_PRO%2B_12V_7.5Ah_Lithium-Ion_battery.pdf
+- FAULHABER configured part page: https://eshop.faulhaber.com/en/combination/3774688f6dc450547faf3b87bda4c4eb
+- ElectroCraft MPW52 product page: https://electrocraft.com/products/gearmotors/MPW52/
+- ElectroCraft MPW52 datasheet: https://electrocraft.com/files/downloads/Datasheets/gearmotors/MPW52-DataSheet-US.pdf
+
+**Disposition:** no candidate promoted; no BOM/instance register change; G05/G07/G08 remain open. This pass adds documentary specificity, not engineering approval. No supplier contact, quote, sample, purchase, assembly, charging, energisation, powered movement or EVT occurred.
