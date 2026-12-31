@@ -567,3 +567,13 @@ These candidates were added after a further public-capability search. Their publ
 
 **Mandatory non-confidential screen questions for every candidate:** (a) exact contracting entity and actual work site; (b) IN-HOUSE / SUBCONTRACTED / NOT AVAILABLE per work package; (c) one-off EVT support; (d) named engineering lead and competency; (e) customer ownership of all native CAD, drawings, source, tooling and test data; (f) no substitution without written PUI89 approval; (g) complete manufacturer/site/COO/ownership and sub-tier traceability with no China-origin/control; (h) ability to work from PUI89-controlled design without taking design authority; (i) sample anonymized DFM, first-article, inspection and as-built records; (j) zero-cost capability screening before any separate paid scope. Any answer not evidenced remains HOLD.
 
+
+
+### 14.4 Automated release-artifact inventory
+
+The repository now includes `cad/ai_home_v0_2/audit_cad_release_artifacts.py`. It inventories repository-owned release artifacts, records SHA-256 and file size for each discovered file, and returns exit code 2 with `HOLD` when a required category is missing. Required categories are native FreeCAD master (`.FCStd`), STEP/STP exports, STL meshes, editable DXF drawings, controlled PDF drawings, KiCad schematic and KiCad PCB source.
+
+**Current exact repository-tree inventory at commit `dadfa98ee54a29af39b0058e826baf71cdc13981` (before adding this audit utility):** 0 files in each of the seven required categories. The Git tree contained 165 tracked files and no `.FCStd`, STEP/STP, STL, DXF, PDF, `.kicad_sch` or `.kicad_pcb` artifacts. This is an explicit absence finding, not a claim that no earlier untracked/local files exist.
+
+The audit utility is designed to make this gap reproducible on GitHub Actions. File presence will only change the status to `PRESENT_REQUIRES_TECHNICAL_VALIDATION`; it will never return a manufacturing-release PASS. Native FreeCAD recompute/reopen, drawing/model checks, actual supplier evidence, electrical review, physical tests and founder release authorization remain separate gates.
+
