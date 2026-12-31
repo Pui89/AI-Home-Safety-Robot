@@ -30,33 +30,38 @@ class CameraPrivacyAssessment:
 
 def evaluate_camera_privacy(inputs: CameraPrivacyInputs) -> CameraPrivacyAssessment:
     """Return capture permission for one camera; remote shutter commands never open it."""
+    denied = (False, False)
     if not isinstance(inputs, CameraPrivacyInputs):
-        return CameraPrivacyAssessment("UNKNOWN", "HOLD", False, False, ("invalid_camera_privacy_input",))
+        return CameraPrivacyAssessment("UNKNOWN", "HOLD", *denied, ("invalid_camera_privacy_input",))
 
     camera_id = inputs.camera_id if isinstance(inputs.camera_id, str) and inputs.camera_id.strip() else "UNKNOWN"
     if camera_id == "UNKNOWN":
-        return CameraPrivacyAssessment(camera_id, "HOLD", False, False, ("camera_id_missing",))
+        return CameraPrivacyAssessment(camera_id, "HOLD", *denied, ("camera_id_missing",))
 
+    if not isinstance(inputs.remote_open_command, bool):
+        return CameraPrivacyAssessment(camera_id, "HOLD", *denied, ("remote_command_state_unknown",))
     if inputs.remote_open_command:
-        return CameraPrivacyAssessment(camera_id, "REMOTE_COMMAND_REJECTED", False, False, ("remote_open_prohibited",))
+        return CameraPrivacyAssessment(camera_id, "REMOTE_COMMAND_REJECTED", *denied, ("remote_open_prohibited",))
 
-    if inputs.shutter_state not in ("OPEN", "CLOSED", "UNKNOWN", "FAULT"):
-        return CameraPrivacyAssessment(camera_id, "HOLD", False, False, ("invalid_shutter_state",))
+    if not isinstance(inputs.shutter_state, str) or inputs.shutter_state not in ("OPEN", "CLOSED", "UNKNOWN", "FAULT"):
+        return CameraPrivacyAssessment(camera_id, "HOLD", *denied, ("invalid_shutter_state",))
     if not isinstance(inputs.hardware_capture_inhibit_asserted, bool):
-        return CameraPrivacyAssessment(camera_id, "HOLD", False, False, ("hardware_inhibit_state_unknown",))
+        return CameraPrivacyAssessment(camera_id, "HOLD", *denied, ("hardware_inhibit_state_unknown",))
     if not isinstance(inputs.startup_complete, bool) or not isinstance(inputs.owner_capture_permission, bool):
-        return CameraPrivacyAssessment(camera_id, "HOLD", False, False, ("permission_or_startup_state_unknown",))
+        return CameraPrivacyAssessment(camera_id, "HOLD", *denied, ("permission_or_startup_state_unknown",))
+    if not isinstance(inputs.sensor_state, str):
+        return CameraPrivacyAssessment(camera_id, "HOLD", *denied, ("shutter_or_inhibit_sensor_state_invalid",))
 
     if inputs.shutter_state != "OPEN":
-        return CameraPrivacyAssessment(camera_id, inputs.shutter_state, False, False, ("shutter_not_confirmed_open",))
+        return CameraPrivacyAssessment(camera_id, inputs.shutter_state, *denied, ("shutter_not_confirmed_open",))
     if inputs.hardware_capture_inhibit_asserted:
-        return CameraPrivacyAssessment(camera_id, "HARDWARE_INHIBIT_ACTIVE", False, False, ("hardware_capture_inhibit_asserted",))
+        return CameraPrivacyAssessment(camera_id, "HARDWARE_INHIBIT_ACTIVE", *denied, ("hardware_capture_inhibit_asserted",))
     if inputs.sensor_state != "HEALTHY":
-        return CameraPrivacyAssessment(camera_id, "HOLD", False, False, ("shutter_or_inhibit_sensor_not_healthy",))
+        return CameraPrivacyAssessment(camera_id, "HOLD", *denied, ("shutter_or_inhibit_sensor_not_healthy",))
     if not inputs.startup_complete:
-        return CameraPrivacyAssessment(camera_id, "HOLD", False, False, ("startup_not_complete",))
+        return CameraPrivacyAssessment(camera_id, "HOLD", *denied, ("startup_not_complete",))
     if not inputs.owner_capture_permission:
-        return CameraPrivacyAssessment(camera_id, "OWNER_PERMISSION_REQUIRED", False, False, ("owner_capture_permission_missing",))
+        return CameraPrivacyAssessment(camera_id, "OWNER_PERMISSION_REQUIRED", *denied, ("owner_capture_permission_missing",))
 
     return CameraPrivacyAssessment(
         camera_id,
