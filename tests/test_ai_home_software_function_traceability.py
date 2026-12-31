@@ -69,8 +69,11 @@ class SoftwareTraceTests(unittest.TestCase):
   self.assertEqual(rows["MFR-093"]["code_reference"],"src/pui89_home/local_access.py")
   self.assertEqual(rows["MFR-093"]["test_reference"],"tests/test_ai_home_local_access.py")
   self.assertEqual(rows["MFR-094"]["software_status"],"SOFTWARE_CONTRACT_TESTED")
-  self.assertIn("notification transport/delivery",rows["MFR-094"]["remaining_product_boundary"])
-  self.assertIn("no durable storage",rows["MFR-094"]["remaining_product_boundary"])
+  self.assertEqual(rows["MFR-094"]["code_reference"],"src/pui89_home/local_observation_runtime.py")
+  self.assertEqual(rows["MFR-094"]["test_reference"],"tests/test_ai_home_local_observation_runtime.py")
+  self.assertIn("Persistent SQLite metadata-only notification queue",rows["MFR-094"]["remaining_product_boundary"])
+  self.assertIn("caller-reported",rows["MFR-094"]["remaining_product_boundary"])
+  self.assertIn("no notification transport",rows["MFR-094"]["remaining_product_boundary"])
 
   self.assertEqual(rows["MFR-034"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-035"]["software_status"],"SOFTWARE_CONTRACT_TESTED")
