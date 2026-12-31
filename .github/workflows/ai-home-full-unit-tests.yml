@@ -9,6 +9,7 @@ on:
       - "tools/**"
       - "tests/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
   pull_request:
     branches: [main]
     paths:
@@ -17,6 +18,7 @@ on:
       - "tools/**"
       - "tests/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
   workflow_dispatch:
 
 permissions:
