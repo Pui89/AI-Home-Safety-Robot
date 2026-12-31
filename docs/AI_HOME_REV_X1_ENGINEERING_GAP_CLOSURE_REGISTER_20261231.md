@@ -44,13 +44,13 @@ Parallel work is allowed only where dependencies are independent (for example, r
 
 ## Software evidence — separate from engineering gates
 
-The latest previously completed Full Fast Track on commit `a6ad361e3542b2a859f750f9275242943873fde2` completed all three jobs successfully: 79 automated tests, reference drawing validation, repository hygiene/security checks, native FreeCAD HOLD generation and independent second-process reopen. The reopen evidence explicitly reported zero verified components. A subsequent code change adds rejection of the ISO alpha-3 country code `CHN` to both CadQuery and native FreeCAD origin guards; its new workflow result must be read from GitHub Actions before claiming it passed.
+The latest Full Fast Track Run #48 on code commit `c28c7fa1ac44b46a73fdc852a492c04a80a11944` completed all three jobs successfully: 80 automated tests (58 repository Python + 22 CadQuery), reference drawing validation, repository hygiene/security checks, native FreeCAD HOLD generation and independent second-process reopen. The reopen evidence explicitly reported zero verified components. The code change rejects the ISO alpha-3 country code `CHN` in both CadQuery and native FreeCAD origin guards. Evidence: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52973953074 ; artifact: https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52973953074/artifacts/18332284030.
 
 A passing software workflow cannot close G-01 through G-11.
 
 ## Current disposition
 
-**Software/CAD automation:** latest completed run passed; subsequent origin-code hardening is awaiting its own run result.  
+**Software/CAD automation:** Full Fast Track Run #48 passed (80 automated tests); CHN country-code hardening is included and tested.  
 **Product engineering:** HOLD.  
 **Factory qualification:** HOLD.  
 **G2 / manufacturing release:** HOLD.
