@@ -100,7 +100,7 @@ def build_environmental_snapshot(
         if not isinstance(observation, dict):
             return _hold(f"reading_{index}_observation_invalid")
         kind = observation.get("kind")
-        if kind not in _SUPPORTED:
+        if not isinstance(kind, str) or kind not in _SUPPORTED:
             return _hold(f"reading_{index}_kind_unsupported")
         if kind in accepted:
             return _hold(f"duplicate_kind:{kind}")
@@ -164,7 +164,7 @@ def build_environmental_snapshot(
         "readings": accepted,
         "sample_count": len(accepted),
         "time_span_seconds": skew,
-        "latest_age_seconds": max((now_value - t).total_seconds() for t in timestamps),
+        "oldest_reading_age_seconds": max((now_value - t).total_seconds() for t in timestamps),
         "evidence_refs": sorted(item["evidence_ref"] for item in accepted.values()),
         "condensation_assessment": condensation,
         "reasons": [
