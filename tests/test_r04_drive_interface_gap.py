@@ -1,6 +1,6 @@
 import math
 import unittest
-from tools.drive_interface_gap_audit import classify_gap
+from tools.drive_interface_contract import classify_gap
 
 class DriveInterfaceGapAuditTests(unittest.TestCase):
     def test_open_gap_is_not_connected(self):
