@@ -1,0 +1,151 @@
+"""Synthetic regression tests for AI HOME supervision reference logic."""
+import sys
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from pui89_home.observation import SensorObservation
+from pui89_home.supervision import (
+    assess_calibration_status, assess_environmental_change, assess_heartbeat,
+    assess_sensor_agreement, assess_startup_self_check,
+)
+
+NOW = datetime(2027, 1, 1, tzinfo=timezone.utc)
+
+
+def reading(sensor_id, value, **overrides):
+    fields = dict(
+        sample_id=f"sample-{sensor_id}", sensor_id=sensor_id,
+        source_ref="synthetic-test-fixture", unit="degC",
+        observed_at="2027-01-01T00:00:00+00:00",
+        received_at="2027-01-01T00:00:00+00:00",
+        value=value, uncertainty=0.1, sensor_healthy=True,
+        calibration_valid=True, provenance_verified=True,
+    )
+    fields.update(overrides)
+    return SensorObservation(**fields)
+
+
+class SensorAgreementTests(unittest.TestCase):
+    def assess(self, readings, tolerance=0.5):
+        return assess_sensor_agreement(readings, now=NOW, max_age_seconds=2,
+                                       maximum_absolute_difference=tolerance)
+
+    def test_matching_readings_are_reviewable_not_truth(self):
+        result = self.assess([reading("a", 20.0), reading("b", 20.2)])
+        self.assertEqual(result.status, "SENSOR_AGREEMENT_FOR_HUMAN_REVIEW")
+        self.assertFalse(result.execution_authority)
+
+    def test_disagreement_is_explicit(self):
+        result = self.assess([reading("a", 20.0), reading("b", 22.0)])
+        self.assertEqual(result.status, "SENSOR_DISAGREEMENT_REVIEW_REQUIRED")
+        self.assertAlmostEqual(result.measured_value, 2.0)
+
+    def test_single_reading_holds(self):
+        self.assertEqual(self.assess([reading("a", 20)]).status, "HOLD")
+
+    def test_mixed_units_hold(self):
+        self.assertEqual(self.assess([reading("a", 20),
+                                     reading("b", 68, unit="degF")]).status, "HOLD")
+
+    def test_stale_reading_holds(self):
+        result = self.assess([reading("a", 20), reading(
+            "b", 20, observed_at="2026-12-31T23:00:00+00:00",
+            received_at="2026-12-31T23:00:00+00:00")])
+        self.assertEqual(result.status, "HOLD")
+
+    def test_uncalibrated_reading_holds(self):
+        self.assertEqual(self.assess([reading("a", 20),
+                                      reading("b", 20, calibration_valid=False)]).status, "HOLD")
+
+    def test_invalid_tolerance_holds(self):
+        result = assess_sensor_agreement([reading("a", 20), reading("b", 20)],
+                                         now=NOW, max_age_seconds=2,
+                                         maximum_absolute_difference=float("nan"))
+        self.assertEqual(result.status, "HOLD")
+
+
+class CalibrationStatusTests(unittest.TestCase):
+    def test_calibration_current(self):
+        result = assess_calibration_status(
+            last_calibrated_at="2026-12-01T00:00:00+00:00",
+            calibration_due_at="2027-02-01T00:00:00+00:00", now=NOW)
+        self.assertEqual(result.status, "CALIBRATION_CURRENT_FOR_REVIEW")
+
+    def test_calibration_due(self):
+        result = assess_calibration_status(
+            last_calibrated_at="2026-11-01T00:00:00+00:00",
+            calibration_due_at="2026-12-01T00:00:00+00:00", now=NOW)
+        self.assertEqual(result.status, "CALIBRATION_DUE")
+
+    def test_missing_timezone_holds(self):
+        result = assess_calibration_status(
+            last_calibrated_at="2026-12-01T00:00:00",
+            calibration_due_at="2027-02-01T00:00:00+00:00", now=NOW)
+        self.assertEqual(result.status, "HOLD")
+
+    def test_due_before_last_calibration_holds(self):
+        result = assess_calibration_status(
+            last_calibrated_at="2026-12-01T00:00:00+00:00",
+            calibration_due_at="2026-11-01T00:00:00+00:00", now=NOW)
+        self.assertEqual(result.status, "HOLD")
+
+
+class HeartbeatTests(unittest.TestCase):
+    def test_fresh_heartbeat_is_not_watchdog_proof(self):
+        result = assess_heartbeat(last_heartbeat_at="2027-01-01T00:00:00+00:00",
+                                  now=NOW, maximum_age_seconds=1)
+        self.assertEqual(result.status, "HEARTBEAT_FRESH_NOT_WATCHDOG_VERIFIED")
+        self.assertFalse(result.execution_authority)
+
+    def test_stale_heartbeat_requires_safe_hold(self):
+        result = assess_heartbeat(last_heartbeat_at="2026-12-31T23:59:00+00:00",
+                                  now=NOW, maximum_age_seconds=1)
+        self.assertEqual(result.status, "SAFE_HOLD_REQUIRED")
+
+    def test_future_heartbeat_holds(self):
+        result = assess_heartbeat(last_heartbeat_at="2027-01-01T00:00:01+00:00",
+                                  now=NOW, maximum_age_seconds=1)
+        self.assertEqual(result.status, "HOLD")
+
+
+class EnvironmentalChangeTests(unittest.TestCase):
+    def test_change_threshold_requests_review(self):
+        result = assess_environmental_change(baseline_value=20, current_value=22,
+                                             threshold=2)
+        self.assertEqual(result.status, "CHANGE_REVIEW_REQUIRED")
+
+    def test_below_threshold_is_not_safety_clearance(self):
+        result = assess_environmental_change(baseline_value=20, current_value=21,
+                                             threshold=2)
+        self.assertEqual(result.status, "NO_CONFIGURED_CHANGE_TRIGGER")
+        self.assertFalse(result.execution_authority)
+
+    def test_negative_baseline_is_supported(self):
+        result = assess_environmental_change(baseline_value=-10, current_value=-7,
+                                             threshold=2)
+        self.assertEqual(result.status, "CHANGE_REVIEW_REQUIRED")
+
+    def test_nan_is_rejected(self):
+        self.assertEqual(assess_environmental_change(
+            baseline_value=20, current_value=float("nan"), threshold=1).status, "HOLD")
+
+
+class StartupSelfCheckTests(unittest.TestCase):
+    def test_all_declared_checks_still_require_hardware_authority(self):
+        result = assess_startup_self_check({"config": True, "software": True})
+        self.assertEqual(result.status, "SOFTWARE_SELF_CHECK_COMPLETE_HARDWARE_AUTHORITY_REQUIRED")
+        self.assertFalse(result.execution_authority)
+
+    def test_any_failed_check_holds(self):
+        result = assess_startup_self_check({"config": True, "sensor": False})
+        self.assertEqual(result.status, "HOLD")
+
+    def test_empty_check_set_holds(self):
+        self.assertEqual(assess_startup_self_check({}).status, "HOLD")
+
+
+if __name__ == "__main__":
+    unittest.main()

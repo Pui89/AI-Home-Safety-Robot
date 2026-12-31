@@ -18,3 +18,10 @@ This increment adds dependency-free, deterministic reference logic for three sof
 ## Explicit non-claims
 
 Passing unit tests establishes only deterministic behavior of these Python functions against synthetic test cases. It does not establish physical shutter operation, independent capture inhibition, sensor calibration, true data provenance, persistence, offline product operation, alert delivery, robot motion, safe stopping, battery/electrical protection, EMC, certification or any MFR implementation/verification PASS. No MFR status is promoted by this software-only increment.
+
+
+## Supervision increment — 1 January 2027
+
+Added `src/pui89_home/supervision.py` with configurable same-unit sensor disagreement checks, calibration due-date supervision, timestamped heartbeat freshness, threshold-based informational environmental-change review, and software startup self-check contracts.
+
+Related function areas: MFR-016–MFR-018, MFR-029, MFR-031, MFR-045, MFR-048, MFR-068, MFR-071, MFR-089 and MFR-090. These are reference algorithms only. They do not calibrate sensors, validate sensor truth, implement a hardware watchdog, control startup/power, detect actual environmental hazards, or authorise motion. No function status is promoted.
