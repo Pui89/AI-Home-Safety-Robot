@@ -14,9 +14,13 @@ import hashlib
 import json
 import math
 import re
+import sys
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from component_provenance_gate import ProvenanceGateError, verify_component_evidence
+
 COMPONENT_COLUMNS = {
     "component_id", "part_id", "description", "manufacturer",
     "manufacturer_part_number", "manufacturer_revision", "quantity_per_robot",
@@ -34,6 +38,10 @@ EVIDENCE_COLUMNS = {
     "evidence_id", "subject_id", "evidence_type", "issuer", "document_number",
     "document_revision", "document_date", "document_path", "sha256",
     "review_status", "reviewer", "review_date", "claim_scope",
+    "source_url", "manufacturer", "mpn", "country_of_origin", "manufacturing_site",
+    "lot_or_serial", "legal_entity", "beneficial_owner_chain_json",
+    "subtier_provenance_chain_json", "as_of_date", "approved_by",
+    "approval_reference", "approved_at_utc", "test_fixture_only",
 }
 UNKNOWN = {"", "TBD", "UNKNOWN", "N/A", "NOT VERIFIED", "HOLD", "NONE"}
 CHINA = {
@@ -117,7 +125,7 @@ def parse_json_object(raw: str, label: str, blockers: list[str]) -> dict | None:
     return value
 
 
-def audit(package: Path) -> dict:
+def audit(package: Path, allow_test_fixtures: bool = False) -> dict:
     blockers: list[str] = []
     manifest_path = package / "manifest.json"
     if not manifest_path.is_file():
@@ -171,10 +179,72 @@ def audit(package: Path) -> dict:
                       "reviewer", "review_date", "claim_scope"):
             if text(row, field).upper() in UNKNOWN:
                 blockers.append(f"{tag}: {field} unresolved")
-        if text(row, "review_status").upper() != "PRIMARY_SOURCE_REVIEWED":
-            blockers.append(f"{tag}: review_status must be PRIMARY_SOURCE_REVIEWED")
+        review_status = text(row, "review_status").upper()
+        fixture_row = text(row, "test_fixture_only").lower() == "true"
+        if review_status != "PRIMARY_SOURCE_REVIEWED":
+            if not (allow_test_fixtures and fixture_row and review_status == "TEST_FIXTURE_ONLY"):
+                blockers.append(f"{tag}: review_status must be PRIMARY_SOURCE_REVIEWED (or TEST_FIXTURE_ONLY in explicit test mode)")
         path = safe_file(package, text(row, "document_path"), tag + " document", blockers)
         check_hash(path, text(row, "sha256"), tag, blockers)
+
+    def provenance_record(eid: str):
+        source = evidence_by_id.get(eid)
+        if source is None:
+            return None
+        def parse_chain(field: str):
+            raw = text(source, field)
+            try:
+                return json.loads(raw) if raw else None
+            except json.JSONDecodeError:
+                return None
+        return {
+            "file": text(source, "document_path"), "sha256": text(source, "sha256"),
+            "source_url": text(source, "source_url"), "issuer": text(source, "issuer"),
+            "evidence_type": text(source, "evidence_type"), "document_date": text(source, "document_date"),
+            "manufacturer": text(source, "manufacturer"), "mpn": text(source, "mpn"),
+            "subject": text(source, "subject_id"),
+            "test_fixture_only": text(source, "test_fixture_only").lower() == "true",
+            "country_of_origin": text(source, "country_of_origin"),
+            "manufacturing_site": text(source, "manufacturing_site"),
+            "lot_or_serial": text(source, "lot_or_serial"),
+            "legal_entity": text(source, "legal_entity"),
+            "beneficial_owner_chain": parse_chain("beneficial_owner_chain_json"),
+            "subtier_provenance_chain": parse_chain("subtier_provenance_chain_json"),
+            "as_of_date": text(source, "as_of_date"),
+            "approved_by": text(source, "approved_by"),
+            "approval_reference": text(source, "approval_reference"),
+            "approved_at_utc": text(source, "approved_at_utc"),
+        }
+
+    provenance_complete_count = 0
+    for row in components:
+        cid = text(row, "component_id")
+        refs = {item.strip() for item in text(row, "evidence_ids").split(";") if item.strip()}
+        def records(kind):
+            return [
+                provenance_record(eid) for eid in refs
+                if eid in evidence_by_id and text(evidence_by_id[eid], "evidence_type") == kind
+            ]
+        def exactly_one(kind):
+            matches = records(kind)
+            if len(matches) != 1:
+                blockers.append(f"Component {cid or '?'} provenance gate: requires exactly one {kind} record; found {len(matches)}")
+            return matches[0] if len(matches) == 1 else None
+        component_evidence = {
+            "id": cid, "manufacturer": text(row, "manufacturer"),
+            "mpn": text(row, "manufacturer_part_number"),
+            "country_of_origin": text(row, "actual_country_of_origin"),
+            "datasheet_evidence": exactly_one("manufacturer_datasheet"),
+            "step_evidence": exactly_one("manufacturer_step"),
+            "origin_evidence": records("lot_country_of_origin"),
+            "ownership_evidence": exactly_one("beneficial_ownership"),
+            "approval_evidence": exactly_one("founder_approval"),
+        }
+        try:
+            verify_component_evidence(component_evidence, package, allow_test_fixtures=allow_test_fixtures)
+            provenance_complete_count += 1
+        except ProvenanceGateError as exc:
+            blockers.append(f"Component {cid or '?'} provenance gate: {exc}")
 
     for row_num, row in enumerate(components, 2):
         cid = text(row, "component_id")
@@ -284,6 +354,9 @@ def audit(package: Path) -> dict:
         "component_rows": len(components),
         "interface_rows": len(interfaces),
         "evidence_rows": len(evidence),
+        "provenance_required_evidence_groups": 5,
+        "provenance_complete_component_count": provenance_complete_count,
+        "test_fixture_mode": allow_test_fixtures,
         "blocker_count": len(blockers),
         "blockers": blockers,
         "limitations": [

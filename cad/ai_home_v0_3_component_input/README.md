@@ -32,3 +32,12 @@ python -m unittest discover -s tests -p "test_component_input_package.py" -v
 Exit codes: `0` = structurally complete and ready for independent engineering review only; `2` = HOLD; `3` = malformed input/schema error.
 
 The validator checks required fields, references, file paths, file existence, SHA-256 byte integrity, dimensions/tolerance schema, exact MPN duplication and declared COO/control assertions. It does **not** authenticate issuers, prove origin/ownership, inspect physical parts, validate CAD geometry, perform FEA, test electrical/safety performance, or authorise procurement or fabrication. A syntactically complete package is not an engineering PASS.
+
+
+## Mandatory per-component provenance groups (production gate)
+
+Every component row must reference five separate evidence groups in evidence_register.csv, tied to the exact component ID, manufacturer and orderable MPN: manufacturer datasheet; manufacturer STEP/CAD source; actual COO plus manufacturing site and lot/serial; legal entity plus beneficial-owner/control and sub-tier provenance chains with an as-of date; and separate Founder approval identifying exactly PUI89 Founder, an approval reference and an explicit UTC timestamp.
+
+Evidence files are package-local and SHA-256 is recomputed from file bytes. HTTPS source URL, issuer, document date, exact manufacturer/MPN and subject ID are checked. Manufacturer STEP evidence must be STEP/STP; datasheet evidence must be PDF/PDF-A. Hashes prove byte integrity only; they do not authenticate an issuer or prove the truth of claims. COO, ownership and sub-tier claims still require independent primary-source review.
+
+Synthetic fixtures are marked TEST_FIXTURE_ONLY and rejected by the production validator. The test-only allow_test_fixtures=True option exists only for unit tests; the command-line production audit never enables it. Test fixtures cannot impersonate Founder approval.
