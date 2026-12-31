@@ -108,7 +108,7 @@ class Prototype1FunctionRegisterTests(unittest.TestCase):
         }
         trace = {}
         for line in lines[start:end]:
-            match = re.match(r"^\\|\\s*(MFR-\\d{3})\\s*\\|([^|]+)\\|", line)
+            match = re.match(r"^\|\s*(MFR-\d{3})\s*\|([^|]+)\|", line)
             if match:
                 trace[match.group(1)] = match.group(2).strip()
         self.assertEqual(trace, master)
