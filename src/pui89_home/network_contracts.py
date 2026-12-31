@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from enum import Enum
 from hashlib import sha256
 import json
+import math
 from typing import Any, Mapping
 
 class NetworkDecision(str, Enum):
@@ -39,9 +40,32 @@ _FORBIDDEN = frozenset({"image", "frame", "audio", "video", "password", "token",
                         "credential", "secret", "face_embedding", "resident_name",
                         "person_name", "email", "phone", "address", "precise_location"})
 
+def _valid_metadata(value: Any, depth: int = 0) -> bool:
+    """Bound nested network metadata and reject sensitive fields at every depth."""
+    if depth > 8:
+        return False
+    if isinstance(value, Mapping):
+        return all(
+            isinstance(key, str) and key.casefold() not in _FORBIDDEN
+            and _valid_metadata(child, depth + 1)
+            for key, child in value.items()
+        )
+    if isinstance(value, (list, tuple)):
+        return len(value) <= 100 and all(_valid_metadata(child, depth + 1) for child in value)
+    if isinstance(value, str):
+        return len(value) <= 1024
+    if value is None or type(value) in (bool, int):
+        return True
+    if type(value) is float:
+        return math.isfinite(value)
+    return False
+
+
 def _digest(payload: Mapping[str, Any]) -> str:
     raw = json.dumps(dict(payload), sort_keys=True, separators=(",", ":"),
                      ensure_ascii=False, allow_nan=False).encode("utf-8")
+    if len(raw) > 8192:
+        raise ValueError("payload_too_large")
     return sha256(raw).hexdigest()
 
 def evaluate_household_message(message: HouseholdMessage, transport: TransportEvidence, *,
@@ -52,9 +76,18 @@ def evaluate_household_message(message: HouseholdMessage, transport: TransportEv
         return NetworkResult(NetworkDecision.REJECTED, reason)
     if not isinstance(message, HouseholdMessage) or not isinstance(transport, TransportEvidence):
         return reject("message_or_transport_evidence_invalid")
+    if not isinstance(trusted_devices, Mapping) or not isinstance(last_sequence_by_device, Mapping) or not isinstance(seen_message_digests, Mapping):
+        return reject("network_state_mappings_invalid")
+    if (isinstance(max_clock_skew_seconds, bool) or not isinstance(max_clock_skew_seconds, int)
+            or max_clock_skew_seconds < 0 or isinstance(max_message_ttl_seconds, bool)
+            or not isinstance(max_message_ttl_seconds, int) or max_message_ttl_seconds < 1):
+        return reject("network_time_policy_invalid")
     if transport.tls_version != "TLS1.3" or transport.peer_authenticated is not True:
         return reject("authenticated_tls13_required")
-    if not trusted_devices.get(message.device_id) or transport.certificate_fingerprint != trusted_devices[message.device_id]:
+    if not isinstance(message.device_id, str) or not message.device_id.strip() or len(message.device_id) > 200:
+        return reject("device_id_invalid")
+    trusted_fingerprint = trusted_devices.get(message.device_id)
+    if not isinstance(trusted_fingerprint, str) or not trusted_fingerprint or transport.certificate_fingerprint != trusted_fingerprint:
         return reject("device_not_trusted")
     if not isinstance(message.message_id, str) or not message.message_id.strip() or len(message.message_id) > 200:
         return reject("message_id_invalid")
@@ -80,6 +113,8 @@ def evaluate_household_message(message: HouseholdMessage, transport: TransportEv
         return reject("human_review_required")
     if message.payload.get("execution_authorized") is not False:
         return reject("execution_must_remain_unauthorized")
+    if not _valid_metadata(message.payload):
+        return reject("payload_contains_sensitive_or_unbounded_nested_value")
     try:
         digest = _digest(message.payload)
     except (TypeError, ValueError):
