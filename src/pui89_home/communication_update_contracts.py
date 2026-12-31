@@ -182,6 +182,8 @@ def verify_update_package_preflight(*, manifest, payload, current_version,
         rollback_version = _version_tuple(manifest["rollback_version"])
     except (ValueError, OverflowError):
         return {"state": "HOLD", "reasons": ["version_component_out_of_numeric_range"], **_DENIED}
+    if new_version is None or installed_version is None or rollback_version is None:
+        return {"state": "HOLD", "reasons": ["version_component_out_of_numeric_range"], **_DENIED}
     digest = hashlib.sha256(payload).hexdigest()
     if not re.fullmatch(r"[0-9a-f]{64}", manifest["payload_sha256"]):
         return {"state": "HOLD", "reasons": ["payload_sha256_format_invalid"], **_DENIED}
