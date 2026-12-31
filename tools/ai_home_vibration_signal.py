@@ -20,6 +20,8 @@ def _validated_window(
     *,
     minimum_samples: int = 8,
 ) -> tuple[tuple[float, ...], float]:
+    if isinstance(sample_rate_hz, bool):
+        raise VibrationInputError("sample_rate_hz must be a finite positive number")
     try:
         rate = float(sample_rate_hz)
     except (TypeError, ValueError) as exc:
@@ -28,8 +30,13 @@ def _validated_window(
         raise VibrationInputError("sample_rate_hz must be a finite positive number")
 
     try:
-        values = tuple(float(value) for value in samples)
+        raw_values = tuple(samples)
+        if any(isinstance(value, bool) for value in raw_values):
+            raise VibrationInputError("samples must be finite numeric measurements, not booleans")
+        values = tuple(float(value) for value in raw_values)
     except (TypeError, ValueError) as exc:
+        if isinstance(exc, VibrationInputError):
+            raise
         raise VibrationInputError("samples must be a finite numeric sequence") from exc
     if len(values) < minimum_samples:
         raise VibrationInputError(f"at least {minimum_samples} samples are required")
@@ -37,14 +44,20 @@ def _validated_window(
         raise VibrationInputError("samples must not contain NaN or infinity")
     if len(values) & (len(values) - 1):
         raise VibrationInputError("window length must be a power of two")
-    if rate / len(values) <= 0:
-        raise VibrationInputError("invalid frequency resolution")
     return values, rate
 
 
 def time_domain_features(samples: Iterable[float]) -> dict[str, float]:
     """Return descriptive time-domain features for a finite sample window."""
-    values = tuple(float(value) for value in samples)
+    try:
+        raw_values = tuple(samples)
+        if any(isinstance(value, bool) for value in raw_values):
+            raise VibrationInputError("samples must be finite numeric measurements, not booleans")
+        values = tuple(float(value) for value in raw_values)
+    except (TypeError, ValueError) as exc:
+        if isinstance(exc, VibrationInputError):
+            raise
+        raise VibrationInputError("samples must be a finite numeric sequence") from exc
     if len(values) < 2 or any(not math.isfinite(value) for value in values):
         raise VibrationInputError("at least two finite samples are required")
 
