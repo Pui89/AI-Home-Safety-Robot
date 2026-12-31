@@ -13,6 +13,7 @@ REQUIRED = {
     "acceptance_rule", "status", "evidence_ref", "release_effect",
 }
 PASS = {"PASS", "CLOSED", "APPROVED"}
+PARTIAL_PREFIX = "PARTIAL_"
 SHA256_FRAGMENT = re.compile(r"(?:^|&)sha256=([0-9a-fA-F]{64})(?:&|$)")
 
 
@@ -66,7 +67,8 @@ def audit(path: Path):
 
         for field in (
             "workstream", "required_evidence", "verification_method",
-            "acceptance_rule", "release_effect",
+            "acceptance_rule", "release_effect", "current_evidence",
+            "remaining_gap", "next_action",
         ):
             if not (row.get(field) or "").strip():
                 blockers.append(f"{gid}: {field} missing")
@@ -87,6 +89,9 @@ def audit(path: Path):
         "gate_count": len(rows),
         "closed_gate_count": sum(
             (r.get("status") or "").strip().upper() in PASS for r in rows
+        ),
+        "partial_gate_count": sum(
+            (r.get("status") or "").strip().upper().startswith(PARTIAL_PREFIX) for r in rows
         ),
         "blocker_count": len(blockers),
         "blockers": blockers,
