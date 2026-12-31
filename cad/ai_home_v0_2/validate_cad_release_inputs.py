@@ -144,13 +144,16 @@ def audit(bom_rows, instance_rows):
 
     instance_ids = set()
     instances_by_id = {}
+    root_markers = {"ROOT", "__ROOT__"}
     for line, row in enumerate(instance_rows, start=2):
         tag = f"Instance row {line} ({value(row, 'instance_id') or '?'})"
         iid = value(row, "instance_id")
         if is_unknown(iid) or iid in instance_ids:
             blockers.append(f"{tag}: instance_id missing/TBD or duplicated")
         instance_ids.add(iid)
-        if not is_unknown(iid):
+        if iid.upper() in root_markers:
+            blockers.append(f"{tag}: instance_id uses a reserved root marker")
+        elif not is_unknown(iid):
             instances_by_id[iid] = row
         part_id = value(row, "part_id")
         if part_id not in part_ids or is_unknown(part_id):
@@ -171,7 +174,6 @@ def audit(bom_rows, instance_rows):
     # Validate the assembly hierarchy independently of BOM identity. ROOT is the
     # only explicit root marker; blank/TBD/NONE parents are not silently treated
     # as roots. This catches orphaned references, self-parenting and cycles.
-    root_markers = {"ROOT", "__ROOT__"}
     for iid, row in instances_by_id.items():
         parent_id = value(row, "parent_instance_id")
         tag = f"Instance {iid}"
@@ -200,7 +202,7 @@ def audit(bom_rows, instance_rows):
             positions[current_id] = len(path)
             path.append(current_id)
             parent_id = value(instances_by_id[current_id], "parent_instance_id")
-            if parent_id.upper() in root_markers or is_unknown(parent_id):
+            if parent_id.upper() in root_markers or is_unknown(parent_id) or parent_id == current_id:
                 break
             if parent_id not in instances_by_id:
                 break
