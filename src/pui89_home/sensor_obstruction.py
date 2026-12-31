@@ -1,6 +1,14 @@
 """Sensor obstruction/contamination state classifier using supplied telemetry only."""
 import math
 
+def _finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
 def evaluate_sensor_obstruction(*, sensor_id, self_test_ok, obstruction_detected,
                                 contamination_detected, signal_quality,
                                 minimum_signal_quality):
@@ -12,7 +20,7 @@ def evaluate_sensor_obstruction(*, sensor_id, self_test_ok, obstruction_detected
     if any(not isinstance(v,bool) for v in flags):
         return {"state":"HOLD","reasons":["sensor_health_flag_unknown_or_invalid"],**denied}
     nums=(signal_quality,minimum_signal_quality)
-    if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or not 0<=v<=1 for v in nums):
+    if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not _finite_number(v) or not 0<=v<=1 for v in nums):
         return {"state":"HOLD","reasons":["signal_quality_or_configured_limit_invalid"],**denied}
     if not self_test_ok:
         state="SENSOR_FAULT"; reasons=["sensor_self_test_failed"]
