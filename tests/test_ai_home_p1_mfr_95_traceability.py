@@ -40,6 +40,8 @@ class P1MfrTraceabilityTests(unittest.TestCase):
                 self.assertEqual(row["dependencies_safety_boundary"], source[3])
                 self.assertEqual(row["initial_disposition"], source[4])
                 self.assertEqual(row["verification_evidence_required"], source[2])
+                self.assertTrue(row["verification_method"].strip())
+                self.assertNotEqual(row["verification_method"], row["p1_target_acceptance_evidence"])
 
     def test_all_95_remain_unverified_until_real_implementation_evidence_exists(self):
         for row in self.rows:
@@ -48,6 +50,12 @@ class P1MfrTraceabilityTests(unittest.TestCase):
                 self.assertEqual(row["deferral_status"], "NOT_DECIDED")
                 self.assertFalse(row["evidence_ref"].strip())
                 self.assertFalse(row["founder_approval_ref"].strip())
+
+    def test_every_function_has_a_specific_verification_method(self):
+        for row in self.rows:
+            with self.subTest(function_id=row["function_id"]):
+                self.assertGreaterEqual(len(row["verification_method"]), 80)
+                self.assertIn("protocol", row["verification_method"].lower())
 
     def test_every_function_has_source_and_no_more_than_three_approved_deferrals(self):
         self.assertTrue(all(row["source_reference"].strip() for row in self.rows))
