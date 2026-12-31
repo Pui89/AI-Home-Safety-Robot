@@ -1,4 +1,4 @@
-import unittest
+import os, tempfile, unittest
 from pui89_home.local_observation_runtime import (
  Observation,EventRule,LocalEventLedger,assess_observation,evaluate_sensor_health,
  compare_independent_observations,evaluate_event_rule,
@@ -68,6 +68,20 @@ class LocalRuntimeTests(unittest.TestCase):
   self.assertEqual(db.verify_audit_chain()["state"],"INVALID")
   db.close()
 
+ def test_audit_hash_chain_survives_database_reopen(self):
+  fd,path=tempfile.mkstemp()
+  os.close(fd)
+  try:
+   db=LocalEventLedger(path)
+   db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"temperature","severity":"NOTICE"})
+   db.close()
+   reopened=LocalEventLedger(path)
+   self.assertEqual(reopened.verify_audit_chain()["state"],"VALID")
+   self.assertEqual(reopened.list_events()[0]["event_id"],"E1")
+   reopened.close()
+  finally:
+   os.remove(path)
+
  def test_ledger_rejects_raw_media_and_secrets(self):
   db=LocalEventLedger()
   for k in ("frame","audio","password","token"):
@@ -76,7 +90,7 @@ class LocalRuntimeTests(unittest.TestCase):
  def test_export_and_delete(self):
   db=LocalEventLedger(); db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"x","severity":"INFO"})
   self.assertIn("E1",db.export_json()); self.assertEqual(db.delete_all_events(at=NOW),1); self.assertEqual(db.list_events(),[])
-  self.assertEqual(db.audit_history()[-1]["action"],"DATA_DELETION"); self.assertTrue(all(x["event_id"] is None for x in db.audit_history())); db.close()
+  self.assertEqual(db.audit_history()[-1]["action"],"DATA_DELETION"); self.assertTrue(all(x["event_id"] is None for x in db.audit_history())); self.assertEqual(db.verify_audit_chain()["state"],"VALID"); db.close()
  def test_notification_requires_local_event(self): self.assertEqual(transition_notification("N1","QUEUED","SENT",local_event_recorded=False)["state"],"HOLD")
  def test_notification_order_enforced(self):
   self.assertEqual(transition_notification("N1","QUEUED","SENT",local_event_recorded=True)["state"],"SENT")
