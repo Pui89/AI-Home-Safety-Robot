@@ -40,6 +40,18 @@ class IntegratedGateAuditTests(unittest.TestCase):
         row.update(overrides)
         return row
 
+    def test_current_matrix_rows_match_header_width(self):
+        matrix = Path(__file__).parents[1] / (
+            "engineering/one-person-build/AI_HOME_INTEGRATED_RELEASE_GATE_MATRIX.csv"
+        )
+        with matrix.open(newline="", encoding="utf-8-sig") as stream:
+            rows = list(csv.reader(stream))
+        self.assertEqual(rows[0], FIELDS)
+        self.assertEqual(len(rows), 14)
+        for line_number, row in enumerate(rows[1:], start=2):
+            with self.subTest(line=line_number):
+                self.assertEqual(len(row), len(FIELDS), row)
+
     def test_current_all_hold_matrix_fails_closed(self):
         matrix = Path(__file__).parents[1] / (
             "engineering/one-person-build/AI_HOME_INTEGRATED_RELEASE_GATE_MATRIX.csv"
