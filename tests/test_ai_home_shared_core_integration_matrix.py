@@ -15,7 +15,7 @@ class SharedCoreMatrixTests(unittest.TestCase):
     def test_existing_software_statuses_are_reported_without_product_promotion(self):
         counts = audit()["software_status_counts"]
         self.assertEqual(counts.get("SOFTWARE_CONTRACT_TESTED"), 19)
-        self.assertEqual(counts.get("PARTIAL_SOFTWARE_CONTRACT_TESTED"), 73)
+        self.assertEqual(counts.get("PARTIAL_SOFTWARE_CONTRACT_TESTED"), 74)
         self.assertEqual(counts.get("ADAPTER_CONTRACT_ONLY"), 1)
         self.assertEqual(counts.get("PROHIBITED_CAPABILITY_GUARD_TESTED"), 1)
 
