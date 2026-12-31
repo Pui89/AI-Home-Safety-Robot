@@ -163,26 +163,40 @@ The following remain mandatory engineering requirements even when they are not c
 
 ## 6. Current verification status
 
-**Exact verified PR head:** `6add0e5eb8a79838cf16653a2e99481c8a420ca7`  
+**Verified source head before this documentation correction:** `2071d214e2913bc13c9107276ab753b38be2009e`  
 **Branch:** `engineering/ai-home-evidence-gate-integration-20261231`  
 **Pull request:** [#207 — Integrate AI HOME component evidence and 13-gate release controls](https://github.com/Pui89/AI-Home-Safety-Robot/pull/207) — OPEN / DRAFT / UNMERGED.
 
-Six GitHub Actions workflows completed successfully on this exact head:
+All six GitHub Actions workflows completed successfully on that exact source head:
 
-1. **AI HOME Full Unit Test Suite:** 166 tests PASS; compileall PASS. This includes four new MFR-95 crosswalk contract tests. [Run 52998800633](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800633)
-2. **AI HOME Controlled Component Input Package:** 15 validator tests PASS. The actual package remains correctly HOLD with 0 component rows, 0 interface rows, 0 evidence rows and 3 blockers (no physical components, no primary-source evidence records, no mating-interface records). [Run 52998800617](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800617)
-3. **AI HOME R04 Reference CAD Reproduction:** PASS for reference geometry only: 20 STEP solids, 190 static pairs, 0 volumetric collisions, 0 non-contact clearance failures, 3.22 mm minimum non-contact clearance and 270 × 320 × 304 mm reference envelope; URDF parses. Four drive interfaces remain HOLD; each reference pair has 25.831 mm motor-to-wheel and 43.382 mm motor-to-chassis gaps. [Run 52998800649](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800649)
-4. **PUI89 Shared AI Core Adapter:** 8 adapter tests + 3 shared-core tests PASS. [Run 52998800678](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800678)
-5. **PUI89 Security Audit:** SUCCESS for the static repository baseline only; not penetration testing or product cybersecurity validation. [Run 52998800623](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800623)
-6. **PUI89 Repository Quality Gate:** SUCCESS. [Run 52998800700](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52998800700)
+1. **AI HOME Full Unit Test Suite:** 166 tests PASS; compileall PASS. The integrated engineering audit and CAD artifact inventory both execute and correctly preserve HOLD. [Run 53002499161](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499161)
+2. **AI HOME Controlled Component Input Package:** 15 validator tests PASS. Actual package remains HOLD: 0 component rows, 0 interface rows, 0 evidence rows and 3 blockers. [Run 53002499146](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499146)
+3. **AI HOME R04 Reference CAD Reproduction:** PASS for reference geometry only: 20 STEP solids, 190 static pairs, 0 volumetric collisions, 0 non-contact clearance failures, 3.22 mm minimum non-contact clearance, 270 × 320 × 304 mm reference envelope; URDF parses. Four drive interfaces remain HOLD. [Run 53002499163](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499163)
+4. **PUI89 Shared AI Core Adapter:** SUCCESS. [Run 53002499156](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499156)
+5. **PUI89 Security Audit:** SUCCESS for the static repository baseline only; not penetration testing or product cybersecurity validation. [Run 53002499191](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499191)
+6. **PUI89 Repository Quality Gate:** SUCCESS. [Run 53002499168](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499168)
 
-The complete **MFR-001–MFR-095** master inventory now has a separate 95-row CSV traceability register at `engineering/prototype-1/AI_HOME_P1_MFR_95_TRACEABILITY_REGISTER.csv`. Four regression tests verify sequential IDs, exact agreement of function names/acceptance criteria/dependencies with the master source, required source links, and that no function is falsely marked implemented or deferred. The older 31-row F01–F03/platform/privacy coverage CSV remains a focused subregister, not the full 95-function inventory.
+### MFR-001–MFR-095 function disposition audit
 
-The integrated 13-gate audit on this head reports **0/13 closed, 6 partial, 7 HOLD/NOT RUN and 13 blockers**. This is the expected fail-closed result, not a product release PASS.
+The master function inventory and crosswalk each contain exactly 95 ordered, non-empty function rows. The crosswalk has no missing source links or blank acceptance/dependency/verification fields. Its current disposition counts are:
+
+- 74 **PLANNED — P1**
+- 7 **INTEGRATION REQUIRED**
+- 12 **RESEARCH / FEASIBILITY**
+- 1 **OUT OF SCOPE / PROHIBITED** (no face recognition / resident identification)
+- 1 microphone privacy requirement conditional on microphone hardware being included
+
+For all 95 rows, implementation status is **NOT_VERIFIED**, deferral status is **NOT_DECIDED**, and evidence/Founder-approval references are blank. This is intentional: no source file, test report or physical evidence currently justifies an IMPLEMENTED/VERIFIED claim or an approved deferral. The 95-row crosswalk is requirements traceability, not proof of 95 implemented functions.
+
+The separate 31-row F01–F03/platform/privacy register is a narrower coverage subregister; it must not be mistaken for the 95-function master inventory. The maximum-three-deferral rule remains binding at final design-freeze review, with explicit technical rationale and Founder approval required for every deferral.
+
+### Integrated release-gate audit
+
+The 13-gate engineering audit reports **0/13 closed, 6 partial, 7 HOLD/NOT RUN and 13 blockers**. This is the intended fail-closed outcome. The audit checks register structure and evidence-reference syntax only; it does not authenticate evidence, run CAD/FEA/electrical/supplier/safety tests or close physical gates.
 
 The R04 results are limited to reproducible reference geometry and do not establish a complete physical robot assembly, connected drive, dynamic swept-volume clearance, tolerance compliance, material strength or physical safety. The four drive-interface gaps remain explicit HOLD.
 
-Hardware-dependent tests remain NOT RUN until exact approved hardware, primary-source MPN evidence, calibrated instruments, controlled fixtures and separate safe-test authorisation exist. CI success is not evidence of physical implementation or product certification.
+The component-input validator passing means its schema and fail-closed behaviour are tested; the actual component package is empty. Hardware-dependent tests remain NOT RUN until exact approved hardware, primary-source MPN evidence, calibrated instruments, controlled fixtures and separate safe-test authorisation exist. CI success is not evidence of physical implementation or product certification.
 
 ## 7. Non-negotiable scope and deferral rule
 
@@ -190,6 +204,6 @@ Prototype 1 must implement the greatest practical number of planned functions. T
 
 ## 8. Current conclusion
 
-**Requirements inventory: 95 functions registered (MFR-001–MFR-095). System-level gap audit: 20 additional requirements explicitly represented. Software/repository verification: 6/6 workflows successful on exact PR head `53781654e9de6eddfcde08eec2af307e2353c049`. Product engineering gates: 0/13 closed. Engineering and physical status: HOLD. NOT READY FOR EVT. NOT FOR MANUFACTURE.**
+**Requirements inventory: 95 functions registered (MFR-001–MFR-095); all 95 remain NOT_VERIFIED / NOT_DECIDED. System-level gap audit: 20 additional requirements explicitly represented. Software/repository verification: 6/6 workflows successful on source head `2071d214e2913bc13c9107276ab753b38be2009e`. Product engineering gates: 0/13 closed. Engineering and physical status: HOLD. NOT READY FOR EVT. NOT FOR MANUFACTURE.**
 
 No component purchase, supplier commitment, factory payment, deposit, fabrication or manufacturing release is authorised by this document.
