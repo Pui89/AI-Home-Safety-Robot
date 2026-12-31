@@ -147,7 +147,7 @@ Important scope boundary:
 
 ### Test execution plan
 
-The dependency-free full-suite workflow now also runs on pushes to this feature branch, in addition to main, pull requests to main and manual dispatch. This repository is public and the workflow uses GitHub-hosted standard Ubuntu runners. The workflow result for the resulting commit is the required full-suite evidence; until that run completes successfully, this increment is **IMPLEMENTED — TEST PENDING**, not PASS.
+The dependency-free full-suite workflow now also runs on pushes to this feature branch, in addition to main, pull requests to main and manual dispatch. This repository is public and the workflow uses GitHub-hosted standard Ubuntu runners. The workflow result for the resulting commit is the required full-suite evidence; GitHub Actions run #232 on exact source commit `d2c366199507f34171cc0904b0d3a64a988b74b5` completed successfully: **125/125 full repository unit tests PASS**, followed by successful `compileall` across `src`, `pui89_models`, `tools` and `tests`. This is software-suite evidence only; it does not establish live integration or physical verification.
 
 ### Updated status
 
@@ -158,3 +158,12 @@ The dependency-free full-suite workflow now also runs on pushes to this feature 
 | Battery/BMS/charging | Implemented explicit-limit validation gate | No approved pack/BMS/charger or live telemetry | No charging, thermal, current or abuse tests |
 
 The overall gate remains **PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE**. No hardware PASS or manufacturing authorization is claimed.
+
+
+### Exact-head CI evidence — 31 December 2026
+
+- Tested source commit: `d2c366199507f34171cc0904b0d3a64a988b74b5`
+- Workflow run: [AI HOME Full Unit Test Suite #232](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52995555690)
+- Result: **125 tests — PASS**; full source/model/tool/test compile step — **PASS**.
+- Runner checked out the exact feature-branch commit listed above. No third-party Python packages were installed by this workflow.
+- This does not change any hardware, model-validation, supplier-provenance or regulatory HOLD.
