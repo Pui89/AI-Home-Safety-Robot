@@ -1,7 +1,7 @@
 # AI HOME Software Traceability and Fast-Track Increment — 31 December 2026
 
 **Branch:** `feature/ai-home-functional-core-20261231`  
-**Implemented commit:** `${parent}`  
+**Implemented commit:** `61e83a6d4a13e5369e7944443a7e4fb863c62456`  
 **Product gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE
 
 ## New software-only implementation
@@ -75,3 +75,11 @@ Added `tests/test_requirement_traceability.py` to audit the register's structura
 - Complete suite: **178 tests — PASS**; compileall step: **PASS**.
 - New structural traceability audit checks the 13 requirement IDs, explicit Python path existence, test-file test methods and row structure. It does not establish semantic coverage or replace independent verification.
 - All physical/live/model/supplier/CAD/regulatory gates remain HOLD as documented above.
+
+
+## Exact-head verification — 1 January 2027
+
+- Commit: `61e83a6d4a13e5369e7944443a7e4fb863c62456`.
+- GitHub Actions [run #348](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012373975): full repository suite **187 tests — PASS**; `python -m compileall -q src pui89_models tools tests` — **PASS**.
+- The exact-head run checked out the commit above. The added recursive event-history privacy gate, expanded privacy denylist and regression tests are covered by this run.
+- This is software-only evidence. No physical device, cryptographic transport, model, supplier, CAD, regulatory or manufacturing gate is promoted.
