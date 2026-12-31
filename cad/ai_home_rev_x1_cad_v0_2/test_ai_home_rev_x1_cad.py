@@ -71,6 +71,13 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
               "transform_mm_deg":{"x":0,"y":0,"z":0,"rx":0,"ry":0,"rz":0}}
         with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"China-origin"): validate_component(item,Path(td))
 
+    def test_reject_china_origin_iso_alpha3_code(self):
+        item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"CHN","step_file":"x.step","step_sha256":"0"*64,
+              "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
+              "transform_mm_deg":{"x":0,"y":0,"z":0,"rx":0,"ry":0,"rz":0}}
+        with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"China-origin"):
+            validate_component(item,Path(td))
+
     def test_reject_china_origin_variants(self):
         item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Made in China","step_file":"x.step","step_sha256":"0"*64,
               "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
@@ -150,6 +157,10 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
         self.assertIn("CountryOfOrigin",s); self.assertIn("saveAs(fcstd_path)",s)
         self.assertIn("verify_evidence",s)
         self.assertIn("manufacturer ownership",s)
+
+    def test_freecad_macro_rejects_china_origin_iso_alpha3_code(self):
+        s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()
+        self.assertIn('"chn" in normalized',s)
 
     def test_freecad_macro_keeps_hold(self):
         s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()
