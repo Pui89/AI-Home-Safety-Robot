@@ -52,3 +52,12 @@ The complete repository command `python -m unittest discover -s tests -v` ran **
 ## Follow-on fault-recovery increment
 
 The SQLite outbox now closes every operation-scoped connection, exposes explicit keeper cleanup for in-memory tests, checks database integrity and validates the expected schema at startup. Invalid storage fails closed without auto-repair or deletion. New tests cover malformed schema and connection lifecycle. These are software-level checks only; power interruption, disk-full, permission, concurrency and real-device storage tests remain HOLD.
+
+
+## Exact-head verification — 31 December 2026
+
+- Commit: `601e462f0778682f9acd7962fe7921ded2ee132f`
+- GitHub Actions workflow run #294: [AI HOME Full Unit Test Suite](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002723030)
+- Complete test suite: **175 tests — PASS** (`Ran 175 tests`, `OK`).
+- `python -m compileall -q src pui89_models tools tests`: **PASS** (workflow step completed successfully).
+- This verifies software behavior on this exact commit only. No hardware, live network, model, physical safety, regulatory, supplier or manufacturing gate is promoted.

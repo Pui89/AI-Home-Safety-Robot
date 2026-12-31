@@ -92,3 +92,8 @@ The existing `functional_core.append_event_record` now calls `verify_event_histo
 - Startup now runs SQLite PRAGMA quick_check and validates the required outbox schema before accepting work. Database errors, malformed schema and failed integrity checks fail closed; no automatic destructive repair or data reset is attempted.
 - Added regression coverage for malformed existing schema, connection closure and in-memory keeper cleanup.
 - Boundary: this does not prove power-loss durability, filesystem permission recovery, disk-full behavior, multiprocess locking, encrypted storage, backups or physical-device recovery. These remain HOLD pending platform-level fault injection and privacy/security review.
+
+
+## Exact-head software verification — 31 December 2026
+
+Commit `601e462f0778682f9acd7962fe7921ded2ee132f` passed GitHub Actions #294: 175/175 repository unit tests and source/tools/models/tests compileall. This closes the latest software regression gate only. All live-integration, physical, AI-model validation, CAD/BOM/FEA, ZCOR-6, privacy data-flow and regulatory gates remain HOLD.
