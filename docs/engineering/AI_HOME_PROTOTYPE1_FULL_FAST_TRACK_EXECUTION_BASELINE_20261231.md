@@ -1,10 +1,10 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 2.9  
+**Revision:** 3.0  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest verified source/test head (1 Jan 2027):** PR #206, commit `6fdd813b8c40e1cac68f1257e7a45ca0f04bec92` — Full Fast Track **6/6 GitHub Actions workflows SUCCESS**, Full Unit Test Suite **597 tests PASS**, 95-function software traceability structure audit PASS, compileall PASS, Shared AI Core adapter PASS, Controlled Component Input PASS, Security Audit PASS, Repository Quality Gate PASS, and R04 Reference CAD PASS within its static/reference scope. This is not physical verification or Manufacturing Release.
+**Latest verified code/test head before this Rev 3.0 documentation refresh (1 Jan 2027):** PR #206, commit `3aa1e34617b7449622046257a0044c64c14d22c1` — Full Fast Track **6/6 GitHub Actions workflows SUCCESS**, Full Unit Test Suite **653 tests PASS**, 95-function software traceability structure audit PASS, compileall PASS, Shared AI Core adapter PASS, Controlled Component Input PASS, Security Audit PASS, Repository Quality Gate PASS, and R04 Reference CAD PASS within its static/reference scope. This Rev 3.0 documentation commit triggers a fresh exact-head Full Fast Track rerun; do not reuse the preceding result as proof for a later head. This is not physical verification or Manufacturing Release.
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -875,13 +875,13 @@ These are software-only layers. Physical sensors, calibration, provenance authen
 | Classification | Count |
 |---|---:|
 | SOFTWARE_CONTRACT_TESTED | 19 |
-| PARTIAL_SOFTWARE_CONTRACT_TESTED | 69 |
+| PARTIAL_SOFTWARE_CONTRACT_TESTED | 74 |
 | ADAPTER_CONTRACT_ONLY | 1 |
 | PROHIBITED_CAPABILITY_GUARD_TESTED | 1 |
-| NOT_IMPLEMENTED | 5 |
+| NOT_IMPLEMENTED | 0 |
 | **Total** | **95** |
 
-The 5 remaining `NOT_IMPLEMENTED` rows are MFR-006 physical emergency stop, MFR-007 motor disable/restart interlock, MFR-073 cable routing/entanglement protection, MFR-092 secure boot/firmware integrity and MFR-095 EMC/electrical-noise resilience. These remain hardware/platform/physical engineering dependencies and must not be represented as implemented by software-only tests.
+All 95 rows now have an explicit software classification and linked source/test references. This is a traceability-structure result, not product-function verification. MFR-006, MFR-007, MFR-073, MFR-092 and MFR-095 have bounded software contracts and tests but remain PARTIAL because the missing safety hardware, cable geometry, cryptographic/hardware root-of-trust and EMC evidence cannot be created by software-only work.
 
 New software-only increments:
 - MFR-002/MFR-004: ideal differential-drive kinematics and conservative advisory path-candidate selection; no motor command, perception/localization accuracy or dynamic mobility proof.
@@ -949,3 +949,40 @@ These are static/reference results only. Native FreeCAD product assembly, produc
 This work improves local software event history, audit integrity checks, data export and deletion contracts only. It does not create a rendered local interface, authenticated identity system, secure hardware-backed log, sensor fault acquisition, automatic fault recovery, alarm certification, storage endurance/power-loss qualification, filesystem forensic erasure, physical EVT or Manufacturing Release.
 
 All 95 Master Function Register entries remain NOT_VERIFIED / NOT_RUN until their individual product evidence is complete. No physical PASS or approved deferral is claimed. CAD production release, 13 CAD input holds, 28 BOM holds, ZCOR-6 supplier qualification and all 37 physical tests remain under the previously stated HOLD status.
+
+
+## 30. Rev 3.0 — notification queue, time-sync regression and exact-head audit — 1 January 2027
+
+**Pre-documentation code/test head:** `3aa1e34617b7449622046257a0044c64c14d22c1`  
+**Fast Track on that exact code/test head:** 6/6 SUCCESS  
+**Full Unit Test Suite:** **653 tests PASS**
+
+### Corrected test fixture defect
+
+An earlier run exposed three timestamp synchronisation test failures. The implementation correctly rejected observations whose observation time was later than the declared receive time or later than the evaluation clock. The test fixtures had unintentionally violated those invariants. The fixture was corrected to use a later receive/evaluation time and a genuinely future sample for the future-rejection test. No production acceptance rule was weakened. The exact-head test suite then passed.
+
+### New MFR-094 software implementation
+
+- Added persistent SQLite notification metadata queue with QUEUED, ATTEMPTED, DELIVERED and FAILED states.
+- Added attempt counts, transport reference and bounded error-code metadata.
+- Added hash-chained audit entries for enqueue, attempt and caller-reported delivery result.
+- Queue mutations fail closed when the existing audit chain is invalid.
+- Added persistence-across-reopen, valid/invalid transition, required transport reference/error code and tampered-audit refusal tests.
+- Updated MFR-094 traceability to SOFTWARE_CONTRACT_TESTED with an explicit boundary: delivery outcomes are caller-reported, not independently verified; no notification transport, product UI, remote delivery, certified alarm or execution authority is implemented.
+
+This is a durable notification queue and delivery-state contract, not an actual transport or proof that a person received a notification.
+
+### Exact-head CI evidence on the pre-documentation code/test head
+
+- Full Unit Test Suite: **653 tests PASS**; 95-row software traceability structure audit PASS; integrated engineering gate audit correctly HOLD; CAD artifact inventory audit correctly HOLD; compileall PASS — run `53018195259`.
+- Controlled Component Input Package: SUCCESS — run `53018195234`.
+- Repository Quality Gate: SUCCESS — run `53018195270`.
+- Security Audit: SUCCESS — run `53018195266`.
+- Shared AI Core Adapter: SUCCESS — run `53018195161`.
+- R04 Reference CAD Reproduction: SUCCESS within static/reference-only scope — run `53018195237`.
+
+The Rev 3.0 documentation commit must be tested again on its own exact HEAD. The above run IDs belong to the pre-documentation code/test head only.
+
+### Product boundary
+
+The Master Function Register remains **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product PASS / 0 approved deferrals**. Integrated gates remain **0/13 CLOSED**; 13 CAD inputs remain HOLD; 28 BOM lines remain HOLD; physical verification remains 0/37. No native FreeCAD master assembly, released production CAD/ECAD, approved ZCOR-6 component, physical E-stop/brake, camera shutter/capture-inhibit proof, battery/BMS/charger qualification, physical EMC/ingress/mobility/durability tests, EVT or Manufacturing Release is claimed.
