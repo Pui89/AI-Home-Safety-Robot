@@ -40,6 +40,8 @@ class SoftwareTraceTests(unittest.TestCase):
   self.assertEqual(rows["MFR-034"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-034"]["code_reference"],"src/pui89_home/local_observation_runtime.py")
   self.assertEqual(rows["MFR-037"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
+  self.assertEqual(rows["MFR-066"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
+  self.assertEqual(rows["MFR-067"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-043"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-028"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-069"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
