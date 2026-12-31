@@ -210,6 +210,17 @@ class ComponentInputPackageTests(unittest.TestCase):
             report = VALIDATOR.audit(root)
             self.assertTrue(any("China-origin" in item for item in report["blockers"]))
 
+    def test_china_origin_aliases_are_blocked(self):
+        for country in ("China (PRC)", "China, PRC", "People's Republic of China (PRC)"):
+            with self.subTest(country=country), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                self.make_package(root)
+                rows = read_component_rows(root)
+                rows[0]["actual_country_of_origin"] = country
+                write_csv(root / "component_register.csv", rows)
+                report = VALIDATOR.audit(root)
+                self.assertTrue(any("China-origin component prohibited" in item for item in report["blockers"]))
+
     def test_empty_or_duplicate_headers_are_input_errors(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
