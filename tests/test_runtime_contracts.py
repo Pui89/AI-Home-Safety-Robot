@@ -41,6 +41,14 @@ class DeliveryContractTests(unittest.TestCase):
         self.assertEqual(p.delay_for_attempt(1), 2)
         self.assertEqual(p.delay_for_attempt(4), 10)
         self.assertEqual(p.delay_for_attempt(8), 10)
+    def test_extreme_attempt_number_saturates_without_huge_exponent(self):
+        p = RetryPolicy(max_attempts=8, base_delay_seconds=2, max_delay_seconds=10)
+        self.assertEqual(p.delay_for_attempt(10**9), 10)
+
+    def test_invalid_retry_policy_object_rejected(self):
+        with self.assertRaisesRegex(ValueError, "retry_policy_invalid"):
+            evaluate_delivery_attempt(0, transport_available=False,
+                receipt_received=False, policy=None)
 
     def test_invalid_attempt_rejected(self):
         with self.assertRaises(ValueError):
