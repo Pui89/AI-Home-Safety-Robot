@@ -7,6 +7,9 @@
 
 ## 1. Controlled owner target
 
+**Single source of dimensional truth:** `cad/AI_HOME_MASTER_ENVELOPE.json`, configuration `AIH-ENV-270-320-304`, revision `ENV-001`. All active/generated reference CAD sets must read W 270 × D 320 × H 304 mm from this file. Local nominal overrides are prohibited. Historical source measurements are retained only as labelled evidence.
+
+
 The provisional owner target is **W 270 × D 320 × H 304 mm** (X=width, Y=depth, Z=height). Complete robot mass target is 4–6 kg, with 10 kg as a design ceiling. These are design targets, not measured prototype specifications and not a frozen manufacturing envelope.
 
 ## 2. Artifact identity register
