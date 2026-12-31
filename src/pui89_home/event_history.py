@@ -10,11 +10,21 @@ from dataclasses import dataclass
 from hashlib import sha256
 import hmac
 import json
+import re
+import unicodedata
 from pathlib import Path
 from typing import Any, Mapping
 
 GENESIS = "GENESIS"
 MAX_RECORD_BYTES = 65_536
+_EMAIL_PATTERN = re.compile(r"(?i)(?<![A-Z0-9._%+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}(?![A-Z0-9.-])")
+
+
+def _normalise_key(key: str) -> str:
+    return "".join(ch for ch in unicodedata.normalize("NFKC", key).casefold() if ch.isalnum())
+
+
+_FORBIDDEN_NORMALISED = frozenset(_normalise_key(key) for key in _FORBIDDEN)
 _FORBIDDEN = frozenset({
     "image", "frame", "frames", "photo", "picture", "audio", "video",
     "password", "token", "credential", "authorization", "secret",
@@ -49,7 +59,7 @@ def _check_metadata(value: Any, depth: int = 0) -> None:
         for key, child in value.items():
             if not isinstance(key, str):
                 raise ValueError("metadata_keys_must_be_strings")
-            if key.casefold() in _FORBIDDEN:
+            if _normalise_key(key) in _FORBIDDEN_NORMALISED:
                 raise ValueError("sensitive_payload_key_rejected")
             _check_metadata(child, depth + 1)
     elif isinstance(value, (list, tuple)):
@@ -60,6 +70,8 @@ def _check_metadata(value: Any, depth: int = 0) -> None:
     elif isinstance(value, str):
         if len(value) > 4096:
             raise ValueError("metadata_text_too_large")
+        if _EMAIL_PATTERN.search(value):
+            raise ValueError("sensitive_payload_value_rejected")
     elif value is None or isinstance(value, (bool, int, float)):
         return
     else:
