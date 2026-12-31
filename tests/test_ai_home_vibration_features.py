@@ -16,5 +16,7 @@ class VibrationFeaturesTests(unittest.TestCase):
  def test_missing_evidence_holds(self): self.assertEqual(call(evidence_ref=" ")["state"],"HOLD")
  def test_constant_window_has_zero_features(self):
   r=call(samples=[5]*8);self.assertEqual(r["features"]["rms_ac"],0);self.assertEqual(r["features"]["peak_abs_ac"],0)
+ def test_finite_samples_with_overflowing_features_hold(self):
+  self.assertEqual(call(samples=[1.7e308,-1.7e308]*4)["state"],"HOLD")
  def test_no_actuation_authority(self): self.assertFalse(call()["actuation_authority"])
 if __name__=="__main__": unittest.main()
