@@ -99,3 +99,53 @@ def evaluate_safety_inputs(
         ("software_inputs_valid_only", "hardware_arm_not_authorised"),
         *denied,
     )
+
+
+def arbitrate_safety_command(*, estop_released, watchdog_heartbeat_ok,
+                             motor_inhibit_feedback_ok, brake_feedback_ok,
+                             protective_stop, safety_inputs_valid,
+                             motion_request_present):
+    """Software-only priority arbiter; always denies physical actuation authority.
+
+    Priority: E-stop > hardware/watchdog fault > protective stop > invalid or
+    unknown safety inputs > no request > request held for independent review.
+    Inputs are observations only; this is not an independent safety controller.
+    """
+    supplied = (estop_released, watchdog_heartbeat_ok,
+                motor_inhibit_feedback_ok, brake_feedback_ok,
+                protective_stop, safety_inputs_valid, motion_request_present)
+    names = ("estop_released", "watchdog_heartbeat_ok",
+             "motor_inhibit_feedback_ok", "brake_feedback_ok",
+             "protective_stop", "safety_inputs_valid", "motion_request_present")
+    denied = {"motion_permitted": False, "hardware_override_verified": False}
+    invalid = [name for name, value in zip(names, supplied)
+               if not isinstance(value, bool)]
+    if invalid:
+        return {"state": "HOLD", "priority": 0,
+                "reasons": tuple("unknown_or_invalid:" + name for name in invalid),
+                **denied}
+    if not estop_released:
+        return {"state": "E_STOP_PRIORITY", "priority": 1,
+                "reasons": ("estop_active",), **denied}
+    hardware_faults = []
+    if not watchdog_heartbeat_ok:
+        hardware_faults.append("watchdog_heartbeat_lost")
+    if not motor_inhibit_feedback_ok:
+        hardware_faults.append("motor_inhibit_feedback_fault")
+    if not brake_feedback_ok:
+        hardware_faults.append("brake_feedback_fault")
+    if hardware_faults:
+        return {"state": "HARDWARE_FAULT_PRIORITY", "priority": 2,
+                "reasons": tuple(hardware_faults), **denied}
+    if protective_stop:
+        return {"state": "PROTECTIVE_STOP_PRIORITY", "priority": 3,
+                "reasons": ("protective_stop_active",), **denied}
+    if not safety_inputs_valid:
+        return {"state": "SAFETY_INPUTS_INVALID", "priority": 4,
+                "reasons": ("safety_inputs_not_valid",), **denied}
+    if not motion_request_present:
+        return {"state": "NO_MOTION_REQUEST", "priority": 5,
+                "reasons": (), **denied}
+    return {"state": "MOTION_REQUEST_HELD_FOR_HARDWARE_REVIEW", "priority": 6,
+            "reasons": ("software_arbitration_only_no_actuation_authority",),
+            **denied}
