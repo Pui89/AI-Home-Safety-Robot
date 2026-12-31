@@ -141,6 +141,20 @@ def reconcile_multi_unit_events(*, events, unit_registry_verified, now,
     }
 
 
+
+def _version_tuple(value):
+    """Parse bounded numeric version components without unbounded int conversion."""
+    if not isinstance(value, str) or not re.fullmatch(r"\\d+(?:\\.\\d+){1,3}", value):
+        return None
+    parts = value.split(".")
+    if any(len(part) > 10 for part in parts):
+        return None
+    numbers = tuple(int(part) for part in parts)
+    if any(part > 2_147_483_647 for part in numbers):
+        return None
+    return numbers + (0,) * (4 - len(numbers))
+
+
 def verify_update_package_preflight(*, manifest, payload, current_version,
                                     target_hardware_id):
     """Check payload digest/version/target only; cryptographic signature remains unverified."""
@@ -162,9 +176,6 @@ def verify_update_package_preflight(*, manifest, payload, current_version,
     versions = (manifest["version"], current_version, manifest["rollback_version"])
     if any(not version_pattern.fullmatch(v) for v in versions):
         return {"state": "HOLD", "reasons": ["version_format_invalid"], **_DENIED}
-    def version_tuple(value):
-        parts = tuple(int(part) for part in value.split("."))
-        return parts + (0,) * (4 - len(parts))
     try:
         new_version = version_tuple(manifest["version"])
         installed_version = version_tuple(current_version)
