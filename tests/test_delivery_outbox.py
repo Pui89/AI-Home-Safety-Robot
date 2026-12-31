@@ -185,6 +185,45 @@ class LocalNotificationOutboxTests(unittest.TestCase):
             captured_keepers[0].execute("SELECT 1")
 
 
+    def test_email_in_alert_text_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "sensitive_payload_value_rejected"):
+            self.outbox.enqueue("email-leak", alert(message_en="Contact user@example.com"), now_epoch=10)
+
+    def test_boolean_controls_require_actual_booleans(self):
+        with self.assertRaisesRegex(ValueError, "execution_authorized_must_be_boolean"):
+            self.outbox.enqueue("bad-bool", alert(execution_authorized=0), now_epoch=10)
+
+    def test_delete_removes_any_state_and_is_idempotent(self):
+        self.outbox.enqueue("delete-me", alert(), now_epoch=10)
+        self.assertTrue(self.outbox.delete("delete-me"))
+        self.assertFalse(self.outbox.delete("delete-me"))
+        with self.assertRaises(KeyError):
+            self.outbox.get("delete-me")
+
+    def test_retention_purge_uses_explicit_cutoff_and_all_states(self):
+        self.outbox.enqueue("old", alert(), now_epoch=10)
+        self.outbox.enqueue("boundary", alert(alert_id="boundary"), now_epoch=20)
+        self.outbox.enqueue("new", alert(alert_id="new"), now_epoch=30)
+        self.assertEqual(self.outbox.purge_created_before(cutoff_epoch=20), 1)
+        with self.assertRaises(KeyError):
+            self.outbox.get("old")
+        self.assertEqual(self.outbox.get("boundary").idempotency_key, "boundary")
+        self.assertEqual(self.outbox.get("new").idempotency_key, "new")
+
+    def test_retention_purge_failure_rolls_back(self):
+        self.outbox.enqueue("keep-on-error", alert(), now_epoch=10)
+        with sqlite3.connect(self.db) as db:
+            db.execute("""
+                CREATE TRIGGER reject_outbox_delete
+                BEFORE DELETE ON notification_outbox
+                BEGIN
+                    SELECT RAISE(ABORT, 'simulated_storage_delete_failure');
+                END
+            """)
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "simulated_storage_delete_failure"):
+            self.outbox.purge_created_before(cutoff_epoch=11)
+        self.assertEqual(self.outbox.get("keep-on-error").idempotency_key, "keep-on-error")
+
     def test_failed_storage_write_rolls_back_and_can_retry(self):
         with sqlite3.connect(self.db) as db:
             db.execute("""
