@@ -137,6 +137,7 @@ def validate_mechanical_inspection_record(record):
             return {"state": "HOLD", "reasons": ["inspection_finding_schema_invalid"],
                     "structural_integrity_verified": False}
         if (not isinstance(finding["item_id"], str) or not finding["item_id"].strip()
+                or not isinstance(finding["status"], str)
                 or finding["status"] not in {"PASS", "DEFECT", "UNKNOWN"}
                 or not isinstance(finding["evidence_ref"], str) or not finding["evidence_ref"].strip()):
             return {"state": "HOLD", "reasons": ["inspection_finding_value_or_evidence_invalid"],
