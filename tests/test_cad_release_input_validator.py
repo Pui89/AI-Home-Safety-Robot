@@ -46,6 +46,7 @@ def instance_row(**overrides):
     row = {
         "instance_id": "INST-001",
         "assembly_id": "ASSY-001",
+        "parent_instance_id": "ROOT",
         "part_id": "PART-001",
         "instance_quantity": "1",
         "installation_location": "Test location",
@@ -116,6 +117,32 @@ class CADReleaseInputValidatorTests(unittest.TestCase):
             [bom_row()], [instance_row(part_id="PART-DOES-NOT-EXIST")]
         )
         self.assertTrue(any("does not resolve to a BOM part" in item for item in blockers))
+
+    def test_instance_parent_must_resolve_or_be_explicit_root(self):
+        blockers = VALIDATOR.audit(
+            [bom_row()],
+            [instance_row(parent_instance_id="MISSING-PARENT")],
+        )
+        self.assertTrue(any("parent_instance_id does not resolve" in item for item in blockers))
+
+    def test_instance_cannot_be_its_own_parent(self):
+        blockers = VALIDATOR.audit(
+            [bom_row()],
+            [instance_row(parent_instance_id="INST-001")],
+        )
+        self.assertTrue(any("cannot be its own parent" in item for item in blockers))
+
+    def test_assembly_parent_cycle_is_blocked(self):
+        first = instance_row(instance_id="INST-001", parent_instance_id="INST-002")
+        second = instance_row(instance_id="INST-002", parent_instance_id="INST-001")
+        blockers = VALIDATOR.audit([bom_row()], [first, second])
+        self.assertTrue(any("Assembly parent cycle detected" in item for item in blockers))
+
+    def test_explicit_root_and_valid_parent_chain_are_accepted(self):
+        root = instance_row(instance_id="INST-001", parent_instance_id="ROOT")
+        child = instance_row(instance_id="INST-002", parent_instance_id="INST-001")
+        blockers = VALIDATOR.audit([bom_row()], [root, child])
+        self.assertEqual(blockers, [])
 
     def test_malformed_https_authority_is_blocked(self):
         blockers = VALIDATOR.audit(
