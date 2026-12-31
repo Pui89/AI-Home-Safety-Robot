@@ -145,7 +145,14 @@ def audit(package: Path) -> dict:
     if not interfaces:
         blockers.append("No component mating-interface records submitted")
     component_ids: set[str] = set()
+    interface_ids_expected: set[str] = set()
     evidence_ids: set[str] = set()
+    evidence_by_id: dict[str, dict] = {}
+    expected_subject_ids = {
+        text(row, "component_id") for row in components if text(row, "component_id")
+    } | {
+        text(row, "interface_id") for row in interfaces if text(row, "interface_id")
+    }
 
     for row_num, row in enumerate(evidence, 2):
         eid = text(row, "evidence_id")
@@ -153,6 +160,11 @@ def audit(package: Path) -> dict:
         if eid.upper() in UNKNOWN or eid in evidence_ids:
             blockers.append(f"{tag}: evidence_id missing or duplicated")
         evidence_ids.add(eid)
+        if eid and eid not in evidence_by_id:
+            evidence_by_id[eid] = row
+        subject_id = text(row, "subject_id")
+        if subject_id and subject_id not in expected_subject_ids:
+            blockers.append(f"{tag}: subject_id must resolve to a registered component_id or interface_id")
         for field in ("subject_id", "evidence_type", "issuer", "document_number",
                       "document_revision", "document_date", "review_status",
                       "reviewer", "review_date", "claim_scope"):
@@ -205,6 +217,9 @@ def audit(package: Path) -> dict:
         refs = {x.strip() for x in text(row, "evidence_ids").split(";") if x.strip()}
         if not refs or not refs.issubset(evidence_ids):
             blockers.append(f"{tag}: evidence_ids must resolve to evidence_register entries")
+        for eid in refs & evidence_ids:
+            if text(evidence_by_id[eid], "subject_id") != cid:
+                blockers.append(f"{tag}: evidence {eid} subject_id must match this component_id")
         for path_field, hash_field, allowed, label in (
             ("native_cad_path", "native_cad_sha256", NATIVE_EXTENSIONS, "native CAD"),
             ("step_path", "step_sha256", STEP_EXTENSIONS, "STEP"),
@@ -249,6 +264,9 @@ def audit(package: Path) -> dict:
         refs = {x.strip() for x in text(row, "evidence_ids").split(";") if x.strip()}
         if not refs or not refs.issubset(evidence_ids):
             blockers.append(f"{tag}: evidence_ids must resolve to evidence_register entries")
+        for eid in refs & evidence_ids:
+            if text(evidence_by_id[eid], "subject_id") != iid:
+                blockers.append(f"{tag}: evidence {eid} subject_id must match this interface_id")
         if text(row, "status").upper() != "SUBMITTED_FOR_REVIEW":
             blockers.append(f"{tag}: status must be SUBMITTED_FOR_REVIEW")
 
