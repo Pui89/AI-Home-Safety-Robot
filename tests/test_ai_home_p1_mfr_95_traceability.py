@@ -12,7 +12,7 @@ TRACE = ROOT / "engineering/prototype-1/AI_HOME_P1_MFR_95_TRACEABILITY_REGISTER.
 def master_rows():
     rows = []
     for line in MASTER.read_text(encoding="utf-8").splitlines():
-        if re.match(r"^\\|\\s*MFR-\\d{3}\\s*\\|", line):
+        if re.match(r"^\|\s*MFR-\d{3}\s*\|", line):
             cells = [cell.strip() for cell in line.split("|")[1:-1]]
             if len(cells) != 5:
                 raise AssertionError(f"Malformed MFR source row: {line}")
