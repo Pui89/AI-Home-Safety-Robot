@@ -40,4 +40,4 @@ Every component row must reference five separate evidence groups in evidence_reg
 
 Evidence files are package-local and SHA-256 is recomputed from file bytes. HTTPS source URL, issuer, document date, exact manufacturer/MPN and subject ID are checked. Manufacturer STEP evidence must be STEP/STP; datasheet evidence must be PDF/PDF-A. Hashes prove byte integrity only; they do not authenticate an issuer or prove the truth of claims. COO, ownership and sub-tier claims still require independent primary-source review.
 
-Synthetic fixtures are marked TEST_FIXTURE_ONLY and rejected by the production validator. The test-only allow_test_fixtures=True option exists only for unit tests; the command-line production audit never enables it. Test fixtures cannot impersonate Founder approval.
+The test_fixture_only field must be explicitly true or false on every evidence row. Synthetic fixtures are marked TEST_FIXTURE_ONLY and rejected by the production validator. The test-only allow_test_fixtures=True option exists only for unit tests; the command-line production audit never enables it. Test fixtures cannot impersonate Founder approval.

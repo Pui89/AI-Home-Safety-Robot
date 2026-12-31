@@ -180,7 +180,10 @@ def audit(package: Path, allow_test_fixtures: bool = False) -> dict:
             if text(row, field).upper() in UNKNOWN:
                 blockers.append(f"{tag}: {field} unresolved")
         review_status = text(row, "review_status").upper()
-        fixture_row = text(row, "test_fixture_only").lower() == "true"
+        fixture_value = text(row, "test_fixture_only").lower()
+        fixture_row = fixture_value == "true"
+        if fixture_value not in {"true", "false"}:
+            blockers.append(f"{tag}: test_fixture_only must be explicitly true or false")
         if review_status != "PRIMARY_SOURCE_REVIEWED":
             if not (allow_test_fixtures and fixture_row and review_status == "TEST_FIXTURE_ONLY"):
                 blockers.append(f"{tag}: review_status must be PRIMARY_SOURCE_REVIEWED (or TEST_FIXTURE_ONLY in explicit test mode)")
@@ -234,6 +237,7 @@ def audit(package: Path, allow_test_fixtures: bool = False) -> dict:
             "id": cid, "manufacturer": text(row, "manufacturer"),
             "mpn": text(row, "manufacturer_part_number"),
             "country_of_origin": text(row, "actual_country_of_origin"),
+            "manufacturing_site": text(row, "manufacturing_site"),
             "datasheet_evidence": exactly_one("manufacturer_datasheet"),
             "step_evidence": exactly_one("manufacturer_step"),
             "origin_evidence": records("lot_country_of_origin"),

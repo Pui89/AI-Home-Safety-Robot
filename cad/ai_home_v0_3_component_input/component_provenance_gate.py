@@ -2,6 +2,7 @@
 from __future__ import annotations
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from urllib.parse import urlparse
 import hashlib
 import re
 
@@ -10,7 +11,7 @@ class ProvenanceGateError(ValueError):
 
 def prohibited_origin(value):
     tokens = re.sub(r"[^a-z0-9]+", " ", str(value).strip().lower()).split()
-    prohibited = {"china", "prc", "chn", "cn", "hk", "hkg", "mo", "mac", "macao", "macau"}
+    prohibited = {"china", "chinese", "prc", "chn", "cn", "hk", "hkg", "mo", "mac", "macao", "macau"}
     return any(token in prohibited for token in tokens) or any(
         tokens[index:index + 2] == ["hong", "kong"]
         for index in range(max(0, len(tokens) - 1))
@@ -65,10 +66,16 @@ def verify_evidence_record(record, base, kind, component, allow_test_fixtures=Fa
     _require(record["mpn"] == component.get("mpn"), label + ": exact MPN mismatch")
     _require(record["subject"] == component.get("id"), label + ": subject must match exact component_id")
     _require(isinstance(record["issuer"], str) and record["issuer"].strip(), label + ": issuer missing")
-    _require(isinstance(record["source_url"], str)
-             and record["source_url"].startswith("https://")
+    try:
+        parsed_url = urlparse(record["source_url"])
+        _ = parsed_url.port
+    except (TypeError, ValueError):
+        parsed_url = None
+    _require(parsed_url is not None and parsed_url.scheme == "https"
+             and bool(parsed_url.hostname) and parsed_url.username is None
+             and parsed_url.password is None
              and not any(char.isspace() for char in record["source_url"]),
-             label + ": HTTPS source URL required")
+             label + ": valid HTTPS source URL with hostname required")
     _valid_date(record["document_date"], label + " document_date")
     _require(isinstance(record.get("test_fixture_only"), bool), label + ": test_fixture_only must be boolean")
     fixture = record["test_fixture_only"]
@@ -91,6 +98,8 @@ def verify_evidence_record(record, base, kind, component, allow_test_fixtures=Fa
                      label + ": " + key + " required")
         _require(record["country_of_origin"] == component.get("country_of_origin"),
                  label + ": COO evidence does not match declared component COO")
+        _require(record["manufacturing_site"] == component.get("manufacturing_site"),
+                 label + ": manufacturing site evidence does not match component register")
         _require(not prohibited_origin(record["country_of_origin"]),
                  label + ": prohibited China/Hong Kong/Macao origin")
         _require(not prohibited_origin(record["manufacturing_site"]),

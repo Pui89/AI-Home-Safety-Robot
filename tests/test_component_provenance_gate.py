@@ -223,7 +223,7 @@ class ComponentProvenanceIntegrationTests(unittest.TestCase):
             rows[0]["source_url"] = "http://example.invalid/not-secure"
             write_csv(root / "evidence_register.csv", rows)
             result = self.run_audit(root)
-            self.assertTrue(any("HTTPS source URL required" in item for item in result["blockers"]))
+            self.assertTrue(any("valid HTTPS source URL with hostname required" in item for item in result["blockers"]))
 
     def test_step_evidence_must_have_step_extension(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -234,6 +234,62 @@ class ComponentProvenanceIntegrationTests(unittest.TestCase):
             write_csv(root / "evidence_register.csv", rows)
             result = self.run_audit(root)
             self.assertTrue(any("file extension does not match evidence type" in item for item in result["blockers"]))
+
+
+    def test_test_fixture_flag_must_be_explicit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            rows = read_csv(root / "evidence_register.csv")
+            rows[0]["test_fixture_only"] = ""
+            write_csv(root / "evidence_register.csv", rows)
+            result = self.run_audit(root)
+            self.assertTrue(any("test_fixture_only must be explicitly true or false" in item for item in result["blockers"]))
+
+    def test_origin_site_must_match_component_register(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            rows = read_csv(root / "evidence_register.csv")
+            next(x for x in rows if x["evidence_type"] == "lot_country_of_origin")["manufacturing_site"] = "Different Factory, Thailand"
+            write_csv(root / "evidence_register.csv", rows)
+            result = self.run_audit(root)
+            self.assertTrue(any("manufacturing site evidence does not match component register" in item for item in result["blockers"]))
+
+    def test_chinese_controlled_beneficial_owner_is_prohibited(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            rows = read_csv(root / "evidence_register.csv")
+            next(x for x in rows if x["evidence_type"] == "beneficial_ownership")["beneficial_owner_chain_json"] = json.dumps(["Chinese-controlled parent"])
+            write_csv(root / "evidence_register.csv", rows)
+            result = self.run_audit(root)
+            self.assertTrue(any("China/Hong Kong/Macao ownership/control detected" in item for item in result["blockers"]))
+
+    def test_origin_evidence_rejects_hong_kong_and_macao(self):
+        for country in ("Hong Kong", "Macao", "Macau", "HK", "MO"):
+            with self.subTest(country=country), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                self.make_package(root)
+                rows = read_csv(root / "evidence_register.csv")
+                origin = next(x for x in rows if x["evidence_type"] == "lot_country_of_origin")
+                origin["country_of_origin"] = country
+                write_csv(root / "evidence_register.csv", rows)
+                components = read_csv(root / "component_register.csv")
+                components[0]["actual_country_of_origin"] = country
+                write_csv(root / "component_register.csv", components)
+                result = self.run_audit(root)
+                self.assertTrue(any("prohibited China/Hong Kong/Macao origin" in item for item in result["blockers"]))
+
+    def test_https_url_must_have_a_hostname(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            rows = read_csv(root / "evidence_register.csv")
+            rows[0]["source_url"] = "https://"
+            write_csv(root / "evidence_register.csv", rows)
+            result = self.run_audit(root)
+            self.assertTrue(any("valid HTTPS source URL with hostname required" in item for item in result["blockers"]))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
