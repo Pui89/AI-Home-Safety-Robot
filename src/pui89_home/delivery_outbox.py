@@ -230,8 +230,8 @@ class LocalNotificationOutbox:
         policy: RetryPolicy = RetryPolicy(),
     ) -> DeliveryDecision:
         now = _validate_epoch(now_epoch, "now_epoch")
-        if not isinstance(idempotency_key, str) or not idempotency_key.strip():
-            raise ValueError("idempotency_key_required")
+        if not isinstance(idempotency_key, str) or not idempotency_key.strip() or len(idempotency_key) > 200:
+            raise ValueError("idempotency_key_required_and_limited")
         with self._connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute(
@@ -248,6 +248,8 @@ class LocalNotificationOutbox:
             if row["state"] == DeliveryState.DEAD_LETTER.value:
                 return DeliveryDecision(DeliveryState.DEAD_LETTER, None, row["attempts"],
                                         "already_dead_lettered", False)
+            if row["state"] not in (DeliveryState.QUEUED_OFFLINE.value, DeliveryState.RETRY_WAIT.value):
+                raise RuntimeError("outbox_state_invalid_fail_closed")
             decision = evaluate_delivery_attempt(
                 row["attempts"], transport_available=transport_available,
                 receipt_received=receipt_received, permanent_failure=permanent_failure,
