@@ -159,6 +159,27 @@ class CommunicationUpdateContractTests(unittest.TestCase):
             boot_slot_configuration_known=False)
         self.assertEqual(r["state"], "HOLD")
 
+    def test_multi_unit_merge_rejects_nonfinite_age_limit(self):
+        r = reconcile_multi_unit_events(
+            events=[self.event("a", "e", 1, "2027-01-01T00:00:00Z")],
+            unit_registry_verified=True, now=NOW, max_age_seconds=float("nan"))
+        self.assertEqual(r["state"], "HOLD")
+
+    def test_update_preflight_normalizes_version_component_lengths(self):
+        payload = b"actual"
+        manifest = self.manifest(payload)
+        manifest["rollback_version"] = "1.0"
+        r = verify_update_package_preflight(manifest=manifest, payload=payload,
+            current_version="1.0.0", target_hardware_id="AIH-X1-001")
+        self.assertEqual(r["state"], "UPDATE_PACKAGE_INTEGRITY_PREFLIGHT_ONLY")
+
+    def test_rollback_plan_rejects_non_older_target(self):
+        r = validate_rollback_plan(current_version="1.1.0", rollback_version="1.2.0",
+            last_known_good_version="1.2.0", rollback_payload_sha256="a" * 64,
+            recovery_evidence_ref="recovery-evidence", rollback_test_evidence_ref="rollback-test",
+            boot_slot_configuration_known=True)
+        self.assertEqual(r["state"], "HOLD")
+
 
 if __name__ == "__main__":
     unittest.main()
