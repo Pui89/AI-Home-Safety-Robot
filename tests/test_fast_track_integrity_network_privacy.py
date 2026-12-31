@@ -91,6 +91,15 @@ class HouseholdNetworkTests(unittest.TestCase):
   msg=HouseholdMessage("r1","email-value",2,100,160,payload)
   self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
 
+ def test_nested_mapping_size_and_key_length_are_bounded(self):
+  oversized_mapping={f"field_{i}": i for i in range(101)}
+  long_key={"k"*129: "value"}
+  for index, evidence in enumerate((oversized_mapping, long_key)):
+   with self.subTest(index=index):
+    payload={**self.msg.payload,"evidence_ids":[evidence]}
+    msg=HouseholdMessage("r1",f"oversized-{index}",2,100,160,payload)
+    self.assertEqual(self.runcheck(msg).reason,"payload_contains_sensitive_or_unbounded_nested_value")
+
  def test_nested_unbounded_payload_rejected(self):
   payload={**self.msg.payload,"evidence_ids":["x"*1025]}
   msg=HouseholdMessage("r1","large",2,100,160,payload)
