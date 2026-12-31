@@ -38,7 +38,12 @@ class NetworkResult:
 _ALLOWED = frozenset({"alert_id", "observed_at", "zone", "signal", "severity",
                       "requires_human_review", "execution_authorized", "evidence_ids",
                       "message_en", "message_th"})
-_EMAIL_PATTERN = re.compile(r"(?i)(?<![A-Z0-9._%+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}(?![A-Z0-9.-])")\n\ndef _normalise_key(key: str) -> str:\n    return "".join(ch for ch in unicodedata.normalize("NFKC", key).casefold() if ch.isalnum())\n\n_FORBIDDEN = frozenset({"image", "frame", "audio", "video", "password", "token",
+_EMAIL_PATTERN = re.compile(r"(?i)(?<![A-Z0-9._%+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}(?![A-Z0-9.-])")
+
+def _normalise_key(key: str) -> str:
+    return "".join(ch for ch in unicodedata.normalize("NFKC", key).casefold() if ch.isalnum())
+
+_FORBIDDEN = frozenset({"image", "frame", "audio", "video", "password", "token",
                         "credential", "secret", "face_embedding", "resident_name",
                         "person_name", "email", "phone", "address", "precise_location",
     "location", "coordinates", "gps", "resident_id", "person_id", "user_id",
@@ -47,20 +52,24 @@ _EMAIL_PATTERN = re.compile(r"(?i)(?<![A-Z0-9._%+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+[.
     "date_of_birth", "national_id", "id_number",
 })
 
+_FORBIDDEN_NORMALISED = frozenset(_normalise_key(key) for key in _FORBIDDEN)
+
+
 def _valid_metadata(value: Any, depth: int = 0) -> bool:
-    """Bound nested network metadata and reject sensitive fields at every depth."""
+    """Bound nested metadata; reject normalized sensitive keys and email-shaped values."""
     if depth > 8:
         return False
     if isinstance(value, Mapping):
         return all(
-            isinstance(key, str) and key.casefold() not in _FORBIDDEN
+            isinstance(key, str)
+            and _normalise_key(key) not in _FORBIDDEN_NORMALISED
             and _valid_metadata(child, depth + 1)
             for key, child in value.items()
         )
     if isinstance(value, (list, tuple)):
         return len(value) <= 100 and all(_valid_metadata(child, depth + 1) for child in value)
     if isinstance(value, str):
-        return len(value) <= 1024
+        return len(value) <= 1024 and _EMAIL_PATTERN.search(value) is None
     if value is None or type(value) in (bool, int):
         return True
     if type(value) is float:
