@@ -4,6 +4,18 @@ on:
   push:
     branches: [main]
     paths:
+      - "cad/AI_HOME_MASTER_ENVELOPE.json"
+      - "cad/ai_home_v0_1/**"
+      - "cad/ai_home_rev_x1_reference/**"
+      - "cad/r04_reproduction/**"
+      - "engineering/one-person-build/**"
+      - "engineering/prototype-1/**"
+      - "docs/AI_HOME_INTERNAL_LAYOUT_AND_MASS_BUDGET.md"
+      - "docs/AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md"
+      - "docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md"
+      - "docs/AI_HOME_CAD_ARTIFACT_RECONCILIATION_REGISTER_V1.0.md"
+      - "docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md"
+      - "docs/engineering/AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md"
       - "src/**"
       - "pui89_models/**"
       - "tools/**"
@@ -13,6 +25,18 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - "cad/AI_HOME_MASTER_ENVELOPE.json"
+      - "cad/ai_home_v0_1/**"
+      - "cad/ai_home_rev_x1_reference/**"
+      - "cad/r04_reproduction/**"
+      - "engineering/one-person-build/**"
+      - "engineering/prototype-1/**"
+      - "docs/AI_HOME_INTERNAL_LAYOUT_AND_MASS_BUDGET.md"
+      - "docs/AI_HOME_GEOMETRY_BASELINE_DECISION_GEO-DCN-001.md"
+      - "docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md"
+      - "docs/AI_HOME_CAD_ARTIFACT_RECONCILIATION_REGISTER_V1.0.md"
+      - "docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md"
+      - "docs/engineering/AI_HOME_PHASE1_ZERO_COST_PREPARATION_AND_PROTOTYPE1_SCOPE_20261231.md"
       - "src/**"
       - "pui89_models/**"
       - "tools/**"
