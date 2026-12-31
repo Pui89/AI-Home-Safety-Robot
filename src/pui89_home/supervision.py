@@ -34,14 +34,22 @@ def _parse_aware(value: str, field: str) -> datetime:
     return parsed
 
 
-def _finite_nonnegative(value: float, field: str) -> float:
+def _finite_number(value: float, field: str) -> float:
+    """Convert a real numeric input without discarding its sign."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{field}_invalid")
     try:
         result = float(value)
     except (OverflowError, TypeError, ValueError) as exc:
         raise ValueError(f"{field}_invalid") from exc
-    if not isfinite(result) or result < 0:
+    if not isfinite(result):
+        raise ValueError(f"{field}_invalid")
+    return result
+
+
+def _finite_nonnegative(value: float, field: str) -> float:
+    result = _finite_number(value, field)
+    if result < 0:
         raise ValueError(f"{field}_invalid")
     return result
 
@@ -83,6 +91,8 @@ def assess_sensor_agreement(
     if failures:
         return SupervisionAssessment("HOLD", tuple(sorted(set(failures))))
     spread = max(values) - min(values)
+    if not isfinite(spread):
+        return SupervisionAssessment("HOLD", ("reading_spread_invalid",))
     if spread > tolerance:
         return SupervisionAssessment(
             "SENSOR_DISAGREEMENT_REVIEW_REQUIRED",
@@ -158,12 +168,14 @@ def assess_environmental_change(
     try:
         if isinstance(baseline_value, bool) or isinstance(current_value, bool):
             raise ValueError("environmental_value_invalid")
-        baseline = _finite_nonnegative(abs(baseline_value), "baseline_value")
-        current = _finite_nonnegative(abs(current_value), "current_value")
+        baseline = _finite_number(baseline_value, "baseline_value")
+        current = _finite_number(current_value, "current_value")
         limit = _finite_nonnegative(threshold, "threshold")
     except (ValueError, TypeError) as exc:
         return SupervisionAssessment("HOLD", (str(exc),))
     difference = abs(current - baseline)
+    if not isfinite(difference):
+        return SupervisionAssessment("HOLD", ("environmental_difference_invalid",))
     if difference >= limit:
         return SupervisionAssessment(
             "CHANGE_REVIEW_REQUIRED",
