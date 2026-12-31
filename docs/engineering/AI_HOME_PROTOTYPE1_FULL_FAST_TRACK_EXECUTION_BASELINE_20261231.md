@@ -242,11 +242,12 @@ Official IEC catalogue evidence confirms the portable sealed secondary lithium-c
 
 ## 10. Factory due-diligence correction and latest exact-head regression — 31 December 2026
 
-**Latest verified PR head at this record:** `abbba74e84fe01b64aed26a0917bf9f71a318510`.
+**Latest verified PR head at this record:** `e47c2dd5d1efefa1e73d3fb9b0d084491d134900`.
 
 - Corrected `AI_HOME_FACTORY_VERIFICATION_AND_GAP_CLOSURE_PLAN_20261231.md`: GPV is removed from the candidate shortlist. Synergy Technology is the first **no-cost, non-binding due-diligence lead only**. Its exact legal entity, Thai site, capability, ownership/control and supply-chain provenance remain unverified. It is not selected, approved, contacted or appointed.
-- The factory package may be used only for a non-binding capability/source-intake/DFM feasibility review. It is not an RFQ award, paid engagement, purchase order, fabrication authorization, EVT authorization or Manufacturing Release. No confidential CAD has been disclosed.
-- Exact-head regression on `abbba74e84fe01b64aed26a0917bf9f71a318510`: **5/5 GitHub Actions workflows SUCCESS** — Full Unit Test Suite (163 tests + compileall), Repository Quality Gate, Security Audit, Shared AI Core Adapter and R04 Reference CAD Reproduction.
+- Added a regression contract test to keep the disqualified factory out of the shortlist and require explicit non-binding and ZCOR-6 language. The first test run exposed two wording mismatches in the new test assertions (not product code); corrected the assertions to match the controlled document wording and reran successfully.
+- Factory package use is limited to a non-binding capability/source-intake/DFM feasibility review. It is not an RFQ award, paid engagement, purchase order, fabrication authorization, EVT authorization or Manufacturing Release. No confidential CAD has been disclosed.
+- Exact-head regression on `e47c2dd5d1efefa1e73d3fb9b0d084491d134900`: **5/5 GitHub Actions workflows SUCCESS**. Full Unit Test Suite: **164 tests passed** and compileall passed; Repository Quality Gate, Security Audit, Shared AI Core Adapter and R04 Reference CAD Reproduction all succeeded.
 - R04 static reference audit: 20 parts / 190 pairs / 0 collision pairs / 0 clearance-fail pairs / 3.22 mm minimum non-contact clearance. This is reference-only evidence. The separate Rev X1 envelope smoke test is a single valid envelope solid (270 × 320 × 304 mm); chassis, wheels, motors, battery, electronics, sensors, wiring and payload are not represented. Native FreeCAD master assembly, component fit, dynamic clearances, tolerance, mass/CoG, strength, thermal, electrical safety, mobility and physical safety remain unverified.
 - Physical verification on a real AI HOME prototype: **0 tests run; 0 physical PASS**. All 37 physical test cases remain NOT RUN or HOLD.
 - **Decision:** Software/repository CI PASS on the exact head above; reference CAD PASS only within its explicit static/reference scope; engineering HOLD; EVT CLOSED; Manufacturing Release NOT AUTHORIZED.
