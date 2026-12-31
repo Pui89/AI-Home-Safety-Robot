@@ -76,6 +76,8 @@ class SoftwareTraceTests(unittest.TestCase):
   self.assertEqual(rows["MFR-035"]["software_status"],"SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-036"]["software_status"],"SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-041"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
+  self.assertIn("persistent SQLite review queue",rows["MFR-034"]["remaining_product_boundary"])
+  self.assertIn("authenticated reviewer identity",rows["MFR-034"]["remaining_product_boundary"])
   self.assertIn("hash-chained audit history",rows["MFR-034"]["remaining_product_boundary"])
   self.assertIn("no secure element",rows["MFR-035"]["remaining_product_boundary"])
   self.assertEqual(rows["MFR-047"]["software_status"],"SOFTWARE_CONTRACT_TESTED")
