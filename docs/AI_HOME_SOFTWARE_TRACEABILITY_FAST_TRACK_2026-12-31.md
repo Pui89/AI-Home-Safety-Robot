@@ -143,3 +143,12 @@ The mapping below names executable test functions rather than relying on generic
 - Earlier same-branch increment also bounded persisted epoch timestamps and retry-state integer values to SQLite's signed 64-bit storage range, with overflow/transaction-safety tests.
 - **Verification status: pending full CI on the current branch HEAD.** Do not treat this increment as PASS until the exact-head unit suite and compile check complete successfully.
 - This is software-only contract hardening. Provider delivery, process-level concurrency/fault injection, encrypted storage, OS permissions, retention policy, physical interlocks, and hardware validation remain open gates.
+
+
+## 2027-01-01 outbox state-integrity hardening
+
+- `record_attempt` now rejects any persisted state outside the explicit QUEUED_OFFLINE / RETRY_WAIT / DELIVERED / DEAD_LETTER state machine; an unknown/corrupted state fails closed before transport-result evaluation or mutation.
+- Delivery attempt API now applies the same 200-character idempotency-key bound as enqueue.
+- Added regression tests proving corrupted states cannot be converted to DELIVERED even when a caller supplies a positive receipt, and oversized keys are rejected.
+- Verification for this increment: pending exact-HEAD full unit suite and compileall. Earlier Actions #505 succeeded on the previous HEAD only; do not extend that PASS to these changes.
+- This remains a local SQLite contract only; no provider delivery, encrypted storage, process-level concurrency/fault-injection proof, or physical device validation is claimed.
