@@ -4,7 +4,7 @@
 **Revision:** 1.4  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest completed regression head:** PR #206, commit `9e2a4031dd71c782a2980037787925ace8bd2002` — 5/5 GitHub Actions workflows successful, 162 unit tests passed, compileall successful  
+**Latest completed regression head:** PR #206, commit `577ef4a979e0a8e646607df91ad2d71963d94653` — 5/5 GitHub Actions workflows successful, 162 unit tests passed, compileall successful  
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -91,7 +91,7 @@ For each line, require actual manufacturer, exact MPN/revision, official datashe
 
 Every change to requirements, code, interfaces, CAD scripts, geometry, BOM schema or gate logic triggers impact analysis and the relevant regression. At integration milestones, run the complete available suite on the exact new head. Record commit SHA, workflow/run IDs, job and step conclusions, test counts, generated artifacts and hashes. A cancelled, stale, partial or different-head run cannot be called PASS for the current head.
 
-Latest completed full regression: PR #206 commit `9e2a4031dd71c782a2980037787925ace8bd2002` had 5/5 GitHub Actions workflows successful. The Full Unit Test Suite passed 162 tests and compileall; Repository Quality Gate, Security Audit, Shared AI Core Adapter and R04 Reference CAD Reproduction all completed successfully. This is software/repository and reference-CAD evidence only. It does not prove physical safety, privacy, battery, vibration or mechanical performance. Any later commit, including documentation-only changes, requires exact-head regression before being called current PASS.
+Latest completed full regression: PR #206 commit `577ef4a979e0a8e646607df91ad2d71963d94653` had 5/5 GitHub Actions workflows successful. The Full Unit Test Suite passed 163 tests and compileall; Repository Quality Gate, Security Audit, Shared AI Core Adapter and R04 Reference CAD Reproduction all completed successfully. This is software/repository and reference-CAD evidence only. It does not prove physical safety, privacy, battery, vibration or mechanical performance. Any later commit, including documentation-only changes, requires exact-head regression before being called current PASS.
 
 ### FT-08 — EVT gate
 
@@ -145,7 +145,7 @@ Not permitted without a separate explicit Founder decision: paid APIs/services, 
 
 | Area | Current evidence | Decision |
 |---|---|---|
-| Repository CI | Last completed exact-head regression: 5/5 workflows; 162 tests; compileall on commit 9e2a4031dd71c782a2980037787925ace8bd2002. Any later commit requires a new exact-head run. | PASS — EXACT HEAD 9e2a403 |
+| Repository CI | Last completed exact-head regression: 5/5 workflows; 163 tests; compileall on commit 577ef4a979e0a8e646607df91ad2d71963d94653. Any later commit requires a new exact-head run. | PASS — EXACT HEAD 9e2a403 |
 | R04 reference CAD | 20 parts / 190 static pairs; reference-only reproduction | PASS — STATIC REFERENCE ONLY |
 | Vibration | No selected sensor, calibration, baseline or physical test | HOLD |
 | Safety | Requirements/register and software checks; no physical safety chain tests | HOLD |
@@ -202,22 +202,22 @@ This increment adds executable zero-cost engineering outputs across all eight wo
 
 ### FT-07 Full regression
 
-The following changed files and all dependent tests must be checked on the exact new commit: vibration filters/tests, privacy inventory validator/tests, BOM provenance gate/tests, CAD input gate/tests, subsystem architecture documents, CAD input CSV schema and this baseline. The 162-test regression passed on exact PR head 9e2a4031dd71c782a2980037787925ace8bd2002. Any later commit requires a fresh exact-head run.
+The following changed files and all dependent tests must be checked on the exact new commit: vibration filters/tests, privacy inventory validator/tests, BOM provenance gate/tests, CAD input gate/tests, subsystem architecture documents, CAD input CSV schema and this baseline. The 163-test regression passed on exact PR head 577ef4a979e0a8e646607df91ad2d71963d94653. Any later commit requires a fresh exact-head run.
 
 ### FT-08 EVT gate
 
-The eight work packages have executable software and controlled design outputs; 5/5 CI workflows and 162 unit tests passed on exact head 9e2a4031dd71c782a2980037787925ace8bd2002, but mandatory physical and supplier evidence remains missing. EVT stays CLOSED. No paid services, purchase, supplier outreach, fabrication, battery assembly, energising or physical test is authorized.
+The eight work packages have executable software and controlled design outputs; 5/5 CI workflows and 162 unit tests passed on exact head 577ef4a979e0a8e646607df91ad2d71963d94653, but mandatory physical and supplier evidence remains missing. EVT stays CLOSED. No paid services, purchase, supplier outreach, fabrication, battery assembly, energising or physical test is authorized.
 
 ### Current evidence classification for this increment
 
 | Work package | New output | Current classification | Remaining gate |
 |---|---|---|---|
-| Vibration | FIR low-pass/band-pass, anti-alias decimator and synthetic tests | SOFTWARE / SYNTHETIC — PASS — SOFTWARE / SYNTHETIC on commit 9e2a4031dd71c782a2980037787925ace8bd2002 | Analogue front-end, exact sensor/provenance, calibration and bench |
-| Safety | 20 hazards, eight safety functions, expanded fault matrix | REQUIREMENTS + SOFTWARE CONTRACT — contract/document checks PASS on exact head 9e2a4031dd71c782a2980037787925ace8bd2002 | Competent risk assessment, PLr, circuit and physical tests |
-| Privacy | Per-camera hardware interface and unique-ID inventory contract | INTERFACE + SOFTWARE CONTRACT — contract/document checks PASS on exact head 9e2a4031dd71c782a2980037787925ace8bd2002 | Camera count/MPNs, physical shutter/inhibit, frame-path proof |
-| Power | Six-domain architecture and protection/thermal requirements | ARCHITECTURE — contract/document checks PASS on exact head 9e2a4031dd71c782a2980037787925ace8bd2002 | Exact pack/BMS/charger and physical electrical/thermal tests |
-| Mechanical | 13-input evidence fields and dynamic-clearance method | PROCESS + GATE SOFTWARE — contract/document checks PASS on exact head 9e2a4031dd71c782a2980037787925ace8bd2002 | Real component inputs, native master CAD and dynamic analysis |
-| BOM | Provenance evidence completeness gate | GATE SOFTWARE — contract/document checks PASS on exact head 9e2a4031dd71c782a2980037787925ace8bd2002 | Authoritative part/lot evidence and human ZCOR-6 review |
+| Vibration | FIR low-pass/band-pass, anti-alias decimator and synthetic tests | SOFTWARE / SYNTHETIC — PASS — SOFTWARE / SYNTHETIC on commit 577ef4a979e0a8e646607df91ad2d71963d94653 | Analogue front-end, exact sensor/provenance, calibration and bench |
+| Safety | 20 hazards, eight safety functions, expanded fault matrix | REQUIREMENTS + SOFTWARE CONTRACT — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Competent risk assessment, PLr, circuit and physical tests |
+| Privacy | Per-camera hardware interface and unique-ID inventory contract | INTERFACE + SOFTWARE CONTRACT — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Camera count/MPNs, physical shutter/inhibit, frame-path proof |
+| Power | Six-domain architecture and protection/thermal requirements | ARCHITECTURE — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Exact pack/BMS/charger and physical electrical/thermal tests |
+| Mechanical | 13-input evidence fields and dynamic-clearance method | PROCESS + GATE SOFTWARE — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Real component inputs, native master CAD and dynamic analysis |
+| BOM | Provenance evidence completeness gate | GATE SOFTWARE — contract/document checks PASS on exact head 577ef4a979e0a8e646607df91ad2d71963d94653 | Authoritative part/lot evidence and human ZCOR-6 review |
 | Regression | Exact-head CI plan and added tests | PENDING | All required workflows on this exact commit |
 | EVT | Consolidated gate boundary | CLOSED | All mandatory evidence and separate Founder authorization |
 
@@ -226,9 +226,9 @@ The eight work packages have executable software and controlled design outputs; 
 
 ## 9. Latest exact-head evidence and physical verification plan — 31 December 2026
 
-PR #206 advanced beyond the earlier 155-test checkpoint. The latest verified head is 9e2a4031dd71c782a2980037787925ace8bd2002:
-- 5/5 GitHub Actions workflows completed successfully: Repository Quality Gate (52986743443), Full Unit Test Suite (52986743489), Security Audit (52986743454), Shared AI Core Adapter (52986743451), and R04 Reference CAD Reproduction (52986743464).
-- Full Unit Test Suite: 162 tests passed; compileall passed.
+PR #206 advanced beyond the earlier 155-test checkpoint and the subsequent 162-test run. The latest verified head is 577ef4a979e0a8e646607df91ad2d71963d94653:
+- 5/5 GitHub Actions workflows completed successfully: Repository Quality Gate (52987345035), Full Unit Test Suite (52987345021), Security Audit (52987345014), Shared AI Core Adapter (52987344990), and R04 Reference CAD Reproduction (52987345023).
+- Full Unit Test Suite: 163 tests passed; compileall passed.
 - R04 result is reference-only STEP/URDF reproduction and static geometry audit; it is not a production assembly or physical test.
 - The 95-function register contains 95 unique requirement IDs. Requirements are not proof of implementation.
 - The Physical Verification Master Plan registers 37 tests across vibration, mobility, safety, privacy, power, mechanical, environment, EMC and durability. Physical tests run on a real prototype: 0; physical PASS: 0. All remain NOT RUN or HOLD.
