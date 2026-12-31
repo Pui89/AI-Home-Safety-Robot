@@ -234,6 +234,12 @@ class HumanReviewEventTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             review_event(self.event(), decision="DELETE", reviewer="owner", note="no")
 
+    def test_unhashable_or_non_string_decision_is_rejected_cleanly(self):
+        for decision in ([], {}, None, 1):
+            with self.subTest(decision=decision):
+                with self.assertRaisesRegex(ValueError, "review_decision_invalid"):
+                    review_event(self.event(), decision=decision, reviewer="owner", note="checked")
+
     def test_review_requires_note(self):
         with self.assertRaises(ValueError):
             review_event(self.event(), decision="DISMISS", reviewer="owner", note="")
