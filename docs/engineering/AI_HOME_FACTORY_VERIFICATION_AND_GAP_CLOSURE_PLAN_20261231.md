@@ -163,13 +163,16 @@ Required architecture:
 - Physical emergency stop and independent motor power/inhibit path; AI/software must not override it.
 - Defined safe state, stop response, reset/restart interlock and fault recovery.
 - Independent watchdog and safe response to loss of compute, communication, localization or sensor health.
-- Physical camera shutter plus hardware capture inhibit; privacy state must fail closed. No face recognition or identity inference.
+- **One dedicated physical lens shutter per image-capturing camera**; a shared cover is not acceptable. The owner must open each shutter manually at the device; software, AI, voice, apps, automation and remote operators cannot open it.
+- **One independent hardware capture-inhibit path per camera**, separate from software permissions. Software-only camera disable is insufficient.
+- Closed, unknown or faulted shutter state must fail closed and block that camera's capture, visual processing, recording, storage, transmission and remote viewing. No face recognition or identity inference.
+- Factory must deliver a per-camera inventory, shutter/capture-inhibit schematic, mechanical drawings, failure-mode analysis and separate test record for every camera. Test closed/open/unknown/fault states, attempted software/remote reopening, power-cycle/reboot and hardware-inhibit failure; retain raw evidence proving no image frame is captured or propagated when inhibited.
 - No AI output directly commands hazardous actuators or certified household protection devices.
 - Secure update/recovery, access control, signed artifacts where supported, minimal data collection, retention/deletion and audit logs.
 
 Deliverables: hazard analysis/FMEA, safety requirements, wiring/logic diagram, threat model, privacy/data-flow diagram, fault-injection protocols and test reports.
 
-Acceptance: every safety-critical requirement has an executed verification record. If the factory cannot validate a safety function, it must nominate an independent competent test provider; do not self-certify by declaration.
+Acceptance: every safety-critical requirement has an executed verification record. Camera privacy acceptance is 100% camera-by-camera: physical shutter fitted to each lens, independent hardware capture inhibit verified for each camera, fail-closed behavior demonstrated, and no image data captured or propagated in inhibited states. If the factory cannot validate a safety function, it must nominate an independent competent test provider; do not self-certify by declaration.
 
 ### WP-09 — FEA, thermal, environmental and durability tests
 
@@ -200,7 +203,7 @@ Test sequence:
 3. Electrical continuity, polarity and insulation checks as applicable.
 4. Battery/BMS and charging verification in a controlled setup.
 5. Static E-stop and independent motor-inhibit checks.
-6. Sensor calibration, coverage and privacy inhibit checks.
+6. Sensor calibration and coverage checks; for every camera, separately verify its manual shutter and independent hardware capture inhibit in CLOSED/OPEN/unknown/fault states, including attempts to reopen by software, AI, voice, app, automation and remote control.
 7. Supervised low-energy mobility tests in a controlled test area.
 8. Fault injection and safe recovery.
 9. Thermal and endurance tests under approved conditions.
@@ -371,4 +374,49 @@ Forth publicly offers R&D product design, prototype delivery, PCBA, box-build, N
 5. **Fullstack Robotics:** specialist review for mobility/robotics architecture only; avoid adopting a closed proprietary stack without a documented export/ownership agreement.
 
 Do not choose by online rating, location, company size or marketing claims. Ask each candidate the same capability matrix, request anonymized sample deliverables, verify legal entity/site and sub-tier provenance, and compare written scope, cost, ownership, schedule, evidence quality and exclusions. No contact, disclosure of confidential CAD, paid work or purchase is implied by this research.
+
+
+
+## 14. Fast-track execution and evidence closure — 31 December 2026
+
+This section is the current execution control for the remaining gaps. Work may proceed in parallel only where inputs are independent. A downstream task must not manufacture missing inputs or infer a PASS.
+
+| Workstream | GPT/PUI89 work that can proceed now | Required external input / execution | Exit evidence | Current state |
+|---|---|---|---|---|
+| A. Repository / branch integrity | Compare PRs, audit diffs, preserve main as source of truth, run code/documentation tests and record exact head SHA | Human technical review before merge; legacy PR #203 must not be force-rebased or blindly merged | Main/head comparison, PR review, CI runs tied to exact SHA | PR #203 diverged; PR #204 clean-base Draft |
+| B. Native CAD | Inspect scripts and requirements, prepare FreeCAD macro contract, STEP reconciliation and validation checklist | Qualified FreeCAD environment must open, recompute, save, close and reopen the complete source assembly | Native FCStd + linked parts, recompute log, reopen screenshots/log, STEP read-back and hashes | HOLD / NOT RUN |
+| C. Component and provenance | Define evidence schema, search candidate manufacturers and screen documents | Exact manufacturer MPN, actual manufacturing site, datasheet, STEP, COO and ownership/control evidence for every BOM line and sub-tier | Approved BOM with 100% traceability and independent source evidence | HOLD / NOT VERIFIED |
+| D. Interfaces and mechanical | Define six ICD structures, calculate once actual inputs exist, design reproducible dynamic checks | Actual component geometry, joints, tolerances, material and load data; qualified engineering review | Six signed ICDs, drawing/model reconciliation, swept-volume and worst-case tolerance reports | HOLD / NOT VERIFIED |
+| E. Mass / CoG | Build mass ledger and check arithmetic when source data exists | Datasheet masses, native CAD material densities, physical calibrated weighing and CoG measurement | Reconciled CAD and as-built mass/CoG reports with uncertainty | HOLD / NOT VERIFIED |
+| F. FEA / thermal / electrical | Prepare load cases, safety review checklists and test protocols | Qualified engineer, verified material properties, electrical schematics, calibrated instruments and suitable lab | Solver/convergence report, thermal/electrical test raw data, independent review | HOLD / NOT RUN |
+| G. Safety / privacy | Prepare fail-safe state machine, fault matrix, unit tests and per-camera verification protocol | Real shutter, capture-inhibit hardware, E-stop, brakes, sensors and supervised bench | Per-camera shutter/inhibit evidence, E-stop/braking/sensor coverage records and fault-injection logs | HOLD / NOT VERIFIED |
+| H. EVT | Prepare build traveler, acceptance matrix, configuration controls and abort criteria | Prime contractor and approved specialist/lab, after founder-approved build gate | As-built BOM, inspection records, signed test logs, NCR/retest and controlled EVT report | NOT STARTED |
+
+### 14.1 Fast-track sequence
+
+1. Keep the latest `main` as the engineering source of truth. Continue changes from the clean-base PR #204 branch; keep PR #203 isolated until a content-aware integration decision is made.
+2. Run the dependency-free full test suite and repository quality/security checks only when relevant source changes warrant them. Reuse verified runs for an unchanged exact commit; do not burn Actions minutes on duplicate reruns.
+3. Audit every existing geometry, BOM, drawing and report for source/revision consistency. Treat the R04 20-part/190-pair result as a static reference-only screen, never as Rev X1 dynamic or production validation.
+4. Complete only computations supported by verified input data. If component dimensions, masses, material properties or tolerances are absent, output an explicit HOLD with the missing input list rather than guessed values.
+5. Screen one accountable Thai prime contractor and parallel specialist providers. Require written capability disclosure for each work package and named subcontractors/labs where capability is not in-house.
+6. Do not disclose confidential CAD or grant design authority before a non-confidential capability screen, NDA/IP terms and explicit founder approval.
+7. Do not authorize purchasing, fabrication, battery assembly, charging, energizing, powered movement or EVT until the relevant technical gates and separate written founder approval are complete.
+
+### 14.2 Camera privacy acceptance — mandatory
+
+The camera count is not assumed by this package. Once the actual camera BOM is selected, assign a unique camera ID to every image-capturing camera. The acceptance denominator is the actual installed camera count; each camera must independently pass all checks below:
+
+- One dedicated manual physical lens shutter physically blocks that camera's lens.
+- The shutter can only be opened by the owner directly at the device.
+- One independent hardware capture-inhibit path blocks capture even if application software requests it.
+- CLOSED, UNKNOWN and FAULT states fail closed. No frames may enter AI/perception, recording, storage, network transmission or remote viewing.
+- Attempts to override or reopen via AI, application, firmware command, voice, automation, remote operator or network must fail.
+- Reboot/power-cycle and sensor disconnection must not silently enable capture.
+- Record camera ID, shutter ID, inhibit channel, firmware/hardware revision, test setup, instrument/software version, raw result hashes, reviewer and date.
+
+No overall privacy PASS is permitted unless every installed camera passes. A missing camera record, shared shutter, software-only inhibit or uncertain state is a FAIL/HOLD.
+
+### 14.3 Factory fallback and specialist coverage
+
+No single factory is presumed to cover every discipline. The preferred arrangement is one accountable Thai prime contractor plus named specialists and independent laboratories for gaps. GPV Thailand is the first integrated capability-screen candidate only, subject to project-specific Thailand execution and complete non-China supply-chain proof. DMIC Lab is a parallel one-off prototype engineering candidate. Benchmark Korat, Forth EMS and Fullstack Robotics remain specialist/alternative leads, not approved providers. If the prime cannot perform a work package in-house, it must identify the subcontractor, scope, site, competence, accreditation (where applicable), data/IP flow and price separately. If no qualified provider can be verified, the affected gate remains HOLD; do not lower the acceptance criterion or silently accept a partial service.
 

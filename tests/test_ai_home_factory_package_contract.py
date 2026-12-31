@@ -71,6 +71,35 @@ class FactoryPackageContractTests(unittest.TestCase):
                 self.assertIn(f"`{state}`", self.text)
         self.assertIn("No purchase, fabrication, battery assembly, charging, energizing or powered movement", self.text)
 
+    def test_every_camera_requires_its_own_manual_shutter_and_independent_hardware_inhibit(self):
+        for relative_path in (
+            "README.md",
+            "README.th.md",
+            "cad/r04_reproduction/README.md",
+            "cad/ai_home_rev_x1_reference/README.md",
+        ):
+            content = (Path(__file__).resolve().parents[1] / relative_path).read_text(encoding="utf-8")
+            with self.subTest(path=relative_path):
+                self.assertRegex(content.lower(), r"(every image-capturing camera|กล้องแต่ละตัว)")
+                self.assertIn("Hardware Capture Inhibit" if relative_path != "README.th.md" else "Hardware Capture Inhibit", content)
+
+        self.assertIn("One dedicated physical lens shutter per image-capturing camera", self.text)
+        self.assertIn("one independent hardware capture-inhibit path per camera", self.text)
+        self.assertIn("Camera privacy acceptance is 100% camera-by-camera", self.text)
+
+    def test_camera_privacy_requires_fail_closed_and_no_remote_override(self):
+        for phrase in (
+            "CLOSED, UNKNOWN and FAULT states fail closed",
+            "Attempts to override or reopen via AI, application, firmware command, voice, automation, remote operator or network must fail",
+            "No overall privacy PASS is permitted unless every installed camera passes",
+        ):
+            self.assertIn(phrase, self.text)
+
+    def test_r04_static_clearance_is_not_rev_x1_dynamic_or_manufacturing_validation(self):
+        self.assertIn("R04 20-part/190-pair result as a static reference-only screen", self.text)
+        self.assertIn("HOLD / NOT RUN", self.text)
+        self.assertIn("HOLD / NOT VERIFIED", self.text)
+
 
 if __name__ == "__main__":
     unittest.main()

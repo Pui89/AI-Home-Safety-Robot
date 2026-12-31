@@ -177,6 +177,7 @@ Support household safety awareness without presenting AI HOME as a medical devic
 - No facial recognition or identity profiling by default. Use temporary, session-limited tracking only when necessary and authorized.
 - Do not label a person as an intruder or criminal based solely on appearance, presence or an AI score. Distinguish an observed event from an interpretation.
 - Minimise indoor audio/video collection; provide clear owner controls for camera/microphone activation, access permissions, retention and deletion.
+- **Mandatory per-camera hardware privacy:** Every image-capturing camera must have its own dedicated, manually operated physical lens shutter. A shared cover is not sufficient for multiple cameras. Each camera must also have an independent hardware capture-inhibit path; software disable alone is insufficient. A closed shutter or uncertain/faulted shutter state must fail closed and block capture, visual processing, recording, storage, transmission and remote viewing for that camera. AI, software, voice, apps, automation and remote operators must never open a shutter.
 - Do not expose private camera footage, floor plans, detailed security configurations, access credentials or resident routines in public documentation.
 - Do not autonomously lock or unlock doors, operate barriers, disable alarms, control breakers/valves/appliances, pursue or physically restrain people.
 - Certified smoke, fire, carbon-monoxide, gas and electrical protection devices remain primary. AI must not delay evacuation or emergency procedures.
