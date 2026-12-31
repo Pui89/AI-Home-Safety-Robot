@@ -6,12 +6,14 @@ on:
       - "pui89_models/**"
       - "tests/test_hf_vision_adapter.py"
       - "tests/test_shared_core_v01.py"
+      - "tests/test_ai_home_time_sync.py"
       - ".github/workflows/pui89-home-contract-smoke.yml"
   pull_request:
     paths:
       - "pui89_models/**"
       - "tests/test_hf_vision_adapter.py"
       - "tests/test_shared_core_v01.py"
+      - "tests/test_ai_home_time_sync.py"
       - ".github/workflows/pui89-home-contract-smoke.yml"
   workflow_dispatch:
 permissions:
