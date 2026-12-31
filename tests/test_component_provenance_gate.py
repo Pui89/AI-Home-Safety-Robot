@@ -312,5 +312,19 @@ class ComponentProvenanceIntegrationTests(unittest.TestCase):
             result = self.run_audit(root)
             self.assertTrue(any("ownership_percent must be null or finite 0..100" in item for item in result["blockers"]))
 
+    def test_unknown_country_of_origin_cannot_pass_even_with_matching_fixture_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            components = read_csv(root / "component_register.csv")
+            components[0]["actual_country_of_origin"] = "UNKNOWN"
+            write_csv(root / "component_register.csv", components)
+            evidence = read_csv(root / "evidence_register.csv")
+            origin = next(x for x in evidence if x["evidence_type"] == "lot_country_of_origin" and x["subject_id"] == "CMP-001")
+            origin["country_of_origin"] = "UNKNOWN"
+            write_csv(root / "evidence_register.csv", evidence)
+            result = self.run_audit(root)
+            self.assertTrue(any("actual_country_of_origin unresolved" in item for item in result["blockers"]))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
