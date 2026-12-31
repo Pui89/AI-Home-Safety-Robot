@@ -23,7 +23,7 @@ _FORBIDDEN = frozenset({
     "coordinates", "gps", "residentid", "personid", "userid", "deviceowner",
     "photo", "picture", "biometrictemplate", "recording", "cameraframe",
     "audiodata", "videoframe", "rawmedia", "birthdate", "dateofbirth",
-    "nationalid", "idnumber", "phonenumber", "emailaddress", "latitude",
+    "nationalid", "idnumber", "phone", "phonenumber", "emailaddress", "latitude",
     "longitude", "ipaddress", "macaddress", "serialnumber",
 })
 _ALLOWED = frozenset({
