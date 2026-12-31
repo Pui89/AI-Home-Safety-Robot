@@ -39,7 +39,16 @@
 |---|---|---|---|
 | Terabee TB-IND-TOF-1-RS485 | 24 V; 0.5–12.5 m; 94 × 56 × 31 mm; 99 g; IP65; RS485 Modbus; 11 ms distance-measurement access; ±4 cm in first 4 m; 0–24 V NO/NC output | Useful optional industrial distance/presence sensor lead. The stated ±4 cm near-range accuracy is not enough to claim safety-rated obstacle protection or precise close-range collision avoidance. | Exact current revision/lifecycle, manufacturing COO/site, ownership/sub-tier provenance, optical performance on target surfaces, sunlight limitations and system-level coverage HOLD. It must not replace an independently validated safety system or certified alarm. |
 
-## 4. Evidence sources (manufacturer/product pages)
+## 4. Additional environmental and presence-sensor candidates
+
+| Candidate | Publicly stated data | Preliminary screen | Missing evidence / disposition |
+|---|---|---|---|
+| Sensirion SHT41-AD1F humidity/temperature sensor | Manufacturer product page lists typical RH accuracy 1.8% RH, temperature accuracy 0.2°C, response times 4 s RH / 2 s temperature, 1.08–3.6 V supply, I²C, average supply current 0.4 µA and 1.5 × 1.5 × 0.69 mm package; filter-membrane variant. | **Compact ambient temperature/humidity sensing lead.** Bare board-level sensor, not a complete module; PCB layout, protection, filter exposure, thermal placement and enclosure airflow must be designed and verified. | Exact ordering suffix/revision and datasheet hash, assembly/PCB compatibility, actual COO/site, legal ownership/control and sub-tier provenance HOLD. Swiss company identity or product branding is not proof of manufacturing COO. Not selected. |
+| OMRON D6T-44L-06 MEMS thermopile array | Manufacturer datasheet lists a 4 × 4 (16-element) array, 4.5–5.5 V supply, 5 mA typical current, 44.2° × 45.7° viewing angle, I²C output, object-temperature detection range 5–50°C and ambient-temperature detection range 5–45°C. Manufacturer describes the D6T family as able to detect stationary presence using non-contact thermal radiation. | **Camera-independent presence / surface-temperature indication lead.** A low-resolution thermopile array is not an image camera and does not perform face recognition. Field-of-view, target distance, room airflow, occlusion and thermal-background effects require system validation; not a safety sensor. | Board/connector/harness integration, exact package drawing and current revision, thermal coverage and false-positive/negative validation, actual COO/site, ownership/control and sub-tier provenance HOLD. Japanese manufacturer identity is not proof of product COO. Not selected. |
+
+Both candidates remain public-source technical leads only. Do not place either in the approved BOM or claim Non-China clearance until actual manufacturing site, COO, ownership/control and upstream provenance are evidenced.
+
+## 5. Evidence sources (manufacturer/product pages)
 - FAULHABER configured 3216.R0095 drive system: https://eshop.faulhaber.com/en/combination/3774688f6dc450547faf3b87bda4c4eb
 - Dunkermotoren BG 45 catalog: https://www.dunkermotoren.de/-/media/project/oneweb/oneweb/dunkermotoren/downloads/pdf/downloads/catalogues/de-and-en/dunkermotoren_product_catalog.pdf
 - NMB Technologies / MinebeaMitsumi BLDC wheel hub: https://nmbtc.com/product-category/bldc-wheel-hub-motor/
@@ -56,8 +65,10 @@
 - Hellpower Energy custom battery packs: https://www.hellpower.at/en/solutions/custom-battery-pack-manufacturer-europe
 - Altertek LFP packs: https://www.bmfenergy.com/lithium-iron-phosphate-battery-packs/
 - Terabee IND-TOF-1 datasheet: https://www.terabee.com/wp-content/uploads/2019/06/IND-TOF-1_specification-sheet.pdf
+- Sensirion SHT41-AD1F manufacturer specification: https://sensirion.com/products/catalog/SHT41-AD1F
+- OMRON D6T MEMS thermal sensor manufacturer datasheet (D6T-44L-06 specifications and CAD): https://components.omron.com/us-en/datasheet_pdf/A274-E1-07.pdf
 
-## 5. Decision
+## 6. Decision
 No new candidate is promoted to the BOM. The strongest additional public leads are PowerTech Systems for a small LFP pack (current page/current datasheet versus legacy 2017 datasheet discrepancy recorded), FAULHABER 3216.R0095 for a compact configured motor/gearhead, Hellpower for custom battery engineering, NMB/MinebeaMitsumi and PMW Dynamics for wheel-drive architecture screening, and Terabee for optional distance sensing. Murata LIPY041WWPCSY6 and the Trumman/SDP wheel kits are rejected against the current mass or geometry targets. IntelliGienic remains HOLD due wheel-size mismatch. Every remaining lead is HOLD pending exact technical and Non-China evidence.
 
 This is public-source research only. No factory/supplier/lab contact, RFQ, purchase, sample order, prototype, charging, energisation, powered motion or EVT is authorised during Phase 1.
