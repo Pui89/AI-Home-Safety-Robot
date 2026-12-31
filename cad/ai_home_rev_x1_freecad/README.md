@@ -54,3 +54,20 @@ The CI pipeline launches the creation macro, then starts a second FreeCAD proces
 Successful creation and reopen verification prove that the current empty-manifest HOLD reference document can be generated, saved, reopened in a separate FreeCAD process and structurally inspected. They do not establish a completed native assembly, wheel packaging, drive architecture, component fit, collision/clearance, tolerances, service access, mass/CoG, wheel loads, stability, strength, thermal/electrical safety, ROS 2/Gazebo model fidelity or manufacturing readiness.
 
 Keep release at `HOLD_NOT_FOR_MANUFACTURE`. No procurement, fabrication or powered physical test is authorised by this document.
+
+
+## Strict component provenance gate — implemented after Run #51
+
+CadQuery and native FreeCAD now call the same dependency-free module:
+`cad/ai_home_rev_x1_cad_v0_2/component_provenance_gate.py`.
+
+A production component record must carry hash-verified local files and exact metadata for:
+- Manufacturer-issued datasheet tied to the exact manufacturer and MPN.
+- Manufacturer STEP/CAD source tied to the exact manufacturer and MPN.
+- Lot/site-specific country-of-origin evidence, including manufacturing site and lot/serial.
+- Legal-entity and beneficial-owner/control-chain evidence with an as-of date.
+- A separate Founder approval record identifying `PUI89 Founder`, approval reference and UTC timestamp.
+
+The evidence record also retains its HTTPS source URL, issuer, evidence type, document date, manufacturer and exact MPN. The gate checks consistency and SHA-256 integrity; it does **not** cryptographically authenticate a supplier, prove a document is truthful, or replace human review of the issuing authority and source. Those remain explicit review duties.
+
+Synthetic test evidence is marked `test_fixture_only=true` and is accepted only when a test explicitly passes `allow_test_fixtures=True`. Production CadQuery and FreeCAD paths hard-code this flag to false. The assembly manifest remains empty; no candidate is promoted or approved by this software change.

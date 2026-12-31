@@ -104,14 +104,14 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
               "transform_mm_deg":{"x":0,"y":0,"z":0,"rx":0,"ry":0,"rz":0}}
         with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"path must remain") as ctx:
             item.update(self.evidence_records(Path(td)))
-            validate_component(item,Path(td))
+            validate_component(item,Path(td),allow_test_fixtures=True)
 
     def test_reject_malformed_transform(self):
         item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"x.step","step_sha256":"0"*64,
               "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
               "transform_mm_deg":"not-a-map"}
         with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"transform keys"):
-            validate_component(item,Path(td))
+            validate_component(item,Path(td),allow_test_fixtures=True)
 
     def test_reject_duplicate_component_ids(self):
         with tempfile.TemporaryDirectory() as td:
@@ -151,7 +151,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
             item.update(self.evidence_records(root))
             (root/"fixture-coo.txt").write_text("ALTERED AFTER HASHING",encoding="utf-8")
             with self.assertRaisesRegex(GateError,"evidence SHA-256 mismatch"):
-                validate_component(item,root)
+                validate_component(item,root,allow_test_fixtures=True)
 
     def test_reject_out_of_envelope(self):
         with tempfile.TemporaryDirectory() as td:
@@ -162,27 +162,21 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
                   "transform_mm_deg":{"x":140,"y":0,"z":10,"rx":0,"ry":0,"rz":0}}
             item.update(self.evidence_records(root))
             p=root/"manifest.json"; p.write_text(json.dumps({"schema_version":1,"components":[item]}))
-            with self.assertRaisesRegex(GateError,"exceeds owner target envelope"): build_assembly(p)
+            with self.assertRaisesRegex(GateError,"exceeds owner target envelope"): build_assembly(p,allow_test_fixtures=True)
 
-    def test_freecad_macro_has_origin_and_hash_gates(self):
+    def test_freecad_macro_uses_shared_provenance_gate(self):
         s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()
+        gate=(ROOT.parent/"ai_home_rev_x1_cad_v0_2"/"component_provenance_gate.py").read_text()
         self.assertIn("APPROVED_FOR_CAD_ASSEMBLY",s); self.assertIn("STEP hash mismatch",s)
         self.assertIn("CountryOfOrigin",s); self.assertIn("saveAs(fcstd_path)",s)
-        self.assertIn("verify_evidence",s)
-        self.assertIn("manufacturer ownership",s)
+        self.assertIn("verify_component_evidence",s)
+        self.assertIn("beneficial_ownership",gate); self.assertIn("PUI89 Founder",gate)
 
-    def test_freecad_macro_rejects_prc_controlled_territory_codes(self):
-        s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()
-        self.assertIn('["hkg"]',s)
-        self.assertIn('["hk"]',s)
-        self.assertIn('["mo"]',s)
-        self.assertIn('["mac"]',s)
-        self.assertIn('"hong" in normalized and "kong" in normalized',s)
-        self.assertIn('"macao" in normalized or "macau" in normalized',s)
-
-    def test_freecad_macro_rejects_china_origin_iso_alpha3_code(self):
-        s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()
-        self.assertIn('"chn" in normalized',s)
+    def test_shared_gate_rejects_prc_controlled_territory_codes(self):
+        s=(ROOT.parent/"ai_home_rev_x1_cad_v0_2"/"component_provenance_gate.py").read_text()
+        for token in ('["hkg"]','["hk"]','["mo"]','["mac"]',
+                      '"hong" in n and "kong" in n','"macao" in n or "macau" in n','"chn" in n'):
+            with self.subTest(token=token): self.assertIn(token,s)
 
     def test_freecad_macro_keeps_hold(self):
         s=(ROOT.parent/"ai_home_rev_x1_freecad"/"AI_HOME_REV_X1_NATIVE_FOUNDATION.FCMacro").read_text()

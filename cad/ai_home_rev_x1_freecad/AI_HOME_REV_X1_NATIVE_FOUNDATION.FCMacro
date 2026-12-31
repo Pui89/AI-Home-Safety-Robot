@@ -27,20 +27,6 @@ def sha256_file(path):
 def require(ok,message):
     if not ok: raise RuntimeError(message)
 
-def verify_evidence(record,label):
-    require(isinstance(record,dict) and set(record.keys())==set(["file","sha256"]),label+" evidence must contain file and sha256")
-    expected=record["sha256"]
-    require(isinstance(expected,str) and re.fullmatch(r"[0-9a-fA-F]{64}",expected) is not None,label+" evidence SHA-256 must be 64 hexadecimal characters")
-    relative=os.path.normpath(str(record["file"]))
-    require(not os.path.isabs(relative) and relative!=".." and not relative.startswith(".."+os.sep),label+" evidence path must remain inside CAD directory")
-    path=os.path.realpath(os.path.join(CAD_DIR,relative))
-    require(os.path.commonpath([os.path.realpath(CAD_DIR),path])==os.path.realpath(CAD_DIR),label+" evidence path escapes CAD directory")
-    require(os.path.isfile(path),label+" evidence file missing")
-    digest=sha256_file(path)
-    require(digest.lower()==expected.lower(),label+" evidence SHA-256 mismatch")
-    return {"file":relative,"sha256":digest}
-
-
 if not os.path.isdir(OUT_DIR): os.makedirs(OUT_DIR)
 if not os.path.isfile(MANIFEST):
     with open(MANIFEST,"w") as f: json.dump({"schema_version":1,"units":"mm","components":[]},f,indent=2)

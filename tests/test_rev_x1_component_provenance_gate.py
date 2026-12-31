@@ -1,5 +1,6 @@
-import hashlib,tempfile,unittest
+import hashlib,tempfile,unittest,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'cad'/'ai_home_rev_x1_cad_v0_2'))
 from component_provenance_gate import ProvenanceGateError,verify_component_evidence,prohibited_origin
 
 class ComponentProvenanceGateTests(unittest.TestCase):
