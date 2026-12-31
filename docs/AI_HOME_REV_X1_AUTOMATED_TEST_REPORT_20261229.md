@@ -1,28 +1,28 @@
 # AI HOME Rev X1 — Automated Test Report
 
 **Last evidence review:** 31 December 2026  
-**Latest completed Full Fast Track:** GitHub Actions Run #48  
-**Code commit tested:** `c28c7fa1ac44b46a73fdc852a492c04a80a11944` (documentation-only commits followed)  
+**Latest completed Full Fast Track:** GitHub Actions Run #50  
+**Tested head:** `7f2434b88292550ab7fa808df4b3515a2fb18291` (includes origin-guard code commit `ba04a3a831af8ada7aeee74d5408972aa5cbe066`)  
 **Release state:** HOLD_NOT_FOR_MANUFACTURE
 
-## Full Fast Track result — Run #48
+## Full Fast Track result — Run #50
 
-<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52973953074>
+<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52983983027>
 
 All three jobs completed successfully:
 
 | Test group | Executed result |
 |---|---:|
-| All repository Python unit tests, including new FreeCAD reopen contract tests | 58 passed |
-| CadQuery envelope and evidence-gated assembly tests, including CHN origin-code rejection regression | 23 passed |
-| **Automated tests total** | **81 passed** |
-| Reference drawing XML/content validation | PASS separately |
+| All repository Python unit tests, including FreeCAD reopen contract tests | 58 passed |
+| CadQuery envelope and evidence-gated assembly tests, including CHN/HK/HKG/Hong Kong/MO/MAC/Macao/Macau origin rejection | 25 passed |
+| **Automated tests total** | **83 passed** |
+| Reference drawing XML/content validation | PASS |
 | Repository hygiene audit | PASS — 149 files scanned, 0 errors, 0 warnings |
 | Security baseline audit | PASS — no high-confidence secret patterns or workflow-hardening warnings |
 | Native FreeCAD macro execution | PASS — HOLD document generated |
 | Independent second-process FCStd reopen | PASS — saved file reopened and structure/dimensions/release state verified |
 
-Native FreeCAD artifact: <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52973953074/artifacts/18332284030>
+Native FreeCAD artifact: <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52983983027/artifacts/18336353981>
 
 The independent reopen report records:
 - `reopen_verification_passed = true`
@@ -36,9 +36,21 @@ The independent reopen report records:
 
 A second FreeCAD process reopened the saved native document and checked its document groups, reference envelope, and HOLD properties. It remains an envelope-only document with no approved real vendor components. It is not a populated robot assembly.
 
-## Warning closure
+## Origin-guard hardening and test correction
 
-The duplicate README image sections were removed and GitHub Actions references were pinned to verified upstream commit SHAs. Run #48 also closes the identified country-code parsing gap by rejecting `CHN` (ISO alpha-3) in both the CadQuery and native FreeCAD origin guards; this is a software guard only, not supplier-origin evidence. Run #48 confirms repository hygiene at zero errors and zero warnings and the lightweight security baseline with no high-confidence secret patterns or workflow-hardening warnings. These are limited static checks, not a complete penetration test, malware scan or proof of repository security.
+The Non-China origin guard now rejects:
+- Mainland China names/codes: China, PRC, CN, CHN
+- PRC-controlled territories: Hong Kong, HK, HKG, Macau, Macao, MO, MAC
+
+The CadQuery and native FreeCAD guards use the same rule. Regression coverage tests the text and ISO-style variants.
+
+Intermediate Run #49 (<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52983824413>) completed the native FreeCAD generation and independent reopen job successfully, but the CadQuery test job failed because a new static test assertion expected a different source-code spelling than the implemented list-based ISO-code check. This was a test assertion mismatch, not a failing origin-guard behavior. The assertion was corrected in commit `7f2434b88292550ab7fa808df4b3515a2fb18291`; Run #50 then passed all 83 automated tests and all three workflow jobs. The failed intermediate run is retained as evidence and is not hidden.
+
+## Component research progress — separate from engineering approval
+
+The [Component & Supplier Provenance Research Dossier](AI_HOME_REV_X1_COMPONENT_RESEARCH_CANDIDATES_20261231.md) records exact manufacturer candidates for motors/gears, passive casters, battery cells, sensors, BMS/motor-driver/charger ICs and DC/DC conversion. It contains official manufacturer links for datasheets, dimensions and STEP files where available, plus ownership and supply-chain gaps.
+
+These candidates remain RESEARCH_ONLY / HOLD. No candidate has been promoted to the assembly manifest. Exact manufacturing-site and lot COO, sub-tier inputs and complete ownership/control evidence remain unverified. The manifest still contains zero approved components.
 
 ## Important limitations — still not passed
 
@@ -53,7 +65,8 @@ The duplicate README image sections were removed and GitHub Actions references w
 
 ## Release decision
 
-**PASS:** Run #48 software/repository/CAD pipeline, 81 automated tests, reference drawing check, hygiene/security checks and independent native FCStd reopen verification.  
+**PASS:** Run #50 software/repository/CAD pipeline, 83 automated tests, reference drawing check, hygiene/security checks and independent native FCStd reopen verification.  
+**RESEARCH PROGRESS ONLY:** exact component candidate discovery and public ownership/provenance review expanded; no approved BOM lines.  
 **HOLD:** product engineering completeness, component qualification, populated native assembly, physical safety/performance verification, supplier eligibility and manufacturing release.
 
 This report is evidence of software and CAD-pipeline execution only. It is not a product validation report, physical safety certification or manufacturing approval.
