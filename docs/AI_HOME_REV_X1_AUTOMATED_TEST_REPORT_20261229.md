@@ -1,28 +1,28 @@
 # AI HOME Rev X1 — Automated Test Report
 
 **Last evidence review:** 31 December 2026  
-**Latest completed Full Fast Track:** GitHub Actions Run #46  
-**Commit tested:** `7f02e9b68a5e75bc09f1bf7bcec759877753ebb8`  
+**Latest completed Full Fast Track:** GitHub Actions Run #48  
+**Code commit tested:** `c28c7fa1ac44b46a73fdc852a492c04a80a11944` (documentation-only commits followed)  
 **Release state:** HOLD_NOT_FOR_MANUFACTURE
 
-## Full Fast Track result — Run #46
+## Full Fast Track result — Run #48
 
-<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52946162197>
+<https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52973953074>
 
 All three jobs completed successfully:
 
 | Test group | Executed result |
 |---|---:|
 | All repository Python unit tests, including new FreeCAD reopen contract tests | 58 passed |
-| CadQuery envelope and evidence-gated assembly tests | 21 passed |
-| **Automated tests total** | **79 passed** |
+| CadQuery envelope and evidence-gated assembly tests, including CHN origin-code rejection regression | 22 passed |
+| **Automated tests total** | **80 passed** |
 | Reference drawing XML/content validation | PASS separately |
 | Repository hygiene audit | PASS — 149 files scanned, 0 errors, 0 warnings |
 | Security baseline audit | PASS — no high-confidence secret patterns or workflow-hardening warnings |
 | Native FreeCAD macro execution | PASS — HOLD document generated |
 | Independent second-process FCStd reopen | PASS — saved file reopened and structure/dimensions/release state verified |
 
-Native FreeCAD artifact: <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52946162197/artifacts/18322400885>
+Native FreeCAD artifact: <https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/52973953074/artifacts/18332284030>
 
 The independent reopen report records:
 - `reopen_verification_passed = true`
@@ -38,7 +38,7 @@ A second FreeCAD process reopened the saved native document and checked its docu
 
 ## Warning closure
 
-The duplicate README image sections were removed and GitHub Actions references were pinned to verified upstream commit SHAs. Run #46 confirms repository hygiene at zero errors and zero warnings and the lightweight security baseline with no high-confidence secret patterns or workflow-hardening warnings. These are limited static checks, not a complete penetration test, malware scan or proof of repository security.
+The duplicate README image sections were removed and GitHub Actions references were pinned to verified upstream commit SHAs. Run #48 also closes the identified country-code parsing gap by rejecting `CHN` (ISO alpha-3) in both the CadQuery and native FreeCAD origin guards; this is a software guard only, not supplier-origin evidence. Run #48 confirms repository hygiene at zero errors and zero warnings and the lightweight security baseline with no high-confidence secret patterns or workflow-hardening warnings. These are limited static checks, not a complete penetration test, malware scan or proof of repository security.
 
 ## Important limitations — still not passed
 
@@ -53,7 +53,7 @@ The duplicate README image sections were removed and GitHub Actions references w
 
 ## Release decision
 
-**PASS:** Run #46 software/repository/CAD pipeline, 79 automated tests, reference drawing check, hygiene/security checks and independent native FCStd reopen verification.  
+**PASS:** Run #48 software/repository/CAD pipeline, 80 automated tests, reference drawing check, hygiene/security checks and independent native FCStd reopen verification.  
 **HOLD:** product engineering completeness, component qualification, populated native assembly, physical safety/performance verification, supplier eligibility and manufacturing release.
 
 This report is evidence of software and CAD-pipeline execution only. It is not a product validation report, physical safety certification or manufacturing approval.
