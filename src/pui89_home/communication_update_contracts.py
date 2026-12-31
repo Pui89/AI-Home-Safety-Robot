@@ -165,6 +165,12 @@ def verify_update_package_preflight(*, manifest, payload, current_version,
     def version_tuple(value):
         parts = tuple(int(part) for part in value.split("."))
         return parts + (0,) * (4 - len(parts))
+    try:
+        new_version = version_tuple(manifest["version"])
+        installed_version = version_tuple(current_version)
+        rollback_version = version_tuple(manifest["rollback_version"])
+    except (ValueError, OverflowError):
+        return {"state": "HOLD", "reasons": ["version_component_out_of_numeric_range"], **_DENIED}
     digest = hashlib.sha256(payload).hexdigest()
     if not re.fullmatch(r"[0-9a-f]{64}", manifest["payload_sha256"]):
         return {"state": "HOLD", "reasons": ["payload_sha256_format_invalid"], **_DENIED}
@@ -172,9 +178,9 @@ def verify_update_package_preflight(*, manifest, payload, current_version,
         return {"state": "HOLD", "reasons": ["payload_sha256_mismatch"], **_DENIED}
     if manifest["target_hardware_id"] != target_hardware_id:
         return {"state": "HOLD", "reasons": ["target_hardware_mismatch"], **_DENIED}
-    if version_tuple(manifest["version"]) <= version_tuple(current_version):
+    if new_version <= installed_version:
         return {"state": "HOLD", "reasons": ["update_not_newer_than_current_version"], **_DENIED}
-    if version_tuple(manifest["rollback_version"]) != version_tuple(current_version):
+    if rollback_version != installed_version:
         return {"state": "HOLD", "reasons": ["rollback_version_not_current_version"], **_DENIED}
     if not re.fullmatch(r"[0-9a-f]{64}", manifest["rollback_payload_sha256"]):
         return {"state": "HOLD", "reasons": ["rollback_payload_sha256_format_invalid"], **_DENIED}
@@ -205,9 +211,12 @@ def validate_rollback_plan(*, current_version, rollback_version,
         return {"state": "HOLD", "reasons": ["rollback_version_format_invalid"], **_DENIED}
     if not re.fullmatch(r"[0-9a-f]{64}", rollback_payload_sha256):
         return {"state": "HOLD", "reasons": ["rollback_digest_invalid"], **_DENIED}
-    current_parts = tuple(int(part) for part in current_version.split("."))
-    rollback_parts = tuple(int(part) for part in rollback_version.split("."))
-    last_good_parts = tuple(int(part) for part in last_known_good_version.split("."))
+    try:
+        current_parts = tuple(int(part) for part in current_version.split("."))
+        rollback_parts = tuple(int(part) for part in rollback_version.split("."))
+        last_good_parts = tuple(int(part) for part in last_known_good_version.split("."))
+    except (ValueError, OverflowError):
+        return {"state": "HOLD", "reasons": ["rollback_version_component_out_of_numeric_range"], **_DENIED}
     current_parts += (0,) * (4 - len(current_parts))
     rollback_parts += (0,) * (4 - len(rollback_parts))
     last_good_parts += (0,) * (4 - len(last_good_parts))
