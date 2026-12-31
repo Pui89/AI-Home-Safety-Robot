@@ -14,8 +14,8 @@ All three jobs completed successfully:
 | Test group | Executed result |
 |---|---:|
 | All repository Python unit tests, including new FreeCAD reopen contract tests | 58 passed |
-| CadQuery envelope and evidence-gated assembly tests, including CHN origin-code rejection regression | 22 passed |
-| **Automated tests total** | **80 passed** |
+| CadQuery envelope and evidence-gated assembly tests, including CHN origin-code rejection regression | 23 passed |
+| **Automated tests total** | **81 passed** |
 | Reference drawing XML/content validation | PASS separately |
 | Repository hygiene audit | PASS — 149 files scanned, 0 errors, 0 warnings |
 | Security baseline audit | PASS — no high-confidence secret patterns or workflow-hardening warnings |
@@ -53,7 +53,7 @@ The duplicate README image sections were removed and GitHub Actions references w
 
 ## Release decision
 
-**PASS:** Run #48 software/repository/CAD pipeline, 80 automated tests, reference drawing check, hygiene/security checks and independent native FCStd reopen verification.  
+**PASS:** Run #48 software/repository/CAD pipeline, 81 automated tests, reference drawing check, hygiene/security checks and independent native FCStd reopen verification.  
 **HOLD:** product engineering completeness, component qualification, populated native assembly, physical safety/performance verification, supplier eligibility and manufacturing release.
 
 This report is evidence of software and CAD-pipeline execution only. It is not a product validation report, physical safety certification or manufacturing approval.
