@@ -14,7 +14,11 @@ class GateError(ValueError): pass
 
 def _is_prohibited_origin(value):
     normalized=re.sub(r"[^a-z0-9]+"," ",str(value).strip().lower()).split()
-    return "china" in normalized or "prc" in normalized or "chn" in normalized or normalized==["cn"] or normalized==["people","s","republic","of","china"]
+    return ("china" in normalized or "prc" in normalized or "chn" in normalized
+            or normalized in (["cn"],["hk"],["hkg"],["mo"],["mac"])
+            or ("hong" in normalized and "kong" in normalized)
+            or "macao" in normalized or "macau" in normalized
+            or normalized==["people","s","republic","of","china"])
 
 def _safe_component_path(raw_path,base):
     raw=Path(str(raw_path))
