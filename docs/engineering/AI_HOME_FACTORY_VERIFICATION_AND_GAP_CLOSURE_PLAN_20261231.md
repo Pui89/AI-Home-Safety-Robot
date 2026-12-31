@@ -14,7 +14,9 @@ This package converts unresolved engineering items into a controlled factory wor
 
 The factory is not authorized by this document to buy parts, fabricate hardware, energize a prototype, conduct powered-motion tests, commit PUI89 to a fee, or represent the product as certified. Any paid engagement requires a separate approved scope, quotation, schedule, risk allocation and written founder authorization. No deposit or production payment is implied.
 
-**Principle:** Close a gate only with objective evidence. If a test or specialist capability is unavailable, record the gap, propose a qualified independent provider and preserve HOLD. Do not convert a supplier statement, CAD preview, calculation or visual inspection into a PASS.
+**Design authority and responsibility split:** PUI89 + GPT own product requirements, system/product architecture, engineering decisions, native FreeCAD master CAD, STEP/STL/DXF/PDF product drawings, exploded assembly, product BOM/MPN/COO screening, electrical architecture/schematics/PCB source, wiring definitions, firmware/software integration specifications, test plans and acceptance criteria. The factory is a **Manufacturing & Physical Validation Partner**: it performs source intake, DFM/DFA review, manufacturing-process planning, tooling/jig/fixture preparation, fabrication, assembly, inspection, physical tests and as-built reporting. The factory may recommend changes but must not independently redesign, substitute, scale, reinterpret or alter the product design. PUI89 retains final design authority and approves every engineering change. GPT/software may close only work supported by available evidence and executable tools; no missing physical input may be invented.
+
+**Evidence principle:** Close a gate only with objective evidence. If a test or specialist capability is unavailable, record the gap, propose a qualified independent provider and preserve HOLD. Do not convert a supplier statement, CAD preview, calculation or visual inspection into a PASS.
 
 ## 2. Controlled product constraints
 
@@ -53,39 +55,51 @@ For each received file record filename, revision, source, hash, format, unit sys
 
 ### WP-01 — Requirements and configuration control
 
-Factory shall create a requirements-to-evidence matrix covering product envelope, mass, mobility, user interaction, privacy, safety, serviceability, electrical, thermal, software interfaces and regulatory assumptions.
+PUI89 + GPT create and maintain the product requirements and verification baseline. The factory reviews it for manufacturability, testability, process capability and assembly risk; it does not author or redefine product requirements.
 
-Deliverables:
-- Controlled requirements register with unique IDs and measurable acceptance criteria.
-- Interface Control Document (ICD), datum/coordinate drawing and configuration tree.
+**PUI89 + GPT deliverables:**
+- Controlled product requirements register with unique IDs and measurable acceptance criteria.
+- Product Interface Control Document (ICD), datum/coordinate scheme and configuration tree.
 - Assumption/deviation register and design decision log.
-- Change-impact assessment linking each change to CAD, BOM, firmware, safety and test artifacts.
+- Change-impact assessment linking product requirements to CAD, BOM, electronics, firmware/software, safety and tests.
 
-Acceptance: every critical requirement has an owner, verification method, acceptance criterion, evidence artifact and disposition. Unknowns remain TBD/HOLD.
+**Factory deliverables:**
+- Written source-intake and DFM/DFA findings mapped to PUI89 requirement IDs.
+- Manufacturing capability limits, proposed process route, inspection method and identified assembly/test risks.
+- Proposed deviations or design changes as formal change requests only; no direct edits to the product baseline.
+
+Acceptance: PUI89 approves the requirements and every product change. Every critical requirement has an owner, verification method, acceptance criterion, evidence artifact and disposition. Unknowns remain TBD/HOLD.
 
 ### WP-02 — Native CAD reconstruction and assembly
 
-FreeCAD is the mechanical design authority unless PUI89 approves a documented alternative. The factory shall open/recompute the supplied native source, identify broken links, repair or reconstruct only under controlled change, and create a complete editable master assembly.
+FreeCAD native `.FCStd` is the PUI89 mechanical design authority. **PUI89 + GPT create, own and validate the product master CAD and its engineering derivatives.** The factory receives the controlled package only after PUI89 has released it for DFM review. The factory does not create or take ownership of the product master assembly.
 
-Required deliverables:
+**PUI89 + GPT product-design deliverables:**
 - Native `.FCStd` master assembly and all linked native part files.
-- STEP AP242 assembly and individual part exports from the same revision.
+- STEP AP242 assembly and individual part exports from the same approved design revision.
 - STL/3MF only as secondary mesh exports.
 - Exploded assembly view, assembly tree, unique part-definition list and separate instance/quantity list.
 - Controlled 2D drawings (PDF and editable DXF where appropriate) with units, datums, dimensions, tolerances, material, finish, revision and approval status.
 - Recompute log, geometry-validity report, STEP read-back report and SHA-256 manifest.
 - Native FreeCAD close/reopen evidence on the declared FreeCAD release.
 
-Acceptance:
-- No missing external links; all critical bodies recompute without errors.
+**Factory manufacturing-review deliverables:**
+- Source-file intake inventory, hash/revision verification and import/recompute findings; identify broken links or manufacturing blockers without silently repairing the master.
+- DFM/DFA report covering process feasibility, tolerances, tooling access, assembly sequence, serviceability, inspection access and manufacturability.
+- Proposed fixture/jig/tooling design and manufacturing process documents needed for the agreed build scope.
+- As-built deviations, inspection results and updated manufacturing records. Any product CAD change must be submitted to PUI89 as a change request; PUI89 + GPT update the master source after approval.
+
+**Acceptance controlled by PUI89:**
+- No missing external links; all critical bodies recompute without errors in the PUI89-controlled native source.
 - Every exported STEP reads back; solid count, units, orientation and bounding dimensions reconcile to the native source.
 - No uncontrolled duplicate part IDs.
 - Drawing-to-model and BOM-to-assembly traceability is complete.
 - Envelope is checked against the controlled target; any deviation is a documented engineering change, not silently accepted.
+- Factory DFM acceptance does not transfer design authority or authorize fabrication.
 
 ### WP-03 — Six physical interfaces
 
-Factory shall produce an ICD and controlled drawings for each interface below. Dimensions, datums, tolerances and loads must come from the reconciled native CAD, selected component datasheets and approved requirements; do not invent them.
+PUI89 + GPT define the six product interfaces and produce the controlled ICD/drawings from approved native CAD, component datasheets and requirements. The factory reviews each interface for DFM/DFA, tool access, inspection, assembly and service constraints, then returns documented findings. Dimensions, datums, tolerances and loads must never be invented by either party.
 
 | Interface ID | Interface | Required definition and evidence |
 |---|---|---|
@@ -109,18 +123,21 @@ For every bought-in component, material, subassembly and safety-critical process
 - Distributor chain, lot/batch traceability and commercial-use rights where relevant.
 - Written disclosure of sub-tier suppliers and country of manufacture for cells, motors, electronics, PCB, sensors, connectors and critical materials.
 
-PUI89 policy: China-origin or China-controlled parts are rejected. Unknown, contradictory or unverifiable origin/control is HOLD and is not eligible for purchase. A distributor declaration alone is insufficient when the manufacturer/site cannot be independently identified. Factory shall not substitute an item without a change request and renewed screening.
+PUI89 + GPT maintain the candidate BOM and perform the initial manufacturer/MPN/COO/ownership evidence review. The factory supplies exact proposed source, actual manufacturing site, batch/lot traceability and sub-tier evidence for anything it proposes to buy or process. PUI89 policy: China-origin or China-controlled parts are rejected. Unknown, contradictory or unverifiable origin/control is HOLD and is not eligible for purchase. A distributor declaration alone is insufficient when the manufacturer/site cannot be independently identified. Factory shall not substitute an item without a change request and renewed screening.
 
 Acceptance: 100% of proposed purchased BOM lines have complete evidence and pass PUI89 origin/control screening before founder approval. No placeholder or generic part may be represented as selected.
 
 ### WP-05 — BOM, mass, centre of gravity and packaging
 
-Deliverables:
-- Complete hierarchical BOM with unique part IDs, parent/instance quantities, make/buy, manufacturer/MPN, material, process, drawing, source hash, COO, unit mass and inspection method.
-- Mass ledger separating datasheet mass, estimated design mass and measured physical mass.
+**PUI89 + GPT deliverables:**
+- Complete product hierarchical BOM with unique part IDs, parent/instance quantities, make/buy, manufacturer/MPN, material, process, drawing, source hash, COO, unit mass and inspection method.
+- Design mass ledger separating datasheet mass, estimated design mass and measured physical mass.
 - Native CAD mass/CoG/inertia report with material density evidence.
+
+**Factory deliverables:**
+- Confirmed manufacturing material/process weights and any process-added hardware/consumables.
 - Physical weighing record for each major assembly and complete prototype, including scale ID/resolution, calibration status, battery state, accessories and configuration.
-- CoG measurement or validated method and uncertainty statement.
+- CoG measurement or validated method and uncertainty statement, with raw data for PUI89 review.
 
 Acceptance:
 - Target complete mass 4–6 kg; absolute design ceiling 10 kg including all installed parts and battery.
@@ -130,14 +147,18 @@ Acceptance:
 
 ### WP-06 — Mobility, dynamic clearance and mechanical verification
 
-Deliverables:
+**PUI89 + GPT design deliverables:**
 - Approved drive/support topology and suspension concept, with exact wheel, motor, gearbox, bearing, shaft, axle, coupling and brake/stop components.
 - Torque, speed, wheel-load, current, thermal, traction, grade, floor-transition and stopping calculations with source inputs and assumptions.
 - Full wheel rotation and steering/suspension swept-volume checks across all allowed travel and tolerances.
 - Bearing/axle/fastener joint definitions, retention and service instructions.
 - Worst-case tolerance stack for all critical interfaces and moving clearances.
 - Stability/tipping analysis for turns, slopes, acceleration and emergency stop.
-- Material/process evidence and load-case definitions for structural analysis.
+
+**Factory / qualified specialist evidence:**
+- DFM review of joints, materials, tolerances, assembly and service process.
+- Material/process certificates and actual process capability.
+- Independent or qualified analysis/test reports where required, with controlled inputs and raw evidence. The factory may coordinate this work but cannot declare a design PASS solely from its own capability statement.
 
 Acceptance:
 - No interference throughout the approved motion envelope.
@@ -147,13 +168,18 @@ Acceptance:
 
 ### WP-07 — Electrical, battery and thermal engineering
 
-Deliverables:
-- System power tree and wiring/harness drawings, connector/pinout schedule, wire gauge, length, current ratings, insulation, strain relief and fuse/protection coordination.
-- Exact battery/cell/pack/BMS/charger selection and cell/pack provenance.
+**PUI89 + GPT design deliverables:**
+- System power tree, wiring/harness definitions, connector/pinout schedule, wire gauge, length, current ratings, insulation, strain relief and fuse/protection coordination.
+- Candidate battery/cell/pack/BMS/charger selection with cell/pack provenance evidence.
 - Energy/runtime budget based on measured loads; no estimated runtime claim.
-- Schematics and PCB sources, ERC/DRC results where applicable, grounding/EMC plan and protective earth/isolation approach as applicable.
+- Electrical schematics and PCB source files, ERC/DRC results where applicable, grounding/EMC plan and isolation/protection approach as applicable.
 - Fault analysis for overcurrent, short circuit, reverse polarity, overcharge, over-discharge, over-temperature, stalled motor, disconnected sensor and charger fault.
 - Thermal model and instrumented thermal test plan.
+
+**Factory / specialist deliverables:**
+- DFM review of PCB, harness, connector, enclosure and assembly design.
+- PCBA/box-build and wiring assembly records for the authorized scope.
+- Inspection, electrical test and thermal-test raw results. A qualified electrical reviewer/laboratory must be identified where the factory lacks the required competence.
 
 Acceptance: reviewed schematics and protection calculations, supplier datasheets and verified ratings. No battery assembly, charging, energizing or powered motion until electrical and battery safety gates are approved.
 
@@ -166,7 +192,7 @@ Required architecture:
 - **One dedicated physical lens shutter per image-capturing camera**; a shared cover is not acceptable. The owner must open each shutter manually at the device; software, AI, voice, apps, automation and remote operators cannot open it.
 - **One independent hardware capture-inhibit path per camera**, separate from software permissions. Software-only camera disable is insufficient.
 - Closed, unknown or faulted shutter state must fail closed and block that camera's capture, visual processing, recording, storage, transmission and remote viewing. No face recognition or identity inference.
-- Factory must deliver a per-camera inventory, shutter/capture-inhibit schematic, mechanical drawings, failure-mode analysis and separate test record for every camera. Test closed/open/unknown/fault states, attempted software/remote reopening, power-cycle/reboot and hardware-inhibit failure; retain raw evidence proving no image frame is captured or propagated when inhibited.
+- PUI89 + GPT define the per-camera inventory contract, one-to-one camera/shutter/inhibit mapping, product schematic/geometry requirements, failure-mode analysis and acceptance tests. The factory implements the approved physical assembly and supplies a separate test record for every camera. Test closed/open/unknown/fault states, attempted software/remote reopening, power-cycle/reboot and hardware-inhibit failure; retain raw evidence proving no image frame is captured or propagated when inhibited.
 - No AI output directly commands hazardous actuators or certified household protection devices.
 - Secure update/recovery, access control, signed artifacts where supported, minimal data collection, retention/deletion and audit logs.
 
@@ -176,7 +202,7 @@ Acceptance: every safety-critical requirement has an executed verification recor
 
 ### WP-09 — FEA, thermal, environmental and durability tests
 
-Factory shall propose appropriate structural and thermal analyses only after materials, geometry and load cases are controlled. Reports must include solver/version, mesh, convergence/sensitivity, boundary conditions, material provenance, loads, constraints, result interpretation and reviewer.
+PUI89 + GPT define the analysis inputs, acceptance criteria and evidence format. A qualified analyst or laboratory performs analyses/tests within demonstrated competence; the factory may coordinate or provide specimens and build records. Reports must include solver/version, mesh, convergence/sensitivity, boundary conditions, material provenance, loads, constraints, result interpretation and reviewer.
 
 Physical test plan shall address, as applicable:
 - Static structural load and deformation.
@@ -217,8 +243,8 @@ The prime contractor shall mark each capability **IN-HOUSE / SUBCONTRACTED / NOT
 
 | Capability | Minimum evidence |
 |---|---|
-| Native FreeCAD/parametric CAD | Sample native project, revision workflow, named engineer and software version |
-| STEP/2D drawing and GD&T | Sample drawing, inspection method and metrology capability |
+| Native CAD intake / DFM review | Evidence the factory can import and inspect customer-owned FreeCAD/STEP files, identify manufacturing issues, preserve source revisions and return controlled DFM findings |
+| Drawing inspection / GD&T capability | Sample inspection report, measurement method, calibrated metrology capability and ability to report deviations against PUI89-controlled drawings |
 | CNC / sheet metal / additive / enclosure | Process list, materials, tolerances, equipment and sample inspection report |
 | Mechatronics assembly | Comparable assembly examples, ESD/workmanship controls and build traveler |
 | Electrical/PCB/harness | Schematic/PCB workflow, test fixtures and qualified reviewer |
@@ -238,8 +264,8 @@ A factory may be selected for a limited scope even if it cannot cover every item
 |---|---|---|---|
 | F0 — Capability screening | NDA discussion if approved, capability questionnaire, sample evidence review | Capability matrix, conflicts/disclosure, preliminary gap report | No evidence of engineering competence or traceability |
 | F1 — Source audit / feasibility | Review files, CAD intake, risk review, non-binding estimate | Source inventory, discrepancy report, proposed work breakdown and quote | Missing source/unclear authority or unsafe assumptions |
-| F2 — Engineering closure proposal | CAD/ICD/BOM/safety/test planning; no physical build | Approved design correction plan, resource/schedule/cost proposal | Critical requirements remain undefined |
-| F3 — Prototype design review | Controlled design and supplier screening; still no procurement until authorized | Design review pack, signed BOM proposal, hazard review, test plan | Any unresolved critical interface, supplier origin or safety gate |
+| F2 — DFM / manufacturing closure proposal | Review PUI89-controlled CAD/ICD/BOM/safety/test package; propose process, tooling, inspection and manufacturing corrections only; no physical build | DFM report, controlled change requests, process route, resource/schedule/cost proposal | Critical requirements remain undefined or factory assumes design authority |
+| F3 — Prototype manufacturing readiness review | Review the PUI89-approved design baseline, supplier evidence, build traveler and test plan; no procurement until authorized | DFM closure record, approved manufacturing BOM proposal, inspection plan, hazard/test readiness review | Any unresolved critical interface, supplier origin or safety gate |
 | F4 — EVT authorization | Only after separate written PUI89 authorization | Approved EVT build release, capped BOM, build traveler, acceptance plan | No written authorization or failed pre-build gate |
 | F5 — EVT execution | One supervised prototype build and approved tests | As-built records, test data, NCR/CAPA, EVT report | Safety failure, undocumented substitution, failed critical test |
 | F6 — DVT/PVT decision | Planning only until EVT review accepted | Independent review and separate authorization | EVT evidence incomplete or residual risk unacceptable |
@@ -261,16 +287,16 @@ No paid engagement or borrowing is assumed. Apply PUI89 zero-cost policy until f
 ## 8. Required factory response package
 
 A prospective prime contractor must return:
-1. Completed capability matrix (in-house/subcontracted/not available).
-2. Named project lead and responsible discipline engineers.
-3. Source-intake findings and missing-input list.
-4. Proposed work breakdown and deliverable acceptance matrix.
+1. Completed capability matrix (in-house/subcontracted/not available), focused on manufacturing, assembly, DFM and physical validation.
+2. Named project lead and responsible manufacturing/test engineers.
+3. Source-intake findings and missing-input list; no expectation that the factory authors PUI89's product master CAD.
+4. Proposed manufacturing work breakdown and deliverable acceptance matrix.
 5. Non-China manufacturer/site/COO/ownership evidence method.
 6. Safety and independent-lab capability statement.
 7. Risk register, assumptions, exclusions and dependencies.
 8. Non-binding schedule with critical path and review milestones.
 9. Itemized non-binding quotation, including optional subcontracted tests.
-10. Sample native CAD, drawing, BOM, inspection and test-report artifacts with confidential details removed.
+10. Sample customer-owned CAD intake/DFM report, manufacturing drawing inspection, as-built BOM, assembly traveler and physical test-report artifacts with confidential details removed.
 
 PUI89 evaluates evidence, technical fit, ownership/control transparency, safety competence, editable deliverables, total cost, schedule realism and willingness to report limitations. Lowest price is not the selection criterion.
 
@@ -310,7 +336,7 @@ Allowed result states: `PASS`, `FAIL`, `HOLD`, `NOT_RUN`, `NOT_APPLICABLE`. Do n
 
 ## 12. Next controlled action
 
-Use the current main branch as the source of truth. Complete the software/source audit and this factory capability package first. Then screen one accountable Thai prime contractor and require a source-intake/feasibility response before requesting any paid engineering or prototype build. Keep specialist laboratory work separate where the prime contractor lacks capability. Do not fabricate until the founder has reviewed the complete proposed scope, costs, risks and evidence gates.
+Use the current main branch as the source of truth. PUI89 + GPT first close the product-design package and software/source audit. Then screen one accountable Thai manufacturing prime and require a source-intake/DFM/feasibility response against PUI89's controlled files. The factory is not commissioned to redo PUI89's product architecture, master CAD, BOM or electrical design. Keep specialist laboratory work separate where the prime lacks capability. Do not fabricate until the founder has reviewed the complete proposed scope, costs, risks and evidence gates.
 
 ---
 
