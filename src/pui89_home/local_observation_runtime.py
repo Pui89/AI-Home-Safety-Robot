@@ -169,3 +169,63 @@ def transition_notification(notification_id,current_state,requested_state,*,loca
     if not local_event_recorded: return {"state":"HOLD","reasons":["local_event_required"]}
     if requested_state not in allowed.get(current_state,set()): return {"state":"HOLD","reasons":["invalid_transition"]}
     return {"state":requested_state,"reasons":["delivery_state_only_local_event_remains_primary"]}
+
+
+def evaluate_startup_gate(checks):
+    required=("sensor_self_test","storage_ready","power_telemetry_valid","safety_feedback_valid","privacy_state_valid","clock_valid")
+    if not isinstance(checks,dict) or set(checks)!=set(required) or any(not isinstance(checks[k],bool) for k in required):
+        return {"state":"HOLD","reasons":["startup_check_missing_unknown_or_extra"],"motor_enable_authority":False,"capture_enable_authority":False}
+    failed=[k for k in required if not checks[k]]
+    if failed: return {"state":"HOLD","reasons":["startup_check_failed:"+k for k in failed],"motor_enable_authority":False,"capture_enable_authority":False}
+    return {"state":"PRECHECK_READY_FOR_HUMAN_REVIEW_ONLY","reasons":["software_inputs_valid_hardware_not_verified"],"motor_enable_authority":False,"capture_enable_authority":False}
+
+def evaluate_shutdown_state(checks):
+    required=("motion_zero","drive_inhibit_confirmed","capture_inhibit_confirmed","charge_disabled","storage_flush_complete","fault_state_recorded")
+    if not isinstance(checks,dict) or set(checks)!=set(required) or any(not isinstance(checks[k],bool) for k in required):
+        return {"state":"SHUTDOWN_HOLD","reasons":["shutdown_check_missing_unknown_or_extra"]}
+    failed=[k for k in required if not checks[k]]
+    return {"state":"SHUTDOWN_OBSERVED_SOFTWARE_ONLY" if not failed else "SHUTDOWN_HOLD","reasons":[] if not failed else ["shutdown_check_failed:"+k for k in failed]}
+
+def evaluate_watchdog_heartbeat(last_heartbeat,now,*,max_age_seconds):
+    last,current=_time(last_heartbeat),_time(now)
+    if last is None or current is None or not _num(max_age_seconds) or max_age_seconds<0:
+        return {"state":"HOLD","reasons":["heartbeat_time_or_limit_invalid"]}
+    age=(current-last).total_seconds()
+    if age<0 or age>max_age_seconds: return {"state":"FAULT_LATCHED","reasons":["heartbeat_stale_or_future"],"age_seconds":age}
+    return {"state":"HEARTBEAT_CURRENT_SOFTWARE_ONLY","reasons":[],"age_seconds":age}
+
+def evaluate_motion_request(request,limits):
+    fields=("speed_mps","acceleration_mps2","turn_rate_rps","localization_confidence","sensor_fresh","safety_state")
+    limit_fields=("max_speed_mps","max_acceleration_mps2","max_turn_rate_rps","minimum_localization_confidence")
+    if not isinstance(request,dict) or not isinstance(limits,dict) or set(request)!=set(fields) or set(limits)!=set(limit_fields):
+        return {"state":"HOLD","reasons":["motion_request_or_limits_incomplete"],"actuation_authority":False}
+    nums=(request["speed_mps"],request["acceleration_mps2"],request["turn_rate_rps"],request["localization_confidence"],limits["max_speed_mps"],limits["max_acceleration_mps2"],limits["max_turn_rate_rps"],limits["minimum_localization_confidence"])
+    if not all(_num(x) for x in nums) or not isinstance(request["sensor_fresh"],bool) or not isinstance(request["safety_state"],str):
+        return {"state":"HOLD","reasons":["motion_request_values_invalid"],"actuation_authority":False}
+    if any(x<0 for x in nums[:3]) or any(x<=0 for x in nums[4:7]) or not 0<=nums[3]<=1 or not 0<=nums[7]<=1:
+        return {"state":"HOLD","reasons":["motion_limits_or_values_out_of_domain"],"actuation_authority":False}
+    failures=[]
+    if request["speed_mps"]>limits["max_speed_mps"]: failures.append("speed_limit_exceeded")
+    if request["acceleration_mps2"]>limits["max_acceleration_mps2"]: failures.append("acceleration_limit_exceeded")
+    if request["turn_rate_rps"]>limits["max_turn_rate_rps"]: failures.append("turn_rate_limit_exceeded")
+    if request["localization_confidence"]<limits["minimum_localization_confidence"]: failures.append("localization_confidence_below_limit")
+    if not request["sensor_fresh"]: failures.append("motion_sensor_data_stale")
+    if request["safety_state"]!="PRECHECK_READY_FOR_INDEPENDENT_HARDWARE_REVIEW": failures.append("safety_state_not_review_ready")
+    if failures: return {"state":"BLOCKED","reasons":failures,"actuation_authority":False}
+    return {"state":"REVIEW_REQUIRED_NOT_AUTHORIZED","reasons":["limits_checked_only_human_and_hardware_review_required"],"actuation_authority":False}
+
+def evaluate_dock_approach(*,obstacle_clear,alignment_confirmed,retry_count,max_retries):
+    if not isinstance(obstacle_clear,bool) or not isinstance(alignment_confirmed,bool) or isinstance(retry_count,bool) or not isinstance(retry_count,int) or isinstance(max_retries,bool) or not isinstance(max_retries,int) or retry_count<0 or max_retries<0:
+        return {"state":"HOLD","reasons":["dock_state_or_retry_limit_invalid"],"charge_enable_authority":False}
+    if not obstacle_clear: return {"state":"ABORT_AND_REPORT","reasons":["dock_approach_obstructed"],"charge_enable_authority":False}
+    if alignment_confirmed: return {"state":"ALIGNMENT_OBSERVED_CHARGE_DISABLED","reasons":["charge_requires_independent_electrical_interlocks"],"charge_enable_authority":False}
+    if retry_count>=max_retries: return {"state":"ABORT_AND_REPORT","reasons":["dock_retry_limit_reached"],"charge_enable_authority":False}
+    return {"state":"BOUNDED_RETRY_PROPOSAL","reasons":["alignment_not_confirmed"],"charge_enable_authority":False}
+
+def evaluate_unexpected_motion(*,commanded_stationary,measured_speed_mps,threshold_mps,telemetry_fresh):
+    if not isinstance(commanded_stationary,bool) or not isinstance(telemetry_fresh,bool) or not _num(measured_speed_mps) or not _num(threshold_mps) or threshold_mps<=0 or measured_speed_mps<0:
+        return {"state":"HOLD","reasons":["motion_feedback_invalid"],"drive_isolation_authority":False}
+    if not telemetry_fresh: return {"state":"HOLD","reasons":["motion_feedback_stale"],"drive_isolation_authority":False}
+    if commanded_stationary and measured_speed_mps>threshold_mps:
+        return {"state":"UNEXPECTED_MOTION_FAULT_LATCHED","reasons":["motion_detected_while_stationary"],"drive_isolation_authority":False}
+    return {"state":"NO_UNEXPECTED_MOTION_OBSERVED_NOT_SAFE_CERTIFICATION","reasons":[],"drive_isolation_authority":False}

@@ -2,7 +2,9 @@ import unittest
 from pui89_home.local_observation_runtime import (
  Observation,EventRule,LocalEventLedger,assess_observation,evaluate_sensor_health,
  compare_independent_observations,evaluate_event_rule,calculate_floor_coverage,
- transition_notification,
+ transition_notification,evaluate_startup_gate,evaluate_shutdown_state,
+ evaluate_watchdog_heartbeat,evaluate_motion_request,evaluate_dock_approach,
+ evaluate_unexpected_motion,
 )
 NOW="2026-12-31T12:00:00+07:00"
 def obs(**kw):
@@ -82,5 +84,33 @@ class LocalRuntimeTests(unittest.TestCase):
   with self.assertRaises(ValueError):
    db.add({"event_id":"E5","created_at":NOW,"zone_id":"F1","metric":"x","severity":"INFO","value":float("nan")})
   db.close()
+
+
+ def test_startup_gate_requires_all_explicit_checks(self):
+  good={k:True for k in ("sensor_self_test","storage_ready","power_telemetry_valid","safety_feedback_valid","privacy_state_valid","clock_valid")}
+  r=evaluate_startup_gate(good); self.assertEqual(r["state"],"PRECHECK_READY_FOR_HUMAN_REVIEW_ONLY"); self.assertFalse(r["motor_enable_authority"]); self.assertFalse(r["capture_enable_authority"])
+ def test_startup_gate_fails_closed(self):
+  good={k:True for k in ("sensor_self_test","storage_ready","power_telemetry_valid","safety_feedback_valid","privacy_state_valid","clock_valid")}
+  self.assertEqual(evaluate_startup_gate({})["state"],"HOLD"); good["privacy_state_valid"]=False; self.assertEqual(evaluate_startup_gate(good)["state"],"HOLD")
+ def test_shutdown_requires_all_checks(self):
+  good={k:True for k in ("motion_zero","drive_inhibit_confirmed","capture_inhibit_confirmed","charge_disabled","storage_flush_complete","fault_state_recorded")}
+  self.assertEqual(evaluate_shutdown_state(good)["state"],"SHUTDOWN_OBSERVED_SOFTWARE_ONLY"); good["motion_zero"]=False; self.assertEqual(evaluate_shutdown_state(good)["state"],"SHUTDOWN_HOLD")
+ def test_watchdog_stale_heartbeat_latches(self): self.assertEqual(evaluate_watchdog_heartbeat("2026-12-31T11:00:00+07:00",NOW,max_age_seconds=2)["state"],"FAULT_LATCHED")
+ def test_watchdog_current_is_software_only(self): self.assertEqual(evaluate_watchdog_heartbeat(NOW,NOW,max_age_seconds=2)["state"],"HEARTBEAT_CURRENT_SOFTWARE_ONLY")
+ def test_motion_within_limits_still_requires_review(self):
+  req={"speed_mps":.1,"acceleration_mps2":.1,"turn_rate_rps":.2,"localization_confidence":.9,"sensor_fresh":True,"safety_state":"PRECHECK_READY_FOR_INDEPENDENT_HARDWARE_REVIEW"}
+  lim={"max_speed_mps":.2,"max_acceleration_mps2":.2,"max_turn_rate_rps":.3,"minimum_localization_confidence":.7}
+  r=evaluate_motion_request(req,lim); self.assertEqual(r["state"],"REVIEW_REQUIRED_NOT_AUTHORIZED"); self.assertFalse(r["actuation_authority"])
+ def test_motion_limit_or_stale_sensor_blocks(self):
+  req={"speed_mps":.5,"acceleration_mps2":.1,"turn_rate_rps":.2,"localization_confidence":.9,"sensor_fresh":True,"safety_state":"PRECHECK_READY_FOR_INDEPENDENT_HARDWARE_REVIEW"}
+  lim={"max_speed_mps":.2,"max_acceleration_mps2":.2,"max_turn_rate_rps":.3,"minimum_localization_confidence":.7}
+  self.assertIn("speed_limit_exceeded",evaluate_motion_request(req,lim)["reasons"]); req["speed_mps"]=.1; req["sensor_fresh"]=False; self.assertIn("motion_sensor_data_stale",evaluate_motion_request(req,lim)["reasons"])
+ def test_dock_obstruction_aborts(self): self.assertEqual(evaluate_dock_approach(obstacle_clear=False,alignment_confirmed=False,retry_count=0,max_retries=2)["state"],"ABORT_AND_REPORT")
+ def test_dock_alignment_never_enables_charge(self):
+  r=evaluate_dock_approach(obstacle_clear=True,alignment_confirmed=True,retry_count=0,max_retries=2); self.assertEqual(r["state"],"ALIGNMENT_OBSERVED_CHARGE_DISABLED"); self.assertFalse(r["charge_enable_authority"])
+ def test_dock_retry_is_bounded(self): self.assertEqual(evaluate_dock_approach(obstacle_clear=True,alignment_confirmed=False,retry_count=2,max_retries=2)["state"],"ABORT_AND_REPORT")
+ def test_unexpected_motion_latches_fault(self):
+  r=evaluate_unexpected_motion(commanded_stationary=True,measured_speed_mps=.1,threshold_mps=.02,telemetry_fresh=True); self.assertEqual(r["state"],"UNEXPECTED_MOTION_FAULT_LATCHED"); self.assertFalse(r["drive_isolation_authority"])
+ def test_stale_motion_feedback_holds(self): self.assertEqual(evaluate_unexpected_motion(commanded_stationary=True,measured_speed_mps=.1,threshold_mps=.02,telemetry_fresh=False)["state"],"HOLD")
 
 if __name__=="__main__": unittest.main()
