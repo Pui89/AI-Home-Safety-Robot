@@ -177,6 +177,15 @@ class CommunicationUpdateContractTests(unittest.TestCase):
             boot_slot_configuration_known=False)
         self.assertEqual(r["state"], "HOLD")
 
+    def test_multi_unit_merge_rejects_sequence_outside_signed_64_bit_range(self):
+        result = reconcile_multi_unit_events(
+            events=[self.event("unit-a", "event-a", 2**63, "2027-01-01T00:00:00Z")],
+            unit_registry_verified=True, now=NOW, max_age_seconds=10,
+        )
+        self.assertEqual(result["state"], "HOLD")
+        self.assertIn("multi_unit_sequence_out_of_range", result["reasons"])
+        self.assertFalse(result["coordination_authority"])
+
     def test_multi_unit_merge_rejects_nonfinite_age_limit(self):
         r = reconcile_multi_unit_events(
             events=[self.event("a", "e", 1, "2027-01-01T00:00:00Z")],
