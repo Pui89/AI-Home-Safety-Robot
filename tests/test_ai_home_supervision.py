@@ -203,6 +203,27 @@ class StartupSelfCheckTests(unittest.TestCase):
     def test_empty_check_set_holds(self):
         self.assertEqual(assess_startup_self_check({}).status, "HOLD")
 
+    def test_unknown_check_name_holds(self):
+        checks = self.complete_checks()
+        checks["unreviewed_override"] = True
+        result = assess_startup_self_check(checks)
+        self.assertEqual(result.status, "HOLD")
+        self.assertIn("self_check_unknown:unreviewed_override", result.reasons)
+
+    def test_unknown_failed_check_also_holds(self):
+        checks = self.complete_checks()
+        checks["unreviewed_override"] = False
+        result = assess_startup_self_check(checks)
+        self.assertEqual(result.status, "HOLD")
+        self.assertIn("self_check_unknown:unreviewed_override", result.reasons)
+
+    def test_non_string_extra_check_name_holds(self):
+        checks = self.complete_checks()
+        checks[7] = True
+        result = assess_startup_self_check(checks)
+        self.assertEqual(result.status, "HOLD")
+        self.assertIn("self_check_name_invalid", result.reasons)
+
 
 if __name__ == "__main__":
     unittest.main()
