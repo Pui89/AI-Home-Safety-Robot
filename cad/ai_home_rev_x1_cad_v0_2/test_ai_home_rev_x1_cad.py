@@ -7,13 +7,13 @@ from build_ai_home_rev_x1_cad import OUT, build_reference_envelope, build_assemb
 ROOT=Path(__file__).resolve().parent
 
 class AIHomeRevX1AssemblyTests(unittest.TestCase):
-    def evidence_records(self,root):
+    def evidence_records(self,root,manufacturer="TEST_FIXTURE",mpn="TEST-ONLY"):
         def make(name,content,evidence_type):
             p=root/name; p.write_text(content,encoding="utf-8")
             return {"file":name,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),
                     "source_url":"https://example.invalid/"+name,"issuer":"PUI89 TEST FIXTURE",
                     "evidence_type":evidence_type,"document_date":"2099-01-01",
-                    "manufacturer":"TEST_FIXTURE","mpn":"TEST-ONLY","subject":"TEST_FIXTURE_ONLY",
+                    "manufacturer":manufacturer,"mpn":mpn,"subject":"TEST_FIXTURE_ONLY",
                     "test_fixture_only":True}
         return {
             "datasheet_evidence":make("fixture-datasheet.txt","TEST FIXTURE ONLY","manufacturer_datasheet"),
@@ -64,7 +64,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
                   "datasheet":"TEST FIXTURE — NOT A REAL DATASHEET","origin_evidence":["TEST FIXTURE — NOT COO EVIDENCE"],
                   "release_status":"APPROVED_FOR_CAD_ASSEMBLY",
                   "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
-            item.update(self.evidence_records(root))
+            item.update(self.evidence_records(root,item["manufacturer"],item["mpn"]))
             p=root/"manifest.json"; p.write_text(json.dumps({"schema_version":1,"components":[item]}))
             r=build_assembly(p,allow_test_fixtures=True)
             self.assertEqual(r["actual_component_count"],1)
@@ -103,7 +103,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
               "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
               "transform_mm_deg":{"x":0,"y":0,"z":0,"rx":0,"ry":0,"rz":0}}
         with tempfile.TemporaryDirectory() as td, self.assertRaisesRegex(GateError,"path must remain") as ctx:
-            item.update(self.evidence_records(Path(td)))
+            item.update(self.evidence_records(Path(td),item["manufacturer"],item["mpn"]))
             validate_component(item,Path(td),allow_test_fixtures=True)
 
     def test_reject_malformed_transform(self):
