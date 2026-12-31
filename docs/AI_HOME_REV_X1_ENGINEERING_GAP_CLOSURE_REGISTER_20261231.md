@@ -19,8 +19,8 @@
 
 | ID | Gate / required deliverable | Current verified state | Status | Evidence required to close |
 |---|---|---|---|---|
-| G-01 | Exact component MPN, official datasheet, STEP and COO | Assembly manifest contains zero approved components. One FAULHABER motor candidate is research-only; exact lot COO, ownership and compatible gearhead remain unverified. | HOLD | For every line item: exact manufacturer and MPN/revision; official datasheet and dimensioned drawing; manufacturer STEP matching the exact variant; lot/site-specific COO; critical subassembly/material origin; lifecycle and interface data; independent evidence review and Founder approval. |
-| G-02 | Supplier legal ownership, beneficial control and Non-China evidence | No manufacturer/supplier has passed full ownership/control and input-origin screening. | HOLD | Current official corporate registry/shareholding and beneficial-control evidence; actual production site; sub-tier and critical-input map; manufacturer declarations and traceability for each lot; exclude China-origin or China-controlled sources. Unverified origin/control remains rejected or HOLD. |
+| G-01 | Exact component MPN, official datasheet, STEP and COO | Assembly manifest contains zero approved components. Exact manufacturer candidates now researched across drive motors/gears, passive casters, battery cells, sensors, BMS/motor-driver/charger ICs and DC/DC; see [Component & Supplier Provenance Research Dossier](AI_HOME_REV_X1_COMPONENT_RESEARCH_CANDIDATES_20261231.md). Some official STEP files/datasheets are linked; some CAD downloads are login-gated. No part has passed exact lot COO/sub-tier provenance and technical interface review. | HOLD | For every line item: exact manufacturer and MPN/revision; official datasheet and dimensioned drawing; manufacturer STEP matching the exact variant; lot/site-specific COO; critical subassembly/material origin; lifecycle and interface data; independent evidence review and Founder approval. |
+| G-02 | Supplier legal ownership, beneficial control and Non-China evidence | Public ownership findings now recorded for maxon (Braun family), Blickle (family-owned), Saft (TotalEnergies subsidiary) and other candidate manufacturers. However no exact manufacturing-site/lot evidence, full sub-tier/input-origin map and policy-complete beneficial-control review is closed. See component research dossier. | HOLD | Current official corporate registry/shareholding and beneficial-control evidence; actual production site; sub-tier and critical-input map; manufacturer declarations and traceability for each lot; exclude China-origin or China-controlled sources. Unverified origin/control remains rejected or HOLD. |
 | G-03 | Native product master assembly with real parts | CI creates and independently reopens a native FreeCAD HOLD reference document. It contains the target envelope and an empty verified-components group; verified component count is 0. | HOLD | Approved STEP files and evidence for each real part; populated native FCStd with stable component identities, placements, assembly constraints, datums, configuration/revision metadata and successful reopen/read-back. |
 | G-04 | Detailed 3D CAD, exploded assembly and toleranced 2D drawings | Current STEP/CAD is a 270 × 320 × 304 mm owner-target envelope reference, not chassis or detailed part geometry. | HOLD | Complete editable native part/assembly models; exploded views and BOM balloons; fully dimensioned, datum-controlled, toleranced part/assembly drawings; material, finish, GD&T, critical-to-quality and inspection callouts. |
 | G-05 | Collision, clearance and tolerance stack | No complete real-component assembly exists; no product-level collision, service-clearance or tolerance-stack closure is established. | HOLD | Interference report for all relevant pairs; documented intentional contacts; minimum service/thermal/electrical clearances; tolerance stack for critical interfaces; fastener/tool/service access review; approved resolution of every failure. |
@@ -33,7 +33,7 @@
 
 ## Dependency order
 
-1. Close G-01 and G-02 before accepting any component as a CAD/BOM input.
+1. Close G-01 and G-02 before accepting any component as a CAD/BOM input. The 31 Dec 2026 candidate discovery dossier improves research coverage but does not approve any candidate.
 2. Close G-03 and G-04 using only those approved components and released interfaces.
 3. Close G-05, G-06 and G-07 against the same controlled assembly revision.
 4. Close G-08 and G-09 through schematic/design review and physical safety verification.
@@ -51,6 +51,7 @@ A passing software workflow cannot close G-01 through G-11.
 ## Current disposition
 
 **Software/CAD automation:** Full Fast Track Run #48 passed (81 automated tests); CHN country-code hardening is included and tested.  
+**Component research coverage:** expanded with exact official-source candidates; all remain RESEARCH_ONLY / HOLD. No item is added to the manifest.
 **Product engineering:** HOLD.  
 **Factory qualification:** HOLD.  
 **G2 / manufacturing release:** HOLD.
