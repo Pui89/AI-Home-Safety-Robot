@@ -30,6 +30,15 @@ def _aware_time(value):
     return parsed
 
 
+def _finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 def build_remote_notification_intent(*, owner_opt_in, destination_authenticated,
                                      transport_encryption_verified, notification,
                                      evidence_ref):
@@ -87,7 +96,7 @@ def reconcile_multi_unit_events(*, events, unit_registry_verified, now,
     if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
         return {"state": "HOLD", "reasons": ["coordination_clock_invalid"], **_DENIED}
     if (isinstance(max_age_seconds, bool) or not isinstance(max_age_seconds, (int, float))
-            or not math.isfinite(max_age_seconds) or max_age_seconds < 0):
+            or not _finite_number(max_age_seconds) or max_age_seconds < 0):
         return {"state": "HOLD", "reasons": ["event_age_limit_invalid"], **_DENIED}
     if not isinstance(events, list) or not events:
         return {"state": "HOLD", "reasons": ["event_list_missing"], **_DENIED}
