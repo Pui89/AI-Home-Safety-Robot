@@ -241,3 +241,12 @@ Latest exact-head CI at commit `61e83a6d4a13e5369e7944443a7e4fb863c62456`: GitHu
 - Implemented safe finite-number guards in functional core, event rules and runtime contracts; added regression tests for observation values, policy/threshold values, motion values/thresholds, retry delays and battery telemetry.
 - This increment is implemented but **NOT YET CI-VERIFIED** until a full test and compile run succeeds on its resulting exact commit. Do not treat the new tests as PASS before that run.
 - Physical, live-integration, model-validation, CAD/BOM/FEA, supplier ZCOR-6 and regulatory gates remain HOLD. Overall release remains PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE.
+
+
+## 2027-01-01 software hardening increment — delivery outbox scheduling
+
+- Enforced the persisted `next_attempt_at` gate inside `record_attempt`; direct callers can no longer bypass `list_due` and trigger delivery attempts before the initial enqueue time or retry backoff expiry.
+- Added regression tests for early initial attempts and early retries, including assertions that attempt count, state, and scheduled retry timestamp remain unchanged after rejection.
+- Earlier same-branch increment also bounded persisted epoch timestamps and retry-state integer values to SQLite's signed 64-bit storage range, with overflow/transaction-safety tests.
+- **Verification status: pending full CI on the current branch HEAD.** Do not treat this increment as PASS until the exact-head unit suite and compile check complete successfully.
+- This is software-only contract hardening. Provider delivery, process-level concurrency/fault injection, encrypted storage, OS permissions, retention policy, physical interlocks, and hardware validation remain open gates.
