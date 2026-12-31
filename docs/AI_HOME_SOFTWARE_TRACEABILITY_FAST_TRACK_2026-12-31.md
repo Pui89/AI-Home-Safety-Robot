@@ -113,3 +113,15 @@ The mapping below names executable test functions rather than relying on generic
 | HOME-REQ-012 | `tests/test_fast_track_integrity_network_privacy.py::test_nested_private_fields_rejected, tests/test_fast_track_integrity_network_privacy.py::test_email_shaped_metadata_value_rejected, tests/test_fast_track_integrity_network_privacy.py::test_evidence_ids_must_be_flat_identifiers` — live buffers, caches, dumps, OS permissions and backups remain uninspected. |
 | HOME-REQ-013 | `tests/test_functional_core.py::test_camera_and_microphone_are_separate, tests/test_functional_core.py::test_microphone_control_requires_actual_boolean, tests/test_functional_core.py::test_microphone_control_requires_actual_boolean` — microphone physical mute and live UI integration remain HOLD. |
 
+
+
+## Exact-head software verification — 1 January 2027 (privacy, retention and semantic traceability increment)
+
+- Exact source commit: `5251d553b61610e494c8ab06a20113f986ab1afa`.
+- GitHub Actions [#455](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53018018408): **209/209 repository tests PASS**; `python -m compileall -q src pui89_models tools tests` — **PASS**.
+- Privacy metadata validation now normalizes sensitive keys with Unicode NFKC/casefold and separator removal; rejects aliases such as phone-number variants; only accepts flat bounded evidence identifiers; rejects email-shaped metadata values; and preserves strict Boolean capture controls.
+- Event-history append validation applies the normalized denylist recursively and rejects email-shaped values. This remains metadata-level validation; it cannot inspect live device buffers, caches, crash dumps, OS permissions, backups or external telemetry.
+- SQLite outbox now exposes explicit `delete()` and caller-cutoff `purge_created_before()` contracts. Tests cover deletion, cutoff boundaries, failure rollback, email-in-text rejection and strict Boolean authorization flags. Deletion is logical database deletion, not proof of secure erasure from filesystem blocks, WAL files, snapshots or backups. No retention duration is silently imposed; deployment policy must set and invoke the cutoff.
+- Requirement traceability now resolves each named test function for HOME-REQ-001 through HOME-REQ-013 and audits pinned Actions, read-only permissions, standard-library-only test execution and compileall. HOME-REQ-006 is explicitly marked as requiring independent physical architecture review rather than a fabricated software PASS.
+- Earlier failing runs #434, #439, #443, #448 and #450 are retained as correction evidence. Root causes were corrected in later commits; #455 is the successful exact-head rerun.
+- This verifies software contracts only. Real privacy data-flow, physical storage fault injection, live camera/microphone/sensors, provider notifications, validated AI models, navigation/motor/E-stop, BMS/charging, CAD/BOM/FEA, ZCOR-6 and regulatory review remain HOLD.
