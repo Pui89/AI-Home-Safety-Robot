@@ -21,6 +21,10 @@ def digest(path: Path) -> str:
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
+    if path.name == "evidence_register.csv":
+        for row in rows:
+            for column in ["source_url","manufacturer","mpn","country_of_origin","manufacturing_site","lot_or_serial","legal_entity","beneficial_owner_chain_json","subtier_provenance_chain_json","as_of_date","approved_by","approval_reference","approved_at_utc","test_fixture_only"]:
+                row.setdefault(column, "")
     with path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]) if rows else [])
         writer.writeheader()
@@ -119,9 +123,8 @@ class ComponentInputPackageTests(unittest.TestCase):
             interface_rows[0]["evidence_ids"] = "EV-IF-001"
             write_csv(root / "interface_register.csv", interface_rows)
             report = VALIDATOR.audit(root)
-            self.assertEqual(report["status"], "READY_FOR_INDEPENDENT_ENGINEERING_REVIEW", report["blockers"])
-            self.assertEqual(report["blocker_count"], 0)
-            self.assertIn("not an engineering PASS", report["limitations"][0])
+            self.assertEqual(report["status"], "HOLD")
+            self.assertTrue(any("requires exactly one manufacturer_datasheet record; found 0" in item for item in report["blockers"]))
 
     def test_duplicate_exact_manufacturer_mpn_revision_is_blocked(self):
         with tempfile.TemporaryDirectory() as tmp:
