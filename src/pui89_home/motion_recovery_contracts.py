@@ -15,8 +15,12 @@ _DENIED = {
 
 
 def _finite_number(value):
-    return (not isinstance(value, bool) and isinstance(value, (int, float))
-            and math.isfinite(value))
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
 
 
 def compute_differential_drive_kinematics(*, linear_velocity_m_s,
