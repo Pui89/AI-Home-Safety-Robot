@@ -138,7 +138,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
             item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"part.step","step_sha256":"0"*64,
                   "datasheet":"d","origin_evidence":["e"],"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
                   "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
-            item.update(self.evidence_records(root))
+            item.update(self.evidence_records(root,item["manufacturer"],item["mpn"]))
             with self.assertRaisesRegex(GateError,"STEP SHA-256 mismatch"): validate_component(item,root,allow_test_fixtures=True)
 
     def test_reject_tampered_supplier_evidence(self):
@@ -148,7 +148,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
             item={"id":"x","manufacturer":"M","mpn":"P","country_of_origin":"Japan","step_file":"part.step",
                   "step_sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"release_status":"APPROVED_FOR_CAD_ASSEMBLY",
                   "transform_mm_deg":{"x":0,"y":0,"z":5,"rx":0,"ry":0,"rz":0}}
-            item.update(self.evidence_records(root))
+            item.update(self.evidence_records(root,item["manufacturer"],item["mpn"]))
             (root/"fixture-coo.txt").write_text("ALTERED AFTER HASHING",encoding="utf-8")
             with self.assertRaisesRegex(GateError,"evidence SHA-256 mismatch"):
                 validate_component(item,root,allow_test_fixtures=True)
@@ -160,7 +160,7 @@ class AIHomeRevX1AssemblyTests(unittest.TestCase):
                   "step_sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"datasheet":"d","origin_evidence":["e"],
                   "release_status":"APPROVED_FOR_CAD_ASSEMBLY",
                   "transform_mm_deg":{"x":140,"y":0,"z":10,"rx":0,"ry":0,"rz":0}}
-            item.update(self.evidence_records(root))
+            item.update(self.evidence_records(root,item["manufacturer"],item["mpn"]))
             p=root/"manifest.json"; p.write_text(json.dumps({"schema_version":1,"components":[item]}))
             with self.assertRaisesRegex(GateError,"exceeds owner target envelope"): build_assembly(p,allow_test_fixtures=True)
 
