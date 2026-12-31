@@ -43,25 +43,33 @@ class ComponentInputPackageTests(unittest.TestCase):
             "units": {"length": "mm", "mass": "g", "angle": "deg"},
             "release_authorization": False,
         }), encoding="utf-8")
-        native, step, datasheet, evidence = (
+        native, step, datasheet = (
             root / "cad/native/part.FCStd",
             root / "cad/neutral/part.step",
             root / "evidence/datasheet.pdf",
-            root / "evidence/origin.pdf",
         )
+        evidence_files = {
+            "EV-001": (root / "evidence/component1.pdf", "CMP-001"),
+            "EV-002": (root / "evidence/component2.pdf", "CMP-002"),
+            "EV-IF-001": (root / "evidence/interface.pdf", "IF-001"),
+        }
         native.write_bytes(b"synthetic test native CAD bytes")
         step.write_bytes(b"synthetic test STEP bytes")
         datasheet.write_bytes(b"synthetic test datasheet bytes")
-        evidence.write_bytes(b"synthetic test origin evidence bytes")
-        write_csv(root / "evidence_register.csv", [{
-            "evidence_id": "EV-001", "subject_id": "CMP-001",
-            "evidence_type": "manufacturer_datasheet", "issuer": "TEST FIXTURE ONLY",
-            "document_number": "TEST-001", "document_revision": "A",
-            "document_date": "2026-01-01", "document_path": "evidence/origin.pdf",
-            "sha256": digest(evidence), "review_status": "PRIMARY_SOURCE_REVIEWED",
-            "reviewer": "TEST FIXTURE ONLY", "review_date": "2026-01-02",
-            "claim_scope": "Synthetic test only; not real supplier evidence",
-        }])
+        for path, _ in evidence_files.values():
+            path.write_bytes(b"synthetic test evidence bytes: " + path.name.encode())
+        evidence_rows = []
+        for index, (eid, (path, subject_id)) in enumerate(evidence_files.items(), 1):
+            evidence_rows.append({
+                "evidence_id": eid, "subject_id": subject_id,
+                "evidence_type": "synthetic_test_evidence", "issuer": "TEST FIXTURE ONLY",
+                "document_number": f"TEST-{index:03d}", "document_revision": "A",
+                "document_date": "2026-01-01", "document_path": f"evidence/{path.name}",
+                "sha256": digest(path), "review_status": "PRIMARY_SOURCE_REVIEWED",
+                "reviewer": "TEST FIXTURE ONLY", "review_date": "2026-01-02",
+                "claim_scope": "Synthetic test only; not real supplier evidence",
+            })
+        write_csv(root / "evidence_register.csv", evidence_rows)
         write_csv(root / "component_register.csv", [{
             "component_id": "CMP-001", "part_id": "PART-001",
             "description": "Synthetic test part", "manufacturer": "TEST FIXTURE ONLY",
@@ -100,13 +108,54 @@ class ComponentInputPackageTests(unittest.TestCase):
             rows = read_component_rows(root)
             second = dict(rows[0])
             second.update({"component_id": "CMP-002", "part_id": "PART-002",
+                           "evidence_ids": "EV-002",
                            "native_cad_path": "cad/native/part.FCStd",
                            "step_path": "cad/neutral/part.step"})
             write_csv(root / "component_register.csv", [rows[0], second])
+            interface_rows = []
+            with (root / "interface_register.csv").open(newline="", encoding="utf-8") as stream:
+                interface_rows = list(csv.DictReader(stream))
+            interface_rows[0]["evidence_ids"] = "EV-IF-001"
+            write_csv(root / "interface_register.csv", interface_rows)
             report = VALIDATOR.audit(root)
             self.assertEqual(report["status"], "READY_FOR_INDEPENDENT_ENGINEERING_REVIEW")
             self.assertEqual(report["blocker_count"], 0)
             self.assertIn("not an engineering PASS", report["limitations"][0])
+
+    def test_component_cannot_reference_another_components_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            rows = read_component_rows(root)
+            second = dict(rows[0])
+            second.update({"component_id": "CMP-002", "part_id": "PART-002"})
+            write_csv(root / "component_register.csv", [rows[0], second])
+            report = VALIDATOR.audit(root)
+            self.assertTrue(any("subject_id must match this component_id" in item for item in report["blockers"]))
+
+    def test_interface_cannot_reference_component_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            path = root / "interface_register.csv"
+            with path.open(newline="", encoding="utf-8") as stream:
+                rows = list(csv.DictReader(stream))
+            rows[0]["evidence_ids"] = "EV-001"
+            write_csv(path, rows)
+            report = VALIDATOR.audit(root)
+            self.assertTrue(any("subject_id must match this interface_id" in item for item in report["blockers"]))
+
+    def test_orphan_evidence_subject_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_package(root)
+            path = root / "evidence_register.csv"
+            with path.open(newline="", encoding="utf-8") as stream:
+                rows = list(csv.DictReader(stream))
+            rows[0]["subject_id"] = "CMP-DOES-NOT-EXIST"
+            write_csv(path, rows)
+            report = VALIDATOR.audit(root)
+            self.assertTrue(any("subject_id must resolve" in item for item in report["blockers"]))
 
     def test_missing_interface_register_rows_are_blocked(self):
         with tempfile.TemporaryDirectory() as tmp:
