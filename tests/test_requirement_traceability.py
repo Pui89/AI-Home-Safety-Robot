@@ -12,7 +12,9 @@ TEST_REF = re.compile(r"(tests/[A-Za-z0-9_./-]+\.py)::(test_[A-Za-z0-9_]+)")
 
 class RequirementTraceabilityTests(unittest.TestCase):
     def test_register_covers_each_requirement_exactly_once(self):
-        text = REGISTER.read_text(encoding="utf-8")
+        text = REGISTER.read_text(encoding="utf-8").split(
+            "## Machine-checkable requirement test mapping", 1
+        )[0]
         rows = [line for line in text.splitlines() if line.startswith("| HOME-REQ-")]
         ids = [line.split("|", 2)[1].strip() for line in rows]
         self.assertEqual(set(ids), EXPECTED_IDS)
