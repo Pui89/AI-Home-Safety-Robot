@@ -80,6 +80,11 @@ class SensorAgreementTests(unittest.TestCase):
         result = self.assess([reading("a", 20), None])
         self.assertEqual(result.status, "HOLD")
 
+    def test_finite_extreme_readings_with_overflowing_spread_hold(self):
+        result = self.assess([reading("a", -1.7e308), reading("b", 1.7e308)])
+        self.assertEqual(result.status, "HOLD")
+        self.assertIn("reading_spread_invalid", result.reasons)
+
 
 class CalibrationStatusTests(unittest.TestCase):
     def test_calibration_current(self):
@@ -146,6 +151,18 @@ class EnvironmentalChangeTests(unittest.TestCase):
         result = assess_environmental_change(baseline_value=-10, current_value=-7,
                                              threshold=2)
         self.assertEqual(result.status, "CHANGE_REVIEW_REQUIRED")
+
+    def test_crossing_zero_uses_signed_values(self):
+        result = assess_environmental_change(baseline_value=-10, current_value=10,
+                                             threshold=5)
+        self.assertEqual(result.status, "CHANGE_REVIEW_REQUIRED")
+        self.assertEqual(result.measured_value, 20.0)
+
+    def test_finite_extreme_values_with_overflowing_delta_hold(self):
+        result = assess_environmental_change(baseline_value=-1.7e308,
+                                             current_value=1.7e308, threshold=1)
+        self.assertEqual(result.status, "HOLD")
+        self.assertIn("environmental_difference_invalid", result.reasons)
 
     def test_nan_is_rejected(self):
         self.assertEqual(assess_environmental_change(
