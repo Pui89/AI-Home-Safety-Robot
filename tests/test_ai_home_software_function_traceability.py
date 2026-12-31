@@ -38,7 +38,9 @@ class SoftwareTraceTests(unittest.TestCase):
   self.assertEqual(rows["MFR-079"]["code_reference"],"src/pui89_home/safety_state_model.py")
   self.assertEqual(rows["MFR-079"]["test_reference"],"tests/test_safety_privacy_state_models.py")
   self.assertEqual(rows["MFR-034"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
-  self.assertEqual(rows["MFR-034"]["code_reference"],"src/pui89_home/local_observation_runtime.py")
+  self.assertIn("src/pui89_home/local_observation_runtime.py",rows["MFR-034"]["code_reference"].split(";"))
+  self.assertIn("src/pui89_home/review_events.py",rows["MFR-034"]["code_reference"].split(";"))
+  self.assertIn("tests/test_ai_home_software_reference_layers.py",rows["MFR-034"]["test_reference"].split(";"))
   self.assertEqual(rows["MFR-037"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   self.assertEqual(rows["MFR-038"]["software_status"],"PARTIAL_SOFTWARE_CONTRACT_TESTED")
   for fid in ("MFR-001","MFR-009","MFR-060"):
