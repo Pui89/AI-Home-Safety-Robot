@@ -8,6 +8,7 @@ on:
       - "tests/test_hf_vision_adapter.py"
       - "tests/test_shared_core_v01.py"
       - ".github/workflows/pui89-home-contract-smoke.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
   pull_request:
     paths:
       - "pui89_models/**"
@@ -15,6 +16,7 @@ on:
       - "tests/test_hf_vision_adapter.py"
       - "tests/test_shared_core_v01.py"
       - ".github/workflows/pui89-home-contract-smoke.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
   workflow_dispatch:
 permissions:
   contents: read
