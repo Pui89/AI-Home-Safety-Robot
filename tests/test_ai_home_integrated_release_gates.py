@@ -51,6 +51,21 @@ class IntegratedGateAuditTests(unittest.TestCase):
         self.assertEqual(result["partial_gate_count"], 6)
         self.assertGreater(result["blocker_count"], 0)
 
+    def test_every_gate_has_evidence_gap_and_next_action(self):
+        matrix = Path(__file__).parents[1] / (
+            "engineering/one-person-build/AI_HOME_INTEGRATED_RELEASE_GATE_MATRIX.csv"
+        )
+        with matrix.open(newline="", encoding="utf-8-sig") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([row["gate_id"] for row in rows], [f"G{i:02d}" for i in range(1, 14)])
+        for row in rows:
+            with self.subTest(gate=row["gate_id"]):
+                self.assertTrue(row["current_evidence"].strip())
+                self.assertTrue(row["remaining_gap"].strip())
+                self.assertTrue(row["next_action"].strip())
+        self.assertEqual(sum(row["status"] in mod.PASS for row in rows), 0)
+        self.assertEqual(sum(row["status"].startswith(mod.PARTIAL_PREFIX) for row in rows), 6)
+
     def test_partial_reference_evidence_never_counts_as_closed(self):
         result = mod.audit(self.write([self.row(status="PARTIAL_REFERENCE_ONLY")]))
         self.assertEqual(result["closed_gate_count"], 0)
