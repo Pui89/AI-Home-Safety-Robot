@@ -15,6 +15,7 @@ spec.loader.exec_module(mod)
 FIELDS = [
     "gate_id", "workstream", "required_evidence", "verification_method",
     "acceptance_rule", "status", "evidence_ref", "release_effect",
+    "current_evidence", "remaining_gap", "next_action",
 ]
 VALID_REF = "https://example.org/evidence.pdf#sha256=" + ("a" * 64)
 
@@ -33,7 +34,9 @@ class IntegratedGateAuditTests(unittest.TestCase):
 
     def row(self, **overrides):
         row = {field: "valid" for field in FIELDS}
-        row.update({"gate_id": "G1", "status": "HOLD", "evidence_ref": ""})
+        row.update({"gate_id": "G1", "status": "HOLD", "evidence_ref": "",
+                    "current_evidence": "recorded", "remaining_gap": "open",
+                    "next_action": "verify"})
         row.update(overrides)
         return row
 
@@ -45,7 +48,18 @@ class IntegratedGateAuditTests(unittest.TestCase):
         self.assertEqual(result["status"], "HOLD")
         self.assertEqual(result["gate_count"], 13)
         self.assertEqual(result["closed_gate_count"], 0)
+        self.assertEqual(result["partial_gate_count"], 4)
         self.assertGreater(result["blocker_count"], 0)
+
+    def test_partial_reference_evidence_never_counts_as_closed(self):
+        result = mod.audit(self.write([self.row(status="PARTIAL_REFERENCE_ONLY")]))
+        self.assertEqual(result["closed_gate_count"], 0)
+        self.assertEqual(result["partial_gate_count"], 1)
+        self.assertEqual(result["status"], "HOLD")
+
+    def test_missing_gap_or_next_action_is_blocked(self):
+        result = mod.audit(self.write([self.row(remaining_gap="")]))
+        self.assertTrue(any("remaining_gap missing" in item for item in result["blockers"]))
 
     def test_pass_without_evidence_is_blocked(self):
         result = mod.audit(self.write([self.row(status="PASS", evidence_ref="")]))
