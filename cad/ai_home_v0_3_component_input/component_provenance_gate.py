@@ -22,6 +22,14 @@ def _require(condition, message):
     if not condition:
         raise ProvenanceGateError(message)
 
+def _finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -121,8 +129,7 @@ def verify_evidence_record(record, base, kind, component, allow_test_fixtures=Fa
                          label + ": beneficial-owner " + key + " required")
             percent = item.get("ownership_percent")
             _require(percent is None or (
-                isinstance(percent, (int, float)) and not isinstance(percent, bool)
-                and math.isfinite(float(percent)) and 0.0 <= float(percent) <= 100.0
+                _finite_number(percent) and 0.0 <= float(percent) <= 100.0
             ), label + ": ownership_percent must be null or finite 0..100")
             _require(not any(prohibited_origin(item[key]) for key in ("legal_entity", "jurisdiction", "control_basis")),
                      label + ": China/Hong Kong/Macao ownership/control detected")
