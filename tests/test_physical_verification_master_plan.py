@@ -12,15 +12,15 @@ class PhysicalVerificationPlanTests(unittest.TestCase):
     def setUpClass(cls):
         cls.text = PLAN.read_text(encoding="utf-8")
         cls.rows = [line for line in cls.text.splitlines()
-                    if re.match(r"^\\| PV-[A-Z]+-\\d{3} \\|", line)]
+                    if re.match(r"^\| PV-[A-Z]+-\d{3} \|", line)]
 
     def test_33_unique_physical_tests_registered(self):
-        ids = [re.match(r"^\\| (PV-[A-Z]+-\\d{3}) \\|", row).group(1) for row in self.rows]
+        ids = [re.match(r"^\| (PV-[A-Z]+-\d{3}) \|", row).group(1) for row in self.rows]
         self.assertEqual(len(ids), 33)
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_all_hardware_domains_covered(self):
-        domains = {re.match(r"^\\| PV-([A-Z]+)-", row).group(1) for row in self.rows}
+        domains = {re.match(r"^\| PV-([A-Z]+)-", row).group(1) for row in self.rows}
         self.assertTrue({"VIB", "MOB", "SAF", "PRIV", "PWR", "MECH", "ENV", "EMC", "DUR"}.issubset(domains))
 
     def test_every_test_starts_not_run_or_hold(self):
