@@ -152,6 +152,55 @@ class LocalRuntimeTests(unittest.TestCase):
   db=LocalEventLedger(); db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"x","severity":"INFO"})
   self.assertIn("E1",db.export_json()); self.assertEqual(db.delete_all_events(at=NOW),1); self.assertEqual(db.list_events(),[])
   self.assertEqual(db.audit_history()[-1]["action"],"DATA_DELETION"); self.assertTrue(all(x["event_id"] is None for x in db.audit_history())); self.assertEqual(db.verify_audit_chain()["state"],"VALID"); db.close()
+ def test_persistent_notification_queue_and_delivery_state_audit(self):
+  fd,path=tempfile.mkstemp()
+  os.close(fd)
+  try:
+   db=LocalEventLedger(path)
+   db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"water","severity":"WARNING"})
+   db.enqueue_notification("N1","E1","LOCAL_REVIEW",at=NOW)
+   self.assertEqual(db.notification_queue()[0]["state"],"QUEUED")
+   db.mark_notification_attempt("N1",at=NOW)
+   self.assertEqual(db.notification_queue()[0]["attempt_count"],1)
+   db.report_notification_result("N1","DELIVERED",at=NOW,transport_ref="local-adapter-receipt-1")
+   self.assertEqual(db.notification_queue(),[])
+   terminal=db.notification_queue(include_terminal=True)[0]
+   self.assertEqual(terminal["state"],"DELIVERED")
+   self.assertEqual(terminal["transport_ref"],"local-adapter-receipt-1")
+   self.assertEqual(db.notification_status_counts(),{"DELIVERED":1})
+   self.assertEqual(db.verify_audit_chain()["state"],"VALID")
+   db.close()
+   reopened=LocalEventLedger(path)
+   self.assertEqual(reopened.notification_queue(include_terminal=True)[0]["state"],"DELIVERED")
+   self.assertEqual(reopened.verify_audit_chain()["state"],"VALID")
+   reopened.close()
+  finally:
+   os.remove(path)
+
+ def test_notification_delivery_requires_attempt_and_transport_evidence(self):
+  db=LocalEventLedger()
+  db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"water","severity":"WARNING"})
+  db.enqueue_notification("N1","E1","REMOTE_OPTIONAL",at=NOW)
+  with self.assertRaisesRegex(ValueError,"notification_attempt_required"):
+   db.report_notification_result("N1","DELIVERED",at=NOW,transport_ref="receipt")
+  db.mark_notification_attempt("N1",at=NOW)
+  with self.assertRaisesRegex(ValueError,"delivered_result_requires_transport_reference"):
+   db.report_notification_result("N1","DELIVERED",at=NOW)
+  with self.assertRaisesRegex(ValueError,"failed_result_requires_error_code"):
+   db.report_notification_result("N1","FAILED",at=NOW)
+  db.report_notification_result("N1","FAILED",at=NOW,error_code="transport_timeout")
+  self.assertEqual(db.notification_queue(include_terminal=True)[0]["state"],"FAILED")
+  db.close()
+
+ def test_notification_queue_refuses_tampered_audit(self):
+  db=LocalEventLedger()
+  db.add({"event_id":"E1","created_at":NOW,"zone_id":"F1","metric":"water","severity":"WARNING"})
+  db.db.execute("UPDATE audit SET detail='tampered' WHERE seq=1")
+  db.db.commit()
+  with self.assertRaisesRegex(ValueError,"audit_chain_invalid_notification_enqueue_refused"):
+   db.enqueue_notification("N1","E1","LOCAL_REVIEW",at=NOW)
+  db.close()
+
  def test_notification_requires_local_event(self): self.assertEqual(transition_notification("N1","QUEUED","SENT",local_event_recorded=False)["state"],"HOLD")
  def test_notification_order_enforced(self):
   self.assertEqual(transition_notification("N1","QUEUED","SENT",local_event_recorded=True)["state"],"SENT")
