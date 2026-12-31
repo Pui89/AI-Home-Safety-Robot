@@ -9,6 +9,7 @@ on:
       - "tests/test_r04_drive_interface_gap.py"
       - "tests/test_component_input_package.py"
       - ".github/workflows/ai-home-component-input-package.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
   pull_request:
     branches: [main]
     paths:
@@ -17,6 +18,7 @@ on:
       - "tests/test_r04_drive_interface_gap.py"
       - "tests/test_component_input_package.py"
       - ".github/workflows/ai-home-component-input-package.yml"
+      - ".github/workflows/ai-home-r04-fast-track.yml"
   workflow_dispatch:
 
 permissions:
