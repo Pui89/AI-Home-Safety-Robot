@@ -1,10 +1,10 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 1.6  
+**Revision:** 1.7  
 **Issued:** 31 December 2026  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest verified exact PR-head regression (31 Dec 2026):** PR #206, commit `96cb3d0fac27c1c37694200bc12b9f1ce0c2803d` — 6/6 GitHub Actions workflows successful, 246 unit tests passed, compileall successful. R04 static reference CAD workflow completed successfully on this exact head. See the latest exact-head addendum at the end of this document. This is not physical verification or Manufacturing Release.  
+**Latest verified source/test head (31 Dec 2026):** PR #206, commit `52795953d40c7f492739fc3396f19193d83dd0fa` — 6/6 GitHub Actions workflows successful, 312 unit tests passed, compileall successful, 95-function structural traceability audit PASS, and R04 reference CAD reproduction PASS within its stated static/reference scope. This baseline is being updated in documentation-only commits after that source/test head; no engineering evidence is inferred from documentation edits. This is not physical verification or Manufacturing Release.  
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 

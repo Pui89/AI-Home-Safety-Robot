@@ -27,6 +27,7 @@ Run using Python 3.11+ and the standard library only:
 ```bash
 python cad/ai_home_v0_3_component_input/validate_component_package.py --package cad/ai_home_v0_3_component_input
 python -m unittest discover -s tests -p "test_component_input_package.py" -v
+python -m unittest discover -s tests -p "test_component_provenance_gate.py" -v
 ```
 
 Exit codes: `0` = structurally complete and ready for independent engineering review only; `2` = HOLD; `3` = malformed input/schema error.
