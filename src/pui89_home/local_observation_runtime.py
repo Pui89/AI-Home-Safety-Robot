@@ -218,11 +218,28 @@ class LocalEventLedger:
             or not all(isinstance(item,str) and item.strip() for item in event["reason_codes"])
         ):
             raise ValueError("reason_codes must be a flat list of non-empty strings")
-        for key,value in event.items():
-            if isinstance(value,(dict,tuple,set,bytes,bytearray)):
-                raise ValueError("nested or binary event payloads prohibited")
-            if isinstance(value,str) and len(value)>512:
-                raise ValueError("event text field exceeds metadata limit")
+        string_fields = {
+            "event_id", "created_at", "zone_id", "metric", "severity",
+            "observation_id", "source_id", "rule_id", "unit", "timestamp",
+            "description", "evidence_ref", "assessment_scope",
+        }
+        numeric_fields = {"value", "quality"}
+        for key, value in event.items():
+            if key in string_fields:
+                if not isinstance(value, str):
+                    raise ValueError(f"{key} must be a string metadata field")
+                if len(value) > 512:
+                    raise ValueError("event text field exceeds metadata limit")
+            elif key in numeric_fields:
+                if not _num(value):
+                    raise ValueError(f"{key} must be finite numeric metadata")
+            elif key == "reason_codes":
+                # The earlier check guarantees a flat list of non-empty strings.
+                if len(value) > 64 or any(len(item) > 128 for item in value):
+                    raise ValueError("reason_codes exceeds metadata limits")
+            else:
+                # Defensive fail-closed guard if the allowlist changes later.
+                raise ValueError("unsupported event metadata field")
         payload=json.dumps(event,sort_keys=True,separators=(",",":"),allow_nan=False)
         self.db.execute("INSERT INTO events VALUES(?,?,?,?,?,?,?)",(event["event_id"],event["created_at"],event["zone_id"],event["metric"],event["severity"],"OPEN",payload))
         self._append_audit(event["event_id"],"CREATED",event["created_at"],"metadata_event_created"); self.db.commit()
