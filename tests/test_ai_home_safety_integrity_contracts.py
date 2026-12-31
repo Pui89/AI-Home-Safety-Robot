@@ -90,6 +90,32 @@ class SafetyIntegrityContractsTests(unittest.TestCase):
             min_service_loop_mm=15, evidence_ref="route-evidence")
         self.assertEqual(r["state"], "HOLD")
 
+    def test_cable_route_rejects_normalized_duplicate_segment_ids(self):
+        base = {"segment_id": "Segment-A", "bend_radius_mm": 30.0,
+            "edge_clearance_mm": 5.0, "strain_relief_at_start": True,
+            "strain_relief_at_end": True, "abrasion_protection": True,
+            "service_loop_mm": 20.0}
+        alias = dict(base, segment_id=" segment-a ")
+        result = validate_cable_route_evidence(
+            route_id="harness-1", segments=[base, alias],
+            min_bend_radius_mm=25, min_edge_clearance_mm=4,
+            min_service_loop_mm=15, evidence_ref="route-evidence",
+        )
+        self.assertEqual(result["state"], "HOLD")
+        self.assertIn("route_segment_id_missing_or_duplicate", result["reasons"])
+
+    def test_emc_rejects_counter_values_above_signed_64_bit_range(self):
+        keys = ("watchdog_reset_count", "controller_reset_count",
+                "communication_crc_error_count", "sensor_dropout_count",
+                "safety_input_disagreement_count")
+        baseline = {key: 0 for key in keys}
+        observed = dict(baseline, controller_reset_count=2**63)
+        result = evaluate_emc_resilience_telemetry(
+            baseline=baseline, observed=observed, evidence_ref="emc-log",
+        )
+        self.assertEqual(result["state"], "HOLD")
+        self.assertIn("observed_counter_invalid:controller_reset_count", result["reasons"])
+
     def test_secure_boot_requires_all_platform_gates(self):
         r = evaluate_secure_boot_attestation(secure_boot_enabled=True,
             signature_chain_verified=True, measured_boot_verified=True,
