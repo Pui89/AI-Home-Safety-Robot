@@ -364,7 +364,9 @@ The new AI_HOME_MASTER_95_FUNCTION_COVERAGE_REGISTER.csv mirrors all 95 authorit
 No supplier contact, RFQ, purchase, payment, CAD disclosure, fabrication, battery assembly, charging, energising or powered movement is authorized. A later code/CAD/test change requires a new exact-head regression; do not transfer PASS from this SHA.
 
 
-## 13. Latest exact-head Full Fast Track verification — 31 Dec 2026
+## 13. Historical exact-head Full Fast Track verification — superseded by Section 14
+
+This earlier snapshot is retained for audit history only. Section 14 is the latest verified exact code/test head.
 
 **Canonical PR:** #206 — OPEN / DRAFT / NOT MERGED  
 **Branch:** `engineering/ai-home-prototype1-premium-nonchina-20261231`  
@@ -416,3 +418,68 @@ The 95-row Master Function Coverage Register is a requirements/traceability base
 **Product engineering:** HOLD. **EVT:** CLOSED. **Manufacturing:** NOT AUTHORIZED.
 
 Continue closing only gaps that can be resolved with verified source inputs and safe, deterministic engineering. Do not fabricate dimensions, component MPNs, COO, supplier ownership, tolerances, risk ratings or physical test results. The new commit created by this baseline update requires a fresh exact-head full Fast Track run; this addendum's CI evidence applies only to SHA `96cb3d0fac27c1c37694200bc12b9f1ce0c2803d` and must not be transferred to the next SHA.
+
+
+## 14. Final integrated Fast Track revalidation — exact tested head (31 December 2026)
+
+**Canonical PR:** #206 — OPEN / DRAFT / NOT MERGED  
+**Canonical branch:** \`engineering/ai-home-prototype1-premium-nonchina-20261231\`  
+**Exact code/test commit validated:** \`23763017002200834007f12fbf75828462741dc1\`  
+**Validation PR:** #208 was used only to trigger CI on this exact commit; it is temporary validation infrastructure and is closed after evidence capture.
+
+### Exact-head CI result — 6/6 SUCCESS
+
+| Workflow | Result | Run |
+|---|---|---|
+| AI HOME Full Unit Test Suite | SUCCESS — **293 tests PASS**, compileall PASS | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53000286827 |
+| AI HOME Controlled Component Input Package | SUCCESS — 15 legacy contract + 17 provenance integration tests; empty production template remains HOLD | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53000286774 |
+| PUI89 Automated Repository Quality Gate | SUCCESS — read-only repository audit | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53000286798 |
+| PUI89 Security Audit | SUCCESS — static baseline only; not penetration testing | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53000286853 |
+| PUI89 AI HOME Shared AI Core v0.1 Adapter | SUCCESS — adapter contract tests | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53000286784 |
+| AI HOME R04 Reference CAD Reproduction | SUCCESS — reference STEP/URDF rebuild, static 190-pair audit, four-drive gap audit and envelope-only STEP smoke test | https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53000286782 |
+
+### Component provenance — corrected fail-closed contract
+
+Every production component now requires five separate evidence groups, each bound to exact component ID, manufacturer and MPN:
+
+1. Manufacturer datasheet.
+2. Manufacturer STEP/STP source.
+3. Actual COO, manufacturing site and lot/serial evidence.
+4. Legal entity, beneficial-owner/control chain and sub-tier provenance, with an as-of date.
+5. Separate Founder approval identifying exactly PUI89 Founder, an approval reference and an explicit UTC timestamp.
+
+The validator recomputes SHA-256 for package-local evidence, checks HTTPS URLs with a hostname, evidence subject/MPN/manufacturer binding, COO/site matching, prohibited China/PRC/Hong Kong/Macao indicators, and Founder identity/time. The test_fixture_only field must explicitly be true or false. Synthetic fixtures are accepted only through a test-only function argument and are rejected by the production CLI. Test fixtures cannot impersonate Founder approval.
+
+**Important limitation:** hashes establish byte integrity, not issuer authenticity or the truth of supplier claims. Independent human verification of official manufacturer documents, lot/site COO and full ownership/sub-tier evidence is still required. Current production component intake remains empty: 0 real components / 0 real interfaces / 0 production evidence rows; package disposition HOLD.
+
+### Local observation/event software contracts
+
+The separate software traceability map contains **16 MFR software-contract rows** covering sensor-health state, observation validity/uncertainty, configured event rules, local event history, acknowledgement/audit, calibration state, floor-coverage planning, export/deletion, cross-sensor disagreement and notification state.
+
+The offline local runtime has **30 focused contract tests** within the 293-test suite. Recent corrections enforce sensor quality in [0,1], a strict metadata-only event-field allowlist, rejection of nested/binary payloads and invalid event severity. This is software-contract coverage only: no physical sensor acquisition, calibration certificate, independent sensor architecture, storage endurance/power-fail, production UI or notification transport has been validated. The 95-row Master Function Register therefore remains **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product implementations**; the 16-row software map must not be treated as 16 finished product functions.
+
+### Exact-head R04 reference-CAD results
+
+- Rebuilt 20 reference solids and parsed generated URDF XML.
+- Static pairwise audit: **190 pairs**, 0 collision pairs, 0 clearance-fail pairs, minimum non-contact clearance **3.22 mm** against the configured 3.00 mm reference threshold.
+- Rev X1 envelope-only reference STEP: one valid solid, bounding box **270 × 320 × 304 mm**.
+- Drive audit: **4/4 interfaces remain OPEN / UNVERIFIED**. Motor-to-wheel gap **25.831 mm** and motor-to-chassis gap **43.382 mm** for each reference drive pair. Shafts, gears, bearings, mounts, retention and load paths are not modeled.
+- This is not a populated product master assembly, functional drivetrain, dynamic swept-volume/tolerance closure, FEA, verified mass/CoG, physical fit or safety test.
+
+### Remaining not-passed / HOLD inventory
+
+- Integrated engineering release: **13 gates / 0 CLOSED / 6 PARTIAL / 7 HOLD or NOT RUN / 13 blockers**.
+- Production CAD release inventory: **0/7** required artifact categories.
+- CAD input closure register: **13/13 HOLD**.
+- Premium Non-China BOM: **28/28 HOLD**.
+- Physical verification: **37 planned cases / 0 run / 0 physical PASS**.
+- Master Function Register: **95 NOT_VERIFIED / 95 NOT_RUN / 0 verified product implementations / 0 approved deferrals**. The maximum-three-deferral objective is not yet demonstrated by implemented and verified functions.
+- Product engineering HOLD; EVT CLOSED / NOT READY; factory/ZCOR-6 qualification HOLD; Manufacturing Release NOT AUTHORIZED.
+
+### Final disposition for exact tested code/test commit
+
+**SOFTWARE / REPOSITORY / REFERENCE-CAD AUTOMATION: PASS** on \`23763017002200834007f12fbf75828462741dc1\` — six workflows successful, 293 tests passed, compileall passed.
+
+**PRODUCT ENGINEERING: HOLD. ZCOR-6 / FACTORY QUALIFICATION: HOLD. PHYSICAL EVT: NOT RUN / NOT AUTHORIZED. MANUFACTURING RELEASE: NOT AUTHORIZED.**
+
+No supplier contact, RFQ, purchase, payment, CAD disclosure, fabrication, battery assembly, charging, energising or powered movement is authorized. Any later code/CAD/test change requires a new exact-head regression; do not transfer PASS from this commit.
