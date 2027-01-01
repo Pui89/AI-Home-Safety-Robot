@@ -1,0 +1,61 @@
+{
+  "document_id": "PUI89-AIHOME-PHASE2-1-EXECUTION-20270102",
+  "date": "2027-01-02",
+  "status": "CAD_PACKAGE_PASS_NATIVE_FREECAD_NOT_TESTED_REVX2_HOLD",
+  "repository": "Pui89/AI-Home-Safety-Robot",
+  "branch": "phase2/local-cad-reproduction-evidence-20270102",
+  "implementation_commits": {
+    "freecad_macro": "c8d783c2eee96716186397e160fa86ba75540e31",
+    "cadquery_validator": "98ca1abb73cb411fb7253ae0a1062a984da302b1",
+    "contract_tests": "2e64a8bc65709d456951a261b091b438d648c77b"
+  },
+  "readback_verified": {
+    "macro_blob_sha": "adaa72ca2a18bdccf05c869d7db701cc2295a169",
+    "tests_blob_sha": "2269e858f1890a9bd7e542f39677d921d16a3605"
+  },
+  "local_execution": {
+    "cadquery_package_validation": "PASS",
+    "part_step_files": 20,
+    "valid_part_solids": 20,
+    "master_compound_solids": 20,
+    "invalid_solids": 0,
+    "wheel_count": 4,
+    "envelope_mm": [
+      270,
+      320,
+      304
+    ],
+    "master_stl_bytes": 596884,
+    "contract_tests": "4/4 PASS",
+    "freecad_runtime": "UNAVAILABLE",
+    "native_fcstd_generation": "NOT TESTED"
+  },
+  "rev_x2_42mm_investigation": {
+    "nominal_target_mm": [
+      270,
+      320,
+      304
+    ],
+    "test_fixture_bbox_mm": [
+      270,
+      320,
+      262
+    ],
+    "delta_mm": [
+      0,
+      0,
+      -42
+    ],
+    "source_native_fcstd": "NOT LOCATED IN INSPECTED EVIDENCE",
+    "original_rev_x2_stl": "NOT LOCATED IN INSPECTED EVIDENCE",
+    "root_cause": "NOT DETERMINABLE FROM AVAILABLE PRIMARY ARTIFACTS; current regression test records the 262 mm measurement but does not identify which geometry/feature/assembly datum is missing.",
+    "correction": "NONE — intentionally no speculative 42 mm geometry modification"
+  },
+  "limits": [
+    "FreeCAD macro is committed but not executed; it is not evidence of an FCStd file.",
+    "Static CAD source checks do not cover moving wheel or suspension swept volumes.",
+    "No FEA, mass/CoG, physical EVT, hardware selection, MPN, datasheet, COO or supplier evidence.",
+    "No manufacturing release."
+  ],
+  "disposition": "R04-derived concept CAD package validation PASS; native FreeCAD assembly NOT TESTED; Rev X2 height discrepancy HOLD; AI HOME DEVELOPMENT / PRE-EVT / NOT FOR MANUFACTURE."
+}
