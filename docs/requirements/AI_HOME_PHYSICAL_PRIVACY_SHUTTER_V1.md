@@ -42,8 +42,10 @@ This requirement applies to camera image capture. Non-imaging sensors (such as r
 This document defines a requirement only. It does not claim that a shutter has been designed, built, integrated or tested.
 
 
-## Software capture-eligibility contract (supplemental; not hardware verification)
 
-The repository includes `src/pui89_home/privacy_capture_gate.py` and `tests/test_privacy_capture_gate.py`. This dependency-free contract fails closed unless the declared camera-to-shutter-to-hardware-inhibit register is one-to-one, the selected camera has a binding, the declared shutter state is exactly OPEN, and the declared hardware-inhibit signal is exactly boolean false.
 
-The result is named `SOFTWARE_ELIGIBLE_ONLY`; it explicitly sets `hardware_safety_verified=false`. It does not read physical switches, authenticate the mapping, control camera power, inspect image buffers, or prove that a frame cannot enter any data path. The physical shutter, independent hardware inhibit, no-frame propagation tests, restart/power-loss tests and per-camera evidence remain NOT IMPLEMENTED / NOT VERIFIED until tested on the actual device.
+## Canonical software privacy interlock (supplemental; not hardware verification)
+
+The repository's canonical software contract is `src/pui89_home/camera_privacy_interlock.py`, tested in `tests/test_safety_privacy_state_models.py`. It evaluates one camera at a time, rejects remote-open commands, requires the declared shutter state OPEN, hardware inhibit inactive, healthy state input, completed startup and explicit owner permission, and validates unique one-to-one camera/shutter/inhibit identifiers.
+
+This is a software-only state evaluator. Its positive result explicitly says physical shutter and hardware inhibit require independent verification. It does not read physical switches, authenticate the mapping, control camera power, inspect image buffers, or prove that a frame cannot enter any data path. Physical occlusion, independent hardware inhibit, no-frame propagation, restart/power-loss and per-camera evidence remain NOT IMPLEMENTED / NOT VERIFIED until tested on the actual device.
