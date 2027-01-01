@@ -124,3 +124,10 @@ PUI89 retains product design authority and configuration control. Factories, lab
 All changes affecting safety, radio, electrical design, battery, software, privacy, materials, suppliers or market configuration require impact analysis and controlled approval.
 
 **Final principle:** Build one disciplined engineering foundation, validate each requirement with the correct evidence, complete conformity where required, and release markets one by one.
+
+
+## 10. Country-by-country working matrix
+
+The [Global Market Compliance Matrix v0.1](AI_HOME_GLOBAL_MARKET_COMPLIANCE_MATRIX_V0.1.csv) provides 126 traceability rows across 9 markets and 14 regulatory workstreams. Every row is deliberately marked **NOT_ASSESSED**. The matrix is a controlled intake and evidence tracker, not a legal applicability decision, certification record or permission to sell.
+
+The next review must determine final product classification and configuration first, then populate official legal sources, applicable standards/routes, design impacts, verification methods, laboratory evidence, technical documentation, owner, cost and lead-time evidence. Do not change a row to APPLICABLE, NOT_APPLICABLE, TESTED, CONFORMITY_DOCUMENTED or RELEASED without recorded evidence and competent review.
