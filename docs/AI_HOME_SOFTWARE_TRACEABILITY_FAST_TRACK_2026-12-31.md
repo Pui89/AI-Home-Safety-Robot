@@ -208,3 +208,11 @@ The mapping below names executable test functions rather than relying on generic
 - Added a generator-consumption test proving label validation stops after 101 yielded items rather than exhausting an unbounded iterable.
 - GPT-side targeted checks passed for finite-number rejection (including huge integers), mapping fan-out, ASCII/UTF-8 key bounds and bounded generator consumption. The full repository suite was not runnable in the GPT local environment because GitHub source checkout/network access was unavailable; a new exact-head GitHub run is still required before any full-suite PASS claim.
 - Expected suite size is 241 tests before that run; compileall and all other tests remain unverified on the corrected commit.
+
+
+## 2027-01-01 corrected exact-head verification — Actions #596
+
+- Corrected source/test commit: `a6478553b1940e6c41253550a3711b0e4fbfb2c2`.
+- GitHub Actions #596 completed successfully on that exact commit: **241 unit tests passed** (`python -m unittest discover -s tests -v`) and **Python compileall passed** (`python -m compileall -q src pui89_models tools tests`). Job: `164455981229`.
+- This supersedes the failed #584 run on its earlier commit. The final documentation-only follow-up does not alter source or tests; CI was not rerun for that documentation-only commit.
+- Verification remains software-only and does not change physical EVT, manufacturing, safety certification, sensor calibration, model validation or ZCOR-6 supplier evidence status.
