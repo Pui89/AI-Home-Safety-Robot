@@ -50,6 +50,7 @@ jobs:
           python -m py_compile cad/r04_reproduction/build_ai_home_r04.py
           python -m py_compile cad/r04_reproduction/tools/pairwise_clearance_audit.py
           python -m py_compile cad/r04_reproduction/tools/drive_interface_gap_audit.py
+          python -m py_compile cad/r04_reproduction/tools/caster_interface_gap_audit.py
           python -m py_compile tools/drive_interface_contract.py
           python -m py_compile tests/test_r04_drive_interface_gap.py
           python -m py_compile cad/ai_home_rev_x1_reference/build_ai_home_rev_x1_reference.py
@@ -64,8 +65,11 @@ jobs:
       - name: Reproduce static 190-pair audit
         run: python cad/r04_reproduction/tools/pairwise_clearance_audit.py
 
-      - name: Audit four mechanical drive interfaces (reference envelopes only)
+      - name: Audit two powered-wheel drive interfaces (reference envelopes only)
         run: python cad/r04_reproduction/tools/drive_interface_gap_audit.py
+
+      - name: Audit two passive-caster interfaces (reference envelopes only)
+        run: python cad/r04_reproduction/tools/caster_interface_gap_audit.py
 
       - name: Assert reference-only geometry report
         run: |
@@ -84,11 +88,18 @@ jobs:
           assert "Static B-rep" in r["scope"]
           assert r["limitations"], "Reference geometry limitations must remain explicit"
           d = json.loads(Path("cad/r04_reproduction/reports/DRIVE_INTERFACE_GAP_AUDIT.json").read_text(encoding="utf-8"))
-          assert d["drive_pairs_checked"] == 4, d["drive_pairs_checked"]
-          assert d["open_or_unverified_drive_pairs"] == 4, d["open_or_unverified_drive_pairs"]
+          assert d["drive_pairs_checked"] == 2, d["drive_pairs_checked"]
+          assert d["open_or_unverified_drive_pairs"] == 2, d["open_or_unverified_drive_pairs"]
           assert d["overall_status"] == "HOLD_MECHANICAL_DRIVE_INTERFACE_NOT_MODELED", d["overall_status"]
           assert d["power_or_motion_authorization"] == "NOT_AUTHORIZED"
-          print("PASS: static reference geometry reproduced; four disconnected drive interfaces correctly remain HOLD")
+          c = json.loads(Path("cad/r04_reproduction/reports/CASTER_INTERFACE_GAP_AUDIT.json").read_text(encoding="utf-8"))
+          assert c["caster_pairs_checked"] == 2, c["caster_pairs_checked"]
+          assert c["open_or_unverified_caster_pairs"] == 2, c["open_or_unverified_caster_pairs"]
+          assert c["overall_status"] == "HOLD_PASSIVE_CASTER_INTERFACE_NOT_MODELED", c["overall_status"]
+          g = json.loads(Path("cad/r04_reproduction/reports/PUI89_AI_HOME_R04_GEOMETRY_REPORT.json").read_text(encoding="utf-8"))
+          assert g["wheel_count"] == 4 and g["powered_fixed_wheel_count"] == 2 and g["passive_caster_wheel_count"] == 2, g
+          assert g["wheelbase_mm"] == 200 and g["track_mm"] == 240, g
+          print("PASS: Architecture A reference layout retains four wheels, two powered motors and two passive casters; interfaces remain HOLD")
           PY
 
       - name: Run drive-interface contract regression tests

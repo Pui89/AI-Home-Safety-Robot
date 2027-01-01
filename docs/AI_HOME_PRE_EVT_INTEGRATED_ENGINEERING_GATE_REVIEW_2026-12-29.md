@@ -29,7 +29,7 @@ The project is in **Pre-EVT: Rev X1 integrated engineering baseline closure, wit
 | Product requirements / PRD | DOCUMENTED / OPEN | Freeze operating domain, measurable acceptance criteria, exclusions and traceability to tests. | G1 |
 | System architecture | DOCUMENTED / IMPLEMENTATION NOT VERIFIED | Controlled interface contracts, timing, data quality, failure modes and subsystem integration evidence. | G1–G3 |
 | Mechanical CAD | SOURCE CLOSURE HOLD | Native master assembly and linked parts unavailable in inspected default-branch tree; geometry and BOM cannot be reconciled. | G2–G3 |
-| Mobility / stopping | ARCHITECTURE ONLY | Exact motors, gearboxes, wheels, braking/stop method, torque/current/thermal calculations and tests. | G2–G6 |
+| Mobility / stopping | ARCHITECTURE A DEVELOPMENT CANDIDATE | Two powered fixed wheels + two passive casters (four wheels total); exact motors, gearboxes, caster swivel/fork, braking/stop method, torque/current/thermal calculations and tests remain HOLD. | G2–G6 |
 | BOM / procurement | ALL PLACEHOLDERS HOLD | Exact MPN, manufacturer, factory, mass, datasheet, price, lifecycle, origin and ownership evidence. | G2–G7 |
 | Non-China supply chain | NOT VERIFIED | Country-of-origin and manufacturing-site evidence for every part/material/process input; ownership/control screening. | G2–G7 |
 | Battery / power / charging | HOLD | Pack/cell/BMS/charger selection, protection architecture, energy budget, wiring, thermal and fault analysis. | G2–G6 |
@@ -127,7 +127,7 @@ Plan one robot per accessible indoor floor for up to 150 m² per robot per floor
 All six workflows succeeded on that exact head:
 - Full Unit Test Suite: 166/166 PASS; integrated gate audit and CAD artifact inventory both ran and correctly retained HOLD (run [53002499161](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499161)).
 - Controlled Component Input Package: 15/15 validator tests PASS; submitted package remains HOLD with 0 component, 0 interface and 0 evidence rows, plus 3 blockers (run [53002499146](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499146)).
-- R04 Reference CAD: SUCCESS for reference geometry only — 20 solids, 190 static pairs, 0 collisions, 0 clearance failures, minimum non-contact clearance 3.22 mm; four drive interfaces remain HOLD (run [53002499163](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499163)).
+- R04 Reference CAD: SUCCESS for reference geometry only — 20 solids, 190 static pairs, 0 collisions, 0 clearance failures, minimum non-contact clearance 3.22 mm; two powered-wheel drive interfaces and two passive-caster interfaces remain HOLD (run [53002499163](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499163)).
 - Shared AI Core adapter SUCCESS (run [53002499156](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499156)).
 - Static security baseline SUCCESS, not penetration testing (run [53002499191](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499191)).
 - Repository quality gate SUCCESS (run [53002499168](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499168)).
@@ -151,7 +151,7 @@ Added dependency-free software reference layers:
 Exact-head GitHub Actions: **6/6 SUCCESS**.
 - Full Unit Test Suite: **215/215 PASS**, compileall PASS; 13-gate audit intentionally HOLD (0 closed, 6 partial, 7 HOLD/NOT RUN, 13 blockers). [Run 53012218978](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012218978).
 - Controlled Component Input Package: 15 package-contract + 13 provenance tests PASS; actual production package HOLD (0 component, 0 interface, 0 evidence rows; 3 blockers). [Run 53012218968](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012218968).
-- R04 reference CAD: SUCCESS for reference geometry only (20 reference solids, 190 static pairs, 0 collisions, 0 clearance-fail pairs, 3.22 mm minimum non-contact clearance); four drive interfaces remain unverified. [Run 53012219084](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012219084).
+- R04 reference CAD: SUCCESS for reference geometry only (20 reference solids, 190 static pairs, 0 collisions, 0 clearance-fail pairs, 3.22 mm minimum non-contact clearance); two powered-wheel drive interfaces and two passive-caster interfaces remain unverified. [Run 53012219084](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012219084).
 - Shared AI Core adapter: 8 adapter + 3 shared-core tests PASS. [Run 53012219011](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012219011).
 - Static repository security baseline SUCCESS, not penetration testing. [Run 53012218977](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012218977).
 - Repository quality gate SUCCESS. [Run 53012219186](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012219186).

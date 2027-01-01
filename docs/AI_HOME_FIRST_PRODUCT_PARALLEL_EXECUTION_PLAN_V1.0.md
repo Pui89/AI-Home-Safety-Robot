@@ -28,7 +28,7 @@ All six PUI89 products remain active in the portfolio. This priority changes exe
 | Complete mass | 4–6 kg including battery and all installed hardware | Design target |
 | Maximum complete mass | 10 kg including battery and all installed hardware | Design ceiling, not a target |
 | Payload | TBD after structural, traction, braking and stability calculations | NOT VERIFIED |
-| Drive layout | Evaluate the lowest-risk, lowest-mass practical architecture; do not assume four powered wheels or omnidirectional drive | OPEN |
+| Drive layout | Architecture A selected as engineering-development candidate: two powered fixed wheels + two passive casters; exactly four wheels total. Rear-drive/front-caster reference layout only; dimensions and hardware interfaces remain provisional. | SELECTED CANDIDATE / NOT FROZEN |
 | Compute and sensors | Exact manufacturer, model, revision, datasheet, interfaces, lifecycle and origin must be evidenced | NOT SELECTED / NOT VERIFIED |
 | Operating mode | Indoor, supervised, low speed during initial mobility validation | Proposed operating constraint |
 

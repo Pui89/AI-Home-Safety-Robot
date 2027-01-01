@@ -95,7 +95,7 @@ PUI89 prioritises open-source software, transparent licensing, reproducible work
 
 ## Project overview
 
-**PUI89 AI HOME** is an indoor, four-wheel assistant concept for home-condition awareness and everyday support. The project is software-first and evidence-led.
+**PUI89 AI HOME** is an indoor, four-wheel assistant concept for home-condition awareness and everyday support. Architecture A (two powered fixed wheels + two passive casters) is the selected engineering-development candidate, not a frozen production design. The project is software-first and evidence-led.
 
 - **Stage:** early software foundation and product requirements; no completed robot or real sensor integration is established.
 - **Purpose:** help residents notice changes, understand evidence and decide when human attention is needed.
@@ -119,7 +119,7 @@ The revised compact form factor is a **proposed design target**, subject to CAD,
 | Complete robot mass | **4–6 kg target**, including battery and all installed hardware |
 | Maximum complete robot mass | **10 kg design ceiling**, including battery and all installed hardware |
 | Payload | **TBD**; define after structural, traction, braking and stability calculations |
-| Mobility | Four wheels; indoor use |
+| Mobility | Architecture A candidate: 2 powered fixed wheels + 2 passive casters; exactly 4 wheels total; indoor use |
 
 The external dimensions include the wheels, fixed sensor housing and all permanent external features. Robot mass includes the chassis, enclosure, wheels, motors, battery/BMS, computer, sensors, wiring, connectors, fasteners and guards; payload is accounted for separately.
 

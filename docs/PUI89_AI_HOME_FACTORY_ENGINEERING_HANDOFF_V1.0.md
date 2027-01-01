@@ -13,7 +13,7 @@ Assess a compact four-wheel indoor home-assistant robot for owner-authorised hom
 - No face identification. Owner-authorised sensing and privacy-by-design are mandatory.
 
 ## 3. Subsystems
-- Low-profile four-wheel chassis; factory to compare differential-drive and other justified arrangements. Do not assume omnidirectional movement.
+- Architecture A development candidate: two powered fixed wheels + two passive casters; preserve exactly four wheels. Do not default to four motors or omnidirectional drive. Factory may propose alternatives only with calculations and Founder approval; final axle positions and hardware interfaces remain provisional.
 - Frame, enclosure, wheel guards, bumpers, service panels, protected wiring and lifting/handling provisions.
 - Battery with BMS, fuse, overcurrent/short-circuit protection, charge connector, thermal monitoring and safe isolation. Chemistry, voltage and capacity TBD.
 - Local compute for AI plus motor/safety controller where required; essential stop and local control cannot depend on cloud.

@@ -17,7 +17,9 @@ The GitHub Actions workflow `AI HOME R04 Reference CAD Reproduction` reproduces 
 
 ## Current verified result
 - Outer bounding box: 270 × 320 × 304 mm; delta 0/0/0.
-- Four 80 mm wheel reference envelopes; 240 mm wheelbase; 200 mm track.
+- Architecture A development candidate: exactly four 80 mm wheel reference envelopes — two powered fixed wheels on the rear axle and two passive caster wheels on the front axle.
+- Wheelbase: 200 mm (front-to-rear Y axis); track: 240 mm (left-to-right X axis). The earlier 240/200 labels were swapped and are corrected here.
+- Two motor/gearbox reference envelopes and two passive-caster mounting reference envelopes; none is an approved manufacturer part or connected mechanical interface.
 - Static chassis ground clearance: 58 mm (simplified geometry only).
 - Static pairwise CAD run: 190 pairs, 0 collisions, 0 non-contact clearance failures, minimum non-contact clearance 3.22 mm, 4 declared mating interfaces.
 - 20 individual STEP files read back successfully; URDF XML parses.
@@ -50,6 +52,6 @@ The separate Rev X1 envelope-only STEP smoke test also passed: one valid solid, 
 
 ## Latest Full Fast Track reference run — 1 January 2027
 
-The exact-head R04 workflow run `53013978387` completed SUCCESS on AI HOME PR #206 head `526693b0c3990c4ed2705a1bac4bd17ab9ad3ac5`. It regenerated the reference STEP geometry, parsed the URDF, reproduced the 190-pair static audit, checked the four still-open drive interfaces, and rebuilt/read back the separate Rev X1 envelope-only STEP.
+The exact-head R04 workflow run `53013978387` completed SUCCESS on AI HOME PR #206 head `526693b0c3990c4ed2705a1bac4bd17ab9ad3ac5`. It regenerated the reference STEP geometry, parsed the URDF, reproduced the 190-pair static audit, checked the two still-open powered-wheel drive interfaces and two caster-mount interfaces, and rebuilt/read back the separate Rev X1 envelope-only STEP.
 
 This workflow PASS is limited to reproducible reference geometry and script/test execution. It does not close any product CAD, drive interface, tolerance, FEA, mass/CoG, safety, sourcing or physical verification gate. The next product CAD work still requires actual approved component geometry and datasheets; unknown MPN/COO/control remains HOLD.
