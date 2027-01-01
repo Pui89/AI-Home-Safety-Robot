@@ -1040,3 +1040,25 @@ The 14 new contract tests passed in a GPT-first isolated local harness. This doe
 ### Rev 3.2 privacy fail-closed correction
 
 The per-camera software interlock `src/pui89_home/camera_privacy_interlock.py` now reports only `POLICY_PRECHECK_COMPLETE_HARDWARE_VERIFICATION_REQUIRED` when its supplied software preconditions are satisfied. It always returns `capture_allowed=false` and `frame_path_allowed=false`; no software-only state can authorize frame acquisition. The safety/privacy regression suite was updated to assert this invariant across nominal, closed, unknown, fault, inhibited, startup, permission and remote-command cases. Three isolated local contract tests passed. This does not verify the physical shutter, independent hardware inhibit or actual camera frame path.
+
+
+## 16. Rev 3.3 — GPT-first engineering calculation kernel
+
+The Rev 3.3 implementation delta adds a dependency-free, unit-explicit calculation kernel and fail-closed mass-properties audit:
+- tools/ai_home_engineering_calculations.py
+- tools/audit_ai_home_mass_properties.py
+- engineering/one-person-build/AI_HOME_MASS_PROPERTIES_INPUT.csv
+- tests/test_ai_home_engineering_calculations.py
+- docs/engineering/AI_HOME_ENGINEERING_CALCULATION_KERNEL_V0.1.md
+
+The calculator contracts cover (1) evidence-gated total mass and centre of gravity in one declared datum, (2) idealised straight-line longitudinal drive demand, (3) kinematic reaction/braking-distance estimate, (4) battery energy-balance runtime estimate, (5) one-dimensional worst-case/RSS tolerance magnitude and (6) single-node steady-state thermal margin. Inputs are explicit; malformed, unreviewed, out-of-range and non-finite values are rejected. Numerical overflow checks are included.
+
+The mass input register is deliberately header-only: 0 approved production rows, no inferred component masses or coordinates, and audit disposition HOLD. Every mass row requires component ID, common coordinate-frame ID, evidence source/reference/SHA-256, APPROVED review status, reviewer, ISO date and approval reference. The SHA-256 field format is checked; referenced evidence is not authenticated by this tool.
+
+The isolated GPT-first calculation-kernel harness passed 26/26 tests in a temporary test repository with a header-only mass register. This is not the repository's exact-head CI result. The committed test file must pass the full repository suite on the final PR head before CI PASS is claimed.
+
+No production mass/CoG, torque, stopping distance, runtime, thermal margin or tolerance result is claimed because approved product inputs are absent. The drive model omits turning, transient/traction limits and motor curves; stopping estimates require separately validated deceleration; battery estimates omit cell ageing, peak load and safety; tolerance support is not GD&T or assembly simulation; thermal support is not transient analysis or FEA. No physical verification is implied.
+
+The integrated G10 disposition remains PARTIAL_PLAN_ONLY and all engineering/physical release gates remain unchanged. No native CAD, FEA, physical E-stop, battery test, thermal test, EVT or Manufacturing Release is closed. No procurement, supplier contact, energising, charging, powered movement or fabrication is authorized.
+
+**Disposition:** CALCULATION SOFTWARE IMPLEMENTED / PRODUCTION INPUTS 0 / PRODUCT ENGINEERING HOLD / NOT FOR MANUFACTURE.
