@@ -203,6 +203,35 @@ class CameraPrivacyInterlockTests(unittest.TestCase):
         self.assertFalse(second.capture_allowed)
         self.assertNotEqual(first.camera_id, second.camera_id)
 
+    def test_inventory_rejects_non_mapping_record(self):
+        result = validate_camera_privacy_inventory([None])
+        self.assertEqual(result["state"], "HOLD")
+        self.assertEqual(result["reason"], "invalid_inventory_record")
+
+    def test_inventory_rejects_missing_or_non_string_identifiers(self):
+        for record in (
+            {"camera_id": "CAM-001", "shutter_id": "SHUT-001"},
+            {"camera_id": "CAM-001", "shutter_id": "SHUT-001", "inhibit_id": 7},
+        ):
+            with self.subTest(record=record):
+                result = validate_camera_privacy_inventory([record])
+                self.assertEqual(result["state"], "HOLD")
+                self.assertEqual(result["reason"], "camera_shutter_inhibit_id_missing")
+
+    def test_inventory_rejects_duplicate_hardware_inhibit_identifier(self):
+        records = [
+            {"camera_id": "CAM-001", "shutter_id": "SHUT-001", "inhibit_id": "INH-001"},
+            {"camera_id": "CAM-002", "shutter_id": "SHUT-002", "inhibit_id": "INH-001"},
+        ]
+        result = validate_camera_privacy_inventory(records)
+        self.assertEqual(result["state"], "HOLD")
+        self.assertEqual(result["reason"], "duplicate_inhibit_id")
+
+    def test_positive_camera_result_is_explicitly_software_only(self):
+        result = evaluate_camera_privacy(open_camera_inputs())
+        self.assertEqual(result.state, "CAPTURE_CONDITIONS_MET_SOFTWARE_ONLY")
+        self.assertIn("physical_shutter_and_hardware_inhibit_require_independent_verification", result.reasons)
+
 
     def test_safety_command_arbitration_priority_and_no_authority(self):
         base = dict(estop_released=True, watchdog_heartbeat_ok=True,
