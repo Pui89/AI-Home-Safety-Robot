@@ -50,4 +50,4 @@ Exit code 2 and status `HOLD` mean one or more required factory-release artifact
 
 Architecture A is selected as the primary engineering-development candidate: **two powered fixed wheels + two passive casters**. Architecture B (four powered wheels) is retained as backup comparison only. Preserve exactly four wheel-position IDs: WHL-FL, WHL-FR, WHL-RL and WHL-RR. This is not a production design freeze. Powered axle orientation, wheel/caster coordinates, component dimensions, interfaces, load calculations and dynamic clearance remain HOLD. The legacy R04 four-motor reference is not the selected Architecture A layout.
 
-See [Founder Drive Architecture Decision](../engineering/AI_HOME_FOUNDER_DRIVE_ARCHITECTURE_DECISION_20270102.md). Do not purchase, fabricate, energize or perform motion tests on this decision alone.
+See [Founder Drive Architecture Decision](../../docs/engineering/AI_HOME_FOUNDER_DRIVE_ARCHITECTURE_DECISION_20270102.md). Do not purchase, fabricate, energize or perform motion tests on this decision alone.
