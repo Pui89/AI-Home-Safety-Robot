@@ -33,8 +33,8 @@ class StorageHealthTests(unittest.TestCase):
  def test_configured_free_space_threshold_holds(self):
   with tempfile.TemporaryDirectory() as d:
    p=self.database(d)
-   free=__import__("shutil").disk_usage(d).free
-   r=inspect_local_storage(p,minimum_free_bytes=free+1,observed_at=NOW)
+   # A fixed impossible threshold avoids races with shared CI runner disk cleanup.
+   r=inspect_local_storage(p,minimum_free_bytes=10**30,observed_at=NOW)
    self.assertEqual(r["state"],"HOLD")
    self.assertIn("free_space_below_configured_minimum",r["reasons"])
 
