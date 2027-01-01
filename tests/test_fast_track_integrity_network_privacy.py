@@ -1,6 +1,6 @@
 import json, tempfile, unittest
 from pathlib import Path
-from pui89_home.event_history import append_verified_event, verify_event_history
+from pui89_home.event_history import _check_metadata, append_verified_event, verify_event_history
 from pui89_home.functional_core import append_event_record
 from pui89_home.network_contracts import HouseholdMessage, TransportEvidence, NetworkDecision, evaluate_household_message
 from pui89_home.privacy_contracts import evaluate_capture_controls, validate_persisted_event
@@ -34,9 +34,17 @@ class EventHistoryTests(unittest.TestCase):
  def test_nan_rejected(self):
   with self.assertRaises(ValueError): append_verified_event(self.path,{"event_id":"1","score":float("nan")})
  def test_event_history_mapping_fanout_and_key_size_are_bounded(self):
-  for metadata in ({"k":i for i in range(101)}, {"k"*129:"value"}):
-   with self.subTest(size=len(metadata)), self.assertRaises(ValueError):
-    append_verified_event(self.path,{"event_id":"bounded","metadata":metadata})
+  cases = (
+   ({f"k{i}":i for i in range(101)}, "metadata_mapping_too_large"),
+   ({"k"*129:"value"}, "metadata_key_invalid_or_too_large"),
+   ({"é"*65:"value"}, "metadata_key_invalid_or_too_large"),
+  )
+  for metadata, error in cases:
+   with self.subTest(size=len(metadata), key_length=len(next(iter(metadata)))):
+    with self.assertRaisesRegex(ValueError, error):
+     _check_metadata(metadata)
+    with self.assertRaisesRegex(ValueError, error):
+     append_verified_event(self.path,{"event_id":"bounded","metadata":metadata})
  def test_event_history_total_metadata_node_budget_is_bounded(self):
   metadata={"items":[[{"v":i} for i in range(100)] for _ in range(100)]}
   with self.assertRaisesRegex(ValueError,"metadata_node_budget_exceeded"):

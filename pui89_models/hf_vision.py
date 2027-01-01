@@ -8,7 +8,9 @@ Inference is CPU-only by default and never calls a hosted inference API.
 """
 from __future__ import annotations
 
+import math
 import os
+from itertools import islice
 from typing import Iterable
 
 OWLV2_MODEL_ID = "google/owlv2-base-patch16-ensemble"

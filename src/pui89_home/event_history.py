@@ -67,7 +67,13 @@ def _check_metadata(value: Any, depth: int = 0, budget: list[int] | None = None)
         if len(value) > 100:
             raise ValueError("metadata_mapping_too_large")
         for key, child in value.items():
-            if not isinstance(key, str) or not key or len(key) > 128:
+            if not isinstance(key, str) or not key:
+                raise ValueError("metadata_key_invalid_or_too_large")
+            try:
+                key_bytes = key.encode("utf-8", errors="strict")
+            except UnicodeEncodeError as exc:
+                raise ValueError("metadata_key_invalid_or_too_large") from exc
+            if len(key) > 128 or len(key_bytes) > 128:
                 raise ValueError("metadata_key_invalid_or_too_large")
             if _normalise_key(key) in _FORBIDDEN_NORMALISED:
                 raise ValueError("sensitive_payload_key_rejected")

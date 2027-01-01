@@ -65,6 +65,17 @@ class HFVisionAdapterTests(unittest.TestCase):
                 with self.subTest(threshold_type=type(threshold).__name__), self.assertRaises(ValueError):
                     hf_vision.detect_objects(None, ["person"], threshold=threshold)
 
+    def test_label_generator_consumption_is_bounded(self):
+        consumed = []
+        def labels():
+            for index in range(10_000):
+                consumed.append(index)
+                yield f"label-{index}"
+        with patch.dict("sys.modules", {"torch": None}):
+            with self.assertRaisesRegex(ValueError, "labels_must_be_1_to_100"):
+                hf_vision.detect_objects(None, labels())
+        self.assertEqual(len(consumed), 101)
+
     def test_labels_are_bounded_strings_and_image_shape_is_checked(self):
         with patch.dict("sys.modules", {"torch": None}):
             for labels in ("person", ["x" * 129], [f"class-{i}" for i in range(101)]):

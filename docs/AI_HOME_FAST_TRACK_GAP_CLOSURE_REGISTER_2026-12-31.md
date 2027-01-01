@@ -206,3 +206,12 @@ Implemented on canonical branch `feature/ai-home-functional-core-20261231`:
 - Added regression tests for malformed frames, truthy non-Boolean camera state, Boolean numeric fields, invalid detections, oversized detection collections, malformed thresholds, label bounds, download flag type and image shape.
 - Verification: these changes are included in the consolidated full CI run; no PASS is claimed until the exact-head workflow completes.
 - The model adapter remains opt-in and local-cache-only by default. No model weights are downloaded, no hosted inference is used, and no model accuracy or safety capability is claimed. Physical perception, localization, calibration, and obstacle-distance validation remain HOLD.
+
+
+## 2027-01-01 GPT-first correction after Actions #584
+
+- Actions #584 on commit `4479595c7494104503bde8db580a5cf2272435d2` ran 240 tests and failed with 1 assertion failure plus 8 errors. Log review isolated two causes: the opt-in vision adapter referenced `math` and `itertools.islice` without importing them; the event-history fan-out fixture used the same literal dictionary key repeatedly, so its supposed 101-entry mapping actually contained one entry.
+- Corrected the imports and the fixture to use 101 distinct keys. The event-history validator additionally rejects UTF-8 encoded keys exceeding 128 bytes, and tests both the validator directly and the append API for mapping fan-out and key limits.
+- Added a generator-consumption test proving label validation stops after 101 yielded items rather than exhausting an unbounded iterable.
+- GPT-side targeted checks passed for finite-number rejection (including huge integers), mapping fan-out, ASCII/UTF-8 key bounds and bounded generator consumption. The full repository suite was not runnable in the GPT local environment because GitHub source checkout/network access was unavailable; a new exact-head GitHub run is still required before any full-suite PASS claim.
+- Expected suite size is 241 tests before that run; compileall and all other tests remain unverified on the corrected commit.
