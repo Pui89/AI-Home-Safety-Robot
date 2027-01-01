@@ -4,6 +4,12 @@ import cadquery as cq
 from cadquery import Vector
 
 ROOT=Path(__file__).resolve().parent
+# Architecture A: two powered fixed wheels on the rear axle and two passive
+# caster wheels on the front axle. Coordinates are a development candidate only.
+DRIVE_WHEEL_POSITIONS = ((-120.0, 100.0), (120.0, 100.0))
+CASTER_WHEEL_POSITIONS = ((-120.0, -100.0), (120.0, -100.0))
+WHEELBASE_MM = 200.0
+TRACK_MM = 240.0
 MASTER_ENVELOPE_PATH = ROOT.parent / 'AI_HOME_MASTER_ENVELOPE.json'
 MASTER_ENVELOPE = json.loads(MASTER_ENVELOPE_PATH.read_text(encoding='utf-8'))
 ENVELOPE = MASTER_ENVELOPE['external_envelope']
@@ -39,8 +45,13 @@ def wheel(x,y):
     return cq.Solid.makeCylinder(40,25,Vector(x-12.5,y,40),Vector(1,0,0))
 
 def motor(x,y):
-    # Reference motor/gearbox envelope, not a selected purchasable part
+    # Reference motor/gearbox envelope for a powered fixed wheel only.
     return rounded_box(42,52,34,34,4,(x,y,105)).val()
+
+def caster_mount(x,y):
+    # Simplified passive-caster mounting envelope only; fork, swivel bearing,
+    # axle, fasteners and actual caster wheel interface are deliberately absent.
+    return rounded_box(24,24,15,15,3,(x,y,88)).val()
 
 def battery():
     return rounded_box(130,75,45,45,6,(0,0,70)).val()
@@ -92,10 +103,15 @@ parts={
  '07_front_sensor_pod_REFERENCE.step':sensor_bar(),
  '08_estop_reference.step':estop(),
 }
-for i,(x,y) in enumerate([(-120,-100),(120,-100),(-120,100),(120,100)],1):
-    parts[f'{8+i:02d}_wheel_{i:02d}_REFERENCE.step']=wheel(x,y)
-    mx=(-80 if x < 0 else 80); my=y
-    parts[f'{12+i:02d}_motor_{i:02d}_REFERENCE.step']=motor(mx,my)
+for i,(x,y) in enumerate(DRIVE_WHEEL_POSITIONS,1):
+    parts[f'{8+i:02d}_wheel_{i:02d}_DRIVE_REFERENCE.step']=wheel(x,y)
+    mx=(-80 if x < 0 else 80)
+    parts[f'{12+i:02d}_motor_{i:02d}_REFERENCE.step']=motor(mx,y)
+
+for i,(x,y) in enumerate(CASTER_WHEEL_POSITIONS,1):
+    wheel_number=i+2
+    parts[f'{8+wheel_number:02d}_wheel_{wheel_number:02d}_CASTER_REFERENCE.step']=wheel(x,y)
+    parts[f'{14+i:02d}_caster_mount_{i:02d}_REFERENCE.step']=caster_mount(x,y)
 for i,s in enumerate(bumper_rails(),17): parts[f'{i:02d}_bumper_rail.step']=s
 
 colors={
@@ -124,9 +140,19 @@ with (REPORTS/'PUI89_AI_HOME_BOM_R04.csv').open('w',newline='') as f:
 # Geometric bounding-box audit only; no collision/strength certification.
 allbox=compound.BoundingBox()
 report={
- 'release':'R04 preliminary compact four-wheel indoor CAD',
+ 'release':'R04 Architecture A four-wheel indoor reference CAD',
  'units':'mm',
  'target_envelope_mm':{'width':WIDTH_MM,'depth':DEPTH_MM,'height':HEIGHT_MM},
+ 'drive_architecture':'A_DEVELOPMENT_CANDIDATE',
+ 'wheel_count':4,
+ 'powered_fixed_wheel_count':2,
+ 'passive_caster_wheel_count':2,
+ 'drive_motor_reference_count':2,
+ 'passive_caster_mount_reference_count':2,
+ 'drive_wheel_positions_mm':[list(p) for p in DRIVE_WHEEL_POSITIONS],
+ 'caster_wheel_positions_mm':[list(p) for p in CASTER_WHEEL_POSITIONS],
+ 'wheelbase_mm':WHEELBASE_MM,
+ 'track_mm':TRACK_MM,
  'actual_geometry_bbox_mm':{'width':round(allbox.xlen,2),'depth':round(allbox.ylen,2),'height':round(allbox.zlen,2),
                             'xmin':round(allbox.xmin,2),'xmax':round(allbox.xmax,2),'ymin':round(allbox.ymin,2),'ymax':round(allbox.ymax,2),'zmin':round(allbox.zmin,2),'zmax':round(allbox.zmax,2)},
  'part_count':len(parts), 'individual_step_exports':len(parts),
@@ -134,15 +160,18 @@ report={
  'checks':{'STEP_export':'PASS','exact_envelope_match':'PASS' if all(round(v,2)==t for v,t in [(allbox.xlen,WIDTH_MM),(allbox.ylen,DEPTH_MM),(allbox.zlen,HEIGHT_MM)]) else 'FAIL',
            'collision_clearance':'PENDING_SEPARATE_PAIRWISE_AUDIT','mass_properties':'NOT VERIFIED','structural_analysis':'NOT TESTED','traction_braking_stability':'NOT TESTED','COO':'NOT VERIFIED','manufacturing_release':'NOT APPROVED'},
  'mass_target_kg':[4,6], 'maximum_design_ceiling_kg':10, 'payload':'TBD after structural, traction, braking and stability calculations',
- 'mobility':'four independent drive concept; 80 mm wheels; compliant suspension required but not modelled; surface capability NOT VERIFIED'
+ 'mobility':'Architecture A development candidate: two powered fixed wheels + two passive caster wheels; four wheels total; motor-to-wheel and caster swivel/fork interfaces remain NOT MODELED; surface capability NOT VERIFIED'
 }
 (REPORTS/'PUI89_AI_HOME_R04_GEOMETRY_REPORT.json').write_text(json.dumps(report,indent=2))
 
-# Simple URDF visual/collision model: four fixed wheel locations with continuous wheel joints.
-# Geometry is deliberately primitive and must be reconciled against final CAD before robot use.
-urdf='''<?xml version="1.0"?>\n<robot name="pui89_ai_home_r04">\n  <link name="base_footprint"/>\n  <link name="base_link"><visual><origin xyz="0 0 0.062"/><geometry><box size="0.18 0.11 0.008"/></geometry></visual><collision><origin xyz="0 0 0.062"/><geometry><box size="0.18 0.11 0.008"/></geometry></collision><inertial><origin xyz="0 0 0.12"/><mass value="5.0"/> <!-- placeholder only; replace with measured assembly mass --><inertia ixx="0.03" ixy="0" ixz="0" iyy="0.03" iyz="0" izz="0.04"/></inertial></link>\n  <joint name="base_fixed" type="fixed"><parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 0"/></joint>\n'''
-for i,(x,y) in enumerate([(-.120,-.100),(.120,-.100),(-.120,.100),(.120,.100)],1):
-    urdf+=f'''  <link name="wheel_{i}_link"><visual><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></visual><collision><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></collision><inertial><mass value="0.20"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/></inertial></link>\n  <joint name="wheel_{i}_joint" type="continuous"><parent link="base_link"/><child link="wheel_{i}_link"/><origin xyz="{x} {y} 0.040"/><axis xyz="1 0 0"/></joint>\n'''
+# Architecture A reference URDF: two powered fixed wheels plus two passive casters.
+# Primitive reference kinematics only; no controller, actuator, caster fork, brake,
+# measured inertial data or hardware validation is represented.
+urdf='''<?xml version="1.0"?>\n<robot name="pui89_ai_home_r04_architecture_a">\n  <link name="base_footprint"/>\n  <link name="base_link"><visual><origin xyz="0 0 0.062"/><geometry><box size="0.18 0.11 0.008"/></geometry></visual><collision><origin xyz="0 0 0.062"/><geometry><box size="0.18 0.11 0.008"/></geometry></collision><inertial><origin xyz="0 0 0.12"/><mass value="5.0"/> <!-- placeholder only; replace with measured assembly mass --><inertia ixx="0.03" ixy="0" ixz="0" iyy="0.03" iyz="0" izz="0.04"/></inertial></link>\n  <joint name="base_fixed" type="fixed"><parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 0"/></joint>\n'''
+for i,(x,y) in enumerate(DRIVE_WHEEL_POSITIONS,1):
+    urdf+=f'''  <link name="drive_wheel_{i}_link"><visual><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></visual><collision><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></collision><inertial><mass value="0.20"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/></inertial></link>\n  <joint name="drive_wheel_{i}_joint" type="continuous"><parent link="base_link"/><child link="drive_wheel_{i}_link"/><origin xyz="{x/1000:.3f} {y/1000:.3f} 0.040"/><axis xyz="1 0 0"/></joint>\n'''
+for i,(x,y) in enumerate(CASTER_WHEEL_POSITIONS,1):
+    urdf+=f'''  <link name="caster_{i}_swivel_link"/>\n  <joint name="caster_{i}_swivel_joint" type="continuous"><parent link="base_link"/><child link="caster_{i}_swivel_link"/><origin xyz="{x/1000:.3f} {y/1000:.3f} 0.060"/><axis xyz="0 0 1"/></joint>\n  <link name="caster_{i}_wheel_link"><visual><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></visual><collision><origin rpy="1.5707963 0 0"/><geometry><cylinder radius="0.040" length="0.025"/></geometry></collision><inertial><mass value="0.20"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/></inertial></link>\n  <joint name="caster_{i}_wheel_joint" type="continuous"><parent link="caster_{i}_swivel_link"/><child link="caster_{i}_wheel_link"/><origin xyz="0 0 -0.020"/><axis xyz="1 0 0"/></joint>\n'''
 urdf+='</robot>\n'
 urdf_path=ROOT/'ros2_description/urdf/ai_home_r04.urdf'
 urdf_path.parent.mkdir(parents=True,exist_ok=True)
