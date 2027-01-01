@@ -1,0 +1,20 @@
+{
+  "cad_baseline": "PUI89 AI HOME R04 reference geometry from inspected PR #206 development head",
+  "configuration_id": "AIH-ENV-270-320-304",
+  "units": "mm",
+  "nominal_envelope_mm": [270, 320, 304],
+  "normal_geometry_bbox_mm": [270.0, 320.0, 304.0],
+  "part_count": 20,
+  "individual_step_count": 20,
+  "master_assembly": {"valid": true, "solid_count": 20, "bbox_mm": [270.0, 320.0, 304.0]},
+  "exploded_assembly": {"valid": true, "solid_count": 20, "bbox_mm": [365.8, 420.0, 500.0]},
+  "status": "EXPLODED_REFERENCE_CAD_BUILT_AND_STEP_READBACK_CHECKED",
+  "limitations": [
+    "Exploded offsets are presentation positions, not assembly motion or joint definitions.",
+    "Battery, compute, wheels, motors, sensor pod and E-stop remain reference envelopes, not approved manufacturer parts.",
+    "No suspension, shafts, bearings, fasteners, PCB, wiring, camera privacy shutters or verified mounts are represented.",
+    "No native FreeCAD FCStd created.",
+    "No tolerance analysis, mass/CoG, FEA, dynamic swept-volume, physical EVT or manufacturing approval."
+  ],
+  "manufacturing_release": "HOLD_NOT_FOR_MANUFACTURE"
+}
