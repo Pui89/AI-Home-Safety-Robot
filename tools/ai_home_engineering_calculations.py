@@ -105,6 +105,8 @@ def calculate_mass_properties(
 
     if not math.isfinite(total) or total <= 0:
         raise ValueError("total mass is invalid")
+    if not all(math.isfinite(value) for value in (sx, sy, sz)):
+        raise ValueError("mass-weighted coordinate sum overflowed")
     cog = {"x_mm": sx / total, "y_mm": sy / total, "z_mm": sz / total}
     if total > hard_max:
         mass_status = "FAIL_HARD_MASS_CEILING"
@@ -163,6 +165,11 @@ def calculate_drive_demand(
     torque_per_wheel = wheel_force * radius / eta
     mechanical_power_w = max(0.0, total_force * speed)
     input_power_w = mechanical_power_w / eta
+    if not all(math.isfinite(value) for value in (
+        gravity_force, rolling_force, acceleration_force, total_force,
+        torque_per_wheel, mechanical_power_w, input_power_w,
+    )):
+        raise ValueError("drive-demand calculation overflowed")
     return {
         "gravity_force_n": gravity_force,
         "rolling_resistance_force_n": rolling_force,
@@ -183,6 +190,8 @@ def calculate_stopping_distance(
     decel = _number(deceleration_m_s2, "deceleration_m_s2", strictly_positive=True)
     reaction = speed * response
     braking = speed * speed / (2.0 * decel)
+    if not all(math.isfinite(value) for value in (reaction, braking)):
+        raise ValueError("stopping-distance calculation overflowed")
     return {
         "reaction_distance_m": reaction,
         "ideal_braking_distance_m": braking,
@@ -204,6 +213,8 @@ def calculate_tolerance_stack(
         result = math.sqrt(sum(v * v for v in checked))
     else:
         raise ValueError("method must be 'worst_case' or 'rss'")
+    if not math.isfinite(result):
+        raise ValueError("tolerance-stack calculation overflowed")
     return {
         "method": method,
         "input_count": len(checked),
@@ -222,6 +233,8 @@ def calculate_thermal_margin(
     maximum = _number(maximum_component_temperature_c, "maximum_component_temperature_c")
     rise = power * resistance
     estimated = ambient + rise
+    if not all(math.isfinite(value) for value in (rise, estimated, maximum - estimated)):
+        raise ValueError("thermal calculation overflowed")
     return {
         "estimated_component_temperature_c": estimated,
         "temperature_rise_c": rise,
@@ -240,6 +253,8 @@ def estimate_battery_runtime(
     efficiency = _number(conversion_efficiency, "conversion_efficiency", minimum=1e-9, maximum=1.0)
     usable_energy = energy * usable * efficiency
     hours = usable_energy / load
+    if not all(math.isfinite(value) for value in (usable_energy, hours, hours * 60.0)):
+        raise ValueError("battery-runtime calculation overflowed")
     return {
         "usable_energy_wh": usable_energy,
         "estimated_runtime_h": hours,
