@@ -1,10 +1,10 @@
 # AI HOME Prototype 1 — Full Fast Track Execution Baseline
 
 **Document ID:** PUI89-AIH-FT-001  
-**Revision:** 3.1  
-**Issued:** 31 December 2026  
+**Revision:** 3.2  
+**Issued:** 1 January 2027  
 **Applies to:** AI HOME / AIH-X1-001 / Prototype 1  
-**Latest verified code/test head before this Rev 3.1 documentation refresh (1 Jan 2027):** PR #206, commit `27ac88c60febcb3c84c8fe8a82de61f4fc9ede6d` — Full Fast Track **6/6 GitHub Actions workflows SUCCESS**, Full Unit Test Suite **654 tests PASS**, compileall PASS, 95-function software traceability structure audit PASS, Shared AI Core adapter PASS, Controlled Component Input PASS, Security Audit PASS, Repository Quality Gate PASS, and R04 Reference CAD PASS within its static/reference scope. This Rev 3.1 documentation commit triggers a fresh exact-head Full Fast Track rerun; do not reuse the preceding result as proof for a later head. This is not physical verification or Manufacturing Release.
+**Latest previously verified exact code/test head before the Rev 3.2 implementation delta (1 Jan 2027):** PR #206, commit `27ac88c60febcb3c84c8fe8a82de61f4fc9ede6d` — Full Fast Track **6/6 GitHub Actions workflows SUCCESS**, Full Unit Test Suite **654 tests PASS**, compileall PASS, 95-function software traceability structure audit PASS, Shared AI Core adapter PASS, Controlled Component Input PASS, Security Audit PASS, Repository Quality Gate PASS, and R04 Reference CAD PASS within its static/reference scope. Rev 3.2 adds a timestamped vibration-record contract and regression tests; its new exact-head CI evidence must be checked separately. This is not physical verification or Manufacturing Release.
 **Status:** ACTIVE ENGINEERING EXECUTION PLAN — NOT EVT AUTHORIZATION / NOT FOR MANUFACTURE  
 **Authority:** PUI89 product requirements and Founder-controlled safety, privacy, Non-China and Zero-Cost constraints
 
@@ -91,7 +91,7 @@ For each line, require actual manufacturer, exact MPN/revision, official datashe
 
 Every change to requirements, code, interfaces, CAD scripts, geometry, BOM schema or gate logic triggers impact analysis and the relevant regression. At integration milestones, run the complete available suite on the exact new head. Record commit SHA, workflow/run IDs, job and step conclusions, test counts, generated artifacts and hashes. A cancelled, stale, partial or different-head run cannot be called PASS for the current head.
 
-Latest completed full regression: PR #206 commit `577ef4a979e0a8e646607df91ad2d71963d94653` had 5/5 GitHub Actions workflows successful. The Full Unit Test Suite passed 163 tests and compileall; Repository Quality Gate, Security Audit, Shared AI Core Adapter and R04 Reference CAD Reproduction all completed successfully. This is software/repository and reference-CAD evidence only. It does not prove physical safety, privacy, battery, vibration or mechanical performance. Any later commit, including documentation-only changes, requires exact-head regression before being called current PASS.
+Latest completed full regression before Rev 3.2: PR #206 commit `344664e41af3402d446f4f24e71681e059ec6788` had 6/6 GitHub Actions workflows successful. The Full Unit Test Suite passed 801 tests and compileall; Repository Quality Gate, Security Audit, Shared AI Core Adapter, Controlled Component Input and R04 Reference CAD Reproduction all completed successfully. This is software/repository and reference-CAD evidence only. It does not prove physical safety, privacy, battery, vibration or mechanical performance. Any later commit, including documentation-only changes, requires exact-head regression before being called current PASS.
 
 ### FT-08 — EVT gate
 
@@ -1026,3 +1026,12 @@ This is a software reference/contract classification, not product implementation
 - R04 PASS is limited to reproducible reference STEP generation, URDF/static pairwise audit and envelope smoke test. It is not an approved physical assembly or manufacturing design.
 
 **Disposition:** software reference coverage is mapped across all 95 MFR IDs with zero NOT_IMPLEMENTED rows, but product verification remains 95 NOT_VERIFIED. Engineering release remains HOLD; EVT CLOSED / NOT AUTHORIZED; NOT FOR MANUFACTURE. No supplier contact, RFQ, procurement, payment, CAD/BOM disclosure, fabrication, charging, energising or powered movement is authorised. ZCOR-6 and Zero-Cost restrictions remain binding.
+
+
+## 15. Rev 3.2 — GPT-first vibration acquisition contract
+
+The Rev 3.2 implementation delta adds `src/pui89_home/vibration_record.py`, `tests/test_ai_home_vibration_record.py` and `docs/engineering/AI_HOME_VIBRATION_RECORD_CONTRACT_V0.1.md`. The contract binds each supplied vibration window to sensor identity, mounting location, zone, axis, measurement mode, unit, timezone-aware timestamp, sample rate, sensor health, calibration state, clipping state and evidence reference before descriptive feature extraction.
+
+It keeps ROBOT_SELF and AMBIENT_FIXED_NODE measurements separate, checks freshness and caller-configured window duration, bounds sample count, and rejects malformed, stale, future, clipped, uncalibrated, unhealthy or non-finite records. It does not acquire sensors, select bandwidth, infer thresholds, diagnose mechanical or structural faults, establish environmental coverage, issue a certified alarm or authorize actuation.
+
+The 14 new contract tests passed in a GPT-first isolated local harness. This does not replace exact-repository integration or physical sensor verification. MFR-051 and MFR-054 now reference the new contract and tests; MFR-051–054 remain PARTIAL_SOFTWARE_CONTRACT_TESTED. Exact-head GitHub regression for this Rev 3.2 delta is pending; preserve all product and engineering HOLD states.

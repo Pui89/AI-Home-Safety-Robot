@@ -12,6 +12,7 @@ SAFETY = ROOT / "docs" / "engineering" / "AI_HOME_PRELIMINARY_SAFETY_HAZARD_ANAL
 PRIVACY = ROOT / "docs" / "engineering" / "AI_HOME_PER_CAMERA_PRIVACY_HARDWARE_INTERFACE_20261231.md"
 POWER = ROOT / "docs" / "engineering" / "AI_HOME_POWER_BATTERY_THERMAL_ARCHITECTURE_20261231.md"
 MECHANICAL = ROOT / "docs" / "engineering" / "AI_HOME_MECHANICAL_DYNAMIC_CLEARANCE_CLOSURE_PROTOCOL_20261231.md"
+VIBRATION_RECORD = ROOT / "docs" / "engineering" / "AI_HOME_VIBRATION_RECORD_CONTRACT_V0.1.md""
 
 
 class FullFastTrackExecutionBaselineTests(unittest.TestCase):
@@ -64,8 +65,10 @@ class FullFastTrackExecutionBaselineTests(unittest.TestCase):
             self.assertIn(phrase, self.text)
 
     def test_latest_regression_evidence_is_scoped_to_exact_commit(self):
-        self.assertIn("577ef4a979e0a8e646607df91ad2d71963d94653", self.text)
-        self.assertIn("163 tests", self.text)
+        self.assertIn("344664e41af3402d446f4f24e71681e059ec6788", self.text)
+        self.assertIn("801 tests", self.text)
+        self.assertIn("6/6 GitHub Actions workflows SUCCESS", self.text)
+        self.assertIn("Rev 3.2", self.text)
         self.assertIn("Any later commit, including documentation-only changes, requires exact-head regression", self.text)
         self.assertIn("EVT remains CLOSED", self.text)
 
@@ -97,6 +100,14 @@ class FullFastTrackExecutionBaselineTests(unittest.TestCase):
             self.assertIn(phrase.lower(), self.power.lower())
         for phrase in ("IF-01", "swept volume", "NOT COMPUTABLE", "42 mm", "no-guess"):
             self.assertIn(phrase.lower(), self.mechanical.lower())
+
+    def test_vibration_record_contract_separates_robot_and_ambient_modes(self):
+        text = VIBRATION_RECORD.read_text(encoding="utf-8")
+        self.assertIn("ROBOT_SELF", text)
+        self.assertIn("AMBIENT_FIXED_NODE", text)
+        self.assertIn("not fault diagnosis", text.lower())
+        self.assertIn("MFR-051", text)
+        self.assertIn("MFR-054", text)
 
     def test_all_13_cad_inputs_remain_hold_until_real_inputs_are_verified(self):
         rows = [line for line in self.cad_inputs.splitlines()[1:] if line.strip()]
