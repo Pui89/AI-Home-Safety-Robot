@@ -1120,3 +1120,35 @@ The Founder decision, compliance principle and associated register corrections i
 ### 17.6 Architecture A performance inputs — options prepared, Founder decisions pending
 
 The preliminary [Architecture A Performance Requirement Options](AI_HOME_ARCHITECTURE_A_PERFORMANCE_REQUIREMENT_OPTIONS_V0.1.md) records candidate ranges for indoor speed, threshold crossing, slope, runtime, payload, floor surfaces, turning and stopping. These are sensitivity-analysis inputs only, not approved requirements or product claims. Engineering calculations must compare the options and identify their effects on wheel/caster sizing, torque, traction, braking, stability, battery mass, thermal duty and the 6 kg / 10 kg mass limits. Do not freeze component MPNs or manufacturing geometry until the Founder-approved performance targets and exact component evidence are available.
+
+
+## 18. Founder-confirmed integrated Master Scope — 2 January 2027
+
+The Founder confirms that the following items constitute **one authoritative PUI89 AI HOME Master Scope**. This section consolidates scope; it does not create a second function register, add function IDs, or replace existing technical baselines.
+
+### 18.1 Function scope — fixed count
+
+- **135 Functions total:** 95 New Functions + 40 Legacy Functions.
+- Preserve the existing canonical function IDs, descriptions, dependencies, status history and evidence links.
+- Do not renumber, duplicate, remove, or silently redefine any function. Reconcile the 95 New and 40 Legacy entries against their authoritative source registers before asserting the final 135-row inventory is reconciled.
+- Engineering work packages, disciplines, documents, tests, release gates and commercial activities are not additional functions unless the Founder explicitly approves a controlled function-register change.
+
+### 18.2 Integrated engineering command and disciplines
+
+The Founder-provided **ULTIMATE MASTER EXECUTION COMMAND — One Engineering Platform. EVT Factory Build Readiness. Global Export Readiness.** is included in this same scope. It covers the complete product and subsystem engineering lifecycle, including product requirements/system architecture; mechanical design and Architecture A four-wheel system; native CAD and drawings; electrical, power, battery/BMS and motor control; embedded software, AI, sensors and connectivity; safety, privacy and cybersecurity; thermal, vibration, noise, reliability and environmental engineering; BOM, supplier qualification and ZCOR-6 provenance; manufacturing, quality, verification and technical documentation; regulatory/global market compliance; and configuration, revision and evidence control.
+
+Architecture A remains the primary development configuration: exactly two powered fixed wheels and two passive casters, with permanent position IDs WHL-FL, WHL-FR, WHL-RL and WHL-RR. Architecture B (four powered wheels) remains comparison/backup only. This does not freeze wheel assignment by position, geometry, interfaces, MPNs or performance limits without supporting evidence and controlled approval.
+
+### 18.3 Lifecycle and release scope
+
+The same Master Scope includes engineering validation; mechanical/electrical/software/AI/safety integration; native CAD and controlled drawings; component qualification and BOM; EVT Factory Build Readiness; separately authorized physical EVT; DVT; PVT; Manufacturing Release; country-specific Global Export Readiness; Commercial Launch Readiness; and Product Lifecycle / after-sales support.
+
+### 18.4 Governance, verification and evidence
+
+Maintain one traceable source of truth linking requirements, the 135-function register, architecture, interfaces, CAD, BOM, risks, verification procedures, results, compliance obligations, manufacturing records, changes and release decisions. Preserve the distinction between software, static-CAD, simulation and physical evidence. No PASS, EVT authorization, Manufacturing Release, certification or country launch may be claimed without its applicable objective evidence and approvals.
+
+### 18.5 Execution and authorization boundaries
+
+Continue from the best verified existing repository baseline; inspect before editing; preserve valid work and revision history; avoid duplicate registers and parallel competing masters; implement and test authorized engineering work; commit only to the designated working branch; do not merge to main or open a PR without authorization. No purchase, paid service, supplier/factory contact, RFQ, hiring, fabrication, assembly, energization, powered movement or physical testing is authorized by this scope statement. Such actions require separate explicit Founder authorization.
+
+**Master Scope disposition:** SCOPE CONFIRMED / IMPLEMENTATION IN PROGRESS / FUNCTION REGISTER RECONCILIATION REQUIRED / ENGINEERING HOLD / EVT CLOSED / NOT FOR MANUFACTURE. This scope confirmation is not evidence that the 135 functions are implemented or verified, nor that any physical or export release gate is closed.
