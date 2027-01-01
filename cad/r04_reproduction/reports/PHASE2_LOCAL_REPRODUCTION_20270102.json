@@ -1,0 +1,115 @@
+{
+  "document_id": "PUI89-AIHOME-PHASE2-LOCAL-REPRODUCTION-20270102",
+  "date": "2027-01-02",
+  "status": "LOCAL_REPRODUCTION_PASS_WITH_ENGINEERING_HOLD",
+  "repository": "Pui89/AI-Home-Safety-Robot",
+  "source_refs": {
+    "cad_generator": {
+      "path": "cad/r04_reproduction/build_ai_home_r04.py",
+      "git_blob_sha": "e5fb3ecec8848638c33204d56889a480937ea524",
+      "branch": "main"
+    },
+    "cad_source_audit": {
+      "path": "cad/r04_reproduction/tools/cad_source_audit.py",
+      "git_blob_sha": "38f93409d2de39a56890298048b797f8e4f9efd6",
+      "branch": "main"
+    },
+    "pairwise_clearance_audit": {
+      "path": "cad/r04_reproduction/tools/pairwise_clearance_audit.py",
+      "git_blob_sha": "e0c0142a554885b313c0005fa23f3aa96361b008",
+      "branch": "main"
+    },
+    "reconciliation_gate": {
+      "path": "tools/ai_home_cad_reconciliation.py",
+      "git_blob_sha": "d93f080ce9fb4d39dab0c463e4c1708ae98920c1",
+      "branch": "main"
+    },
+    "reconciliation_tests": {
+      "path": "tests/test_ai_home_cad_reconciliation.py",
+      "git_blob_sha": "4899829051bd8a2795a6b4714dfffd77b1b2b149",
+      "branch": "main"
+    }
+  },
+  "execution_environment": {
+    "python": "3.13.5",
+    "cadquery": "2.8.0",
+    "mode": "isolated local CPU workspace",
+    "github_actions_used": false
+  },
+  "cad_reproduction": {
+    "status": "PASS",
+    "method": "Reproduced the current main-branch CadQuery generator logic in an isolated local workspace from the fetched source snapshot; generated STEP outputs locally.",
+    "outer_envelope_mm": {
+      "width": 270,
+      "depth": 320,
+      "height": 304
+    },
+    "target_envelope_mm": {
+      "width": 270,
+      "depth": 320,
+      "height": 304
+    },
+    "delta_mm": [
+      0,
+      0,
+      0
+    ],
+    "part_exports": 20,
+    "individual_step_readbacks": "20/20 PASS",
+    "each_individual_step_one_solid": true,
+    "invalid_solids_total": 0,
+    "master_compound": {
+      "readback": "PASS",
+      "solid_count": 20,
+      "invalid_solids": 0,
+      "bytes": 620648,
+      "sha256": "d4e2676d8eb879a8dcb3388987503609a3e9124975f0674867a6f05595a93eea"
+    },
+    "master_assembly_step": {
+      "generated": true,
+      "bytes": 629133,
+      "sha256": "4145a9947c2c29893b11fda9518794ca148b82c12797bf0421694cc95e39ca05"
+    },
+    "bom_rows": 20,
+    "urdf_xml_parse": "PASS",
+    "wheel_links": 4,
+    "wheel_joints": 4
+  },
+  "static_pairwise_audit": {
+    "status": "PASS",
+    "part_count": 20,
+    "unique_pairs": 190,
+    "volumetric_collision_pairs": 0,
+    "noncontact_clearance_fail_pairs": 0,
+    "minimum_noncontact_clearance_mm": 3.22,
+    "required_preliminary_clearance_mm": 3,
+    "intended_mating_contacts": 4,
+    "bbox_mm": [
+      270,
+      320,
+      304
+    ]
+  },
+  "rev05_reconciliation_unit_tests": {
+    "status": "PASS",
+    "passed": 7,
+    "failed": 0,
+    "method": "Local Python unittest execution using the fetched main-branch reconciliation implementation and its associated test cases."
+  },
+  "engineering_hold": {
+    "status": "HOLD",
+    "items": [
+      "FreeCAD native FCStd master assembly not generated or verified.",
+      "This static audit does not include wheel rotation, suspension travel, swept volumes, cables, fasteners, seals, tolerance stacks or deformation.",
+      "Suspension is required by the mobility concept but is not modelled.",
+      "Mass, centre of gravity, payload, FEA, structural strength, traction, braking, slope, obstacle crossing and physical surface tests are not verified.",
+      "Motor, battery, compute and sensor CAD bodies are reference envelopes, not approved purchasable hardware.",
+      "Exact manufacturer, MPN, datasheets, material, COO, ownership/control and non-China origin are not verified.",
+      "Historical 3.13 mm discrepancy remains unresolved.",
+      "Rev X2 exported STL record 270 x 320 x 262 mm remains a separate historical geometry record with a 42 mm height shortfall; it must not be conflated with the reproduced R04-derived concept CAD.",
+      "No physical EVT, certification or manufacturing release is claimed."
+    ]
+  },
+  "artifact_location_note": "Generated STEP files and local reports were created in an isolated temporary workspace for this run. This JSON records their hashes and results; the generated binary CAD files are not committed by this report.",
+  "disposition": "CAD concept envelope and static pairwise screening PASS. AI HOME remains DEVELOPMENT / PRE-EVT / NOT FOR MANUFACTURE."
+}
