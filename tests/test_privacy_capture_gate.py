@@ -113,6 +113,15 @@ class CameraPrivacyCaptureGateTests(unittest.TestCase):
         result = self.assess()
         self.assertFalse(result.hardware_safety_verified)
 
+    def test_generator_bindings_are_materialized_once(self):
+        result = self.assess(bindings=(row for row in BINDINGS))
+        self.assertEqual(result.status, "SOFTWARE_ELIGIBLE_ONLY")
+
+    def test_invalid_binding_container_fails_closed_without_exception(self):
+        result = self.assess(bindings=None)
+        self.assertEqual(result.status, "HOLD_CAPTURE_DISABLED")
+        self.assertIn("bindings_invalid", result.reasons)
+
 
 if __name__ == "__main__":
     unittest.main()
