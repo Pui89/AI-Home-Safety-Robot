@@ -64,6 +64,10 @@ class EngineeringCalculationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             calculate_mass_properties([row(evidence_sha256="bad")])
 
+    def test_mass_weighted_coordinate_overflow_rejected(self):
+        with self.assertRaisesRegex(ValueError, "coordinate sum overflowed"):
+            calculate_mass_properties([row(mass=10, xyz=(1e308, 0, 0))])
+
     def test_boolean_mass_rejected(self):
         with self.assertRaisesRegex(ValueError, "finite number"):
             calculate_mass_properties([row(mass=True)])
