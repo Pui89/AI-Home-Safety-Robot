@@ -81,7 +81,13 @@ def assess_camera_capture_eligibility(
     bindings: Iterable[CameraPrivacyBinding],
 ) -> CameraCaptureAssessment:
     """Return software eligibility only; never assert physical safety or authority."""
-    reasons = list(validate_camera_privacy_bindings(bindings))
+    try:
+        rows = tuple(bindings)
+    except (TypeError, ValueError):
+        rows = ()
+        reasons = ["bindings_invalid"]
+    else:
+        reasons = list(validate_camera_privacy_bindings(rows))
 
     if not isinstance(camera_id, str) or not camera_id.strip():
         reasons.append("camera_id_missing")
@@ -89,7 +95,7 @@ def assess_camera_capture_eligibility(
     else:
         selected = next(
             (
-                row for row in bindings
+                row for row in rows
                 if isinstance(row, CameraPrivacyBinding)
                 and row.camera_id == camera_id
             ),
