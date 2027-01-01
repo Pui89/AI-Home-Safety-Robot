@@ -1,7 +1,8 @@
-"""Software-only per-camera privacy interlock state evaluator for AI HOME.
+"""Software-only per-camera privacy precheck for AI HOME.
 
 This module cannot close a physical shutter or electrically inhibit a camera.
-It only checks a supplied per-camera state and fails closed on uncertainty.
+It checks supplied per-camera states but never authorizes frame capture or
+frame-path access; independent physical/electrical verification remains required.
 """
 from __future__ import annotations
 
@@ -29,7 +30,7 @@ class CameraPrivacyAssessment:
 
 
 def evaluate_camera_privacy(inputs: CameraPrivacyInputs) -> CameraPrivacyAssessment:
-    """Return capture permission for one camera; remote shutter commands never open it."""
+    """Return a software precheck; capture and frame-path authority always remain denied."""
     denied = (False, False)
     if not isinstance(inputs, CameraPrivacyInputs):
         return CameraPrivacyAssessment("UNKNOWN", "HOLD", *denied, ("invalid_camera_privacy_input",))
@@ -65,10 +66,13 @@ def evaluate_camera_privacy(inputs: CameraPrivacyInputs) -> CameraPrivacyAssessm
 
     return CameraPrivacyAssessment(
         camera_id,
-        "CAPTURE_CONDITIONS_MET_SOFTWARE_ONLY",
-        True,
-        True,
-        ("physical_shutter_and_hardware_inhibit_require_independent_verification",),
+        "POLICY_PRECHECK_COMPLETE_HARDWARE_VERIFICATION_REQUIRED",
+        False,
+        False,
+        (
+            "software_preconditions_met_only_capture_remains_denied",
+            "independent_hardware_inhibit_and_frame_path_not_verified",
+        ),
     )
 
 

@@ -112,10 +112,11 @@ class SafetyStateModelTests(unittest.TestCase):
 
 
 class CameraPrivacyInterlockTests(unittest.TestCase):
-    def test_capture_requires_open_shutter_hardware_clear_startup_and_owner_permission(self):
+    def test_nominal_software_precheck_never_authorizes_capture_or_frame_path(self):
         result = evaluate_camera_privacy(open_camera_inputs())
-        self.assertTrue(result.capture_allowed)
-        self.assertTrue(result.frame_path_allowed)
+        self.assertFalse(result.capture_allowed)
+        self.assertFalse(result.frame_path_allowed)
+        self.assertEqual(result.state, "POLICY_PRECHECK_COMPLETE_HARDWARE_VERIFICATION_REQUIRED")
         self.assertEqual(result.camera_id, "CAM-001")
 
     def test_closed_unknown_or_fault_shutter_blocks_capture(self):
@@ -199,8 +200,10 @@ class CameraPrivacyInterlockTests(unittest.TestCase):
     def test_each_camera_is_evaluated_independently(self):
         first = evaluate_camera_privacy(open_camera_inputs(camera_id="CAM-001"))
         second = evaluate_camera_privacy(open_camera_inputs(camera_id="CAM-002", shutter_state="CLOSED"))
-        self.assertTrue(first.capture_allowed)
+        self.assertFalse(first.capture_allowed)
+        self.assertFalse(first.frame_path_allowed)
         self.assertFalse(second.capture_allowed)
+        self.assertFalse(second.frame_path_allowed)
         self.assertNotEqual(first.camera_id, second.camera_id)
 
     def test_inventory_rejects_non_mapping_record(self):
@@ -227,10 +230,28 @@ class CameraPrivacyInterlockTests(unittest.TestCase):
         self.assertEqual(result["state"], "HOLD")
         self.assertEqual(result["reason"], "duplicate_inhibit_id")
 
-    def test_positive_camera_result_is_explicitly_software_only(self):
+    def test_positive_camera_result_remains_denied_pending_hardware_verification(self):
         result = evaluate_camera_privacy(open_camera_inputs())
-        self.assertEqual(result.state, "CAPTURE_CONDITIONS_MET_SOFTWARE_ONLY")
-        self.assertIn("physical_shutter_and_hardware_inhibit_require_independent_verification", result.reasons)
+        self.assertEqual(result.state, "POLICY_PRECHECK_COMPLETE_HARDWARE_VERIFICATION_REQUIRED")
+        self.assertFalse(result.capture_allowed)
+        self.assertFalse(result.frame_path_allowed)
+        self.assertIn("independent_hardware_inhibit_and_frame_path_not_verified", result.reasons)
+
+    def test_all_camera_precheck_results_keep_capture_and_frame_path_denied(self):
+        cases = (
+            open_camera_inputs(),
+            open_camera_inputs(shutter_state="CLOSED"),
+            open_camera_inputs(shutter_state="UNKNOWN"),
+            open_camera_inputs(shutter_state="FAULT"),
+            open_camera_inputs(hardware_capture_inhibit_asserted=True),
+            open_camera_inputs(hardware_capture_inhibit_asserted=None),
+            open_camera_inputs(owner_capture_permission=False),
+            open_camera_inputs(startup_complete=False),
+            open_camera_inputs(remote_open_command=True),
+        )
+        for result in (evaluate_camera_privacy(item) for item in cases):
+            self.assertFalse(result.capture_allowed)
+            self.assertFalse(result.frame_path_allowed)
 
 
     def test_safety_command_arbitration_priority_and_no_authority(self):

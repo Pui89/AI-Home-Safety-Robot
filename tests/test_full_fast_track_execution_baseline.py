@@ -105,7 +105,7 @@ class FullFastTrackExecutionBaselineTests(unittest.TestCase):
         text = VIBRATION_RECORD.read_text(encoding="utf-8")
         self.assertIn("ROBOT_SELF", text)
         self.assertIn("AMBIENT_FIXED_NODE", text)
-        self.assertIn("not fault diagnosis", text.lower())
+        self.assertIn("not a motor, gearbox, bearing", text.lower())
         self.assertIn("MFR-051", text)
         self.assertIn("MFR-054", text)
 

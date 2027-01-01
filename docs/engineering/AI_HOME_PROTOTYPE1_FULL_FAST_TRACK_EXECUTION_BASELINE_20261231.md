@@ -1035,3 +1035,8 @@ The Rev 3.2 implementation delta adds `src/pui89_home/vibration_record.py`, `tes
 It keeps ROBOT_SELF and AMBIENT_FIXED_NODE measurements separate, checks freshness and caller-configured window duration, bounds sample count, and rejects malformed, stale, future, clipped, uncalibrated, unhealthy or non-finite records. It does not acquire sensors, select bandwidth, infer thresholds, diagnose mechanical or structural faults, establish environmental coverage, issue a certified alarm or authorize actuation.
 
 The 14 new contract tests passed in a GPT-first isolated local harness. This does not replace exact-repository integration or physical sensor verification. MFR-051 and MFR-054 now reference the new contract and tests; MFR-051–054 remain PARTIAL_SOFTWARE_CONTRACT_TESTED. Exact-head GitHub regression for this Rev 3.2 delta is pending; preserve all product and engineering HOLD states.
+
+
+### Rev 3.2 privacy fail-closed correction
+
+The per-camera software interlock `src/pui89_home/camera_privacy_interlock.py` now reports only `POLICY_PRECHECK_COMPLETE_HARDWARE_VERIFICATION_REQUIRED` when its supplied software preconditions are satisfied. It always returns `capture_allowed=false` and `frame_path_allowed=false`; no software-only state can authorize frame acquisition. The safety/privacy regression suite was updated to assert this invariant across nominal, closed, unknown, fault, inhibited, startup, permission and remote-command cases. Three isolated local contract tests passed. This does not verify the physical shutter, independent hardware inhibit or actual camera frame path.
