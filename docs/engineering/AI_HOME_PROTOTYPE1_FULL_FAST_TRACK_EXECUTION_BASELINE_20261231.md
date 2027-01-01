@@ -1062,3 +1062,56 @@ No production mass/CoG, torque, stopping distance, runtime, thermal margin or to
 The integrated G10 disposition remains PARTIAL_PLAN_ONLY and all engineering/physical release gates remain unchanged. No native CAD, FEA, physical E-stop, battery test, thermal test, EVT or Manufacturing Release is closed. No procurement, supplier contact, energising, charging, powered movement or fabrication is authorized.
 
 **Disposition:** CALCULATION SOFTWARE IMPLEMENTED / PRODUCTION INPUTS 0 / PRODUCT ENGINEERING HOLD / NOT FOR MANUFACTURE.
+
+
+## 17. Founder-directed mobility decision and Global Compliance by Design — 2 January 2027
+
+### 17.1 Controlled mobility decision
+
+The Founder selected **Architecture A — two powered fixed wheels + two passive casters** as the primary engineering-development candidate. **Architecture B — four powered wheels** remains the backup comparison only. Preserve exactly four wheel positions: WHL-FL, WHL-FR, WHL-RL and WHL-RR.
+
+This decision supersedes earlier working-status statements that Architecture A was only a leading candidate or that the topology was not selected. Historical records remain preserved. The decision does not freeze powered axle orientation, coordinates, wheelbase, track, wheel/caster dimensions, caster trail, mounting interfaces, torque, braking or acceptance thresholds. Those remain HOLD until supported by approved requirements, exact component evidence and engineering calculations.
+
+The legacy R04 four-motor reference geometry is Architecture B-style comparison geometry, not an Architecture A model. Its static collision/clearance result cannot validate the selected A architecture. See [Founder Drive Architecture Decision](AI_HOME_FOUNDER_DRIVE_ARCHITECTURE_DECISION_20270102.md).
+
+### 17.2 Global Compliance by Design
+
+Adopt [PUI89 AI HOME — Global Compliance by Design](PUI89_AI_HOME_GLOBAL_COMPLIANCE_BY_DESIGN_V1.0.md) from Rev X1.
+
+**One Product Architecture. Multi-Market Compliance. Phased Global Launch.**
+
+EU and US requirements are design inputs from the beginning. UK, Canada, Australia, Japan, South Korea, Singapore and Thailand are tracked in the same country-by-country compliance system. Market-specific variants must be controlled; no assumption is made that one SKU, one certificate or one conformity route automatically covers all countries. Country release is permitted only after all applicable legal, safety, conformity, manufacturing and commercial conditions for that exact configuration are evidenced.
+
+This principle is a design and compliance-planning requirement, not a certification or market-approval claim.
+
+### 17.3 Baseline evidence snapshot at parent code head
+
+The selected working branch was based on commit `7a836eca5f5b0356679f5a9fb5f144d6b3793fae` (1 January 2027). Six GitHub Actions workflows completed successfully on that exact parent code head: Full Unit Test Suite, Controlled Component Input Package, R04 Reference CAD Reproduction, Shared AI Core Adapter, Security Audit and Repository Quality Gate. These are software, repository, validator and reference-CAD results only.
+
+The repository evidence continues to show:
+
+- Integrated engineering release matrix: 13 gates, **0 CLOSED**; remaining statuses are partial, HOLD or NOT RUN.
+- CAD input register: **13/13 HOLD**.
+- Premium Non-China BOM: **28/28 HOLD**; the general master BOM contains subsystem placeholders, not approved physical parts.
+- Master Function Register: **95/95 NOT VERIFIED / NOT RUN**, with zero verified product-level PASS and zero approved deferrals.
+- Physical verification plan: **37 planned tests / 0 run / 0 physical PASS**.
+- No approved native FreeCAD master assembly, controlled production STEP/mesh/2D drawing release or KiCad schematic/PCB release artifacts were established by the repository inventory.
+- R04: 20 conceptual/reference solids and 190 static pairs; its result is reference-only and does not prove a complete physical assembly, Architecture A fit, dynamic clearance, tolerance stack, mass/CoG, strength, thermal behaviour, braking or safety.
+- Rev X2 exported STL remains recorded at 270 × 320 × 262 mm against the 270 × 320 × 304 mm owner target: 42 mm height discrepancy, OPEN / HOLD.
+- No physical AI HOME prototype or physical EVT verification is evidenced. EVT remains CLOSED / NOT AUTHORIZED / NOT FOR MANUFACTURE.
+
+### 17.4 Regression and change-control boundary
+
+The Founder decision, compliance principle and associated register corrections in this increment are documentation / engineering-control changes; no product source-code behaviour is changed. The six-workflow evidence above belongs to the parent code head and must not be relabelled as a test run on a later commit. Do not consume GitHub Actions quota solely to re-run unchanged software because of documentation-only edits; run the relevant regression on the next source-code, CAD-generator or executable-validator change and record the exact head.
+
+### 17.5 Next critical path
+
+1. Convert Architecture A into a dimensioned engineering layout only after performance requirements and exact candidate component interfaces are evidence-qualified.
+2. Close wheel/caster coordinates, drive mounting, torque/traction/braking, threshold, load distribution, mass/CoG and dynamic-clearance analyses.
+3. Resolve authoritative source CAD and the 42 mm Rev X2 height discrepancy without scaling or invented geometry.
+4. Close exact MPN, datasheet, COO, manufacturing-site, ownership/control and sub-tier provenance; preserve ZCOR-6 HOLD until evidenced.
+5. Close electrical, battery, thermal, E-stop, motor-disable and per-camera physical privacy-shutter / hardware capture-inhibit design.
+6. Prepare the controlled EVT factory package and country-by-country compliance traceability.
+7. Keep procurement, factory contact, RFQ, fabrication, energization and physical movement testing gated by separate Founder authorization.
+
+**Disposition remains PRE-EVT / ENGINEERING HOLD / EVT CLOSED / NOT FOR MANUFACTURE.**
