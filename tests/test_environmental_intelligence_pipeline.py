@@ -79,8 +79,8 @@ class PipelineTests(unittest.TestCase):
     def test_rejects_unordered_history_before_both_analyses(self):
         self.kw["trend_history"]["temperature_c"].reverse()
         self.kw["event_history"]["temperature_c"].reverse()
-        with patch("pui89_home.environmental_intelligence_pipeline.assess_snapshot_for_local_runtime", return_value=self.runtime), \\
-             patch("pui89_home.environmental_intelligence_pipeline.evaluate_environmental_trend") as trend, \\
+        with patch("pui89_home.environmental_intelligence_pipeline.assess_snapshot_for_local_runtime", return_value=self.runtime), \
+             patch("pui89_home.environmental_intelligence_pipeline.evaluate_environmental_trend") as trend, \
              patch("pui89_home.environmental_intelligence_pipeline.evaluate_persistent_deviation") as event:
             result = evaluate_environmental_intelligence(self.snapshot, **self.kw)
         self.assertEqual(result["trend_results"]["temperature_c"]["state"], "HOLD")
