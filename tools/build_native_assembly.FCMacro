@@ -1,0 +1,66 @@
+# -*- coding: utf-8 -*-
+"""PUI89 AI HOME Phase 2.1 native assembly builder.
+Run in the FreeCAD GUI or FreeCAD macro runner. FreeCAD execution is required.
+Imports existing individual STEP parts; it does not invent or repair geometry.
+"""
+import os, json
+import FreeCAD as App
+import ImportGui
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "cad", "r04_reproduction"))
+PART_DIR = os.path.join(ROOT, "cad", "parts")
+OUT_DIR = os.path.join(ROOT, "cad", "freecad_native")
+os.makedirs(OUT_DIR, exist_ok=True)
+EXPECTED_PARTS, EXPECTED_WHEELS = 20, 4
+TARGET, TOL = (270.0, 320.0, 304.0), 0.01
+
+files = sorted(f for f in os.listdir(PART_DIR) if f.lower().endswith(".step"))
+if len(files) != EXPECTED_PARTS:
+    raise RuntimeError("Expected 20 STEP parts; found %d" % len(files))
+wheel_files = [f for f in files if "_wheel_" in f.lower()]
+if len(wheel_files) != EXPECTED_WHEELS:
+    raise RuntimeError("Expected exactly four wheel STEP files; found %d" % len(wheel_files))
+
+doc = App.newDocument("PUI89_AI_HOME_R04_NATIVE")
+assembly = doc.addObject("App::Part", "AI_HOME_MasterAssembly")
+assembly.Label = "PUI89 AI HOME R04-derived Master Assembly — Development Only"
+imported = []
+for filename in files:
+    path = os.path.join(PART_DIR, filename)
+    before = set(o.Name for o in doc.Objects)
+    ImportGui.insert(path, doc.Name)
+    doc.recompute()
+    added = [o for o in doc.Objects if o.Name not in before and hasattr(o, "Shape")]
+    if len(added) != 1:
+        raise RuntimeError("%s: expected one imported shape object, got %d" % (filename, len(added)))
+    obj = added[0]
+    obj.Label = os.path.splitext(filename)[0]
+    if obj.Shape.isNull() or not obj.Shape.isValid() or len(obj.Shape.Solids) != 1:
+        raise RuntimeError("Invalid STEP solid: " + filename)
+    assembly.addObject(obj)
+    imported.append({"file": filename, "object": obj.Name})
+
+doc.recompute()
+bb = assembly.Shape.BoundBox
+actual = (bb.XLength, bb.YLength, bb.ZLength)
+delta = tuple(actual[i] - TARGET[i] for i in range(3))
+if any(abs(v) > TOL for v in delta):
+    raise RuntimeError("Envelope mismatch: actual=%s target=%s delta=%s" % (actual, TARGET, delta))
+wheel_objects = [o for o in assembly.Group if "_wheel_" in o.Label.lower()]
+if len(wheel_objects) != EXPECTED_WHEELS:
+    raise RuntimeError("Native assembly wheel count mismatch: %d" % len(wheel_objects))
+
+fcstd = os.path.join(OUT_DIR, "PUI89_AI_HOME_R04_NATIVE_MASTER.FCStd")
+doc.recompute()
+doc.saveAs(fcstd)
+report = {
+ "status": "PASS_NATIVE_ASSEMBLY_IMPORT" if os.path.isfile(fcstd) else "FAIL",
+ "fcstd_path": fcstd, "part_count": len(imported), "wheel_count": len(wheel_objects),
+ "bbox_mm": [round(v, 4) for v in actual], "target_mm": list(TARGET),
+ "limitations": ["Requires actual FreeCAD execution.", "STEP import does not reconstruct parametric feature history.",
+ "Reference envelopes are not approved hardware.", "No FEA, mass/CoG, swept-volume, physical or manufacturing validation."]
+}
+with open(os.path.join(OUT_DIR, "FREECAD_NATIVE_ASSEMBLY_REPORT.json"), "w", encoding="utf-8") as f:
+    json.dump(report, f, indent=2)
+print(json.dumps(report, indent=2))
