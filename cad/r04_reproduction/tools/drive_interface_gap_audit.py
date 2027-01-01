@@ -1,4 +1,4 @@
-"""Exact B-rep gap audit for the four R04 motor/wheel reference pairs.
+"""Exact B-rep gap audit for the two Architecture A powered motor/wheel pairs.
 
 This is a reference-envelope diagnostic only. It cannot prove a functional joint.
 """
@@ -33,8 +33,8 @@ def import_one(filename: str):
 
 chassis = import_one("01_structural_chassis.step")
 pairs = []
-for index in range(1, 5):
-    wheel = import_one(f"{8 + index:02d}_wheel_{index:02d}_REFERENCE.step")
+for index in range(1, 3):
+    wheel = import_one(f"{8 + index:02d}_wheel_{index:02d}_DRIVE_REFERENCE.step")
     motor = import_one(f"{12 + index:02d}_motor_{index:02d}_REFERENCE.step")
     wheel_overlap = motor.intersect(wheel).Volume()
     chassis_overlap = motor.intersect(chassis).Volume()
@@ -61,9 +61,12 @@ not_connected = [
     or item["motor_to_chassis_status"] == "OPEN_GAP_NOT_CONNECTED"
 ]
 report = {
-    "scope": "Geometric gap audit for four motor and wheel reference-envelope pairs",
+    "scope": "Geometric gap audit for two Architecture A powered motor and wheel reference-envelope pairs",
     "cad_engine": f"CadQuery {cq.__version__} / OpenCascade",
     "units": "mm",
+    "drive_architecture": "A_DEVELOPMENT_CANDIDATE",
+    "powered_wheel_count": 2,
+    "passive_caster_wheel_count": 2,
     "drive_pairs_checked": len(pairs),
     "open_or_unverified_drive_pairs": len(not_connected),
     "overall_status": (
