@@ -50,8 +50,15 @@ GitHub Actions run 53011919985 reproduced the reference geometry successfully:
 The separate Rev X1 envelope-only STEP smoke test also passed: one valid solid, 270 × 320 × 304 mm. This single solid is an envelope marker, not a product assembly. It excludes the chassis, wheels, motors, gearboxes, battery/BMS, compute, sensors, wiring, connectors, fasteners, guards, dock and payload. Neither result closes production CAD, dynamic clearance, tolerance, mass/CoG, FEA, safety or manufacturability gates.
 
 
-## Latest Full Fast Track reference run — 1 January 2027
+## Architecture A reference update — 2 January 2027
 
-The exact-head R04 workflow run `53013978387` completed SUCCESS on AI HOME PR #206 head `526693b0c3990c4ed2705a1bac4bd17ab9ad3ac5`. It regenerated the reference STEP geometry, parsed the URDF, reproduced the 190-pair static audit, checked the two still-open powered-wheel drive interfaces and two caster-mount interfaces, and rebuilt/read back the separate Rev X1 envelope-only STEP.
+The exact-head R04 workflow run [53203832441](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53203832441) completed SUCCESS on PR #206 head 7fd7f7b86349da3110d1233b661911671176fa86.
 
-This workflow PASS is limited to reproducible reference geometry and script/test execution. It does not close any product CAD, drive interface, tolerance, FEA, mass/CoG, safety, sourcing or physical verification gate. The next product CAD work still requires actual approved component geometry and datasheets; unknown MPN/COO/control remains HOLD.
+- Exactly four 80 mm wheel reference envelopes: two powered fixed wheels at the rear axle and two passive caster wheels at the front axle.
+- Two motor/gearbox reference envelopes and two passive-caster mounting reference envelopes; wheelbase 200 mm, track 240 mm.
+- Static B-rep audit: 20 STEP parts, 190 unique pairs, zero collisions, zero clearance failures, minimum non-contact clearance 3.22 mm, exact 270 × 320 × 304 mm envelope.
+- The two powered-wheel interfaces remain HOLD: each motor-to-wheel gap is 25.831 mm and motor-to-chassis gap is 43.382 mm.
+- The two passive-caster mount interfaces remain HOLD: swivel bearing, fork, axle, wheel retention and chassis load path are not modeled.
+- Generated URDF XML parsed successfully. The reference geometry is not a native FreeCAD master assembly and does not establish physical fit or mobility.
+
+This workflow PASS is limited to reproducible Architecture A reference geometry, static clearance screening and script/test execution. It does not close any product CAD, drive/caster interface, tolerance, FEA, mass/CoG, safety, sourcing or physical verification gate. It does not close any product CAD, drive interface, tolerance, FEA, mass/CoG, safety, sourcing or physical verification gate. The next product CAD work still requires actual approved component geometry and datasheets; unknown MPN/COO/control remains HOLD.

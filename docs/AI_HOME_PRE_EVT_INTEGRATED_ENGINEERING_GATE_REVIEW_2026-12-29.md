@@ -170,3 +170,12 @@ Added `src/pui89_home/supervision.py` for configurable same-unit sensor disagree
 Related function areas include MFR-016–MFR-018, MFR-029, MFR-031, MFR-045, MFR-048, MFR-068, MFR-071, MFR-089 and MFR-090. This is software-reference coverage only. **All MFR-001–MFR-095 remain NOT_VERIFIED / NOT_DECIDED**; no product-level status is promoted.
 
 The exact code baseline's Full Unit Test Suite reports **244 tests PASS** and compileall PASS; the 13-gate engineering audit remains correctly HOLD (0 closed, 6 partial, 7 HOLD/NOT RUN, 13 blockers). Full Fast Track results are recorded on PR #207 after completion of all six workflows.
+
+
+## Architecture A mobility update — 2 January 2027
+
+Founder-selected engineering-development candidate: exactly four wheels, comprising two powered fixed wheels and two passive caster wheels. The R04 reference layout uses a rear powered axle and front passive casters. Wheelbase is 200 mm and track is 240 mm; these are provisional CAD reference dimensions, not frozen manufacturing dimensions.
+
+The R04 workflow [#53203832441](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53203832441) passed on PR #206 head 7fd7f7b86349da3110d1233b661911671176fa86: 20 reference parts, 190 static pairs, zero collisions, zero clearance failures, 3.22 mm minimum non-contact clearance, and valid generated URDF XML. Separate audits confirmed two powered-wheel interfaces and two caster-mount interfaces remain mechanically unmodeled and HOLD. The full AI HOME unit suite passed 846 tests on the same head.
+
+The 13-gate engineering audit remains HOLD (0 closed, 6 partial, 7 open/NOT RUN; 13 blockers). The 10 placeholder BOM rows remain HOLD. No native FreeCAD master assembly, exact motor/gearbox/caster MPN, manufacturer drawings, FEA, physical EVT, procurement or manufacturing release is established.
