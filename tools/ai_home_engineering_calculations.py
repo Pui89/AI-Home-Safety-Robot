@@ -100,7 +100,7 @@ def calculate_mass_properties(
         total += mass
         sx += mass * x
         sy += mass * y
-        sz += mass * y
+        sz += mass * z
         accepted.append(cid)
 
     if not math.isfinite(total) or total <= 0:
