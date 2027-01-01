@@ -1115,3 +1115,8 @@ The Founder decision, compliance principle and associated register corrections i
 7. Keep procurement, factory contact, RFQ, fabrication, energization and physical movement testing gated by separate Founder authorization.
 
 **Disposition remains PRE-EVT / ENGINEERING HOLD / EVT CLOSED / NOT FOR MANUFACTURE.**
+
+
+### 17.6 Architecture A performance inputs — options prepared, Founder decisions pending
+
+The preliminary [Architecture A Performance Requirement Options](AI_HOME_ARCHITECTURE_A_PERFORMANCE_REQUIREMENT_OPTIONS_V0.1.md) records candidate ranges for indoor speed, threshold crossing, slope, runtime, payload, floor surfaces, turning and stopping. These are sensitivity-analysis inputs only, not approved requirements or product claims. Engineering calculations must compare the options and identify their effects on wheel/caster sizing, torque, traction, braking, stability, battery mass, thermal duty and the 6 kg / 10 kg mass limits. Do not freeze component MPNs or manufacturing geometry until the Founder-approved performance targets and exact component evidence are available.
