@@ -10,7 +10,7 @@ This directory contains controlled engineering work packages for the six open AI
 | `AI_HOME_P1_PHYSICAL_EVT_VERIFICATION_MATRIX_V0.1.csv` | Physical EVT procedures, preconditions, instruments and acceptance evidence | NOT_RUN; no physical prototype |
 | `AI_HOME_PROTOTYPE_MANUFACTURING_DELIVERABLE_REGISTER_V0.1.csv` | Controlled 30-item factory/prototype deliverable index mapped to existing source documents | PARTIAL/HOLD; no manufacturing release |
 | `audit_engineering_closure.py` | Fail-closed audit of 95 New Functions, Legacy source status, interfaces, BOM, physical EVT, 13 gates and 30 deliverables | Structural checks only; product status remains HOLD |
-| `../../../../tests/test_ai_home_engineering_closure_audit.py` | Regression tests for scope and release-state invariants | Included in full unit-test suite |
+| `tests/test_ai_home_engineering_closure_audit.py` | Regression tests for scope and release-state invariants | Included in full unit-test suite |
 
 ## Controls
 
