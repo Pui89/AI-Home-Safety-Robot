@@ -47,6 +47,13 @@ class EngineeringClosureAuditTests(unittest.TestCase):
         self.assertEqual(report["global_compliance"]["not_assessed_row_count"], 126)
         self.assertEqual(report["global_compliance"]["released_row_count"], 0)
         self.assertFalse(report["global_compliance"]["market_release_authorized"])
+        self.assertTrue(report["r04_reference_geometry"]["topology_consistent"])
+        self.assertEqual(report["r04_reference_geometry"]["wheel_count"], 4)
+        self.assertEqual(report["r04_reference_geometry"]["powered_fixed_wheel_count"], 2)
+        self.assertEqual(report["r04_reference_geometry"]["passive_caster_wheel_count"], 2)
+        self.assertEqual(report["r04_reference_geometry"]["drive_motor_reference_count"], 2)
+        self.assertEqual(report["r04_reference_geometry"]["passive_caster_mount_reference_count"], 2)
+        self.assertEqual(report["r04_reference_geometry"]["status"], "REFERENCE_TOPOLOGY_PASS_NOT_PRODUCT_VALIDATION")
 
     def test_missing_legacy_source_is_a_blocker_not_an_invented_scope(self):
         report = audit()
