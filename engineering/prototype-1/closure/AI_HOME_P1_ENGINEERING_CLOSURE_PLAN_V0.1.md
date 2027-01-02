@@ -273,3 +273,24 @@ This is a genuine editable FreeCAD reference foundation, but it contains only th
 A second sibling branch, `cad/ai-home-r04-exploded-20270101`, reports a 20-part R04 reference master/exploded assembly with STEP read-back. Its QA explicitly states that the geometry consists of reference envelopes, exploded offsets are presentation positions, and it has no native FCStd, tolerance analysis, mass/CoG, FEA, dynamic swept volume, physical EVT or manufacturing approval. Reuse it only as reference-layout evidence, not as a product manufacturing assembly.
 
 The current PR branch still has no complete product-level Native FreeCAD assembly or controlled production CAD export set. The release effect for WP-CAD remains **HOLD / NOT FOR MANUFACTURE**.
+
+
+## 12. Phase 2 local CAD reproduction evidence — 2027-01-02
+
+A second relevant branch was inspected: `phase2/local-cad-reproduction-evidence-20270102` (head `e98a499788b86a1bafc5e099e087488cf242a07a`). Its committed evidence records a local CPU reproduction of the R04-derived concept CAD from the main-branch source snapshot without GitHub Actions:
+
+- 20 individual STEP part exports; 20/20 STEP read-backs; each part one valid solid.
+- Master compound STEP read-back: 20 valid solids; 270 × 320 × 304 mm.
+- Master assembly STEP and derived STL generated locally with SHA-256 recorded in the report.
+- Four wheel links and four wheel joints in the generated URDF; XML parse PASS.
+- Static pairwise audit: 190 unique pairs, zero reported volumetric collisions, zero preliminary clearance failures, minimum non-contact clearance 3.22 mm against a 3.00 mm preliminary threshold.
+- The reproduction report expressly retains HOLD for dynamic wheel/suspension sweep, cables, fasteners, tolerance stack, mass/CoG, FEA, suspension, exact MPN, COO, ownership, physical EVT and manufacturing.
+
+Important limits:
+- The generated STEP/STL files were in a temporary local workspace and were not committed by that evidence report; the report records hashes, not a currently controlled repository artifact set.
+- The Phase 2.1 report states that the FreeCAD runtime was unavailable and native FCStd generation was **NOT TESTED**.
+- `tools/build_native_assembly.FCMacro` exists on that branch, but source presence is not execution evidence. It imports R04 reference STEP geometry and cannot create approved product component geometry.
+- The Phase 2.2 validator-path correction was committed, but its own report states full CAD package validation after the correction was NOT YET RE-RUN.
+- The Rev X2 42 mm height discrepancy remains unexplained; no speculative geometry correction is permitted.
+
+This local reproduction is useful reference-CAD evidence and demonstrates a reproducible concept geometry path. It does not close WP-CAD. The verified FreeCAD artifact from Section 11 remains an empty reference foundation with zero components; the Phase 2 native assembly macro remains unexecuted. The product-level Native CAD gate therefore remains **HOLD**.
