@@ -137,3 +137,17 @@ The audit baseline was refreshed against PR #206 head `e485d6366441de8b962aef140
 - R04 Reference CAD Reproduction — run 53222291707
 
 These are repository/software workflow results only. The authoritative Legacy 40 source remains unrecovered in the reviewed repository material; the 135-function reconciliation remains HOLD. Workflow success does not close product engineering, CAD, BOM, provenance, physical verification, regulatory or manufacturing gates.
+
+
+## 8. Supplementary branch and sub-item source review — 2027-01-02
+
+A supplementary review inspected the repository branch listing (both pages) and relevant CAD/engineering branch trees, including `engineering/ai-home-master-execution-20270102`, `feat/ai-home-rev-x1-freecad-native-foundation`, `cad/ai-home-r04-exploded-20270101` and `phase2/local-cad-reproduction-evidence-20270102`. No branch name containing `legacy` was returned, and no authoritative original Legacy 40 source file was found in the inspected relevant trees.
+
+The repository does contain `engineering/one-person-build/AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv` with 30 data rows of P1 sub-items (P1-F01, P1-F02, P1-F03 and platform/privacy prerequisites). This is a supplementary Prototype 1 sub-item coverage register. It is **not** the Legacy 40 source, is **not** a 135-function register, and must not be added to the 95 New population as if it were 40 missing Legacy Functions.
+
+The same branch review found:
+- A real Native FreeCAD HOLD reference foundation artifact, independently reopened in a second FreeCAD process, but containing zero verified vendor components.
+- A Phase 2 R04-derived local concept-CAD reproduction with 20 STEP parts and 20-solid master STEP, but no committed native FCStd and no FreeCAD execution in that Phase 2 report.
+- A 20-part reference exploded-CAD report, explicitly not a production assembly.
+
+These findings improve the evidence inventory but do not change the reconciliation result: **95 New rows evidenced; Legacy 40 original source not recovered; total 135 and all subordinate traceability remain HOLD.** No substitute function identities or descriptions may be invented.
