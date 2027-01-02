@@ -17,7 +17,7 @@ class EngineeringClosureAuditTests(unittest.TestCase):
         self.assertEqual(report["status"], "HOLD", report)
         self.assertFalse(report["manufacturing_release_authorized"])
         self.assertEqual(report["scope"]["new_function_count"], 95)
-        self.assertEqual(report["scope"]["p1_subitem_count"], 30)
+        self.assertEqual(report["scope"]["p1_subitem_count"], 31)
         self.assertTrue(report["scope"]["p1_subitem_ids_unique"])
         self.assertEqual(report["scope"]["legacy_function_count"], 0)
         self.assertEqual(report["scope"]["legacy_source_status"], "HOLD_SOURCE_NOT_RECOVERED")

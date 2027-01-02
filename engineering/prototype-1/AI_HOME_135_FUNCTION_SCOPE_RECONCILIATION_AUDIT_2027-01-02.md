@@ -143,7 +143,7 @@ These are repository/software workflow results only. The authoritative Legacy 40
 
 A supplementary review inspected the repository branch listing (both pages) and relevant CAD/engineering branch trees, including `engineering/ai-home-master-execution-20270102`, `feat/ai-home-rev-x1-freecad-native-foundation`, `cad/ai-home-r04-exploded-20270101` and `phase2/local-cad-reproduction-evidence-20270102`. No branch name containing `legacy` was returned, and no authoritative original Legacy 40 source file was found in the inspected relevant trees.
 
-The repository does contain `engineering/one-person-build/AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv` with 30 data rows of P1 sub-items (P1-F01, P1-F02, P1-F03 and platform/privacy prerequisites). This is a supplementary Prototype 1 sub-item coverage register. It is **not** the Legacy 40 source, is **not** a 135-function register, and must not be added to the 95 New population as if it were 40 missing Legacy Functions.
+The repository does contain `engineering/one-person-build/AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv` with 31 data rows of P1 sub-items (P1-F01, P1-F02, P1-F03 and platform/privacy prerequisites). This is a supplementary Prototype 1 sub-item coverage register. It is **not** the Legacy 40 source, is **not** a 135-function register, and must not be added to the 95 New population as if it were 40 missing Legacy Functions.
 
 The same branch review found:
 - A real Native FreeCAD HOLD reference foundation artifact, independently reopened in a second FreeCAD process, but containing zero verified vendor components.

@@ -87,8 +87,8 @@ def audit(root: Path = ROOT) -> dict:
     _, p1_subitem_rows = read_csv(paths["p1_subitems"])
     p1_subitem_ids = [row.get("function_id", "").strip() for row in p1_subitem_rows]
     p1_subitem_ids_unique = len(p1_subitem_ids) == len(set(p1_subitem_ids))
-    if len(p1_subitem_rows) != 30 or not p1_subitem_ids_unique:
-        structural_errors.append("Supplementary P1 sub-item register must retain its 30 unique source rows; it is not the Legacy 40 register.")
+    if len(p1_subitem_rows) != 31 or not p1_subitem_ids_unique:
+        structural_errors.append("Supplementary P1 sub-item register must retain its 31 unique source rows; it is not the Legacy 40 register.")
     expected_new = [f"MFR-{i:03d}" for i in range(1, 96)]
     scope_text = paths["legacy_scope_audit"].read_text(encoding="utf-8")
     legacy_source_recovered = "HOLD — SOURCE REQUIRED" not in scope_text and "HOLD — NOT RECONCILED" not in scope_text
