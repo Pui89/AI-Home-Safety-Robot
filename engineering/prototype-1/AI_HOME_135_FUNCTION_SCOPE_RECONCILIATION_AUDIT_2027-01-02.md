@@ -151,3 +151,18 @@ The same branch review found:
 - A 20-part reference exploded-CAD report, explicitly not a production assembly.
 
 These findings improve the evidence inventory but do not change the reconciliation result: **95 New rows evidenced; Legacy 40 original source not recovered; total 135 and all subordinate traceability remain HOLD.** No substitute function identities or descriptions may be invented.
+
+## 9. Current-head reconciliation — 2027-01-02 (commit 0f768761ad9f46ab65e1b351467195b416faa26c)
+
+The previous sections preserve the original inspection snapshots and must not be interpreted as the current PR head. This addendum refreshes the status against the exact current PR #206 head `0f768761ad9f46ab65e1b351467195b416faa26c`.
+
+- PR #206 remains OPEN / DRAFT / UNMERGED; the branch is `engineering/ai-home-prototype1-premium-nonchina-20261231`.
+- The PR contains the controlled 30-item prototype/manufacturing deliverable register (`engineering/prototype-1/closure/AI_HOME_PROTOTYPE_MANUFACTURING_DELIVERABLE_REGISTER_V0.1.csv`). Its present status distribution is 16 HOLD and 14 PARTIAL; this is an index of deliverables, not proof that the underlying artifacts are complete.
+- The 95-New register remains 95 rows (MFR-001–MFR-095). The supplementary P1 register remains 31 rows and is not the Legacy 40.
+- The 37 original physical-verification procedures remain preserved: 10 HOLD and 27 NOT RUN. The ten integrated EVT summary tests remain NOT RUN.
+- The 13 integrated release gates remain 0 closed, 6 partial and 7 open/HOLD/NOT RUN (13 blockers in the preceding exact-head audit evidence).
+- The engineering-closure audit and its tests enforce structural integrity and fail-closed release status. They do not authenticate external evidence, execute native CAD/FEA, or perform hardware/physical verification.
+- Six workflows on this exact head completed SUCCESS: Full Unit Test Suite (849 tests), Security Audit, Controlled Component Input Package, Repository Quality Gate, Shared AI Core Adapter and R04 Reference CAD Reproduction. These results validate repository automation/software and reference-CAD reproduction only.
+- R04 reference geometry remains 20 STEP reference parts, 270 × 320 × 304 mm, 190 static pairs, zero reported static collisions/clearance failures and 3.22 mm minimum non-contact clearance. Drive/caster interfaces remain HOLD; mass properties are NOT VERIFIED; structural analysis and traction/braking/stability are NOT TESTED; COO is NOT VERIFIED; manufacturing is not approved.
+
+**Current decision remains HOLD — 135-function reconciliation incomplete; PRE-EVT / NOT FOR MANUFACTURE.** The Legacy 40 source remains unavailable. No native product-level master assembly, approved exact-MPN BOM, verified Non-China provenance, controlled production drawings or physical EVT evidence is established. No merge, procurement, supplier contact, CAD disclosure, fabrication, energisation, powered movement or manufacturing release is authorised by this audit.
