@@ -8,6 +8,10 @@ on:
       - "pui89_models/**"
       - "tools/**"
       - "tests/**"
+      - "cad/ai_home_v0_2/**"
+      - "engineering/one-person-build/**"
+      - "engineering/prototype-1/**"
+      - "docs/engineering/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
   pull_request:
     branches: [main]
@@ -16,6 +20,10 @@ on:
       - "pui89_models/**"
       - "tools/**"
       - "tests/**"
+      - "cad/ai_home_v0_2/**"
+      - "engineering/one-person-build/**"
+      - "engineering/prototype-1/**"
+      - "docs/engineering/**"
       - ".github/workflows/ai-home-full-unit-tests.yml"
   workflow_dispatch:
 
@@ -33,12 +41,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out AI HOME
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
         with:
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
 
@@ -47,5 +55,94 @@ jobs:
           PYTHONPATH: src:pui89_models
         run: python -m unittest discover -s tests -v
 
+      - name: Audit 95-function implementation and coverage traceability
+        run: |
+          python -m py_compile tools/audit_ai_home_master_function_coverage.py tools/audit_ai_home_software_function_traceability.py
+          python tools/audit_ai_home_master_function_coverage.py > master-95-coverage-audit.json
+          python tools/audit_ai_home_software_function_traceability.py > software-95-traceability-audit.json
+          cat master-95-coverage-audit.json
+          cat software-95-traceability-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          coverage = json.loads(Path("master-95-coverage-audit.json").read_text())
+          trace = json.loads(Path("software-95-traceability-audit.json").read_text())
+          assert coverage["status"] == "PASS_TRACEABILITY_STRUCTURE_ONLY", coverage
+          assert coverage["master_count"] == coverage["coverage_count"] == coverage["covered_count"] == 95, coverage
+          assert coverage["implemented_count"] == 0 and coverage["test_pass_count"] == 0, coverage
+          assert trace["status"] == "PASS_TRACEABILITY_STRUCTURE_ONLY", trace
+          assert trace["master_count"] == trace["traceability_count"] == trace["covered_ids"] == 95, trace
+          print("PASS: all 95 master functions have source-aligned coverage and software traceability; no product PASS is inferred.")
+          PY
+
+      - name: Audit row-level CAD/BOM readiness (HOLD is expected for placeholders)
+        run: |
+          python -m py_compile engineering/one-person-build/audit_cad_bom_readiness.py
+          set +e
+          python engineering/one-person-build/audit_cad_bom_readiness.py > cad-bom-readiness.json
+          audit_status=$?
+          set -e
+          cat cad-bom-readiness.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("cad-bom-readiness.json").read_text(encoding="utf-8"))
+          assert report["status"] == "HOLD", report
+          assert report["manufacturing_release_authorized"] is False, report
+          assert report["bom_row_count"] == 10, report
+          assert report["assembly_instance_row_count"] == 10, report
+          assert report["placeholder_bom_rows"] == 10, report
+          assert report["bom_rows_requiring_action"] == 10, report
+          assert report["assembly_instance_rows_requiring_action"] == 10, report
+          assert report["validator_blocker_count"] > 0, report
+          print("PASS: row-level BOM/assembly audit exposes all 10 placeholders and preserves HOLD.")
+          PY
+          if [ "$audit_status" -ne 2 ]; then
+            echo "Expected CAD/BOM readiness HOLD exit code 2; got $audit_status"
+            exit 1
+          fi
+
+      - name: Audit integrated engineering gates (HOLD is expected until objective evidence closes them)
+        run: |
+          python -m py_compile engineering/one-person-build/audit_integrated_release_gates.py
+          set +e
+          python engineering/one-person-build/audit_integrated_release_gates.py > integrated-engineering-gate-audit.json
+          audit_status=$?
+          set -e
+          cat integrated-engineering-gate-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("integrated-engineering-gate-audit.json").read_text(encoding="utf-8"))
+          assert report["gate_count"] == 13, report
+          assert report["closed_gate_count"] == 0, report
+          assert report["partial_gate_count"] == 6, report
+          assert report["blocker_count"] > 0, report
+          assert report["status"] == "HOLD", report
+          print("PASS: 13-gate audit correctly reports 0 closed, 6 partial, 7 open/NOT RUN; HOLD is expected.")
+          PY
+          if [ "$audit_status" -ne 2 ]; then
+            echo "Expected engineering gate audit HOLD exit code 2; got $audit_status"
+            exit 1
+          fi
+
+      - name: Audit CAD release artifact inventory (HOLD is expected until source files exist)
+        run: |
+          python -m py_compile cad/ai_home_v0_2/audit_cad_release_artifacts.py
+          set +e
+          python cad/ai_home_v0_2/audit_cad_release_artifacts.py > cad-release-artifact-inventory.json
+          audit_status=$?
+          set -e
+          cat cad-release-artifact-inventory.json
+          if [ "$audit_status" -ne 0 ] && [ "$audit_status" -ne 2 ]; then
+            echo "Unexpected CAD artifact inventory exit code: $audit_status"
+            exit 1
+          fi
+          if [ "$audit_status" -eq 2 ]; then
+            echo "::warning::CAD release artifact inventory is HOLD; missing source artifacts are explicitly listed."
+          else
+            echo "::notice::All required file categories are present; technical validation and release approval are still required."
+          fi
+
       - name: Compile AI HOME source, tools, models and tests
-        run: python -m compileall -q src pui89_models tools tests
+        run: python -m compileall -q src pui89_models pui89_perception tools tests

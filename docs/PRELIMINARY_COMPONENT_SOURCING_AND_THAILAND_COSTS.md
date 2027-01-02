@@ -98,3 +98,52 @@ For each shortlisted part, obtain the exact commercial invoice description, manu
 - [ ] Perform supervised bench tests and safety review before mobile operation.
 
 **No purchases, supplier contacts, account registrations, downloads, installations or paid services are authorised by this research document.** All items remain PENDING or REJECT until their exact origin, technical fit and safety evidence are reviewed.
+
+
+## 7. Supplementary manufacturer research — 31 December 2026
+
+**Status: candidate discovery only. No exact part is selected, no supplier has been contacted, and no purchase or quotation is authorised.** These sources expand the candidate pool; they do not close the BOM, interface, COO or ownership gates.
+
+### 7.1 Taiwan motor candidates for engineering comparison
+
+| Manufacturer / family | Manufacturer-published evidence | Missing evidence before CAD/BOM selection | Disposition |
+|---|---|---|---|
+| Hennkwell Ind. Co., Ltd. — PK30V BLDC family (PK30VAS / PK30VAM variants) | Manufacturer identifies itself as a Taiwan-based geared-motor manufacturer and lists 12 V BLDC configurations, encoder/controller options and planetary gearbox data. For the 0260 motor code at 1:100 ratio, the published table lists 49 rpm / 4.93 kg-cm / 0.50 A for PK30VAS and 51 rpm / 6.82 kg-cm / 0.66 A for PK30VAM. The 1:100 gearbox entry lists 38 mm length, 15 kg-cm rated gearbox torque, 30 kg-cm momentary torque and 60% efficiency. | Exact orderable MPN/configuration; complete dimensional drawing and STEP; mass; continuous duty/thermal limits; braking behaviour and brake holding-vs-dynamic distinction; encoder electrical specification; controller details; exact manufacturing site and COO for supplied units; ownership/control evidence; official signed datasheet and lifecycle. | **HOLD — high-priority candidate for torque/speed comparison only; not selected.** |
+| One Motion Co., Ltd. — OM42P / 42 mm BLDC family | Company states its factory is in Taoyuan, Taiwan, describes mobile-robot/AMR use, all-metal planetary gears, encoder option, speed-control option and a claimed minimum 2,000-hour life for BLDC type. | Exact MPN, motor voltage, torque-speed/current curves, dimensions, mass, duty/thermal limits, encoder pinout, braking behaviour, official drawing/STEP, test basis for lifetime claim, exact supplied-unit COO and sub-tier/ownership evidence. | **HOLD — promising mobile-robot drive supplier; technical package incomplete.** |
+
+Manufacturer sources:
+- Hennkwell PK30V BLDC series: https://www.hennkwell.com.tw/en/product/PK30V,%2BPK38V%2Band%2BPK42V.html
+- One Motion company profile and factory location: https://www.onemotion.com.tw/
+
+**Engineering caution:** Hennkwell's published torque/speed values are candidate data, not a drive selection. The required wheel torque, speed, motor count and brake architecture cannot be determined until PUI89 closes the robot's total mass/payload, wheel diameter, drive topology, slope/threshold duty, target speed, stopping distance and safety requirements. Do not convert these family-level figures into a released MPN.
+
+### 7.2 European battery engineering candidate
+
+| Manufacturer | Manufacturer-published evidence | Missing evidence before battery design | Disposition |
+|---|---|---|---|
+| Advantelec, France — custom Li-ion pouch cells and packs | Company describes French battery manufacturing, a 1,300 m² French production facility, custom cells in 5–50 Ah formats, up to 350 Wh/kg, and custom battery-pack engineering for robotics/autonomous systems. It also states that electronic components and some production are internationally sourced. | Exact cell MPN/chemistry/datasheet; exact cell manufacturing site and lot COO; full cell traceability and sub-tier disclosures; voltage/current/C-rate/temperature limits; cycle-life conditions; exact pack MPN/configuration; BMS/charger design and protection data; UN 38.3 and applicable IEC 62133 evidence for the proposed cell/pack; mass, CAD and commercial terms. | **HOLD — candidate for a future battery engineering enquiry only; no pack or cell selected.** |
+
+Manufacturer source: https://www.advantelec.com/lithium-ion-homepage-1
+
+### 7.3 Screening decision and next input dependency
+
+1. Keep all three manufacturer families in the research-only candidate pool; none enters the approved BOM.
+2. PUI89 + GPT must first close drive topology, wheel geometry, target speed, payload, duty cycle, stopping/braking architecture, system voltage and measured/estimated subsystem power envelope with clearly labelled assumptions.
+3. Only then compare exact manufacturer configurations against torque-speed, current, thermal, mass, envelope, brake and service requirements.
+4. For batteries, do not request a pack design or select chemistry/capacity until the power tree, runtime target, peak/stall current, enclosure, mass budget and charging constraints are controlled.
+5. For every candidate, require actual manufacturing-site/COO and ownership/control evidence. Manufacturer headquarters or a Taiwan/France factory statement does not prove the origin of every supplied motor, cell, PCB, semiconductor or sub-tier component.
+6. Unknown, contradictory or unverified origin/control remains HOLD under PUI89's ZCOR-6 rule. No substitution or procurement is allowed.
+
+This supplement is a research update only; it does not change the product baseline, approve a supplier, authorise spending or close any engineering gate.
+
+
+## 8. Prototype 1 sourcing decision superseding preliminary low-cost research — 31 December 2026
+
+**Binding direction:** Prototype 1 shall use premium engineering-grade materials and components from the first build. This section supersedes any reading of the earlier public price snapshot or candidate list as a recommendation or approved Prototype 1 BOM. The price table is historical market research only.
+
+- DFRobot FIT0186: confirmed China-origin example; REJECT and do not reconsider for Prototype 1.
+- Raspberry Pi 5, Raspberry Pi Camera Module 3, ST evaluation board, Sha Yang Ye IG32E-100K and all other earlier candidates: NOT APPROVED. Their exact supplied-unit manufacturing site, lot COO, ownership/control and relevant sub-tier provenance were not established by the price snapshot. Keep HOLD unless the complete evidence and engineering qualification are later reviewed; do not treat them as selected prototype parts.
+- Hennkwell PK30V / One Motion OM42P motor families and Advantelec battery engineering: research candidates only, not selected. Exact orderable configuration, manufacturing site, COO, ownership/sub-tier and full technical package remain outstanding.
+- Any China-origin material, component, cell, PCB, cable, fastener, tool, equipment or manufacturing input is REJECT. Unknown/contradictory origin/control is HOLD.
+
+Use the controlled [Prototype 1 Premium Non-China Design Baseline](../engineering/prototype-1/AI_HOME_PROTOTYPE_1_PREMIUM_NON_CHINA_DESIGN_BASELINE_V1.0.md) and [Prototype 1 Premium Non-China BOM Register](../engineering/prototype-1/PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv) as the authoritative re-baseline. No catalogue price is an approved BOM value. No purchase, supplier contact or fabrication is authorized by this research update.

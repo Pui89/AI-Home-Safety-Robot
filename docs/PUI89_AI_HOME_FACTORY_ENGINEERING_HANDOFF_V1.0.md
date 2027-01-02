@@ -13,7 +13,7 @@ Assess a compact four-wheel indoor home-assistant robot for owner-authorised hom
 - No face identification. Owner-authorised sensing and privacy-by-design are mandatory.
 
 ## 3. Subsystems
-- Low-profile four-wheel chassis; factory to compare differential-drive and other justified arrangements. Do not assume omnidirectional movement.
+- Architecture A development candidate: two powered fixed wheels + two passive casters; preserve exactly four wheels. Do not default to four motors or omnidirectional drive. Factory may propose alternatives only with calculations and Founder approval; final axle positions and hardware interfaces remain provisional.
 - Frame, enclosure, wheel guards, bumpers, service panels, protected wiring and lifting/handling provisions.
 - Battery with BMS, fuse, overcurrent/short-circuit protection, charge connector, thermal monitoring and safe isolation. Chemistry, voltage and capacity TBD.
 - Local compute for AI plus motor/safety controller where required; essential stop and local control cannot depend on cloud.
@@ -67,3 +67,12 @@ Use the companion documents:
 - [Parallel execution tracker](AI_HOME_PARALLEL_EXECUTION_TRACKER_V1.0.csv)
 
 No supplier, workshop or technician is approved by this handoff. No external contact, purchase or production order is authorised.
+
+
+## 10. Prototype 1 premium Non-China re-baseline — binding factory instruction (31 December 2026)
+
+Prototype 1 is not a low-cost China-sourced proof-of-concept. The first physical build must use premium, engineering-grade, durable and serviceable materials/components that are intended to carry forward into the product architecture. Do not propose a China-origin substitute, unknown-origin stock, mixed-origin batch, or material downgrade to reduce the quotation. China-origin/control = REJECT; unknown/incomplete origin/control = HOLD. A Thai reseller or assembler does not establish COO.
+
+The factory must quote only against a controlled, Founder-approved revision of the [Prototype 1 Premium Non-China Design Baseline](../engineering/prototype-1/AI_HOME_PROTOTYPE_1_PREMIUM_NON_CHINA_DESIGN_BASELINE_V1.0.md) and [Prototype 1 Premium Non-China BOM Register](../engineering/prototype-1/PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv). For every item provide exact manufacturer/MPN, grade/specification, actual lot COO, manufacturing site, ownership/control and critical sub-tier provenance, official datasheet/certificate, mass, CAD/drawing, process, inspection and warranty. No substitutions without written Founder approval. No material, part, quantity, tolerance or country may be guessed.
+
+This instruction changes the design direction; it does not imply the premium BOM or CAD is complete, that any supplier is approved, or that a purchase/fabrication order is authorized. All lines remain HOLD pending evidence and design freeze.

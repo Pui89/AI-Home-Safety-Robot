@@ -65,3 +65,10 @@ Each item requires material/grade, density source, process, tolerance, finish, c
 Native CAD and linked files; STEP AP242; dimensioned PDF/DXF drawings; exploded assembly; complete BOM and instance register; schematics/PCB/harness/pinouts as applicable; material/process specifications; inspection plan; analysis and safety reports; assembly, commissioning, maintenance and service instructions; test and validation records; deviations/CAPA; SHA-256 manifest. All must share a compatible approved configuration revision.
 
 **Release decision: STOP / HOLD.** This baseline is an engineering control and architecture implementation, not a claim of complete CAD, validated product, qualified supplier, certified design or manufacturing readiness.
+
+
+## Prototype 1 premium Non-China design authority — 31 December 2026
+
+The Prototype 1 mechanical/electrical CAD and BOM must now be designed around the [Premium Non-China Design Baseline](../../engineering/prototype-1/AI_HOME_PROTOTYPE_1_PREMIUM_NON_CHINA_DESIGN_BASELINE_V1.0.md) and [Premium Non-China BOM Register](../../engineering/prototype-1/PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv). This supersedes any low-cost, China-origin or unverified-origin candidate assumption. Use engineering-grade materials with verified grade, manufacturing process, tolerance, finish, mass, COO, manufacturing site, ownership/control and critical sub-tier traceability. No material downgrade or supplier substitution without written Founder approval.
+
+Do not freeze geometry around generic placeholder dimensions. Exact component envelopes and material/process data must be evidenced before CAD closure. If the premium qualified components cannot fit the provisional 270 × 320 × 304 mm envelope while preserving safety, thermal management, privacy shutters, service access and structural performance, raise a controlled dimension-change proposal rather than reducing quality or clearances. Current CAD and procurement remain HOLD; this re-baseline is not evidence of a complete native assembly or approved manufacturing release.

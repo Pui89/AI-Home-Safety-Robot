@@ -59,3 +59,12 @@ Without those files, it is unsafe to fabricate an enclosure, add a 42 mm spacer,
 - [ ] EVT / manufacturing release approval.
 
 **Disposition: PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE.**
+
+## Revision identity control
+
+The R04 concept-reference geometry report (270 × 320 × 304 mm, 20 STEP solids) is a separate artifact from the Rev X2 exported STL (270 × 320 × 262 mm). The R04 result does not close the Rev X2 height discrepancy. Historical R05 and separate 35-solid QA records must also remain distinct until their source identity is proven. The controlling artifact matrix is [AI HOME CAD Artifact Reconciliation Register v1.0](AI_HOME_CAD_ARTIFACT_RECONCILIATION_REGISTER_V1.0.md).
+
+
+## Outstanding dimensional exception — explicit hold
+
+The Rev X2 exported STL record remains an **outstanding dimensional exception**: its recorded height is 262 mm against the provisional 304 mm owner target (42 mm short). The historical 3.13 mm discrepancy remains unassigned to an axis and exact source artifact. Neither value is silently corrected, scaled, padded or promoted to an approved geometry. Closure requires the authoritative native source, exact STEP read-back and controlled measurement evidence.

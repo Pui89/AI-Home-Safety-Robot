@@ -55,6 +55,12 @@ class HFVisionAdapterTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 hf_vision.detect_objects(None, ["", "  "])
 
+    def test_both_model_loaders_are_local_cache_only_by_default(self):
+        source = Path(hf_vision.__file__).read_text(encoding="utf-8")
+        self.assertEqual(source.count("local_files_only=local_only"), 4)
+        self.assertIn("def load_dpt_hybrid", source)
+        self.assertIn("def load_owlv2", source)
+
     def test_adapter_keeps_outputs_as_reviewable_proposals(self):
         source = Path(hf_vision.__file__).read_text(encoding="utf-8")
         self.assertIn("MODEL_PROPOSAL_REQUIRES_REVIEW", source)

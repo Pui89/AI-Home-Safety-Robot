@@ -28,7 +28,7 @@ All six PUI89 products remain active in the portfolio. This priority changes exe
 | Complete mass | 4–6 kg including battery and all installed hardware | Design target |
 | Maximum complete mass | 10 kg including battery and all installed hardware | Design ceiling, not a target |
 | Payload | TBD after structural, traction, braking and stability calculations | NOT VERIFIED |
-| Drive layout | Evaluate the lowest-risk, lowest-mass practical architecture; do not assume four powered wheels or omnidirectional drive | OPEN |
+| Drive layout | Architecture A selected as engineering-development candidate: two powered fixed wheels + two passive casters; exactly four wheels total. Rear-drive/front-caster reference layout only; dimensions and hardware interfaces remain provisional. | SELECTED CANDIDATE / NOT FROZEN |
 | Compute and sensors | Exact manufacturer, model, revision, datasheet, interfaces, lifecycle and origin must be evidenced | NOT SELECTED / NOT VERIFIED |
 | Operating mode | Indoor, supervised, low speed during initial mobility validation | Proposed operating constraint |
 
@@ -195,3 +195,10 @@ AI HOME is the first PUI89 product to target a verified physical prototype. Coco
 Nominal design target: **270 × 320 × 304 mm (W × D × H)**; complete mass target 4–6 kg including battery and installed hardware; maximum design ceiling 10 kg; payload TBD. These are not measured results. Rev X2 exported STL measures **270 × 320 × 262 mm**, 42 mm below target height; resolve the geometry discrepancy and reconcile native CAD, assembly instances and BOM before design freeze.
 
 Area planning target: **150 m² per robot per accessible floor**, calculated independently for each floor with `ceil(floor_area_m2 / 150)`. One robot is assigned to one floor only; a large floor may require multiple robots. This is an unvalidated target, not a coverage guarantee. Physical 50/100/150 m² trials are NOT RUN. See [controlled baseline](AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md).
+
+
+## 10. Prototype 1 premium Non-China direction — 31 December 2026
+
+Prototype 1 is re-based to premium engineering-grade materials and components from the first physical build. Do not build a low-cost China-sourced prototype for later replacement. China-origin materials/components/production inputs or China-controlled supply chains are REJECT; unknown/incomplete COO, manufacturing site, ownership/control or critical sub-tier provenance is HOLD. All components must be selected for engineering performance, durability, safety, serviceability and lifecycle, not lowest catalogue price.
+
+The controlling design input is [AI HOME Prototype 1 Premium Non-China Design Baseline](../engineering/prototype-1/AI_HOME_PROTOTYPE_1_PREMIUM_NON_CHINA_DESIGN_BASELINE_V1.0.md), with its [line-by-line BOM register](../engineering/prototype-1/PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv). Rework mechanical/electrical architecture and CAD against qualified exact MPNs and material grades. No exact part, material supplier, price or manufacturing process is approved by this direction alone. No purchase or factory build is authorized; all lines remain HOLD until evidence and Founder approval.

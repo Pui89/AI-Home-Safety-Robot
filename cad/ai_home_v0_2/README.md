@@ -33,3 +33,14 @@
 Nominal target: **270 × 320 × 304 mm (W × D × H)**; complete mass target **4–6 kg**, maximum design ceiling **10 kg**, payload TBD. These are not measured results. Rev X2 exported STL is **270 × 320 × 262 mm**, 42 mm below nominal height; resolve and re-export before design freeze. No physical-component assembly, validated BOM or manufacturing release is established.
 
 Area planning target: **150 m² per robot per accessible floor**. Each robot is assigned to one floor only; one floor may require multiple robots. This is unvalidated planning arithmetic; physical 50/100/150 m² trials are NOT RUN. See [controlled baseline](../../docs/AI_HOME_CONTROLLED_PRODUCT_DIMENSIONS_AND_AREA_CAPACITY_BASELINE_V1.0.md) and [pre-EVT gate review](../../docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md).
+
+
+## Release artifact inventory
+
+Run:
+
+```bash
+python cad/ai_home_v0_2/audit_cad_release_artifacts.py
+```
+
+Exit code 2 and status `HOLD` mean one or more required factory-release artifact categories are absent. Even when all files are present, the tool reports only `PRESENT_REQUIRES_TECHNICAL_VALIDATION`; it does not approve CAD, electrical design, suppliers, manufacturing or EVT.

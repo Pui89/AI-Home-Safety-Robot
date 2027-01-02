@@ -2,11 +2,11 @@
 
 **Product:** AIH-X1-001 · **Engineering baseline:** Rev X1  
 **Decision date:** 29 December 2026  
-**Status:** CONTROLLED TARGET / DESIGN FREEZE HOLD
+**Status:** CONTROLLED NOMINAL ENVELOPE / DESIGN FREEZE HOLD
 
 ## 1. Single controlled statement
 
-The current owner-defined product envelope target is **W 270 × D 320 × H 304 mm**.
+The current owner-defined single nominal product envelope target is **W 270 × D 320 × H 304 mm**, configuration `AIH-ENV-270-320-304` in `cad/AI_HOME_MASTER_ENVELOPE.json`. All active reference CAD generators must consume this same configuration.
 
 This is a **provisional product target**, not a validated optimum, measured prototype dimension, approved native CAD assembly, or manufacturing release. Do not describe it as a frozen or verified physical specification.
 
@@ -29,7 +29,7 @@ The dimensions were carried forward as the owner target in the Rev X1 engineerin
 ## 4. Required closure evidence
 
 1. Reconcile source native CAD, assembly tree, STEP exports and revision/checksums.
-2. Rebuild or revise the actual assembly to the approved target only after packaging trade study.
+2. Rebuild or revise the actual assembly to the single controlled nominal target only after source CAD intake and packaging trade study.
 3. Verify component fit, clearances, wheel sweep, service access, cable routing and thermal paths.
 4. Verify mass budget, centre of gravity, wheel loads, stability and structural load paths.
 5. Correct W/D/H datums and all orthographic drawings; ensure front/side/top views use consistent axes.

@@ -2,12 +2,46 @@
   "document": "PUI89 AI HOME envelope CAD study v0.1",
   "status": "GEOMETRY_SMOKE_TEST_PASS__REFERENCE_ENVELOPE_ONLY",
   "units": "mm",
-  "source_dimensions": "reported R05 reference bbox; not source native CAD",
-  "expected_bbox_mm": {"x_mm": 260.0, "y_mm": 315.0, "z_mm": 334.0},
-  "step_roundtrip_bbox_mm": {"x_mm": 260.0, "y_mm": 315.0, "z_mm": 334.0},
+  "source_dimensions": "cad/AI_HOME_MASTER_ENVELOPE.json",
+  "configuration_id": "AIH-ENV-270-320-304",
+  "expected_bbox_mm": {
+    "x_mm": 270,
+    "y_mm": 320,
+    "z_mm": 304
+  },
+  "step_roundtrip_bbox_mm": {
+    "x_mm": 270,
+    "y_mm": 320,
+    "z_mm": 304
+  },
   "solid_count": 1,
   "geometry_valid": true,
-  "step_sha256": "c4d40dd36d48b8da2be7180e240a0c9162a09b9a8b091ebec444fb04d3d6d1ed",
-  "not_represented": ["chassis", "wheels", "motors", "battery", "BMS", "compute", "sensors", "wiring", "connectors", "fasteners", "guards", "dock"],
-  "not_verified": ["component fit", "interference", "clearance", "tolerance stack", "mass", "centre of gravity", "stability", "manufacturability", "one-person assembly", "physical safety"]
+  "step_sha256": "aa06aec293faa369ede184d28a9fb37b8f579d00dfda8f179c65a50d8dd94c99",
+  "not_represented": [
+    "chassis",
+    "wheels",
+    "motors",
+    "battery",
+    "BMS",
+    "compute",
+    "sensors",
+    "wiring",
+    "connectors",
+    "fasteners",
+    "guards",
+    "dock"
+  ],
+  "not_verified": [
+    "component fit",
+    "interference",
+    "clearance",
+    "tolerance stack",
+    "mass",
+    "centre of gravity",
+    "stability",
+    "manufacturability",
+    "one-person assembly",
+    "physical safety"
+  ],
+  "release": "REFERENCE_ONLY_NOT_FOR_MANUFACTURE"
 }

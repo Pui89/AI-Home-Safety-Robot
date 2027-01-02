@@ -7,6 +7,8 @@
 
 ## 1. Current roadmap position
 
+**Active preparation constraint:** Phase 1 is zero-cost internal preparation only. No factory/supplier/lab contact, capability or price inquiry, RFQ, NDA, CAD disclosure, purchase, paid design, prototype fabrication or EVT is authorized. Prototype 1 must maximize implementation of the complete 95-function master register; no more than three functions may be formally deferred after evidence-based feasibility review and Founder approval. The three F01–F03 entries are capability groups, not a function cap. See `engineering/prototype-1/AI_HOME_PROTOTYPE_1_MASTER_FUNCTION_REGISTER_V1.0.md`.
+
 The project is in **Pre-EVT: Rev X1 integrated engineering baseline closure, with partial Rev X2 mechanical development**. A Rev X2 file label is a revision identifier, not proof that Rev X1 is closed or Rev X2 has passed design verification.
 
 | Roadmap gate | Current disposition | Evidence / remaining closure |
@@ -27,7 +29,7 @@ The project is in **Pre-EVT: Rev X1 integrated engineering baseline closure, wit
 | Product requirements / PRD | DOCUMENTED / OPEN | Freeze operating domain, measurable acceptance criteria, exclusions and traceability to tests. | G1 |
 | System architecture | DOCUMENTED / IMPLEMENTATION NOT VERIFIED | Controlled interface contracts, timing, data quality, failure modes and subsystem integration evidence. | G1–G3 |
 | Mechanical CAD | SOURCE CLOSURE HOLD | Native master assembly and linked parts unavailable in inspected default-branch tree; geometry and BOM cannot be reconciled. | G2–G3 |
-| Mobility / stopping | ARCHITECTURE ONLY | Exact motors, gearboxes, wheels, braking/stop method, torque/current/thermal calculations and tests. | G2–G6 |
+| Mobility / stopping | ARCHITECTURE A DEVELOPMENT CANDIDATE | Two powered fixed wheels + two passive casters (four wheels total); exact motors, gearboxes, caster swivel/fork, braking/stop method, torque/current/thermal calculations and tests remain HOLD. | G2–G6 |
 | BOM / procurement | ALL PLACEHOLDERS HOLD | Exact MPN, manufacturer, factory, mass, datasheet, price, lifecycle, origin and ownership evidence. | G2–G7 |
 | Non-China supply chain | NOT VERIFIED | Country-of-origin and manufacturing-site evidence for every part/material/process input; ownership/control screening. | G2–G7 |
 | Battery / power / charging | HOLD | Pack/cell/BMS/charger selection, protection architecture, energy budget, wiring, thermal and fault analysis. | G2–G6 |
@@ -53,6 +55,23 @@ The project is in **Pre-EVT: Rev X1 integrated engineering baseline closure, wit
 4. `engineering/one-person-build/MASTER_BOM.csv` contains 10 subsystem placeholders, all HOLD; no exact manufacturer part numbers or verified origins.
 5. `docs/VERIFICATION_AND_VALIDATION_PLAN.md` is a planned test strategy, not executed product validation.
 6. The area coverage verification plan lists all 50/100/150 m² trials as NOT RUN.
+
+
+### Latest release-artifact inventory (GitHub Actions audit)
+
+The latest completed release-artifact inventory on the previously verified PR head reports **zero files** in each of these required release categories:
+
+- Native FreeCAD master assembly (.FCStd)
+- Controlled STEP release exports
+- Per-part mesh exports
+- Editable 2D drawings
+- Controlled 2D drawing PDFs
+- KiCad schematic
+- KiCad PCB
+
+The three regenerated reference envelope sets are not substitutes for these missing release artifacts. The R04 reference set contains 20 conceptual solids, while the Rev X1 and v0.1 smoke tests are single envelope solids. None establishes a complete physical robot assembly.
+
+The integrated release audit remains **13 gates / 0 closed / 6 partial / 7 HOLD or NOT RUN**, with 13 blockers. The audit itself validates register completeness and evidence-reference syntax; it does not independently fetch evidence or execute FEA, electrical, supplier, safety or physical tests.
 
 These are repository-snapshot findings. They do not prove that files do not exist outside the inspected repository or branches.
 
@@ -101,14 +120,62 @@ Plan one robot per accessible indoor floor for up to 150 m² per robot per floor
 วางแผน 1 เครื่องต่อพื้นที่ภายในอาคารที่เข้าถึงได้ 150 m² ต่อชั้น คำนวณแยกแต่ละชั้นด้วย `ceil(floor_area_m2 / 150)` ตัวอย่าง: 1 ชั้น 100 m² → 1 เครื่อง; 2 ชั้น ชั้นละ 100 m² → รวม 2 เครื่อง (ชั้นละ 1); 1 ชั้น 300 m² → 2 เครื่องในชั้นเดียวกัน เครื่องหนึ่งรับผิดชอบชั้นเดียว ชั้นใหญ่กว่าอาจต้องใช้หลายเครื่อง เป้าหมายนี้ยังไม่ได้ทดสอบยืนยัน ไม่ใช่ผลครอบคลุมหรือคำรับประกัน การทดสอบจริง 50/100/150 m² ยัง NOT RUN สื่อสาธารณะ/สื่อขายต้องระบุข้อจำกัดนี้ และห้ามกล่าวอ้างว่าพิสูจน์หรือรับประกันพื้นที่ 150 m² แล้ว
 
 
-## Software verification update — 29 December 2026
+## Software and requirements verification update — 31 December 2026
 
-- AI HOME main commit after PR #192: `b5d07e17f5a21f550f43fe1f485490cdd140fd40`.
-- The complete checked-in AI HOME Python unit suite executed on GitHub Actions: **44/44 tests PASS**.
-- `python -m compileall -q src pui89_models tools tests`: **PASS**.
-- Repository quality audit and security baseline: **PASS**.
-- The full unit-test workflow is now retained in `.github/workflows/ai-home-full-unit-tests.yml` and runs on relevant pull requests and main pushes.
+**Exact verified source head before this update:** `2071d214e2913bc13c9107276ab753b38be2009e` on PR #207 (OPEN / DRAFT / UNMERGED).
 
-**Interpretation:** These are software-source verification results only. They do not verify FreeCAD native geometry, component fit, BOM identity, non-China COO, ownership, mass/CoG, stability, drive/braking, battery, electrical, thermal, sensors, privacy shutter, ROS 2/Gazebo model fidelity, area coverage or any physical safety function.
+All six workflows succeeded on that exact head:
+- Full Unit Test Suite: 166/166 PASS; integrated gate audit and CAD artifact inventory both ran and correctly retained HOLD (run [53002499161](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499161)).
+- Controlled Component Input Package: 15/15 validator tests PASS; submitted package remains HOLD with 0 component, 0 interface and 0 evidence rows, plus 3 blockers (run [53002499146](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499146)).
+- R04 Reference CAD: SUCCESS for reference geometry only — 20 solids, 190 static pairs, 0 collisions, 0 clearance failures, minimum non-contact clearance 3.22 mm; two powered-wheel drive interfaces and two passive-caster interfaces remain HOLD (run [53002499163](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499163)).
+- Shared AI Core adapter SUCCESS (run [53002499156](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499156)).
+- Static security baseline SUCCESS, not penetration testing (run [53002499191](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499191)).
+- Repository quality gate SUCCESS (run [53002499168](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53002499168)).
 
-**Gate decision unchanged:** PRE-EVT / NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE. The 13 CAD inputs remain HOLD; the BOM and assembly instance registers still contain 10 subsystem placeholders each; no item is APPROVED/RELEASED; the Rev X2 42 mm height discrepancy remains open; physical EVT remains NOT STARTED.
+The MFR-001–MFR-095 inventory has 95 ordered function rows and a separate 95-row traceability crosswalk. Disposition: 74 PLANNED — P1, 7 INTEGRATION REQUIRED, 12 RESEARCH / FEASIBILITY, 1 OUT OF SCOPE / PROHIBITED, and 1 microphone-dependent conditional requirement. All 95 remain NOT_VERIFIED / NOT_DECIDED; blank evidence and Founder approval references are intentional. A verification-method field is being added per function; it defines future test protocols and is not a test result.
+
+**Interpretation:** These are software-source and reference-geometry verification results only. They do not verify FreeCAD native geometry, component fit, BOM identity, non-China COO, ownership, mass/CoG, stability, drive/braking, battery, electrical, thermal, sensor performance, physical privacy shutter, ROS 2/Gazebo model fidelity, area coverage or any physical safety function.
+
+**Gate decision unchanged:** PRE-EVT / NOT READY FOR EVT BUILD / NOT FOR MANUFACTURE. The integrated 13-gate audit remains 0 closed, 6 partial, 7 HOLD/NOT RUN and 13 blockers. The component/BOM inputs remain unapproved; Rev X2's 42 mm height discrepancy remains open; physical EVT remains NOT STARTED.
+
+## Latest software reference and exact-head Fast Track update — 1 January 2027
+
+**Exact PR #207 head:** `c30ee2945a177343f3e91e9b95bc28edd994b4b9` — OPEN / DRAFT / UNMERGED.
+
+Added dependency-free software reference layers:
+- `src/pui89_home/observation.py`: schema, provenance flags, timestamp ordering/freshness, finite numeric values, uncertainty, declared sensor health and calibration checks; invalid/unsupported inputs HOLD.
+- `src/pui89_home/privacy.py`: per-camera fail-closed policy; closed/unknown/faulted shutter, uncertain/active/faulted capture inhibit, missing independent inhibit or missing owner physical-open confirmation BLOCK. Even a complete software precheck never authorizes capture.
+- `src/pui89_home/review_events.py`: evidence-linked severity, human-review, acknowledgement and dismissal reference objects; in-memory only.
+- Regression suite: `tests/test_ai_home_software_reference_layers.py`; scope and non-claims: `docs/AI_HOME_SOFTWARE_REFERENCE_LAYERS_V1.0.md`.
+
+Exact-head GitHub Actions: **6/6 SUCCESS**.
+- Full Unit Test Suite: **215/215 PASS**, compileall PASS; 13-gate audit intentionally HOLD (0 closed, 6 partial, 7 HOLD/NOT RUN, 13 blockers). [Run 53012218978](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012218978).
+- Controlled Component Input Package: 15 package-contract + 13 provenance tests PASS; actual production package HOLD (0 component, 0 interface, 0 evidence rows; 3 blockers). [Run 53012218968](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012218968).
+- R04 reference CAD: SUCCESS for reference geometry only (20 reference solids, 190 static pairs, 0 collisions, 0 clearance-fail pairs, 3.22 mm minimum non-contact clearance); two powered-wheel drive interfaces and two passive-caster interfaces remain unverified. [Run 53012219084](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012219084).
+- Shared AI Core adapter: 8 adapter + 3 shared-core tests PASS. [Run 53012219011](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012219011).
+- Static repository security baseline SUCCESS, not penetration testing. [Run 53012218977](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012218977).
+- Repository quality gate SUCCESS. [Run 53012219186](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53012219186).
+
+**Function status:** MFR-001–MFR-095 remain NOT_VERIFIED / NOT_DECIDED. The new code provides software-only reference behavior for parts of the observation, privacy and human-review domains; it does not connect to sensors, cameras, shutters, storage, notifications, motors or other hardware. No MFR row is promoted to IMPLEMENTED or VERIFIED. Physical and product evidence remains outstanding.
+
+**Engineering status remains PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE.** No phase change or physical activity is authorized.
+
+
+## Additional software supervision increment — 1 January 2027
+
+Code baseline: `0104b35aa40940c0471de43f32b593a06aa4930b`.
+
+Added `src/pui89_home/supervision.py` for configurable same-unit sensor disagreement assessment, calibration due-date status, heartbeat freshness, threshold-based informational environmental-change review, and declared software startup self-checks. Added `tests/test_ai_home_supervision.py`. Malformed units, invalid/missing thresholds, boolean-as-number values, non-finite/overflowing numbers and invalid/future/stale timestamps fail closed. These functions do not calibrate sensors, verify hardware watchdogs, operate startup/power controls, detect actual hazards, or authorise movement.
+
+Related function areas include MFR-016–MFR-018, MFR-029, MFR-031, MFR-045, MFR-048, MFR-068, MFR-071, MFR-089 and MFR-090. This is software-reference coverage only. **All MFR-001–MFR-095 remain NOT_VERIFIED / NOT_DECIDED**; no product-level status is promoted.
+
+The exact code baseline's Full Unit Test Suite reports **244 tests PASS** and compileall PASS; the 13-gate engineering audit remains correctly HOLD (0 closed, 6 partial, 7 HOLD/NOT RUN, 13 blockers). Full Fast Track results are recorded on PR #207 after completion of all six workflows.
+
+
+## Architecture A mobility update — 2 January 2027
+
+Founder-selected engineering-development candidate: exactly four wheels, comprising two powered fixed wheels and two passive caster wheels. The R04 reference layout uses a rear powered axle and front passive casters. Wheelbase is 200 mm and track is 240 mm; these are provisional CAD reference dimensions, not frozen manufacturing dimensions.
+
+The R04 workflow [#53203832441](https://github.com/Pui89/AI-Home-Safety-Robot/actions/runs/53203832441) passed on PR #206 head 7fd7f7b86349da3110d1233b661911671176fa86: 20 reference parts, 190 static pairs, zero collisions, zero clearance failures, 3.22 mm minimum non-contact clearance, and valid generated URDF XML. Separate audits confirmed two powered-wheel interfaces and two caster-mount interfaces remain mechanically unmodeled and HOLD. The full AI HOME unit suite passed 846 tests on the same head.
+
+The 13-gate engineering audit remains HOLD (0 closed, 6 partial, 7 open/NOT RUN; 13 blockers). The 10 placeholder BOM rows remain HOLD. No native FreeCAD master assembly, exact motor/gearbox/caster MPN, manufacturer drawings, FEA, physical EVT, procurement or manufacturing release is established.

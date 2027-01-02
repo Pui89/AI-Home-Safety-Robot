@@ -9,20 +9,52 @@
     "Z": "height from floor datum Z=0"
   },
   "provisional_owner_target_mm": {
-    "width_x_mm": 270.0,
-    "depth_y_mm": 320.0,
-    "height_z_mm": 304.0
+    "width_x_mm": 270,
+    "depth_y_mm": 320,
+    "height_z_mm": 304
   },
   "step_roundtrip_bbox_mm": {
-    "width_x_mm": 270.0,
-    "depth_y_mm": 320.0,
-    "height_z_mm": 304.0
+    "width_x_mm": 270,
+    "depth_y_mm": 320,
+    "height_z_mm": 304
   },
   "solid_count": 1,
   "geometry_valid": true,
   "datum_check": "PASS",
-  "step_sha256": "dbf11b867c7b3ca3b3fe81b5f93478e71aa9bc419dde163fbfd58ab056963ab1",
-  "not_represented": ["chassis", "wheels", "motors", "gearboxes", "battery", "BMS", "compute", "sensors", "wiring", "connectors", "fasteners", "guards", "dock", "payload"],
-  "not_verified": ["native FreeCAD assembly", "component fit", "interference", "clearance", "tolerances", "mass", "centre of gravity", "stability", "strength", "thermal", "electrical safety", "mobility", "manufacturability", "physical safety", "coverage"],
-  "release": "HOLD_NOT_FOR_MANUFACTURE"
+  "step_sha256": "08e40fefb033a4a3dd92fdd0bcbea0acc3164abea7ccf47923bd8408e01897ae",
+  "not_represented": [
+    "chassis",
+    "wheels",
+    "motors",
+    "gearboxes",
+    "battery",
+    "BMS",
+    "compute",
+    "sensors",
+    "wiring",
+    "connectors",
+    "fasteners",
+    "guards",
+    "dock",
+    "payload"
+  ],
+  "not_verified": [
+    "native FreeCAD assembly",
+    "component fit",
+    "interference",
+    "clearance",
+    "tolerances",
+    "mass",
+    "centre of gravity",
+    "stability",
+    "strength",
+    "thermal",
+    "electrical safety",
+    "mobility",
+    "manufacturability",
+    "physical safety",
+    "coverage"
+  ],
+  "release": "HOLD_NOT_FOR_MANUFACTURE",
+  "configuration_id": "AIH-ENV-270-320-304"
 }

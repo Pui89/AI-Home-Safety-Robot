@@ -95,7 +95,7 @@ PUI89 prioritises open-source software, transparent licensing, reproducible work
 
 ## Project overview
 
-**PUI89 AI HOME** is an indoor, four-wheel assistant concept for home-condition awareness and everyday support. The project is software-first and evidence-led.
+**PUI89 AI HOME** is an indoor, four-wheel assistant concept for home-condition awareness and everyday support. Architecture A (two powered fixed wheels + two passive casters) is the selected engineering-development candidate, not a frozen production design. The project is software-first and evidence-led.
 
 - **Stage:** early software foundation and product requirements; no completed robot or real sensor integration is established.
 - **Purpose:** help residents notice changes, understand evidence and decide when human attention is needed.
@@ -119,7 +119,7 @@ The revised compact form factor is a **proposed design target**, subject to CAD,
 | Complete robot mass | **4–6 kg target**, including battery and all installed hardware |
 | Maximum complete robot mass | **10 kg design ceiling**, including battery and all installed hardware |
 | Payload | **TBD**; define after structural, traction, braking and stability calculations |
-| Mobility | Four wheels; indoor use |
+| Mobility | Architecture A candidate: 2 powered fixed wheels + 2 passive casters; exactly 4 wheels total; indoor use |
 
 The external dimensions include the wheels, fixed sensor housing and all permanent external features. Robot mass includes the chassis, enclosure, wheels, motors, battery/BMS, computer, sensors, wiring, connectors, fasteners and guards; payload is accounted for separately.
 
@@ -177,6 +177,7 @@ Support household safety awareness without presenting AI HOME as a medical devic
 - No facial recognition or identity profiling by default. Use temporary, session-limited tracking only when necessary and authorized.
 - Do not label a person as an intruder or criminal based solely on appearance, presence or an AI score. Distinguish an observed event from an interpretation.
 - Minimise indoor audio/video collection; provide clear owner controls for camera/microphone activation, access permissions, retention and deletion.
+- **Mandatory per-camera hardware privacy:** Every image-capturing camera must have its own dedicated, manually operated physical lens shutter. A shared cover is not sufficient for multiple cameras. Each camera must also have an independent hardware capture-inhibit path; software disable alone is insufficient. A closed shutter or uncertain/faulted shutter state must fail closed and block capture, visual processing, recording, storage, transmission and remote viewing for that camera. AI, software, voice, apps, automation and remote operators must never open a shutter.
 - Do not expose private camera footage, floor plans, detailed security configurations, access credentials or resident routines in public documentation.
 - Do not autonomously lock or unlock doors, operate barriers, disable alarms, control breakers/valves/appliances, pursue or physically restrain people.
 - Certified smoke, fire, carbon-monoxide, gas and electrical protection devices remain primary. AI must not delay evacuation or emergency procedures.
@@ -1068,13 +1069,6 @@ Priorities: sensor-fusion evaluation; safe navigation around doors, lifts and co
 This 4D visual is a **concept storyboard**: a product/system concept shown across four ordered states (3D concept + time dimension). It is not a literal fourth spatial dimension, animated simulation, measured trajectory, physical prototype or verified performance result. The sequence communicates the intended workflow only; hardware geometry, timing, sensor behaviour and performance remain subject to engineering design and validation. See the labels in the image: **CONCEPT VISUALIZATION — NOT VALIDATED TEST EVIDENCE**.
 
 
-## 4D Product Visualization — Concept Sequence
-
-![PUI89 AI HOME 4D time-sequenced concept visualization](docs/images/pui89-home-4d-concept-sequence.svg)
-
-This 4D visual is a **concept storyboard**: a product/system concept shown across four ordered states (3D concept + time dimension). It is not a literal fourth spatial dimension, animated simulation, measured trajectory, physical prototype or verified performance result. The sequence communicates the intended workflow only; hardware geometry, timing, sensor behaviour and performance remain subject to engineering design and validation. **CONCEPT VISUALIZATION — NOT VALIDATED TEST EVIDENCE.**
-
-
 ## Recommended next milestone — privacy-first indoor awareness
 
 Keep the first AI HOME use case narrow: owner-authorised awareness in a defined indoor area, not a general-purpose emergency or surveillance system.
@@ -1156,3 +1150,16 @@ The product adopts the [PUI89 Free CAD Master Standard](docs/PUI89_FREE_CAD_MAST
 - [Pre-EVT integrated engineering gate review](docs/AI_HOME_PRE_EVT_INTEGRATED_ENGINEERING_GATE_REVIEW_2026-12-29.md)
 
 **Current gate:** PRE-EVT / NOT READY FOR EVT / NOT FOR MANUFACTURE. No validated BOM, approved non-China component origin evidence, physical prototype, field coverage result, safety test pass or conformity certification is claimed.
+
+
+## Prototype 1 — Premium Non-China engineering baseline (31 December 2026)
+
+**Founder direction:** Prototype 1 is to be engineered as a premium, durable, serviceable product from the first physical build. Do not create a low-cost China-sourced prototype for later replacement. China-origin materials/components/production inputs and China-controlled supply chains are REJECT; unknown or incomplete origin/control is HOLD. Brand nationality, reseller location or Thai final assembly is not proof of COO. No material or component is approved until exact MPN/grade, manufacturing site, lot COO, ownership/control, critical sub-tier provenance and engineering evidence are verified.
+
+- [Prototype 1 Premium Non-China Design Baseline](engineering/prototype-1/AI_HOME_PROTOTYPE_1_PREMIUM_NON_CHINA_DESIGN_BASELINE_V1.0.md)
+- [Prototype 1 Premium Non-China BOM Register](engineering/prototype-1/PROTOTYPE_1_PREMIUM_NON_CHINA_BOM.csv)
+- [Prototype 1 Master Function Register — maximize implemented functions; no more than three approved deferrals](engineering/prototype-1/AI_HOME_PROTOTYPE_1_MASTER_FUNCTION_REGISTER_V1.0.md)
+
+- [Prototype 1 Gap Audit & Function-to-System Traceability Matrix](engineering/prototype-1/AI_HOME_PROTOTYPE_1_GAP_AUDIT_AND_TRACEABILITY_MATRIX_V1.0.md) — maps all 95 functions to subsystem interfaces, BOM groups and verification evidence; requirements only, not implementation proof.
+
+This baseline is design authority for Prototype 1 material/sourcing decisions. It does not claim that the BOM, supplier selection, CAD geometry or physical prototype is complete. All lines remain HOLD until evidenced and approved. No purchase or manufacturing is authorized.

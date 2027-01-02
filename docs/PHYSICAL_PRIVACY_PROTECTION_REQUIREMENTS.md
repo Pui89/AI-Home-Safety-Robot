@@ -8,11 +8,11 @@
 
 AI HOME should support useful home-awareness functions while minimising collection of private household imagery. The default operating profile is text-first and privacy-first: process only the minimum visual input needed for an explicitly enabled task, keep frames transient in memory, and do not persist routine indoor images or video.
 
-A software label, app toggle or status LED alone is not proof that the optical path is physically blocked. The product must provide a visible, mechanical barrier over every camera aperture and an independent means to disable camera capture.
+A software label, app toggle or status LED alone is not proof that the optical path is physically blocked. Every image-capturing camera must have its own visible, mechanical barrier; one shared shutter for multiple cameras is prohibited. Each camera must also have its own independent hardware capture-inhibit path, separate from software permissions.
 
 ## 2. Required user controls
 
-**Selected control concept: manual-only sliding lens cover.** The owner or an authorised person must physically slide the opaque cover at the robot body to open or close the lens. The shutter is not motorised and has no software-, app-, network-, voice-, agent- or model-controlled opening mechanism. This is a design requirement, not a claim that hardware already exists.
+**Selected control concept: one manual-only sliding opaque lens cover per camera.** The owner or an authorised person must physically slide that camera's dedicated cover at the robot body to open or close its lens. A common cover across multiple cameras is not acceptable. The shutter is not motorised and has no software-, app-, network-, voice-, agent- or model-controlled opening mechanism. This is a design requirement, not a claim that hardware already exists.
 
 | ID | Requirement | Acceptance evidence | Status |
 |---|---|---|---|
@@ -25,13 +25,19 @@ A software label, app toggle or status LED alone is not proof that the optical p
 | HOME-PRIV-007 | No remote command, agent, model or network request may open the physical shutter. Opening requires deliberate local physical action by the owner or authorised person. | Interface/API threat review and remote-command rejection test. | PROPOSED |
 | HOME-PRIV-008 | The enclosure must cover all optical camera apertures; no secondary or auxiliary camera may remain active in Privacy Mode. | Hardware inventory and physical inspection. | PROPOSED |
 | HOME-PRIV-009 | Camera privacy state must be visible both on-device and in the local interface, with wording that distinguishes physical confirmation from software request. | UI/state tests for OPEN, CLOSED and UNKNOWN. | PROPOSED |
-| HOME-PRIV-010 | Camera shutter state must not be represented as microphone mute. Microphone capture requires its own independent physical control and status. | Hardware/UI inspection and audio-input tests. | PROPOSED |\n| HOME-PRIV-011 | The shutter must be opened and closed only by direct manual operation of the physical slider at the robot; no motor, servo, solenoid or other powered actuator may move the cover. | Physical design inspection and attempted software/remote-actuation tests. | PROPOSED |\n| HOME-PRIV-012 | The slider must provide distinct tactile end positions/detents and a high-contrast position marker mechanically linked to the opaque cover; the marker must not be independently software-controlled. | Mechanical inspection and repeated-cycle usability/wear tests. | PROPOSED |
+| HOME-PRIV-010 | Camera shutter state must not be represented as microphone mute. Microphone capture requires its own independent physical control and status. | Hardware/UI inspection and audio-input tests. | PROPOSED |
+| HOME-PRIV-011 | The shutter must be opened and closed only by direct manual operation of the physical slider at the robot; no motor, servo, solenoid or other powered actuator may move the cover. | Physical design inspection and attempted software/remote-actuation tests. | PROPOSED |
+| HOME-PRIV-012 | The slider must provide distinct tactile end positions/detents and a high-contrast position marker mechanically linked to the opaque cover; the marker must not be independently software-controlled. | Mechanical inspection and repeated-cycle usability/wear tests. | PROPOSED |
+| HOME-PRIV-013 | Every image-capturing camera must have one dedicated opaque manual physical shutter; shared shutters are prohibited. | Camera inventory mapped one-to-one to shutter IDs; physical inspection confirms each optical aperture is independently covered. | PROPOSED |
+| HOME-PRIV-014 | Every camera must have its own independent hardware capture-inhibit path that application software cannot override. | Per-camera schematic review, power/capture-enable measurement and negative software-override test. | PROPOSED |
+| HOME-PRIV-015 | CLOSED, UNKNOWN and FAULT states must block all image capture and propagation for that camera. | Per-camera test proves no frames reach AI/perception, recording, storage, transmission or remote viewing. | PROPOSED |
+| HOME-PRIV-016 | No camera may remain active because it lacks a shutter or inhibit channel. | Reconcile complete camera/optical-module inventory against 100% shutter and inhibit test records. | PROPOSED |
 
 ## 3. Recommended mechanical and electrical design
 
 The selected first-prototype concept is a **manual sliding opaque lens cover**. The owner moves the cover directly with a finger at the robot body; use tactile OPEN/CLOSED end positions or detents and a high-contrast marker mechanically coupled to the cover. **Do not use a motor, servo, solenoid, powered latch or any other actuator to move the shutter.** No application, voice assistant, network service, AI agent or model may open or close it. Materials, dimensions, travel, force, wear life, cleanability, pinch-point risk and child-safety considerations remain to be selected and tested.
 
-The camera power path should include a hardware inhibit mechanically linked to the manual shutter position. When the opaque cover reaches its fully closed position, the physical mechanism must disable the camera module's power or capture-enable path independently of the application. The hardware design must prevent software from re-enabling capture while the shutter is closed. Opening the shutter by hand is necessary but not sufficient to start capture: a separate explicit software permission is still required. The shutter itself must never move in response to software or electrical commands.
+Each camera's power/capture path must include its own hardware inhibit mechanically linked to that camera's manual shutter position. When the opaque cover reaches its fully closed position, the physical mechanism must disable that camera module's power or capture-enable path independently of the application. The hardware design must prevent software from re-enabling capture while the shutter is closed. Opening the shutter by hand is necessary but not sufficient to start capture: a separate explicit software permission is still required. The shutter itself must never move in response to software or electrical commands.
 
 A shutter-position sensor may provide software status, but it is not a substitute for the visible mechanical marker or optical inspection. A sensor disagreement, broken wire, boot-time uncertainty or failed self-test must produce **UNKNOWN / CAMERA DISABLED**, never a false CLOSED confirmation.
 
@@ -72,7 +78,9 @@ The design review and tests must cover at least:
 - Camera power switch or capture-enable line stuck on.
 - Reboot, brownout, battery removal and power restoration.
 - Malicious or compromised software attempts to activate the camera.
-- Remote/network/voice command attempts to open or close the shutter.\n- Any proposed motor, servo, solenoid or powered actuator attempts to move the shutter.\n- Repeated manual operation causes wear, loose travel, marker misalignment or incomplete aperture coverage.
+- Remote/network/voice command attempts to open or close the shutter.
+- Any proposed motor, servo, solenoid or powered actuator attempts to move the shutter.
+- Repeated manual operation causes wear, loose travel, marker misalignment or incomplete aperture coverage.
 - Secondary camera, depth camera or auxiliary optical sensor remains active.
 - Frames accidentally written to cache, logs, temporary files, crash reports or backups.
 - Microphone remains active while the UI incorrectly implies all sensors are private.
@@ -101,3 +109,8 @@ A physical shutter reduces the risk of visual capture through the covered apertu
 - [Safety and cybersecurity requirements](SAFETY_AND_CYBERSECURITY_REQUIREMENTS.md)
 - [System architecture](SYSTEM_ARCHITECTURE.md)
 - [Verification and validation plan](VERIFICATION_AND_VALIDATION_PLAN.md)
+
+
+## 2A. Per-camera acceptance and verification
+
+The denominator is the actual installed image-capturing camera count, not an assumed count. Assign unique Camera ID, Shutter ID and Capture-Inhibit ID records. Every camera must independently pass: full optical occlusion; owner-only manual opening; fail-closed CLOSED/UNKNOWN/FAULT/STARTUP; independent hardware inhibit; rejection of AI/software/voice/app/automation/network override; power-cycle/reboot and sensor-disconnect behavior; and proof that no image frame is captured or propagated while inhibited. A missing record, shared shutter, shared/untraceable inhibit path or software-only disable is FAIL/HOLD. No aggregate privacy PASS is allowed until 100% of installed cameras pass.
