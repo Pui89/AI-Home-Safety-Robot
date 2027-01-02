@@ -254,3 +254,22 @@ The current closure evidence remains:
 - BOM/provenance intake register is intentionally header-only; no part is approved by this register.
 - Physical EVT matrix has ten test definitions; all remain NOT_RUN because no physical prototype and calibrated test evidence are present.
 - The integrated gate matrix remains a separate authoritative release control and must not be marked closed by this package.
+
+
+## 11. Existing Native FreeCAD and exploded-reference evidence recovered from sibling branches
+
+A repository-wide branch review found an existing Native FreeCAD foundation branch; therefore the correct disposition is not "no native FreeCAD work exists". Reuse this verified work rather than recreating it:
+
+- Branch: `feat/ai-home-rev-x1-freecad-native-foundation`
+- Source commit: `1d6e4285aa02e37ad60add3df56074301cca0499`
+- Workflow run: `52986430550` — Full Fast Track Run #57
+- Artifact: `18338088331` — `ai-home-rev-x1-native-freecad-hold-evidence`
+- Artifact ZIP SHA-256: `ec4d22685000ca5525cefdabd40656135dc6bb90707a6e3e04174af48e5de4a3`
+- FCStd SHA-256: `a9970cf6c2b3cb7c037d37695ccbbadaec557f989eb4b17e2a431ebd72db3a47`
+- Independent second-process reopen report: `reopen_verification_passed=true`; 4 document objects; 0 component-group objects; 0 verified components; 270 × 320 × 304 mm envelope; `HOLD_NOT_FOR_MANUFACTURE`; `manufacturing_approved=false`.
+
+This is a genuine editable FreeCAD reference foundation, but it contains only the target envelope, reference groups and release-state properties. It has no chassis, wheels, motors, gearboxes, battery, sensors, fasteners, assembly constraints or vendor component geometry. It must not be described as a completed product master assembly. Its creation and reopen evidence is reusable as the native-document generation/verification method once exact component inputs exist.
+
+A second sibling branch, `cad/ai-home-r04-exploded-20270101`, reports a 20-part R04 reference master/exploded assembly with STEP read-back. Its QA explicitly states that the geometry consists of reference envelopes, exploded offsets are presentation positions, and it has no native FCStd, tolerance analysis, mass/CoG, FEA, dynamic swept volume, physical EVT or manufacturing approval. Reuse it only as reference-layout evidence, not as a product manufacturing assembly.
+
+The current PR branch still has no complete product-level Native FreeCAD assembly or controlled production CAD export set. The release effect for WP-CAD remains **HOLD / NOT FOR MANUFACTURE**.
