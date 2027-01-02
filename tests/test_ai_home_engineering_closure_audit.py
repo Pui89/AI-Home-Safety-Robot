@@ -26,6 +26,9 @@ class EngineeringClosureAuditTests(unittest.TestCase):
         self.assertEqual(report["physical_evt"]["status"], "NOT_RUN")
         self.assertEqual(report["integrated_gates"]["gate_count"], 13)
         self.assertEqual(report["integrated_gates"]["closed_gate_count"], 0)
+        self.assertEqual(report["deliverables"]["deliverable_count"], 30)
+        self.assertEqual(report["deliverables"]["required_deliverable_count"], 30)
+        self.assertEqual(report["deliverables"]["status"], "HOLD")
 
     def test_missing_legacy_source_is_a_blocker_not_an_invented_scope(self):
         report = audit()
