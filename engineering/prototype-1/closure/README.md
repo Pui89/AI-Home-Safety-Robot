@@ -7,9 +7,10 @@ This directory contains controlled engineering work packages for the six open AI
 | `AI_HOME_P1_ENGINEERING_CLOSURE_PLAN_V0.1.md` | Inputs, design rules, work sequence, acceptance and release effects | Design requirements defined; all open hardware-dependent gates remain HOLD |
 | `AI_HOME_P1_INTERFACE_CONTROL_REGISTER_V0.1.csv` | Left/right drive, left/right caster, per-camera privacy and safety interfaces | HOLD pending exact components and drawings |
 | `AI_HOME_P1_BOM_PROVENANCE_EVIDENCE_REGISTER_V0.1.csv` | Part-level MPN, manufacturer evidence, COO, site and ownership evidence | Empty intake schema; no components approved |
-| `AI_HOME_P1_PHYSICAL_EVT_VERIFICATION_MATRIX_V0.1.csv` | Physical EVT procedures, preconditions, instruments and acceptance evidence | NOT_RUN; no physical prototype |
+| `AI_HOME_P1_PHYSICAL_EVT_VERIFICATION_MATRIX_V0.1.csv` | Ten integrated EVT summary tests mapped to the original physical procedures | NOT_RUN; no physical prototype |
+| `AI_HOME_P1_PHYSICAL_VERIFICATION_37_REGISTER_V0.1.csv` | All 37 original physical verification procedures with evidence, calibration, result and reviewer fields | 10 HOLD / 27 NOT RUN; no physical prototype |
 | `AI_HOME_PROTOTYPE_MANUFACTURING_DELIVERABLE_REGISTER_V0.1.csv` | Controlled 30-item factory/prototype deliverable index mapped to existing source documents | PARTIAL/HOLD; no manufacturing release |
-| `audit_engineering_closure.py` | Fail-closed audit of 95 New Functions, Legacy source status, interfaces, BOM, physical EVT, 13 gates and 30 deliverables | Structural checks only; product status remains HOLD |
+| `audit_engineering_closure.py` | Fail-closed audit of 95 New Functions, Legacy source status, interfaces, BOM, physical EVT, 13 gates, 30 deliverables, 30 P1 sub-items and 37 physical procedures | Structural checks only; product status remains HOLD |
 | `tests/test_ai_home_engineering_closure_audit.py` | Regression tests for scope and release-state invariants | Included in full unit-test suite |
 
 ## Controls

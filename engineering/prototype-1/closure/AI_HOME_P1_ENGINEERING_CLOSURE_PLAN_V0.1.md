@@ -294,3 +294,10 @@ Important limits:
 - The Rev X2 42 mm height discrepancy remains unexplained; no speculative geometry correction is permitted.
 
 This local reproduction is useful reference-CAD evidence and demonstrates a reproducible concept geometry path. It does not close WP-CAD. The verified FreeCAD artifact from Section 11 remains an empty reference foundation with zero components; the Phase 2 native assembly macro remains unexecuted. The product-level Native CAD gate therefore remains **HOLD**.
+
+
+## 13. Preservation of all 37 original physical verification procedures
+
+The pre-existing controlled plan `docs/engineering/AI_HOME_PROTOTYPE1_PHYSICAL_VERIFICATION_MASTER_PLAN_20261231.md` defines **37** physical verification procedures. They are all preserved, without renaming or dropping IDs, in `AI_HOME_P1_PHYSICAL_VERIFICATION_37_REGISTER_V0.1.csv`. The 10 integrated EVT summary records in `AI_HOME_P1_PHYSICAL_EVT_VERIFICATION_MATRIX_V0.1.csv` are cross-linked to applicable PV test IDs; they do not replace the 37 original procedures.
+
+The 37-test execution register adds controlled fields for procedure revision, test article and hardware/software/CAD revisions, exact MPN/lot and ZCOR-6 evidence, operator/reviewer, calibrated instruments, raw data, processing version, expected/actual result, uncertainty, deviations/CAPA and evidence SHA-256. Current initial state is preserved from the master plan: 10 HOLD and 27 NOT RUN. No physical PASS or physical test execution is claimed.

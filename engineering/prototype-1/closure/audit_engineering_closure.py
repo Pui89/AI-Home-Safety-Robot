@@ -15,10 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 PATHS = {
     "new_functions": ROOT / "engineering/one-person-build/AI_HOME_MASTER_95_FUNCTION_COVERAGE_REGISTER.csv",
+    "p1_subitems": ROOT / "engineering/one-person-build/AI_HOME_P1_FUNCTION_COVERAGE_REGISTER.csv",
     "legacy_scope_audit": ROOT / "engineering/prototype-1/AI_HOME_135_FUNCTION_SCOPE_RECONCILIATION_AUDIT_2027-01-02.md",
     "interfaces": ROOT / "engineering/prototype-1/closure/AI_HOME_P1_INTERFACE_CONTROL_REGISTER_V0.1.csv",
     "bom_intake": ROOT / "engineering/prototype-1/closure/AI_HOME_P1_BOM_PROVENANCE_EVIDENCE_REGISTER_V0.1.csv",
     "physical_evt": ROOT / "engineering/prototype-1/closure/AI_HOME_P1_PHYSICAL_EVT_VERIFICATION_MATRIX_V0.1.csv",
+    "physical_37": ROOT / "engineering/prototype-1/closure/AI_HOME_P1_PHYSICAL_VERIFICATION_37_REGISTER_V0.1.csv",
     "master_bom": ROOT / "engineering/one-person-build/MASTER_BOM.csv",
     "release_gates": ROOT / "engineering/one-person-build/AI_HOME_INTEGRATED_RELEASE_GATE_MATRIX.csv",
     "deliverables": ROOT / "engineering/prototype-1/closure/AI_HOME_PROTOTYPE_MANUFACTURING_DELIVERABLE_REGISTER_V0.1.csv",
@@ -82,12 +84,19 @@ def audit(root: Path = ROOT) -> dict:
     # Scope: preserve the evidenced New 95 population and explicitly block on Legacy 40.
     _, new_rows = read_csv(paths["new_functions"])
     new_ids = [row.get("function_id", "").strip() for row in new_rows]
+    _, p1_subitem_rows = read_csv(paths["p1_subitems"])
+    p1_subitem_ids = [row.get("function_id", "").strip() for row in p1_subitem_rows]
+    p1_subitem_ids_unique = len(p1_subitem_ids) == len(set(p1_subitem_ids))
+    if len(p1_subitem_rows) != 30 or not p1_subitem_ids_unique:
+        structural_errors.append("Supplementary P1 sub-item register must retain its 30 unique source rows; it is not the Legacy 40 register.")
     expected_new = [f"MFR-{i:03d}" for i in range(1, 96)]
     scope_text = paths["legacy_scope_audit"].read_text(encoding="utf-8")
     legacy_source_recovered = "HOLD — SOURCE REQUIRED" not in scope_text and "HOLD — NOT RECONCILED" not in scope_text
     report["scope"] = {
         "new_function_count": len(new_rows),
         "new_function_ids_valid": new_ids == expected_new,
+        "p1_subitem_count": len(p1_subitem_rows),
+        "p1_subitem_ids_unique": p1_subitem_ids_unique,
         "legacy_function_count": 40 if legacy_source_recovered else 0,
         "legacy_source_status": "RECOVERED_REQUIRES_IMPORT_AUDIT" if legacy_source_recovered else "HOLD_SOURCE_NOT_RECOVERED",
         "required_total": 135,
@@ -95,6 +104,8 @@ def audit(root: Path = ROOT) -> dict:
     }
     if len(new_rows) != 95 or new_ids != expected_new:
         structural_errors.append("New Function register must contain exactly MFR-001 through MFR-095 once each.")
+    if len(p1_subitem_rows) == 30:
+        blockers.append("Only 30 supplementary P1 sub-item rows are evidenced; they do not establish all sub-items for the 135-function scope.")
     if not legacy_source_recovered:
         blockers.append("Authoritative Legacy 40 source is not recovered; do not invent or infer its entries.")
     else:
@@ -163,6 +174,39 @@ def audit(root: Path = ROOT) -> dict:
     }
     if any(status in {"NOT_RUN", "NOT RUN"} for status in evt_statuses):
         blockers.append("Physical EVT tests remain NOT_RUN; no physical prototype evidence is present in this matrix.")
+
+    # Preserve and audit all 37 original physical-verification procedures.
+    _, pv_rows = read_csv(paths["physical_37"])
+    pv_ids = [row.get("test_id", "").strip() for row in pv_rows]
+    expected_pv_ids = [
+        "PV-VIB-001", "PV-VIB-002", "PV-VIB-003", "PV-VIB-004", "PV-VIB-005", "PV-VIB-006",
+        "PV-MOB-001", "PV-MOB-002", "PV-MOB-003",
+        "PV-SAF-001", "PV-SAF-002", "PV-SAF-003", "PV-SAF-004", "PV-SAF-005", "PV-SAF-006", "PV-SAF-007", "PV-SAF-008",
+        "PV-PRIV-001", "PV-PRIV-002", "PV-PRIV-003", "PV-PRIV-004",
+        "PV-PWR-001", "PV-PWR-002", "PV-PWR-003", "PV-PWR-004", "PV-PWR-005", "PV-PWR-006",
+        "PV-MECH-001", "PV-MECH-002", "PV-MECH-003", "PV-ENV-001",
+        "PV-EMC-001", "PV-EMC-002", "PV-EMC-003", "PV-EMC-004",
+        "PV-DUR-001", "PV-DUR-002",
+    ]
+    pv_statuses = [row.get("status", "").strip().upper() for row in pv_rows]
+    if pv_ids != expected_pv_ids:
+        structural_errors.append("The original physical-verification register must preserve all 37 PV test IDs in source order.")
+    if any(status not in ALLOWED_STATUS for status in pv_statuses):
+        structural_errors.append("The 37-test physical-verification register contains an unsupported status.")
+    for row in pv_rows:
+        if row.get("status", "").strip().upper() == "PASS" and (
+            not row.get("actual_result", "").strip() or not row.get("evidence_ref", "").strip()
+            or not row.get("reviewer", "").strip() or not row.get("evidence_sha256", "").strip()
+        ):
+            structural_errors.append(f"{row.get('test_id')}: physical PASS requires actual_result, evidence_ref, reviewer and evidence_sha256.")
+    report["physical_verification_37"] = {
+        "test_count": len(pv_rows),
+        "required_test_count": 37,
+        "status_counts": {status: pv_statuses.count(status) for status in sorted(set(pv_statuses))},
+        "status": "NOT_RUN_OR_HOLD" if any(status in {"NOT RUN", "NOT_RUN", "HOLD"} for status in pv_statuses) else "REQUIRES_EVIDENCE_REVIEW",
+    }
+    if any(status in {"NOT RUN", "NOT_RUN", "HOLD"} for status in pv_statuses):
+        blockers.append("The 37 original physical-verification procedures remain NOT RUN/HOLD; no physical prototype evidence is present.")
 
     # Integrated gates: ensure the controlled gate matrix remains fail-closed.
     _, gate_rows = read_csv(paths["release_gates"])
