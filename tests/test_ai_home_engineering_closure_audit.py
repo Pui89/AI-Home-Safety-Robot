@@ -31,6 +31,8 @@ class EngineeringClosureAuditTests(unittest.TestCase):
         self.assertGreater(report["physical_evt"]["linked_pv_reference_count"], 0)
         self.assertGreater(report["physical_evt"]["unique_linked_pv_count"], 0)
         self.assertGreater(report["physical_evt"]["unlinked_source_pv_count"], 0)
+        self.assertEqual(report["physical_evt"]["bidirectional_link_integrity"], "PASS")
+        self.assertEqual(report["physical_evt"]["bidirectional_link_error_count"], 0)
         self.assertEqual(report["integrated_gates"]["gate_count"], 13)
         self.assertEqual(report["integrated_gates"]["closed_gate_count"], 0)
         self.assertEqual(report["deliverables"]["deliverable_count"], 30)
