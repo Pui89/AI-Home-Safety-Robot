@@ -5,7 +5,7 @@
 **Repository:** Pui89/AI-Home-Safety-Robot  
 **Baseline PR:** #206 — OPEN / DRAFT / UNMERGED  
 **Baseline branch:** `engineering/ai-home-prototype1-premium-nonchina-20261231`  
-**Inspected PR head:** `bc30380d56dba007a3ee9962745f6d1f66d20b67`  
+**Inspected PR head:** `e485d6366441de8b962aef140348e4cf7561eb03`  
 **Disposition:** **HOLD — 40 Legacy source register not recovered; 135-function reconciliation not complete.**  
 **Manufacturing / EVT authority:** NOT GRANTED by this audit.
 
@@ -51,7 +51,7 @@ The 40 Legacy entries must be imported from the original authoritative source wi
 
 PR #206 was found OPEN / DRAFT / UNMERGED. The inspected head recorded in the PR description is:
 
-`bc30380d56dba007a3ee9962745f6d1f66d20b67`
+`e485d6366441de8b962aef140348e4cf7561eb03`
 
 Six GitHub Actions workflows associated with that exact commit were returned as completed with conclusion SUCCESS, including:
 - AI HOME Full Unit Test Suite — run 53205080329
@@ -123,3 +123,17 @@ The workflow log confirms that the BOM/assembly audit exposed ten subsystem plac
 **Prototype 1 factory readiness: NOT READY / NOT FOR MANUFACTURE.** This remains consistent with the PR #206 engineering gate and CAD artifact inventory findings.
 
 This report is an audit record only. It does not claim completion of engineering work, create missing function definitions, or authorize external execution.
+
+
+## 7. Exact-head refresh — 2027-01-02
+
+The audit baseline was refreshed against PR #206 head `e485d6366441de8b962aef140348e4cf7561eb03`. The PR remains OPEN / DRAFT / UNMERGED. Six workflows for this exact head completed with conclusion SUCCESS:
+
+- Full Unit Test Suite — run 53222291761
+- Controlled Component Input Package — run 53222291726
+- Automated Repository Quality Gate — run 53222291685
+- Security Audit — run 53222291767
+- Shared AI Core Adapter — run 53222291999
+- R04 Reference CAD Reproduction — run 53222291707
+
+These are repository/software workflow results only. The authoritative Legacy 40 source remains unrecovered in the reviewed repository material; the 135-function reconciliation remains HOLD. Workflow success does not close product engineering, CAD, BOM, provenance, physical verification, regulatory or manufacturing gates.
