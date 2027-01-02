@@ -27,6 +27,7 @@ PATHS = {
     "mobility_decision": ROOT / "docs/engineering/AI_HOME_FOUNDER_DRIVE_ARCHITECTURE_DECISION_20270102.md",
     "compliance_policy": ROOT / "docs/engineering/PUI89_AI_HOME_GLOBAL_COMPLIANCE_BY_DESIGN_V1.0.md",
     "market_matrix": ROOT / "docs/engineering/AI_HOME_GLOBAL_MARKET_COMPLIANCE_MATRIX_V0.1.csv",
+    "r04_geometry": ROOT / "cad/r04_reproduction/reports/PUI89_AI_HOME_R04_GEOMETRY_REPORT.json",
 }
 EXPECTED_INTERFACES = {
     "IF-DRV-L", "IF-DRV-R", "IF-CAS-L", "IF-CAS-R",
@@ -71,6 +72,7 @@ def audit(root: Path = ROOT) -> dict:
         "deliverables": {},
         "architecture_decision": {},
         "global_compliance": {},
+        "r04_reference_geometry": {},
         "missing_files": missing_files,
         "structural_errors": structural_errors,
         "blockers": blockers,
@@ -190,6 +192,30 @@ def audit(root: Path = ROOT) -> dict:
         blockers.append(f"Global compliance remains NOT_ASSESSED for {not_assessed_count} market/workstream rows; no country release is authorized by this tracker.")
     if released_count:
         blockers.append("One or more market matrix rows are marked RELEASED and require independent legal/conformity evidence review before any commercial release.")
+
+    # Verify the reference-CAD topology matches the selected Architecture A development candidate.
+    r04_geometry = json.loads(paths["r04_geometry"].read_text(encoding="utf-8"))
+    r04_expected = {
+        "drive_architecture": "A_DEVELOPMENT_CANDIDATE",
+        "wheel_count": 4,
+        "powered_fixed_wheel_count": 2,
+        "passive_caster_wheel_count": 2,
+        "drive_motor_reference_count": 2,
+        "passive_caster_mount_reference_count": 2,
+        "architecture_status": "DEVELOPMENT_CANDIDATE_NOT_FROZEN",
+    }
+    r04_mismatches = {key: {"expected": value, "actual": r04_geometry.get(key)}
+                      for key, value in r04_expected.items() if r04_geometry.get(key) != value}
+    report["r04_reference_geometry"] = {
+        **{key: r04_geometry.get(key) for key in r04_expected},
+        "topology_consistent": not r04_mismatches,
+        "mismatches": r04_mismatches,
+        "status": "REFERENCE_TOPOLOGY_PASS_NOT_PRODUCT_VALIDATION" if not r04_mismatches else "INPUT_ERROR",
+    }
+    if r04_mismatches:
+        structural_errors.append("R04 reference CAD topology does not match the selected four-wheel Architecture A development candidate.")
+    else:
+        blockers.append("R04 Architecture A geometry is reference-only; motor/gearbox and caster mechanical interfaces, mass/CoG, dynamic clearance and physical performance remain unverified.")
 
     # Interfaces: exact expected interface inventory; PASS requires evidence and approval.
     _, interface_rows = read_csv(paths["interfaces"])
