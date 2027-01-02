@@ -1,5 +1,6 @@
 """Contract tests for the AI HOME full fast-track baseline and evidence boundaries."""
 from pathlib import Path
+import csv
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -110,9 +111,13 @@ class FullFastTrackExecutionBaselineTests(unittest.TestCase):
         self.assertIn("MFR-054", text)
 
     def test_all_13_cad_inputs_remain_hold_until_real_inputs_are_verified(self):
-        rows = [line for line in self.cad_inputs.splitlines()[1:] if line.strip()]
+        rows = list(csv.DictReader(self.cad_inputs.splitlines()))
         self.assertEqual(len(rows), 13)
-        self.assertTrue(all(",HOLD," in row for row in rows))
+        self.assertTrue(all(row["status"].strip() == "HOLD" for row in rows))
+        mobility = next(row for row in rows if row["input_id"] == "AIH-IN-002")
+        self.assertIn("Architecture A", mobility["subsystem"])
+        self.assertIn("two powered fixed wheels + two passive casters", mobility["required_input"])
+        self.assertIn("WHL-FL, WHL-FR, WHL-RL, WHL-RR", mobility["notes"])
 
 
 if __name__ == "__main__":
