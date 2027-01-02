@@ -1062,3 +1062,106 @@ No production mass/CoG, torque, stopping distance, runtime, thermal margin or to
 The integrated G10 disposition remains PARTIAL_PLAN_ONLY and all engineering/physical release gates remain unchanged. No native CAD, FEA, physical E-stop, battery test, thermal test, EVT or Manufacturing Release is closed. No procurement, supplier contact, energising, charging, powered movement or fabrication is authorized.
 
 **Disposition:** CALCULATION SOFTWARE IMPLEMENTED / PRODUCTION INPUTS 0 / PRODUCT ENGINEERING HOLD / NOT FOR MANUFACTURE.
+
+
+## 17. Founder-directed mobility decision and Global Compliance by Design — 2 January 2027
+
+### 17.1 Controlled mobility decision
+
+The Founder selected **Architecture A — two powered fixed wheels + two passive casters** as the primary engineering-development candidate. **Architecture B — four powered wheels** remains the backup comparison only. Preserve exactly four wheel positions: WHL-FL, WHL-FR, WHL-RL and WHL-RR.
+
+This decision supersedes earlier working-status statements that Architecture A was only a leading candidate or that the topology was not selected. Historical records remain preserved. The decision does not freeze powered axle orientation, coordinates, wheelbase, track, wheel/caster dimensions, caster trail, mounting interfaces, torque, braking or acceptance thresholds. Those remain HOLD until supported by approved requirements, exact component evidence and engineering calculations.
+
+The legacy R04 four-motor reference geometry is Architecture B-style comparison geometry, not an Architecture A model. Its static collision/clearance result cannot validate the selected A architecture. See [Founder Drive Architecture Decision](AI_HOME_FOUNDER_DRIVE_ARCHITECTURE_DECISION_20270102.md).
+
+### 17.2 Global Compliance by Design
+
+Adopt [PUI89 AI HOME — Global Compliance by Design](PUI89_AI_HOME_GLOBAL_COMPLIANCE_BY_DESIGN_V1.0.md) from Rev X1.
+
+**One Product Architecture. Multi-Market Compliance. Phased Global Launch.**
+
+EU and US requirements are design inputs from the beginning. UK, Canada, Australia, Japan, South Korea, Singapore and Thailand are tracked in the same country-by-country compliance system. Market-specific variants must be controlled; no assumption is made that one SKU, one certificate or one conformity route automatically covers all countries. Country release is permitted only after all applicable legal, safety, conformity, manufacturing and commercial conditions for that exact configuration are evidenced.
+
+This principle is a design and compliance-planning requirement, not a certification or market-approval claim.
+
+### 17.3 Baseline evidence snapshot at parent code head
+
+The selected working branch was based on commit `7a836eca5f5b0356679f5a9fb5f144d6b3793fae` (1 January 2027). Six GitHub Actions workflows completed successfully on that exact parent code head: Full Unit Test Suite, Controlled Component Input Package, R04 Reference CAD Reproduction, Shared AI Core Adapter, Security Audit and Repository Quality Gate. These are software, repository, validator and reference-CAD results only.
+
+The repository evidence continues to show:
+
+- Integrated engineering release matrix: 13 gates, **0 CLOSED**; remaining statuses are partial, HOLD or NOT RUN.
+- CAD input register: **13/13 HOLD**.
+- Premium Non-China BOM: **28/28 HOLD**; the general master BOM contains subsystem placeholders, not approved physical parts.
+- Master Function Register: **95/95 NOT VERIFIED / NOT RUN**, with zero verified product-level PASS and zero approved deferrals.
+- Physical verification plan: **37 planned tests / 0 run / 0 physical PASS**.
+- No approved native FreeCAD master assembly, controlled production STEP/mesh/2D drawing release or KiCad schematic/PCB release artifacts were established by the repository inventory.
+- R04: 20 conceptual/reference solids and 190 static pairs; its result is reference-only and does not prove a complete physical assembly, Architecture A fit, dynamic clearance, tolerance stack, mass/CoG, strength, thermal behaviour, braking or safety.
+- Rev X2 exported STL remains recorded at 270 × 320 × 262 mm against the 270 × 320 × 304 mm owner target: 42 mm height discrepancy, OPEN / HOLD.
+- No physical AI HOME prototype or physical EVT verification is evidenced. EVT remains CLOSED / NOT AUTHORIZED / NOT FOR MANUFACTURE.
+
+### 17.4 Regression and change-control boundary
+
+The Founder decision, compliance principle and associated register corrections in this increment are documentation / engineering-control changes; no product source-code behaviour is changed. The six-workflow evidence above belongs to the parent code head and must not be relabelled as a test run on a later commit. Do not consume GitHub Actions quota solely to re-run unchanged software because of documentation-only edits; run the relevant regression on the next source-code, CAD-generator or executable-validator change and record the exact head.
+
+### 17.5 Next critical path
+
+1. Convert Architecture A into a dimensioned engineering layout only after performance requirements and exact candidate component interfaces are evidence-qualified.
+2. Close wheel/caster coordinates, drive mounting, torque/traction/braking, threshold, load distribution, mass/CoG and dynamic-clearance analyses.
+3. Resolve authoritative source CAD and the 42 mm Rev X2 height discrepancy without scaling or invented geometry.
+4. Close exact MPN, datasheet, COO, manufacturing-site, ownership/control and sub-tier provenance; preserve ZCOR-6 HOLD until evidenced.
+5. Close electrical, battery, thermal, E-stop, motor-disable and per-camera physical privacy-shutter / hardware capture-inhibit design.
+6. Prepare the controlled EVT factory package and country-by-country compliance traceability.
+7. Keep procurement, factory contact, RFQ, fabrication, energization and physical movement testing gated by separate Founder authorization.
+
+**Disposition remains PRE-EVT / ENGINEERING HOLD / EVT CLOSED / NOT FOR MANUFACTURE.**
+
+
+### 17.6 Architecture A performance inputs — options prepared, Founder decisions pending
+
+The preliminary [Architecture A Performance Requirement Options](AI_HOME_ARCHITECTURE_A_PERFORMANCE_REQUIREMENT_OPTIONS_V0.1.md) records candidate ranges for indoor speed, threshold crossing, slope, runtime, payload, floor surfaces, turning and stopping. These are sensitivity-analysis inputs only, not approved requirements or product claims. Engineering calculations must compare the options and identify their effects on wheel/caster sizing, torque, traction, braking, stability, battery mass, thermal duty and the 6 kg / 10 kg mass limits. Do not freeze component MPNs or manufacturing geometry until the Founder-approved performance targets and exact component evidence are available.
+
+
+## 18. Founder-confirmed integrated Master Scope — 2 January 2027
+
+The Founder confirms that the following items constitute **one authoritative PUI89 AI HOME Master Scope**. This section consolidates scope; it does not create a second function register, add function IDs, or replace existing technical baselines.
+
+### 18.1 Function scope — fixed count
+
+- **135 Functions total:** 95 New Functions + 40 Legacy Functions.
+- Preserve the existing canonical function IDs, descriptions, dependencies, status history and evidence links.
+- Do not renumber, duplicate, remove, or silently redefine any function. Reconcile the 95 New and 40 Legacy entries against their authoritative source registers before asserting the final 135-row inventory is reconciled.
+- Engineering work packages, disciplines, documents, tests, release gates and commercial activities are not additional functions unless the Founder explicitly approves a controlled function-register change.
+
+### 18.2 Integrated engineering command and disciplines
+
+The Founder-provided **ULTIMATE MASTER EXECUTION COMMAND — One Engineering Platform. EVT Factory Build Readiness. Global Export Readiness.** is included in this same scope. It covers the complete product and subsystem engineering lifecycle, including product requirements/system architecture; mechanical design and Architecture A four-wheel system; native CAD and drawings; electrical, power, battery/BMS and motor control; embedded software, AI, sensors and connectivity; safety, privacy and cybersecurity; thermal, vibration, noise, reliability and environmental engineering; BOM, supplier qualification and ZCOR-6 provenance; manufacturing, quality, verification and technical documentation; regulatory/global market compliance; and configuration, revision and evidence control.
+
+Architecture A remains the primary development configuration: exactly two powered fixed wheels and two passive casters, with permanent position IDs WHL-FL, WHL-FR, WHL-RL and WHL-RR. Architecture B (four powered wheels) remains comparison/backup only. This does not freeze wheel assignment by position, geometry, interfaces, MPNs or performance limits without supporting evidence and controlled approval.
+
+### 18.3 Lifecycle and release scope
+
+The same Master Scope includes engineering validation; mechanical/electrical/software/AI/safety integration; native CAD and controlled drawings; component qualification and BOM; EVT Factory Build Readiness; separately authorized physical EVT; DVT; PVT; Manufacturing Release; country-specific Global Export Readiness; Commercial Launch Readiness; and Product Lifecycle / after-sales support.
+
+### 18.4 Governance, verification and evidence
+
+Maintain one traceable source of truth linking requirements, the 135-function register, architecture, interfaces, CAD, BOM, risks, verification procedures, results, compliance obligations, manufacturing records, changes and release decisions. Preserve the distinction between software, static-CAD, simulation and physical evidence. No PASS, EVT authorization, Manufacturing Release, certification or country launch may be claimed without its applicable objective evidence and approvals.
+
+### 18.5 Execution and authorization boundaries
+
+Continue from the best verified existing repository baseline; inspect before editing; preserve valid work and revision history; avoid duplicate registers and parallel competing masters; implement and test authorized engineering work; commit only to the designated working branch; do not merge to main or open a PR without authorization. No purchase, paid service, supplier/factory contact, RFQ, hiring, fabrication, assembly, energization, powered movement or physical testing is authorized by this scope statement. Such actions require separate explicit Founder authorization.
+
+**Master Scope disposition:** SCOPE CONFIRMED / IMPLEMENTATION IN PROGRESS / FUNCTION REGISTER RECONCILIATION REQUIRED / ENGINEERING HOLD / EVT CLOSED / NOT FOR MANUFACTURE. This scope confirmation is not evidence that the 135 functions are implemented or verified, nor that any physical or export release gate is closed.
+
+## GPT-first engineering execution policy — Founder confirmed (2 January 2027)
+
+**Execution order: GPT-first → local verification → GitHub last.** This policy applies across the AI HOME engineering programme, its controlled documents and project website summaries where the execution method is described.
+
+1. **GPT-first analysis and implementation:** inspect the existing authoritative baseline before changing anything; reconcile requirements and interfaces; draft specifications, calculations, source code, CAD-generation scripts, BOM schemas, test cases, verification procedures and document updates. Preserve the fixed Master Scope: 135 Functions (95 New + 40 Legacy) plus the ULTIMATE MASTER EXECUTION COMMAND, complete engineering integration, EVT → DVT → PVT → Manufacturing Release, Global Export & Commercial Readiness, Governance, Verification, Evidence and Product Lifecycle. Do not add, duplicate, remove or renumber functions.
+2. **Local, free verification:** use available local CPU and free/open-source tools first. Run reproducible unit, contract, regression, static analysis, calculation, CAD geometry, schema, security and simulation checks where the required tools and inputs exist. Record commands, environment, exact inputs, outputs, test counts and evidence hashes. Synthetic or simulated results must be labelled and must never be presented as physical product evidence.
+3. **GPT independent review:** inspect test results and generated artifacts, correct defects, check cross-document consistency and trace each result to the exact source revision. Keep software, static-CAD, simulation and physical evidence classifications separate.
+4. **GitHub last:** use the working branch for versioned integration after local review. Use GitHub Actions only where remote execution adds necessary reproducibility or capability, and conserve available Actions quota. A prior run is not evidence for a later commit unless it is the exact tested head.
+5. **One controlled source of truth:** propagate this policy through relevant authoritative documents and public website summaries without blindly duplicating or overwriting every file. Each document must retain its own purpose, revision history and evidence status; link to the authoritative master policy rather than creating competing copies.
+6. **Release and authorization limits:** no PASS without actual evidence. Physical assembly, calibrated measurement, battery/energisation, E-stop and shutter tests, physical EVT, certification and factory validation require real equipment/qualified parties. No purchase, paid service, supplier/factory contact, RFQ, hiring, fabrication, assembly, energisation, powered movement, physical testing, PR or merge to main without separate explicit Founder authorization.
+
+**Status:** GPT-FIRST POLICY ADOPTED / LOCAL VERIFICATION FIRST / GITHUB LAST / IMPLEMENTATION AND EVIDENCE CONTINUE.
