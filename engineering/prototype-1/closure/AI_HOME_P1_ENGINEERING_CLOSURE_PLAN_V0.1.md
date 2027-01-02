@@ -4,7 +4,7 @@
 **Revision:** 0.1 — engineering work package, not a design release  
 **Date:** 2027-01-02  
 **Product:** AIH-X1-001  
-**Controlled baseline:** PR #206, branch `engineering/ai-home-prototype1-premium-nonchina-20261231`, inspected head `bc30380d56dba007a3ee9962745f6d1f66d20b67`  
+**Controlled baseline:** PR #206, branch `engineering/ai-home-prototype1-premium-nonchina-20261231`, inspected head `e485d6366441de8b962aef140348e4cf7561eb03`  
 **Disposition:** PRE-EVT / HOLD — NOT FOR MANUFACTURE  
 **Authority:** PUI89 Founder
 
@@ -242,3 +242,15 @@ Parallelise only independent document and analysis tasks. Do not create final ge
 9. Execute physical EVT and close defects before DVT.
 
 **No factory-ready claim is permitted while any critical interface, exact part, provenance, safety design or mandatory test remains HOLD.**
+
+
+## 10. Exact-head refresh — 2027-01-02
+
+The controlled PR #206 head is `e485d6366441de8b962aef140348e4cf7561eb03`. All six workflows triggered for this exact head completed successfully: runs 53222291761, 53222291726, 53222291685, 53222291767, 53222291999 and 53222291707. This confirms the automated repository checks only; it does not change any engineering work-package status or authorize EVT/manufacture.
+
+The current closure evidence remains:
+- 95 New Function rows exist; original Legacy 40 source not recovered, so the 135-function master trace remains HOLD.
+- Interface register has seven controlled interface records; all remain HOLD pending exact component/interface evidence.
+- BOM/provenance intake register is intentionally header-only; no part is approved by this register.
+- Physical EVT matrix has ten test definitions; all remain NOT_RUN because no physical prototype and calibrated test evidence are present.
+- The integrated gate matrix remains a separate authoritative release control and must not be marked closed by this package.
