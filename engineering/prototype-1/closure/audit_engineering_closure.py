@@ -240,6 +240,29 @@ def audit(root: Path = ROOT) -> dict:
         for evt_id in linked_evt:
             if evt_id not in EXPECTED_EVT:
                 structural_errors.append(f"{test_id}: linked EVT test {evt_id} is not in the ten-test matrix.")
+    # Require bidirectional consistency, not merely that each referenced ID exists.
+    pv_by_id = {row.get("test_id", "").strip(): row for row in pv_rows}
+    link_errors = []
+    for evt_id, linked_ids in evt_link_map.items():
+        if len(linked_ids) != len(set(linked_ids)):
+            link_errors.append(f"{evt_id}: duplicate PV references are present.")
+        for pv_id in linked_ids:
+            pv_row = pv_by_id.get(pv_id)
+            if pv_row is None:
+                continue
+            reverse = [value.strip() for value in pv_row.get("linked_evt_test_ids", "").split(";") if value.strip()]
+            if evt_id not in reverse:
+                link_errors.append(f"{evt_id} -> {pv_id}: reverse linked_evt_test_ids entry is missing.")
+    for pv_id, pv_row in pv_by_id.items():
+        reverse = [value.strip() for value in pv_row.get("linked_evt_test_ids", "").split(";") if value.strip()]
+        if len(reverse) != len(set(reverse)):
+            link_errors.append(f"{pv_id}: duplicate EVT references are present.")
+        for evt_id in reverse:
+            if pv_id not in evt_link_map.get(evt_id, []):
+                link_errors.append(f"{pv_id} -> {evt_id}: reverse linked_pv_test_ids entry is missing.")
+    structural_errors.extend(link_errors)
+    report["physical_evt"]["bidirectional_link_integrity"] = "PASS" if not link_errors else "FAIL"
+    report["physical_evt"]["bidirectional_link_error_count"] = len(link_errors)
 
     # Integrated gates: ensure the controlled gate matrix remains fail-closed.
     _, gate_rows = read_csv(paths["release_gates"])
