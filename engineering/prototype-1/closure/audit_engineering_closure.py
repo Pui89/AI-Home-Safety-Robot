@@ -175,6 +175,21 @@ def audit(root: Path = ROOT) -> dict:
     }
     if any(status in {"NOT_RUN", "NOT RUN"} for status in evt_statuses):
         blockers.append("Physical EVT tests remain NOT_RUN; no physical prototype evidence is present in this matrix.")
+
+
+    # Preserve and audit all 37 original physical-verification procedures.
+    _, pv_rows = read_csv(paths["physical_37"])
+    pv_ids = [row.get("test_id", "").strip() for row in pv_rows]
+    expected_pv_ids = [
+        "PV-VIB-001", "PV-VIB-002", "PV-VIB-003", "PV-VIB-004", "PV-VIB-005", "PV-VIB-006",
+        "PV-MOB-001", "PV-MOB-002", "PV-MOB-003",
+        "PV-SAF-001", "PV-SAF-002", "PV-SAF-003", "PV-SAF-004", "PV-SAF-005", "PV-SAF-006", "PV-SAF-007", "PV-SAF-008",
+        "PV-PRIV-001", "PV-PRIV-002", "PV-PRIV-003", "PV-PRIV-004",
+        "PV-PWR-001", "PV-PWR-002", "PV-PWR-003", "PV-PWR-004", "PV-PWR-005", "PV-PWR-006",
+        "PV-MECH-001", "PV-MECH-002", "PV-MECH-003", "PV-ENV-001",
+        "PV-EMC-001", "PV-EMC-002", "PV-EMC-003", "PV-EMC-004",
+        "PV-DUR-001", "PV-DUR-002",
+    ]
     # Validate the cross-register links between the ten EVT summaries and 37 source PV tests.
     pv_id_set = set(pv_ids)
     evt_link_map: dict[str, list[str]] = {}
@@ -197,19 +212,6 @@ def audit(root: Path = ROOT) -> dict:
     report["physical_evt"]["unlinked_source_pv_count"] = len(pv_id_set - set(linked_pv_ids))
 
 
-    # Preserve and audit all 37 original physical-verification procedures.
-    _, pv_rows = read_csv(paths["physical_37"])
-    pv_ids = [row.get("test_id", "").strip() for row in pv_rows]
-    expected_pv_ids = [
-        "PV-VIB-001", "PV-VIB-002", "PV-VIB-003", "PV-VIB-004", "PV-VIB-005", "PV-VIB-006",
-        "PV-MOB-001", "PV-MOB-002", "PV-MOB-003",
-        "PV-SAF-001", "PV-SAF-002", "PV-SAF-003", "PV-SAF-004", "PV-SAF-005", "PV-SAF-006", "PV-SAF-007", "PV-SAF-008",
-        "PV-PRIV-001", "PV-PRIV-002", "PV-PRIV-003", "PV-PRIV-004",
-        "PV-PWR-001", "PV-PWR-002", "PV-PWR-003", "PV-PWR-004", "PV-PWR-005", "PV-PWR-006",
-        "PV-MECH-001", "PV-MECH-002", "PV-MECH-003", "PV-ENV-001",
-        "PV-EMC-001", "PV-EMC-002", "PV-EMC-003", "PV-EMC-004",
-        "PV-DUR-001", "PV-DUR-002",
-    ]
     pv_statuses = [row.get("status", "").strip().upper() for row in pv_rows]
     if pv_ids != expected_pv_ids:
         structural_errors.append("The original physical-verification register must preserve all 37 PV test IDs in source order.")
@@ -229,7 +231,6 @@ def audit(root: Path = ROOT) -> dict:
     }
     if any(status in {"NOT RUN", "NOT_RUN", "HOLD"} for status in pv_statuses):
         blockers.append("The 37 original physical-verification procedures remain NOT RUN/HOLD; no physical prototype evidence is present.")
-    pv_by_id = {row.get("test_id", "").strip(): row for row in pv_rows}
     for row in pv_rows:
         test_id = row.get("test_id", "").strip()
         for field in ("domain", "test_name", "setup_and_evidence_required", "acceptance_basis"):
