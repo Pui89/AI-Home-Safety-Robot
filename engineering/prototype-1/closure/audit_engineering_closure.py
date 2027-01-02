@@ -21,6 +21,7 @@ PATHS = {
     "physical_evt": ROOT / "engineering/prototype-1/closure/AI_HOME_P1_PHYSICAL_EVT_VERIFICATION_MATRIX_V0.1.csv",
     "master_bom": ROOT / "engineering/one-person-build/MASTER_BOM.csv",
     "release_gates": ROOT / "engineering/one-person-build/AI_HOME_INTEGRATED_RELEASE_GATE_MATRIX.csv",
+    "deliverables": ROOT / "engineering/prototype-1/closure/AI_HOME_PROTOTYPE_MANUFACTURING_DELIVERABLE_REGISTER_V0.1.csv",
 }
 EXPECTED_INTERFACES = {
     "IF-DRV-L", "IF-DRV-R", "IF-CAS-L", "IF-CAS-R",
@@ -175,6 +176,31 @@ def audit(root: Path = ROOT) -> dict:
         structural_errors.append("Integrated release-gate matrix must retain its 13 controlled gates.")
     if report["integrated_gates"]["closed_gate_count"] != 0:
         blockers.append("One or more release gates are marked closed; this audit requires separate evidence review.")
+
+    # Thirty-item factory/prototype deliverable register: presence and traceability only.
+    _, deliverable_rows = read_csv(paths["deliverables"])
+    deliverable_ids = [row.get("deliverable_id", "").strip() for row in deliverable_rows]
+    expected_deliverables = [f"D{i:02d}" for i in range(1, 31)]
+    deliverable_statuses = [row.get("status", "").strip().upper() for row in deliverable_rows]
+    if deliverable_ids != expected_deliverables:
+        structural_errors.append("Deliverable register must contain D01 through D30 exactly once and in controlled order.")
+    if any(status not in ALLOWED_STATUS for status in deliverable_statuses):
+        structural_errors.append("Deliverable register contains an unsupported status.")
+    for row in deliverable_rows:
+        if row.get("status", "").strip().upper() == "PASS" and (
+            not row.get("evidence_ref", "").strip()
+            or not row.get("reviewer", "").strip()
+            or not row.get("approval_ref", "").strip()
+        ):
+            structural_errors.append(f"{row.get('deliverable_id')}: PASS requires evidence_ref, reviewer and approval_ref.")
+    report["deliverables"] = {
+        "deliverable_count": len(deliverable_rows),
+        "required_deliverable_count": 30,
+        "status_counts": {status: deliverable_statuses.count(status) for status in sorted(set(deliverable_statuses))},
+        "status": "HOLD" if any(status != "PASS" for status in deliverable_statuses) else "REQUIRES_RELEASE_REVIEW",
+    }
+    if any(status != "PASS" for status in deliverable_statuses):
+        blockers.append("One or more of the 30 prototype/manufacturing deliverables remains partial or on hold.")
 
     report["structural_status"] = "PASS" if not structural_errors else "FAIL"
     report["status"] = "HOLD" if not structural_errors else "INPUT_ERROR"
