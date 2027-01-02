@@ -4,7 +4,7 @@
 **Revision:** 0.1 — engineering work package, not a design release  
 **Date:** 2027-01-02  
 **Product:** AIH-X1-001  
-**Controlled baseline:** PR #206, branch `engineering/ai-home-prototype1-premium-nonchina-20261231`, inspected head `e485d6366441de8b962aef140348e4cf7561eb03`  
+**Controlled baseline:** PR #206, branch `engineering/ai-home-prototype1-premium-nonchina-20261231`, refreshed head `0f768761ad9f46ab65e1b351467195b416faa26c`  
 **Disposition:** PRE-EVT / HOLD — NOT FOR MANUFACTURE  
 **Authority:** PUI89 Founder
 
@@ -301,3 +301,8 @@ This local reproduction is useful reference-CAD evidence and demonstrates a repr
 The pre-existing controlled plan `docs/engineering/AI_HOME_PROTOTYPE1_PHYSICAL_VERIFICATION_MASTER_PLAN_20261231.md` defines **37** physical verification procedures. They are all preserved, without renaming or dropping IDs, in `AI_HOME_P1_PHYSICAL_VERIFICATION_37_REGISTER_V0.1.csv`. The 10 integrated EVT summary records in `AI_HOME_P1_PHYSICAL_EVT_VERIFICATION_MATRIX_V0.1.csv` are cross-linked to applicable PV test IDs; they do not replace the 37 original procedures.
 
 The 37-test execution register adds controlled fields for procedure revision, test article and hardware/software/CAD revisions, exact MPN/lot and ZCOR-6 evidence, operator/reviewer, calibrated instruments, raw data, processing version, expected/actual result, uncertainty, deviations/CAPA and evidence SHA-256. Current initial state is preserved from the master plan: 10 HOLD and 27 NOT RUN. No physical PASS or physical test execution is claimed.
+
+
+## 10. Current-head refresh — 2027-01-02
+
+This work package was refreshed against PR #206 head `0f768761ad9f46ab65e1b351467195b416faa26c`. The exact-head software/repository workflow set completed 6/6 SUCCESS, including 849 unit tests. These checks do not close any hardware-dependent gate. The current 30-item deliverable register remains 16 HOLD / 14 PARTIAL; the 13 release gates remain 0 closed; the 37 physical verification procedures remain 10 HOLD / 27 NOT RUN; and the authoritative Legacy 40 source remains unavailable. Therefore this plan remains PRE-EVT / HOLD — NOT FOR MANUFACTURE.
