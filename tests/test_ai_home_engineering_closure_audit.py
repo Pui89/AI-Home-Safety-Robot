@@ -38,6 +38,15 @@ class EngineeringClosureAuditTests(unittest.TestCase):
         self.assertEqual(report["deliverables"]["deliverable_count"], 30)
         self.assertEqual(report["deliverables"]["required_deliverable_count"], 30)
         self.assertEqual(report["deliverables"]["status"], "HOLD")
+        self.assertTrue(report["architecture_decision"]["architecture_a_selected_for_development"])
+        self.assertTrue(report["architecture_decision"]["architecture_b_retained_as_backup"])
+        self.assertFalse(report["architecture_decision"]["production_design_frozen"])
+        self.assertEqual(report["architecture_decision"]["wheel_position_ids"], ["WHL-FL", "WHL-FR", "WHL-RL", "WHL-RR"])
+        self.assertEqual(report["global_compliance"]["matrix_row_count"], 126)
+        self.assertEqual(report["global_compliance"]["market_count"], 9)
+        self.assertEqual(report["global_compliance"]["not_assessed_row_count"], 126)
+        self.assertEqual(report["global_compliance"]["released_row_count"], 0)
+        self.assertFalse(report["global_compliance"]["market_release_authorized"])
 
     def test_missing_legacy_source_is_a_blocker_not_an_invented_scope(self):
         report = audit()
