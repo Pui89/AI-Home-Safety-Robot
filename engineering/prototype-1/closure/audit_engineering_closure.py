@@ -63,7 +63,9 @@ def audit(root: Path = ROOT) -> dict:
         "interfaces": {},
         "bom": {},
         "physical_evt": {},
+        "physical_verification_37": {},
         "integrated_gates": {},
+        "deliverables": {},
         "missing_files": missing_files,
         "structural_errors": structural_errors,
         "blockers": blockers,
@@ -136,8 +138,7 @@ def audit(root: Path = ROOT) -> dict:
     bom_headers, bom_rows = read_csv(paths["bom_intake"])
     _, master_bom_rows = read_csv(paths["master_bom"])
     placeholders = [
-        row for row in master_bom_rows
-        if row.get("part_id", "").strip() in {"TBD", ""}
+        row for row in master_bom_rows        if row.get("part_id", "").strip() in {"TBD", ""}
         or row.get("manufacturer_part_number", "").strip() in {"TBD", ""}
     ]
     report["bom"] = {
@@ -174,6 +175,27 @@ def audit(root: Path = ROOT) -> dict:
     }
     if any(status in {"NOT_RUN", "NOT RUN"} for status in evt_statuses):
         blockers.append("Physical EVT tests remain NOT_RUN; no physical prototype evidence is present in this matrix.")
+    # Validate the cross-register links between the ten EVT summaries and 37 source PV tests.
+    pv_id_set = set(pv_ids)
+    evt_link_map: dict[str, list[str]] = {}
+    for row in evt_rows:
+        test_id = row.get("test_id", "").strip()
+        links = [value.strip() for value in row.get("linked_pv_test_ids", "").split(";") if value.strip()]
+        evt_link_map[test_id] = links
+        if not links:
+            structural_errors.append(f"{test_id}: at least one linked_pv_test_ids entry is required.")
+        for linked_id in links:
+            if linked_id not in pv_id_set:
+                structural_errors.append(f"{test_id}: linked PV test {linked_id} does not exist in the 37-test register.")
+        for field in ("test_name", "preconditions", "method", "acceptance_criteria_source",
+                      "measurable_acceptance_criteria", "safety_precautions"):
+            if not row.get(field, "").strip():
+                structural_errors.append(f"{test_id}: required test-definition field {field} is empty.")
+    linked_pv_ids = sorted({linked for links in evt_link_map.values() for linked in links})
+    report["physical_evt"]["linked_pv_reference_count"] = sum(len(links) for links in evt_link_map.values())
+    report["physical_evt"]["unique_linked_pv_count"] = len(linked_pv_ids)
+    report["physical_evt"]["unlinked_source_pv_count"] = len(pv_id_set - set(linked_pv_ids))
+
 
     # Preserve and audit all 37 original physical-verification procedures.
     _, pv_rows = read_csv(paths["physical_37"])
@@ -207,6 +229,16 @@ def audit(root: Path = ROOT) -> dict:
     }
     if any(status in {"NOT RUN", "NOT_RUN", "HOLD"} for status in pv_statuses):
         blockers.append("The 37 original physical-verification procedures remain NOT RUN/HOLD; no physical prototype evidence is present.")
+    pv_by_id = {row.get("test_id", "").strip(): row for row in pv_rows}
+    for row in pv_rows:
+        test_id = row.get("test_id", "").strip()
+        for field in ("domain", "test_name", "setup_and_evidence_required", "acceptance_basis"):
+            if not row.get(field, "").strip():
+                structural_errors.append(f"{test_id}: required physical-test definition field {field} is empty.")
+        linked_evt = [value.strip() for value in row.get("linked_evt_test_ids", "").split(";") if value.strip()]
+        for evt_id in linked_evt:
+            if evt_id not in EXPECTED_EVT:
+                structural_errors.append(f"{test_id}: linked EVT test {evt_id} is not in the ten-test matrix.")
 
     # Integrated gates: ensure the controlled gate matrix remains fail-closed.
     _, gate_rows = read_csv(paths["release_gates"])
@@ -218,6 +250,19 @@ def audit(root: Path = ROOT) -> dict:
     }
     if len(gate_rows) != 13:
         structural_errors.append("Integrated release-gate matrix must retain its 13 controlled gates.")
+    gate_ids = [row.get("gate_id", "").strip() for row in gate_rows]
+    if len(gate_ids) != len(set(gate_ids)) or any(not value for value in gate_ids):
+        structural_errors.append("Integrated release-gate IDs must be present and unique.")
+    if any(status not in ALLOWED_STATUS and status not in {"OPEN", "PARTIAL_REFERENCE_ONLY",
+            "PARTIAL_PUBLIC_CANDIDATE_ONLY", "PARTIAL_REQUIREMENTS_ONLY", "PARTIAL_PLAN_ONLY",
+            "HOLD", "NOT_RUN"} for status in gate_statuses):
+        structural_errors.append("Integrated release-gate matrix contains an unsupported status.")
+    for row in gate_rows:
+        gate_id = row.get("gate_id", "").strip()
+        for field in ("workstream", "required_evidence", "verification_method", "acceptance_rule",
+                      "release_effect", "remaining_gap", "next_action"):
+            if not row.get(field, "").strip():
+                structural_errors.append(f"{gate_id}: required release-gate field {field} is empty.")
     if report["integrated_gates"]["closed_gate_count"] != 0:
         blockers.append("One or more release gates are marked closed; this audit requires separate evidence review.")
 
@@ -228,6 +273,12 @@ def audit(root: Path = ROOT) -> dict:
     deliverable_statuses = [row.get("status", "").strip().upper() for row in deliverable_rows]
     if deliverable_ids != expected_deliverables:
         structural_errors.append("Deliverable register must contain D01 through D30 exactly once and in controlled order.")
+    for row in deliverable_rows:
+        deliverable_id = row.get("deliverable_id", "").strip()
+        for field in ("deliverable", "authoritative_source_paths", "current_evidence",
+                      "status", "blocker", "acceptance_to_close"):
+            if not row.get(field, "").strip():
+                structural_errors.append(f"{deliverable_id}: required deliverable field {field} is empty.")
     if any(status not in ALLOWED_STATUS for status in deliverable_statuses):
         structural_errors.append("Deliverable register contains an unsupported status.")
     for row in deliverable_rows:
