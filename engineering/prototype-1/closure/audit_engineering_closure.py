@@ -24,6 +24,9 @@ PATHS = {
     "master_bom": ROOT / "engineering/one-person-build/MASTER_BOM.csv",
     "release_gates": ROOT / "engineering/one-person-build/AI_HOME_INTEGRATED_RELEASE_GATE_MATRIX.csv",
     "deliverables": ROOT / "engineering/prototype-1/closure/AI_HOME_PROTOTYPE_MANUFACTURING_DELIVERABLE_REGISTER_V0.1.csv",
+    "mobility_decision": ROOT / "docs/engineering/AI_HOME_FOUNDER_DRIVE_ARCHITECTURE_DECISION_20270102.md",
+    "compliance_policy": ROOT / "docs/engineering/PUI89_AI_HOME_GLOBAL_COMPLIANCE_BY_DESIGN_V1.0.md",
+    "market_matrix": ROOT / "docs/engineering/AI_HOME_GLOBAL_MARKET_COMPLIANCE_MATRIX_V0.1.csv",
 }
 EXPECTED_INTERFACES = {
     "IF-DRV-L", "IF-DRV-R", "IF-CAS-L", "IF-CAS-R",
@@ -66,6 +69,8 @@ def audit(root: Path = ROOT) -> dict:
         "physical_verification_37": {},
         "integrated_gates": {},
         "deliverables": {},
+        "architecture_decision": {},
+        "global_compliance": {},
         "missing_files": missing_files,
         "structural_errors": structural_errors,
         "blockers": blockers,
@@ -112,6 +117,79 @@ def audit(root: Path = ROOT) -> dict:
         blockers.append("Authoritative Legacy 40 source is not recovered; do not invent or infer its entries.")
     else:
         blockers.append("Legacy 40 source requires controlled import and sub-item reconciliation before 135 scope closure.")
+
+    # Founder-selected mobility architecture: preserve the decision without treating it as design freeze.
+    decision_text = paths["mobility_decision"].read_text(encoding="utf-8")
+    required_decision_terms = (
+        "PUI89-AIH-ADR-MOB-001", "Two powered fixed wheels", "Two passive caster wheels",
+        "Architecture B remains the backup comparison", "WHL-FL", "WHL-FR", "WHL-RL", "WHL-RR",
+        "NOT A PRODUCTION DESIGN FREEZE",
+    )
+    decision_complete = all(term in decision_text for term in required_decision_terms)
+    report["architecture_decision"] = {
+        "decision_id": "PUI89-AIH-ADR-MOB-001",
+        "architecture_a_selected_for_development": decision_complete,
+        "architecture_b_retained_as_backup": "Architecture B remains the backup comparison" in decision_text,
+        "wheel_position_ids": ["WHL-FL", "WHL-FR", "WHL-RL", "WHL-RR"],
+        "production_design_frozen": False,
+        "status": "SELECTED_FOR_DEVELOPMENT_HOLD" if decision_complete else "INPUT_ERROR",
+    }
+    if not decision_complete:
+        structural_errors.append("Founder mobility decision must preserve Architecture A, Architecture B backup and exactly four controlled wheel-position IDs without claiming design freeze.")
+    else:
+        blockers.append("Architecture A is selected for engineering development only; axle location, interfaces, loads, dynamic clearance and physical validation remain open.")
+
+    # Global compliance-by-design: validate the 9-market / 14-workstream tracker without implying legal assessment.
+    compliance_text = paths["compliance_policy"].read_text(encoding="utf-8")
+    policy_complete = all(term in compliance_text for term in (
+        "One Product Architecture. Multi-Market Compliance. Phased Global Launch.",
+        "NOT CERTIFICATION OR MARKET APPROVAL", "country-by-country", "HOLD",
+    ))
+    matrix_headers, market_rows = read_csv(paths["market_matrix"])
+    required_matrix_headers = {
+        "matrix_id", "market_code", "requirement_area", "applicability_status",
+        "official_legal_source", "applicable_standard_or_scheme", "verification_method",
+        "required_evidence", "release_condition", "review_status",
+    }
+    missing_matrix_headers = sorted(required_matrix_headers - set(matrix_headers))
+    market_codes = sorted({row.get("market_code", "").strip() for row in market_rows})
+    market_ids = [row.get("matrix_id", "").strip() for row in market_rows]
+    market_statuses = [row.get("applicability_status", "").strip().upper() for row in market_rows]
+    review_statuses = [row.get("review_status", "").strip().upper() for row in market_rows]
+    allowed_market_statuses = {"NOT_ASSESSED", "APPLICABLE", "NOT_APPLICABLE", "IN_DESIGN", "TEST_PLANNED", "TESTED", "CONFORMITY_DOCUMENTED", "HOLD", "RELEASED"}
+    per_market_counts = {code: sum(1 for row in market_rows if row.get("market_code", "").strip() == code) for code in market_codes}
+    if not policy_complete:
+        structural_errors.append("Global Compliance by Design policy is missing required launch, evidence and non-certification controls.")
+    if len(market_rows) != 126 or len(market_codes) != 9 or set(market_codes) != {"EU", "US", "UK", "CA", "AU", "JP", "KR", "SG", "TH"}:
+        structural_errors.append("Global market matrix must preserve 126 rows across the nine controlled launch markets.")
+    if missing_matrix_headers:
+        structural_errors.append(f"Global market matrix is missing required columns: {', '.join(missing_matrix_headers)}.")
+    if len(market_ids) != len(set(market_ids)) or any(not value for value in market_ids):
+        structural_errors.append("Global market matrix IDs must be present and unique.")
+    if any(count != 14 for count in per_market_counts.values()):
+        structural_errors.append("Each of the nine market rows must retain 14 regulatory workstreams.")
+    if any(status not in allowed_market_statuses for status in market_statuses):
+        structural_errors.append("Global market matrix contains an unsupported applicability status.")
+    if any(not status for status in review_statuses):
+        structural_errors.append("Global market matrix contains an empty review_status.")
+    not_assessed_count = sum(status == "NOT_ASSESSED" for status in market_statuses)
+    released_count = sum(status == "RELEASED" for status in market_statuses)
+    report["global_compliance"] = {
+        "policy_present_and_controlled": policy_complete,
+        "matrix_row_count": len(market_rows),
+        "market_count": len(market_codes),
+        "market_codes": market_codes,
+        "workstreams_per_market": per_market_counts,
+        "unique_matrix_ids": len(set(market_ids)),
+        "not_assessed_row_count": not_assessed_count,
+        "released_row_count": released_count,
+        "market_release_authorized": False,
+        "status": "NOT_ASSESSED" if not_assessed_count else "REQUIRES_EVIDENCE_REVIEW",
+    }
+    if not_assessed_count:
+        blockers.append(f"Global compliance remains NOT_ASSESSED for {not_assessed_count} market/workstream rows; no country release is authorized by this tracker.")
+    if released_count:
+        blockers.append("One or more market matrix rows are marked RELEASED and require independent legal/conformity evidence review before any commercial release.")
 
     # Interfaces: exact expected interface inventory; PASS requires evidence and approval.
     _, interface_rows = read_csv(paths["interfaces"])
