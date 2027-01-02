@@ -35,7 +35,7 @@ Architecture A is the selected candidate to be analysed and developed. It is not
 
 Architecture B is retained for documented comparison if Architecture A cannot satisfy verified requirements. It is not a co-primary design and must not silently replace Architecture A.
 
-In particular, legacy R04 reference geometry containing four motor bodies / four motor-wheel pairs is a four-drive reference arrangement consistent with an Architecture B-style comparison. It is **not** evidence of an Architecture A assembly and must not be used to represent the selected A layout.
+The current controlled R04 source and geometry report describe an Architecture A-style reference layout with exactly four wheel envelopes, two motor/gearbox reference envelopes and two passive-caster mounting reference envelopes. This remains simplified reference geometry only: shaft/gearbox connection, caster fork/swivel/bearing, retention, mounting interfaces and load path are not modeled or verified. Static clearance results do not validate a product-level Architecture A assembly. Any archived four-motor/four-drive geometry must be treated only as Architecture B-style comparison and must not be confused with the current R04 Architecture A reference layout.
 
 ## 4. Required engineering closure before CAD freeze
 
